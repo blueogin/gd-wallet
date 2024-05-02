@@ -1,0 +1,181 @@
+import { TokenInfo } from "tokens/types"
+
+import { NormalizedAddressMap } from "./NormalizedAddressMap"
+
+type ChainId = number
+type Address = string
+type Token = TokenInfo
+
+const ethFallbackTokens = new NormalizedAddressMap([
+  [
+    "0x0000000000000000000000000000000000000000",
+    {
+      symbol: "ETH",
+      decimals: 18,
+      name: "ETH",
+      logoURI:
+        "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+    },
+  ],
+  [
+    "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    {
+      symbol: "WETH",
+      decimals: 18,
+      name: "WETH",
+      logoURI:
+        "https://static.debank.com/image/eth_token/logo_url/0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2/61844453e63cf81301f845d7864236f6.png",
+    },
+  ],
+  [
+    "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+    {
+      symbol: "USDC",
+      decimals: 18,
+      name: "USD Coin",
+      logoURI:
+        "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png",
+    },
+  ],
+  [
+    "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+    {
+      symbol: "USDT",
+      decimals: 18,
+      name: "USDT",
+      logoURI:
+        "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xdAC17F958D2ee523a2206206994597C13D831ec7/logo.png",
+    },
+  ],
+  [
+    "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+    {
+      symbol: "DAI",
+      decimals: 18,
+      name: "DAI Stablecoin",
+      logoURI:
+        "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0x6B175474E89094C44Da98b954EedeAC495271d0F/logo.png",
+    },
+  ],
+  [
+    "0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE",
+    {
+      symbol: "SHIB",
+      decimals: 18,
+      name: "SHIBA INU",
+      logoURI: "https://i.ibb.co/bQqBbSH/shib-logo.png",
+    },
+  ],
+])
+
+const fuseFallbackTokens = new NormalizedAddressMap([
+  [
+    "0x0000000000000000000000000000000000000000",
+    {
+      symbol: "FUSE",
+      decimals: 18,
+      name: "FUSE",
+      logoURI: "https://s2.coinmarketcap.com/static/img/coins/64x64/5634.png",
+    },
+  ],
+  [
+    "0x495d133B938596C9984d462F007B676bDc57eCEC",
+    {
+      symbol: "G$",
+      decimals: 2,
+      name: "GoodDollar",
+      logoURI:
+        "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
+    },
+  ],
+])
+
+//See https://github.com/Ubeswap/default-token-list/blob/master/ubeswap.token-list.json
+const celoFallbackTokens = new NormalizedAddressMap([
+  [
+    "0x0000000000000000000000000000000000000000",
+    {
+      symbol: "CELO",
+      decimals: 18,
+      name: "CELO",
+      logoURI: "https://celoscan.io/token/images/celonativeasset_32.png",
+    },
+  ],
+  [
+    "0x62B8B11039FcfE5aB0C56E502b1C372A3d2a9c7A",
+    {
+      symbol: "G$",
+      decimals: 18,
+      name: "GoodDollar",
+      logoURI:
+        "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
+    },
+  ],
+  [
+    "0x765DE816845861e75A25fCA122bb6898B8B1282a",
+    {
+      symbol: "cUSD",
+      name: "Celo Dollar",
+      decimals: 18,
+      logoURI:
+        "https://raw.githubusercontent.com/ubeswap/default-token-list/master/assets/asset_cUSD.png",
+    },
+  ],
+  [
+    "0xD8763CBa276a3738E6DE85b4b3bF5FDed6D6cA73",
+    {
+      symbol: "cEUR",
+      name: "Celo Euro",
+      decimals: 18,
+      logoURI:
+        "https://raw.githubusercontent.com/ubeswap/default-token-list/master/assets/asset_cEUR.png",
+    },
+  ],
+  [
+    "0x27cd006548dF7C8c8e9fdc4A67fa05C2E3CA5CF9",
+    {
+      symbol: "PLASTIK",
+      name: "PLASTIK Token",
+      decimals: 9,
+      logoURI:
+        "https://raw.githubusercontent.com/ubeswap/default-token-list/master/assets/asset_PLASTIK.png",
+    },
+  ],
+])
+
+const holeskyFallbackTokens = new NormalizedAddressMap([
+  [
+    "0x0000000000000000000000000000000000000000",
+    {
+      symbol: "ETH",
+      decimals: 18,
+      name: "Holesky",
+      logoURI:
+        "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+    },
+  ],
+])
+
+const sepoliaFallbackTokens = new NormalizedAddressMap([
+  [
+    "0x0000000000000000000000000000000000000000",
+    {
+      symbol: "ETH",
+      decimals: 18,
+      name: "Sepolia",
+      logoURI:
+        "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+    },
+  ],
+])
+
+export const FALLBACK_TOKENS = new Map<
+  ChainId,
+  NormalizedAddressMap<Address, Token>
+>([
+  [1, ethFallbackTokens],
+  [122, fuseFallbackTokens],
+  [42220, celoFallbackTokens],
+  [17000, holeskyFallbackTokens],
+  [11155111, sepoliaFallbackTokens],
+])

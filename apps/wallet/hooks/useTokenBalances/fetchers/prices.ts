@@ -1,0 +1,81 @@
+import { flatmap, imap } from "itertools"
+
+import { TESTNETS } from "ethers-utils"
+import type { Prices } from "tokens"
+
+import { NormalizedAddressMap } from "../NormalizedAddressMap"
+import { Config } from "../config"
+import * as coingecko from "../sdks/coingecko"
+import * as lifi from "../sdks/lifi"
+import { toByChain } from "../utils"
+
+type ChainId = number
+type Address = string
+
+export async function getPrices([config, amounts]: [
+  Config,
+  Map<ChainId, Map<Address, unknown>>,
+]): Promise<Prices> {
+  const pricesLifi: Map<
+    ChainId,
+    Map<Address, { priceUSD?: string }>
+  > = await lifi.getTokens(
+    config.lifiConfig.chainIds,
+    config.lifiConfig.apiUrl,
+    getPricesCacheParams(),
+  )
+
+  // Add coingecko prices for missing lifi prices
+  await Promise.all(
+    flatmap(amounts.entries(), ([chainId, amountsOfChain]) => {
+      if (TESTNETS.includes(chainId)) {
+        return []
+      }
+
+      let pricesOfChainLifi = pricesLifi.get(chainId)
+      if (!pricesOfChainLifi) {
+        pricesOfChainLifi = new NormalizedAddressMap<
+          Address,
+          { priceUSD?: string }
+        >()
+        pricesLifi.set(chainId, pricesOfChainLifi)
+      }
+
+      return imap(amountsOfChain.keys(), async (tokenAddress) => {
+        const priceLifi = pricesOfChainLifi.get(tokenAddress)
+        const isPriceMissing = priceLifi?.priceUSD === undefined
+        if (isPriceMissing) {
+          try {
+            const priceUSD = await coingecko.getPriceUSD(chainId, tokenAddress)
+            pricesOfChainLifi.set(tokenAddress, { priceUSD })
+          } catch (e) {
+            console.error(
+              `error fetching coingecko price for token (${chainId}, ${tokenAddress})`,
+              e,
+            )
+            pricesOfChainLifi.set(tokenAddress, { priceUSD: "0.00" })
+          }
+        }
+      })
+    }),
+  )
+
+  return toByChain(pricesLifi, toPrice)
+}
+
+function toPrice(
+  _: unknown,
+  __: unknown,
+  { priceUSD }: { priceUSD?: string },
+): string | undefined {
+  return priceUSD
+}
+
+/**
+ * URL search params to append to LiFi endpoing to bypass cache for fresh prices
+ */
+export function getPricesCacheParams() {
+  return {
+    rsa: Math.floor(new Date().getMinutes() / 10).toString(),
+  }
+}

@@ -1,0 +1,22 @@
+/**
+ * @type {import("eslint").Linter.Config}
+ */
+module.exports = {
+  plugins: ["@typescript-eslint"],
+  extends: [
+    "next",
+    "turbo",
+    "prettier",
+    "plugin:@typescript-eslint/recommended",
+  ],
+  rules: {
+    "@next/next/no-html-link-for-pages": "off",
+    "@typescript-eslint/no-non-null-assertion": "error",
+    "@typescript-eslint/no-explicit-any": "warn",
+  },
+  parserOptions: {
+    babelOptions: {
+      presets: [require.resolve("next/babel")],
+    },
+  },
+}

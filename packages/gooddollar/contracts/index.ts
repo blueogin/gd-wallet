@@ -1,0 +1,21 @@
+import { type ContractFactory, FUSE } from "ethers-utils"
+
+import { getConnectedG$Contract, getG$Contract } from "./pool"
+
+const getFaucetContractName = (chainId: number) =>
+  chainId === FUSE ? "FuseFaucet" : "Faucet"
+
+export const getUBIContract: ContractFactory = async (chainId: number) =>
+  getG$Contract(chainId, "UBIScheme")
+
+export const getConnectedUBIContract: ContractFactory = async (
+  chainId: number,
+) => getConnectedG$Contract(chainId, "UBIScheme")
+
+export const getConnectedFaucetContract: ContractFactory = async (
+  chainId: number,
+) => getConnectedG$Contract(chainId, getFaucetContractName(chainId))
+
+export const getConnectedIdentityContract: ContractFactory = async (
+  chainId: number,
+) => getConnectedG$Contract(chainId, "Identity")

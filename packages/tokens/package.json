@@ -1,0 +1,20 @@
+{
+  "name": "tokens",
+  "version": "0.0.0",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint \"**/*.ts*\""
+  },
+  "dependencies": {
+    "ethers": "^6.12.0"
+  },
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "ethers-utils": "*",
+    "tsconfig": "*",
+    "type-fest": "^4.17.0",
+    "typescript": "^5.4.5"
+  }
+}

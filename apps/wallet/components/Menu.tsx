@@ -1,0 +1,77 @@
+import Link from "next/link"
+import { useCallback } from "react"
+import { MdClose, MdSettings } from "react-icons/md"
+
+import { useTranslation } from "translations"
+
+import { postMessageToReactNative } from "../utils/messageReactNative"
+import { Logo } from "./Typo/Logo"
+import { formatTokenValue, formatUSDValue } from "./Utils/format"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { useAnalytics } from "@/analytics/useAnalytics"
+
+interface MenuProps {
+  hasScrolledPast: boolean
+  balanceETH?: string
+  balanceUSD?: string
+}
+const MenuBeforeScroll: React.FC<{
+  returnToDelta: () => void
+}> = ({ returnToDelta }) => {
+  const { locale } = useTranslation()
+  return (
+    <div className="flex justify-between items-center h-[72px] px-4">
+      <Link href={`/${locale}/options`} scroll={false}>
+        <MdSettings size={25} />
+      </Link>
+      <Logo className="items-center justify-center pt-[3px]" />
+      <MdClose size={25} onClick={returnToDelta} />
+    </div>
+  )
+}
+
+const MenuAfterScroll: React.FC<MenuProps & { returnToDelta: () => void }> = ({
+  balanceETH,
+  balanceUSD,
+  returnToDelta,
+}) => {
+  const { locale } = useTranslation()
+  return (
+    <div className="sticky top-0 z-10 bg-black">
+      <div className="flex justify-between items-center h-[72px] px-4">
+        <Link href={`/${locale}/options`} scroll={false}>
+          <MdSettings size={25} />
+        </Link>
+        <div className="flex flex-col flex-center font-bold">
+          <div className="text-gradient-color text-base">
+            {balanceETH && formatTokenValue(balanceETH)}{" "}
+            <span className="text-xs">ETH</span>
+          </div>
+          <div className="text-xs">
+            {balanceUSD && formatUSDValue(balanceUSD)}
+          </div>
+        </div>
+        <MdClose size={25} onClick={returnToDelta} />
+      </div>
+    </div>
+  )
+}
+
+export const Menu: React.FC<MenuProps> = (props) => {
+  const { captureEvent } = useAnalytics()
+
+  const returnToDelta = useCallback(() => {
+    captureEvent({ type: AnalyticsEventTypes.ReturnToDelta })
+    postMessageToReactNative({ type: "EXIT_GOODWALLET_APP" })
+  }, [captureEvent])
+
+  return (
+    <>
+      {props.hasScrolledPast ? (
+        <MenuAfterScroll {...props} returnToDelta={returnToDelta} />
+      ) : (
+        <MenuBeforeScroll returnToDelta={returnToDelta} />
+      )}
+    </>
+  )
+}

@@ -1,0 +1,129 @@
+import { TypedTranslations } from "../types"
+
+const da: TypedTranslations = {
+  login: {
+    signinText: "Log ind for at benytte din GoodWallet",
+    etoro: "Log ind med eToro",
+    google: "Fortsæt ved Google",
+    facebook: "Fortsæt ved Facebook",
+    pwdless: "Fortsæt via engangskode",
+  },
+  home: {
+    send: "Send",
+    receive: "Modtag",
+    swap: "Byt",
+    claim: "Gør krav på",
+    deposit: "Indbetal",
+    crypto: "Krypto",
+    news: "Nyheder",
+    activity: "Aktivitet",
+    allTokens: "Alle",
+    noActivity: "Ingen aktivitet fundet...",
+  },
+  gooddollar: {
+    title: "GoodDollar",
+    claim: "Gør krav på",
+    claimInitiated: (amount: string, chain: string) =>
+      `Gør krav på ${amount} G$ på ${chain}`,
+    claimSucceeded: (amount: string, chain: string) =>
+      `Der blev gjort krav på ${amount} G$ på ${chain}`,
+    claimFailed: (chain: string) =>
+      `Der opstod en fejl ved gøre krav på på ${chain}`,
+    whitelistRequired: "Whitelisting påkrævet",
+    faceVerificationRequired:
+      "Før du kan begynde at gøre krav på GoodDollars skal der opsættes godkendelse via ansigtsgenkendelse.",
+    verify: "Godkend",
+    privacyDisclaimer:
+      "Vi tager dit privatliv alvorligt. Vi gemmer kun nogle udvalgte parametre i vores database, ikke selve billedet af dit ansigt.",
+    learnMore: "Lær mere.",
+    readyToClaim: "Klar til at gøre krav på",
+    G$Fuse: "G$ Fuse",
+    G$Celo: "G$ Celo",
+    justALittleLonger: "Bare lidt længere...",
+    moreG$Coming: "Flere G$ kommer snart",
+    today: "I dag:",
+    claimersReceived: "modtagere har gjort krav på",
+    outOf: "ud af",
+    available: "tilgængelig",
+    G$Stats: "Flere G$ Statistikker",
+  },
+  options: {
+    title: "Indstillinger",
+    evmAddress: "EVM Adresser",
+    activityHistory: "Aktivitetshistorik",
+    manageDapps: "Administrer DApps",
+    support: "Support",
+    logout: "Log ud",
+    copyPublic: "Kopier offentlig adresse",
+    copyPrivate: "Kopier privat adresse",
+    inviteFriends: "Inviter Venner",
+    confirmation: "Bekræftelse",
+    privateKeyExportDisclaimer:
+      "Du er ved at eksportere din private nøgle, som giver fuld adgang til din wallet og alle dine aktiver. Du er ansvarlig for at holde den sikker.",
+  },
+  receive: {
+    title: "Modtag",
+    scan: "Scan kode for at modtage midler",
+  },
+  send: {
+    title: "Send",
+    next: "Næste",
+    from: "Fra",
+    to: "Til",
+    toPlaceholder: "Søg, offentlig adresse (0x), eller ENS",
+    loading: "Indlæser...",
+    invalidAddress: "Indtast venligst en gyldig adresse",
+    recent: "Seneste",
+    titleAmount: "Beløb der skal sendes",
+    noTokens: "Ingen tokens tilgængelige...",
+    insufficientResourcesForGas: (unit: string) =>
+      `Du har ikke nok ${unit} til at dække gas omkostninger`,
+    maxGasFee: "Maks gas omkostninger",
+    maxFeePerGas: "Maks Omkostning Per Gas",
+    titleConfirmSend: "Bekræft Afsendelse",
+    confirm: "Bekræft",
+    error: "Fejl",
+    amount: "Beløb",
+    sendDisclaimer:
+      "At sende midler er en permanent handling. For din sikkerhed, sørg for at eje den anførte wallet adresse.",
+    totalCost: "Udgifter i alt",
+    sending: "Sender",
+    sendSuccess: "Afsendelse succesfuld",
+    sendFailure: "Afsendelse mislykkedes",
+    availableFunds: "tilgængelig til at blive sendt",
+    max: "MAKS",
+  },
+  support: {
+    title: "Support",
+    email: "Email",
+    emailPlaceholder: "Indtast din email",
+    feedback: "Feedback",
+    feedbackPlaceholder: "Indtast din feedback her",
+    feedbackSent: "Feedback indsendt!",
+    submit: "Indsend",
+  },
+  invite: {
+    title: "Inviter Venner",
+    reward: "Få en belønning på 100 G$ hver gang en ven tilmelder sig!",
+    inviteeReward:
+      "(Den ven du inviterer vil også modtage en belønning på 50 G$)",
+    how: "Hvordan det fungerer",
+    invite: "Dit personlige invitationslink",
+    inviteCode: "Benyt invitationskode",
+    inviteCodePlaceholder: "Indsæt din invitationskode her",
+    getReward: "Modtag Belønning",
+    totalRewards: "Samlet belønning optjent",
+    whoJoined: "Venner der har tilmeldt sig",
+    friendReminder:
+      "Mind inviterede venner om, at de skal gøre krav på deres G$ mindst én gang, for at I begge kan tjene jeres belønninger",
+    shareLink: "Del dit personlige invitationslink med dine venner",
+    ensureSignup:
+      "Sørg for, at de tilmelder sig, og gør krav på G$ for første gang",
+    rewardReceival:
+      "Du modtager din belønning lige efter, at de gør krav på G$",
+    sponsoredBy: "Puljen af belønninger er sponsoreret af",
+    joined: "Tilmeldt",
+    pending: "Afventer",
+  },
+}
+export default da

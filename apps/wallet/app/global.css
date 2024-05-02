@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .disabled {
+    opacity: 0.4;
+    filter: grayscale(100%);
+    -webkit-filter: grayscale(100%);
+  }
+}
+
+@layer base {
+  .blue-theme {
+    --color-goodwallet-gradient-from: #1a85ff;
+    --color-goodwallet-gradient-to: #6933ff;
+    --color-goodwallet-error: #ff2d78;
+  }
+
+  .orange-theme {
+    --color-goodwallet-gradient-from: #e96e14;
+    --color-goodwallet-gradient-to: #f7b42c;
+    --color-goodwallet-error: #ff2d78;
+  }
+
+  h1 {
+    @apply text-3xl;
+    @apply font-semibold;
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
+
+  h3 {
+    @apply text-xl;
+    @apply text-white;
+  }
+
+  h4 {
+    @apply text-base;
+    @apply font-bold;
+    @apply uppercase;
+  }
+
+  h5 {
+    @apply text-sm;
+    @apply font-bold;
+  }
+
+  h6 {
+    @apply text-xs;
+    @apply text-gray-5;
+  }
+
+  p {
+    @apply text-[15px];
+  }
+
+  body {
+    @apply bg-black;
+    @apply text-white;
+  }
+
+  .stick-to-parent {
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+  }
+
+  .gradient-background {
+    @apply bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px;
+  }
+
+  .text-gradient-color {
+    @apply bg-gradient-to-l from-goodwallet-gradient-from to-goodwallet-gradient-to;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .flex-center {
+    @apply flex justify-center items-center;
+  }
+
+  .bottom-element {
+    @apply fixed bottom-0 left-0 right-0 px-4 pb-8;
+  }
+}

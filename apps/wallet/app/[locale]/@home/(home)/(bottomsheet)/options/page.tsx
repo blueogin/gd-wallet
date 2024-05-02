@@ -1,0 +1,154 @@
+"use client"
+
+import * as Sentry from "@sentry/browser"
+import React, { useMemo, useState } from "react"
+import { useCallback } from "react"
+import { MdContentCopy, MdOutlineWarningAmber } from "react-icons/md"
+
+import { useTranslation } from "translations"
+
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { useAnalytics } from "@/analytics/useAnalytics"
+import { ThreeDotsButton, ToolbarButton } from "@/components/Form/Button/Button"
+import { Invite, Logout, ManageDapps, Support } from "@/components/Icons"
+import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
+import { PopupConfirm } from "@/components/Snippet/PopUp/popup"
+import { truncateString } from "@/components/Utils/format"
+import { config } from "@/config"
+import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
+import { useRouteTransition } from "@/hooks/useRouteTransition"
+import { useSessionContext } from "@/login"
+import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
+import { postMessageToReactNative } from "@/utils/messageReactNative"
+
+export default function Page() {
+  const { locale, translations } = useTranslation()
+  const optionsTranslations = translations.options
+  useBottomSheetLayout({ title: optionsTranslations.title })
+
+  const { address, logout: _logout } = useSessionContext()
+  const { captureEvent, logout: logoutAnalytics } = useAnalytics()
+
+  const [isEVMAddressOpen, setIsEVMAddressOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+
+  const handleConfirm = () => {
+    getPrivateKey
+      .then((v) => navigator.clipboard.writeText(v ?? ""))
+      .then(() =>
+        captureEvent({
+          type: AnalyticsEventTypes.PrivateKeyCopied,
+        }),
+      )
+      .finally(() => setIsEVMAddressOpen(false))
+    setIsOpen(false)
+  }
+
+  const gotoSupport = useRouteTransition(`/${locale}/support`)
+  const gotoInvite = useRouteTransition(`/${locale}/invite`)
+  const gotoRoot = useRouteTransition(`/${locale}`)
+
+  const logout = useCallback(async () => {
+    if (!_logout) {
+      throw new Error("logout function is not defined")
+    }
+    await Sentry.close()
+    await _logout()
+    captureEvent({ type: AnalyticsEventTypes.LoggedOut })
+    logoutAnalytics()
+    postMessageToReactNative({ type: "LOGOUT" })
+    gotoRoot()
+  }, [gotoRoot, _logout, captureEvent, logoutAnalytics])
+
+  //We read it directly from localStorage, to not expose a getPrivateKey function in the SessionContext
+  const getPrivateKey = useMemo(async () => {
+    const session = await getSessionFromLocalStorage()
+    if (session && session.type === "PRIVATE_KEY") {
+      return session.privateKey
+    }
+  }, [address])
+
+  return (
+    <div className="flex flex-col p-4 h-full">
+      <div className="flex flex-col items-start self-stretch gap-6 pt-8 px-4 h-full">
+        <div className="flex flex-col items-start self-stretch gap-5">
+          <div className="flex flex-row border border-gray-2 rounded-2xl items-center self-stretch p-4 mb-4">
+            <div className="flex flex-col">
+              <div className="leading-normal text-gradient-color">
+                {optionsTranslations.evmAddress}
+              </div>
+              <div className="text-gray-5">{truncateString(address)}</div>
+            </div>
+            <div className="ml-auto">
+              <ThreeDotsButton onClick={() => setIsEVMAddressOpen(true)} />
+            </div>
+          </div>
+
+          {config.env !== "production" && (
+            <ToolbarButton icon={ManageDapps} disabled={true}>
+              {optionsTranslations.manageDapps}
+            </ToolbarButton>
+          )}
+
+          {config.env !== "production" && (
+            <ToolbarButton icon={Invite} onClick={gotoInvite}>
+              {optionsTranslations.inviteFriends}
+            </ToolbarButton>
+          )}
+
+          <ToolbarButton icon={Support} onClick={gotoSupport}>
+            {optionsTranslations.support}
+          </ToolbarButton>
+          <ToolbarButton icon={Logout} onClick={logout}>
+            {optionsTranslations.logout}
+          </ToolbarButton>
+
+          <BottomSlider
+            isOpen={isEVMAddressOpen}
+            setIsOpen={setIsEVMAddressOpen}
+          >
+            <div className="divide-y divide-gray-2 px-1">
+              <div
+                className="flex justify-start gap-x-6 py-3"
+                onClick={() =>
+                  navigator.clipboard
+                    .writeText(address ?? "")
+                    .then(() =>
+                      captureEvent({
+                        type: AnalyticsEventTypes.PublicKeyCopied,
+                      }),
+                    )
+                    .finally(() => setIsEVMAddressOpen(false))
+                }
+              >
+                <MdContentCopy size={24} />
+                <p>{optionsTranslations.copyPublic}</p>
+              </div>
+
+              <div
+                className="flex justify-start gap-x-6 py-3"
+                onClick={() => setIsOpen(true)}
+              >
+                <MdOutlineWarningAmber size={24} />
+                <p>{optionsTranslations.copyPrivate}</p>
+              </div>
+            </div>
+          </BottomSlider>
+        </div>
+      </div>
+
+      <PopupConfirm
+        isOpen={isOpen}
+        setIsOpen={setIsOpen}
+        handleConfirm={handleConfirm}
+      >
+        <h2 className="text-lg font-semibold mb-2">
+          {optionsTranslations.confirmation}
+        </h2>
+        <p className="text-sm mb-4">
+          {optionsTranslations.privateKeyExportDisclaimer}
+        </p>
+      </PopupConfirm>
+    </div>
+  )
+}

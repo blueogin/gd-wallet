@@ -1,0 +1,7 @@
+.background {
+  background: linear-gradient(
+    90deg,
+    var(--color-goodwallet-gradient-from) 0%,
+    var(--color-goodwallet-gradient-to) 100%
+  );
+}

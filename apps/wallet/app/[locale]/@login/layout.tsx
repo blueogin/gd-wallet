@@ -1,0 +1,63 @@
+"use client"
+
+import { MdClose } from "react-icons/md"
+
+import { useTranslation } from "translations"
+
+import {
+  EtoroLogin,
+  FacebookLoginButton,
+  GoogleLoginButton,
+  PrivateKeyLoginButton,
+  PwdlessLoginButton,
+} from "@/components/LoginButton"
+import { config } from "@/config"
+import { postMessageToReactNative } from "@/utils/messageReactNative"
+
+export default function Page() {
+  const { locale, translations } = useTranslation()
+  const loginTranslations = translations.login
+  const { etoro, google, facebook, pwless, privateKey } =
+    config.enabledLoginOptions
+
+  return (
+    <div className="h-dvh overflow-y-hidden">
+      <div className="cursor-pointer rounded-full fixed right-4 top-4">
+        <MdClose
+          size={25}
+          onClick={() =>
+            postMessageToReactNative({ type: "EXIT_GOODWALLET_APP" })
+          }
+        />
+      </div>
+      <div className="flex flex-col m-6 justify-center h-full">
+        <div className="relative">
+          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+            <div className="bg-black p-px w-64 h-64 relative -z-9 rounded-full">
+              <div className="bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to blur-xl absolute -z-10 stick-to-parent rounded-full" />
+            </div>
+          </div>
+          <div className="flex flex-col relative z-0 gap-6">
+            <h2 className="mb-6 text-center font-semibold">
+              {loginTranslations.signinText}
+            </h2>
+            {etoro && <EtoroLogin />}
+            {google && <GoogleLoginButton />}
+            {facebook && <FacebookLoginButton />}
+            {pwless && <PwdlessLoginButton />}
+            {privateKey.enabled &&
+              privateKey.privateKey &&
+              privateKey.userName && (
+                <PrivateKeyLoginButton
+                  lang={locale}
+                  privateKey={privateKey.privateKey}
+                  userName={privateKey.userName}
+                  profileImage={privateKey.profileImage}
+                />
+              )}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

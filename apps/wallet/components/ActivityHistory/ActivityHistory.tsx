@@ -1,0 +1,184 @@
+"use client"
+
+import Image from "next/image"
+import { useCallback, useState } from "react"
+
+import { ALL, MAINNETS } from "ethers-utils"
+import { useTranslation } from "translations"
+
+import { config } from "../../config"
+import { useLedger } from "../../hooks/useLedger"
+import { ArrowDown } from "../Icons"
+import { BottomSlider } from "../Snippet/BottomSlider/BottomSlider"
+import { Fallback } from "../Snippet/Fallback"
+import { ChainIcon } from "../Typo/ChainIcon"
+import { ActivityHistoryItem } from "./ActivityHistoryItem"
+import { SliderItem } from "./ActivityHistorySliderItem"
+import { ChainSelectorSliderRow } from "./ChainSelectorSliderRow"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { useAnalytics } from "@/analytics/useAnalytics"
+import { Tx, TxDirection } from "@/hooks/useLedger/types"
+import { useTokenBalances } from "@/hooks/useTokenBalances"
+import { useSessionContext } from "@/login"
+import { Chain } from "@/utils/chain"
+import { getAvailableChains } from "@/utils/getAvailableChains"
+
+type ActivityHistoryProps = {
+  selectedChain: Chain
+  setSelectedChain: (chain: Chain) => void
+}
+
+const chainIds = config.includeTestnetTokens ? ALL : MAINNETS
+const availableChains = getAvailableChains(chainIds)
+
+export const ActivityHistory = ({
+  selectedChain,
+  setSelectedChain,
+}: ActivityHistoryProps) => {
+  const { translations } = useTranslation()
+  const { captureEvent } = useAnalytics()
+
+  const { address } = useSessionContext()
+  const [isOpen, setIsOpen] = useState(false)
+  const [isChainSelectorOpen, setIsChainSelectorOpen] = useState(false)
+  const [item, setItem] = useState<ActivityHistoryItem>()
+
+  const { multiChainLedger, isLoading } = useLedger(address, chainIds)
+
+  const { tokens, prices } = useTokenBalances(config, address)
+
+  const onExpandItem = useCallback(
+    (item: ActivityHistoryItem) => () => {
+      setItem(item)
+      captureEvent({
+        type: AnalyticsEventTypes.ActivityHistoryExpand,
+        txHash: item.txHash,
+      })
+      setIsOpen(true)
+    },
+    [captureEvent],
+  )
+
+  const onSelectChain = useCallback(
+    (chain: Chain) => {
+      setSelectedChain(chain)
+      captureEvent({
+        type: AnalyticsEventTypes.ActivityHistoryFilter,
+        chainId: chain.chainId,
+      })
+      setIsChainSelectorOpen(false)
+    },
+    [captureEvent, setSelectedChain],
+  )
+
+  const mapTxListToActivityHistoryItemList = (
+    txList: Tx[],
+  ): ActivityHistoryItem[] =>
+    txList
+      .filter(
+        (tx) =>
+          tokens?.getBy({
+            chainId: tx.chainId,
+            address: tx.tokenAddress,
+          }) !== undefined,
+      )
+      .map((tx) => ({
+        chainId: tx.chainId,
+        logoURI: tokens?.getBy({
+          chainId: tx.chainId,
+          address: tx.tokenAddress,
+        })?.logoURI,
+        symbol: tx.tokenSymbol,
+        amount: tx.amount,
+        direction: tx.txDirection,
+        timeStamp: new Date(tx.timestamp * 1000),
+        label: tx.method,
+        name: tx.tokenName,
+        from: tx.from,
+        to: tx.to,
+        gas: tx.gas,
+        txHash: tx.hash,
+        nativeToken: tokens?.getNativeBy({ chainId: tx.chainId }),
+        priceNative: prices?.getNativeBy({ chainId: tx.chainId }),
+        priceToken: prices?.getBy({
+          chainId: tx.chainId,
+          address: tx.tokenAddress,
+        }),
+        incoming: tx.txDirection === TxDirection.INCOMING,
+        showChainName: selectedChain.chainId === 0,
+      }))
+
+  const filteredTxList = multiChainLedger
+    ? mapTxListToActivityHistoryItemList(multiChainLedger).filter(
+        (e) =>
+          selectedChain.chainId === e.chainId || selectedChain.chainId === 0,
+      )
+    : []
+
+  const ActivityList = () => {
+    return (
+      <div className="bg-black">
+        {filteredTxList.map((item, index) => (
+          <ActivityHistoryItem
+            key={index}
+            historyItem={item}
+            onClick={onExpandItem(item)}
+          />
+        ))}
+      </div>
+    )
+  }
+
+  return (
+    <div className="h-full">
+      <div className="flex px-2 py-4">
+        <div className="flex rounded-full bg-gradient-to-r from-goodwallet-gradient-from to-goodwallet-gradient-to p-px">
+          <button
+            className="flex rounded-full bg-black px-1 py-1 h-[32px] "
+            onClick={() => setIsChainSelectorOpen(true)}
+          >
+            <div className="flex justify-center items-center gap-1 px-2">
+              <ChainIcon chainId={selectedChain.chainId} />
+              <span className="font-semibold">
+                {selectedChain.chainId === 0
+                  ? translations.home.allTokens
+                  : selectedChain.chainName}
+              </span>
+              <Image src={ArrowDown} alt="down" />
+            </div>
+          </button>
+        </div>
+      </div>
+      <Fallback
+        showLoading={isLoading}
+        showText={
+          multiChainLedger?.length === 0
+            ? translations.home.noActivity
+            : undefined
+        }
+      >
+        <ActivityList />
+      </Fallback>
+
+      <BottomSlider
+        isOpen={isChainSelectorOpen}
+        setIsOpen={setIsChainSelectorOpen}
+      >
+        <div className="divide-y divide-gray-2 px-1">
+          {availableChains.map((chain) => (
+            <ChainSelectorSliderRow
+              key={chain.chainId}
+              chain={chain}
+              onClick={() => onSelectChain(chain)}
+              selected={chain.chainId === selectedChain.chainId}
+            />
+          ))}
+        </div>
+      </BottomSlider>
+
+      <BottomSlider isOpen={isOpen} setIsOpen={setIsOpen}>
+        {item && <SliderItem {...item} />}
+      </BottomSlider>
+    </div>
+  )
+}

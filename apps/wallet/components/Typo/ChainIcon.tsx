@@ -1,0 +1,46 @@
+import Image from "next/image"
+
+import AllIcon from "../Icons/networks/all.svg"
+import CeloIcon from "../Icons/networks/celo.png"
+import EthIcon from "../Icons/networks/eth.svg"
+import FuseIcon from "../Icons/networks/fuse.jpeg"
+import PolygonIcon from "../Icons/networks/polygon.png"
+import QuestionMarkIcon from "../Icons/questionmark.png"
+
+const getChainIcon = (chainId: number) => {
+  switch (chainId) {
+    case 0:
+      return AllIcon
+    case 1:
+      return EthIcon
+    case 122:
+      return FuseIcon
+    case 17000: // Holesky
+      return EthIcon
+    case 42220:
+      return CeloIcon
+    case 80001:
+      return PolygonIcon
+    case 11155111: // Sepolia
+      return EthIcon
+    default:
+      return QuestionMarkIcon
+  }
+}
+
+type ChainIconProps = {
+  chainId: number
+  chainName?: string
+}
+
+export const ChainIcon = ({ chainId, chainName }: ChainIconProps) => {
+  return (
+    <Image
+      className="rounded-full"
+      src={getChainIcon(chainId)}
+      alt={chainName ?? "chainId: " + chainId}
+      width={20}
+      height={20}
+    />
+  )
+}

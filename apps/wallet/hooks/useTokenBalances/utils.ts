@@ -1,0 +1,69 @@
+import { isAddress } from "ethers/address"
+
+import { isNativeToken } from "ethers-utils/utils"
+import type { BaseTokenIdentifier, ByChain } from "tokens"
+import { isEqual as isEqualTokens } from "tokens"
+
+import { NormalizedAddressMap } from "./NormalizedAddressMap"
+
+type ChainId = number
+type Address = string
+
+export function normalizedAddress<K extends string>(address: K): string {
+  const keyWith0x = address.startsWith("0x") ? address : "0x" + address
+
+  if (process.env.NODE_ENV !== "production" && !isAddress(keyWith0x)) {
+    throw new Error(`Invalid address: ${address}`)
+  }
+
+  return keyWith0x.toLowerCase()
+}
+
+function getBy<T>(this: ByChain<T>, tokenId: BaseTokenIdentifier) {
+  return this.get(tokenId.chainId)?.get(tokenId.address)
+}
+
+function getNativeBy<T>(
+  this: ByChain<T>,
+  tokenId: Pick<BaseTokenIdentifier, "chainId">,
+) {
+  return this.get(tokenId.chainId)?.native
+}
+
+export function isEqual(
+  this: BaseTokenIdentifier,
+  tokenB: BaseTokenIdentifier | undefined,
+): boolean {
+  return (tokenB && isEqualTokens(this, tokenB)) ?? false
+}
+
+export function toByChain<T, U>(
+  inByChain: ReadonlyMap<ChainId, ReadonlyMap<Address, T>>,
+  map: (chainId: number, address: string, a: T) => U | undefined,
+): ByChain<U> {
+  const byChain = new Map<
+    ChainId,
+    NormalizedAddressMap<Address, U> & { native: U | undefined }
+  >()
+
+  for (const [chainId, ts] of inByChain) {
+    let native: U | undefined = undefined
+    const tokensOfChain = new NormalizedAddressMap<Address, U>()
+
+    for (const [address, t] of ts) {
+      const addressNorm = normalizedAddress(address)
+      const u = map(chainId, addressNorm, t)
+      if (u !== undefined) {
+        tokensOfChain.set(addressNorm, u)
+      }
+
+      if (isNativeToken(addressNorm)) {
+        native = u
+      }
+    }
+
+    byChain.set(chainId, Object.assign(tokensOfChain, { native }))
+  }
+
+  return Object.assign(byChain, { getBy, getNativeBy })
+}

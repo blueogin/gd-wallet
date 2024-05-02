@@ -1,0 +1,68 @@
+import React, { FC } from "react"
+import { MdArrowBack, MdClose } from "react-icons/md"
+
+export type BottomSheetProps = {
+  title?: string
+  subtitle?: string
+  children: React.ReactNode
+  isOpen: boolean
+  onClose: () => void
+  onBack?: () => void
+  className?: string
+}
+
+export const BottomSheet: FC<BottomSheetProps> = ({
+  children,
+  isOpen,
+  onClose,
+  subtitle,
+  title,
+  onBack,
+  className,
+}) => {
+  return (
+    <div
+      style={{
+        height: "100%",
+      }}
+      className={[
+        "fixed w-full left-0 transition ease-in-out duration-[400ms] z-10",
+        isOpen ? "translate-y" : "translate-y-[100vh]",
+        className,
+      ].join(" ")}
+    >
+      <div className="h-full bg-black">
+        <div className="flex flex-col h-full">
+          {/* header */}
+          <div className="flex bg-gradient-to-b from-[#1B85FF]/40 via-[#6934FF]/20 via-50% to-black h-16 justify-center items-center">
+            <div className="flex relative">
+              {onBack && (
+                <div
+                  className="cursor-pointer rounded-full fixed left-4"
+                  onClick={onBack}
+                >
+                  <MdArrowBack size={25} />
+                </div>
+              )}
+              <div className="flex flex-col justify-center items-center">
+                {title && <div className="font-bold text-lg">{title}</div>}
+                {subtitle && <h6>{subtitle}</h6>}
+              </div>
+              <div
+                className="cursor-pointer rounded-full fixed right-4"
+                onClick={onClose}
+              >
+                <MdClose size={25} />
+              </div>
+            </div>
+          </div>
+
+          {/* body */}
+          <div className="flex-1 overflow-y-auto">
+            <div className="h-full min-h-[600px]">{children}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

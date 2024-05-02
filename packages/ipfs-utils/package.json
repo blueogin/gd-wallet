@@ -1,0 +1,21 @@
+{
+  "name": "ipfs-utils",
+  "version": "0.0.0",
+  "main": "./index.tsx",
+  "types": "./index.tsx",
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint \"**/*.ts*\""
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.0",
+    "eslint": "^8.56.0",
+    "tsconfig": "workspace:^",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "dexie": "^4.0.4",
+    "lodash": "^4.17.21",
+    "multiformats": "12.1.3"
+  }
+}
