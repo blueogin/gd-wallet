@@ -9,6 +9,7 @@ import { Logo } from "./Typo/Logo"
 import { formatTokenValue, formatUSDValue } from "./Utils/format"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { isDeltaMobile } from "@/utils/getClientEnvironment"
 
 interface MenuProps {
   hasScrolledPast: boolean
@@ -25,7 +26,11 @@ const MenuBeforeScroll: React.FC<{
         <MdSettings size={25} />
       </Link>
       <Logo className="items-center justify-center pt-[3px]" />
-      <MdClose size={25} onClick={returnToDelta} />
+      {isDeltaMobile() ? (
+        <MdClose size={25} onClick={returnToDelta} />
+      ) : (
+        <div />
+      )}
     </div>
   )
 }
@@ -36,6 +41,7 @@ const MenuAfterScroll: React.FC<MenuProps & { returnToDelta: () => void }> = ({
   returnToDelta,
 }) => {
   const { locale } = useTranslation()
+
   return (
     <div className="sticky top-0 z-10 bg-black">
       <div className="flex justify-between items-center h-[72px] px-4">
@@ -51,7 +57,11 @@ const MenuAfterScroll: React.FC<MenuProps & { returnToDelta: () => void }> = ({
             {balanceUSD && formatUSDValue(balanceUSD)}
           </div>
         </div>
-        <MdClose size={25} onClick={returnToDelta} />
+        {isDeltaMobile() ? (
+          <MdClose size={25} onClick={returnToDelta} />
+        ) : (
+          <div />
+        )}
       </div>
     </div>
   )

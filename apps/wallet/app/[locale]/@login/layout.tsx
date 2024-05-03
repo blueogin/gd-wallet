@@ -12,6 +12,7 @@ import {
   PwdlessLoginButton,
 } from "@/components/LoginButton"
 import { config } from "@/config"
+import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function Page() {
@@ -22,14 +23,16 @@ export default function Page() {
 
   return (
     <div className="h-dvh overflow-y-hidden">
-      <div className="cursor-pointer rounded-full fixed right-4 top-4">
-        <MdClose
-          size={25}
-          onClick={() =>
-            postMessageToReactNative({ type: "EXIT_GOODWALLET_APP" })
-          }
-        />
-      </div>
+      {isDeltaMobile() && (
+        <div className="cursor-pointer rounded-full fixed right-4 top-4">
+          <MdClose
+            size={25}
+            onClick={() =>
+              postMessageToReactNative({ type: "EXIT_GOODWALLET_APP" })
+            }
+          />
+        </div>
+      )}
       <div className="flex flex-col m-6 justify-center h-full">
         <div className="relative">
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
