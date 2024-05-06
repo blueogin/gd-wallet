@@ -18,6 +18,7 @@ updates:
       next-deps:
         patterns:
           - "next"
+          - "@next/bundle-analyzer"
           - "eslint-config-next"
       typescript-deps:
         patterns:
@@ -26,6 +27,7 @@ updates:
       react-deps:
         patterns:
           - "react"
+          - "react-dom"
           - "@types/react"
           - "@types/react-dom"
           - "eslint-plugin-react"
@@ -36,6 +38,7 @@ updates:
       sentry-deps:
         patterns: 
           - "@sentry/integrations"
+          - "@sentry/browser"
           - "@sentry/nextjs"
       prettier-deps:
         patterns:
