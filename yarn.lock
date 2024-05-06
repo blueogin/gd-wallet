@@ -6924,7 +6924,7 @@ __metadata:
   dependencies:
     "@types/lodash": "npm:^4.17.0"
     eslint: "npm:^8.56.0"
-    ethers: "npm:^6.12.0"
+    ethers: "npm:^6.12.1"
     lodash: "npm:^4.17.21"
     logger: "workspace:^"
     tsconfig: "workspace:^"
@@ -6987,9 +6987,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ethers@npm:^6.12.0":
-  version: 6.12.0
-  resolution: "ethers@npm:6.12.0"
+"ethers@npm:^6.12.1":
+  version: 6.12.1
+  resolution: "ethers@npm:6.12.1"
   dependencies:
     "@adraffy/ens-normalize": "npm:1.10.1"
     "@noble/curves": "npm:1.2.0"
@@ -6998,7 +6998,7 @@ __metadata:
     aes-js: "npm:4.0.0-beta.5"
     tslib: "npm:2.4.0"
     ws: "npm:8.5.0"
-  checksum: 10c0/17ac58efadfc4152ecceade8bf648d92d12bac73b4f54e491209e2953dbb04bcba0394254c5c46a6dbbb1fdc702506b07f2d3d0ef5ec0f33f6e6e64527b38967
+  checksum: 10c0/7686e1efdb0a831578f35d69188783c225de5a6fbb1b422327bc45cee04d49a2707e73c9342a6a5eb2870ce35668c71372737439ec3993d31d83f4a0e2446cc7
   languageName: node
   linkType: hard
 
@@ -7916,7 +7916,7 @@ __metadata:
     "@types/lodash": "npm:^4.17.0"
     "@types/luxon": "npm:^3.4.2"
     eslint: "npm:^8.56.0"
-    ethers: "npm:^6.12.0"
+    ethers: "npm:^6.12.1"
     ethers-utils: "npm:*"
     lodash: "npm:^4.17.21"
     logger: "npm:*"
@@ -14014,7 +14014,7 @@ __metadata:
   resolution: "tokens@workspace:packages/tokens"
   dependencies:
     eslint: "npm:^8.56.0"
-    ethers: "npm:^6.12.0"
+    ethers: "npm:^6.12.1"
     ethers-utils: "npm:*"
     tsconfig: "npm:*"
     type-fest: "npm:^4.17.0"
@@ -14855,7 +14855,7 @@ __metadata:
     ahooks: "npm:^3.7.11"
     autoprefixer: "npm:^10.4.19"
     eslint-config-custom: "workspace:^"
-    ethers: "npm:^6.12.0"
+    ethers: "npm:^6.12.1"
     ethers-utils: "workspace:^"
     gooddollar: "workspace:^"
     hdkey: "npm:^1.1.2"

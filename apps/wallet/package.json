@@ -20,7 +20,7 @@
     "@yudiel/react-qr-scanner": "^1.2.10",
     "@zxing/library": "^0.20.0",
     "ahooks": "^3.7.11",
-    "ethers": "^6.12.0",
+    "ethers": "^6.12.1",
     "ethers-utils": "workspace:^",
     "gooddollar": "workspace:^",
     "hdkey": "^1.1.2",
