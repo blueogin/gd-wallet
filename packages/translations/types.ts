@@ -9,7 +9,6 @@ export type LoginTranslations = {
 export type HomeTranslations = {
   send: string
   receive: string
-  swap: string
   claim: string
   deposit: string
   crypto: string
@@ -44,7 +43,6 @@ export type OptionsTranslations = {
   title: string
   evmAddress: string
   activityHistory: string
-  manageDapps: string
   support: string
   logout: string
   copyPublic: string

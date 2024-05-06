@@ -13,12 +13,6 @@
     -ms-overflow-style: none; /* IE and Edge */
     scrollbar-width: none; /* Firefox */
   }
-
-  .disabled {
-    opacity: 0.4;
-    filter: grayscale(100%);
-    -webkit-filter: grayscale(100%);
-  }
 }
 
 @layer base {

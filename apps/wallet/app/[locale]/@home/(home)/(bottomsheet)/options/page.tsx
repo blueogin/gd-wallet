@@ -10,7 +10,7 @@ import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ThreeDotsButton, ToolbarButton } from "@/components/Form/Button/Button"
-import { Invite, Logout, ManageDapps, Support } from "@/components/Icons"
+import { Invite, Logout, Support } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { PopupConfirm } from "@/components/Snippet/PopUp/popup"
 import { truncateString } from "@/components/Utils/format"
@@ -83,13 +83,6 @@ export default function Page() {
               <ThreeDotsButton onClick={() => setIsEVMAddressOpen(true)} />
             </div>
           </div>
-
-          {config.env !== "production" && (
-            <ToolbarButton icon={ManageDapps} disabled={true}>
-              {optionsTranslations.manageDapps}
-            </ToolbarButton>
-          )}
-
           {config.env !== "production" && (
             <ToolbarButton icon={Invite} onClick={gotoInvite}>
               {optionsTranslations.inviteFriends}

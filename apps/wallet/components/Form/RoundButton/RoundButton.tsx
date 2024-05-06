@@ -6,19 +6,16 @@ import React, { ComponentProps } from "react"
 import ReceiveIcon from "./arrow-down-alt.svg"
 import SendIcon from "./arrow-up-alt.svg"
 import ClaimIcon from "./claim.svg"
-import SwapIcon from "./exchange.svg"
 
 export type RoundButtonProps = {
   onClick?: () => void
   buttonType: RoundButtonType
-  disabled?: boolean
   text?: string
 }
 
 export const enum RoundButtonType {
   Send,
   Receive,
-  Swap,
   GoodDollar,
 }
 
@@ -34,10 +31,6 @@ const receiveStyle: ButtonStyles = {
   icon: ReceiveIcon,
 }
 
-const swapStyle: ButtonStyles = {
-  icon: SwapIcon,
-}
-
 const goodDollarStyle: ButtonStyles = {
   icon: ClaimIcon,
 }
@@ -45,22 +38,18 @@ const goodDollarStyle: ButtonStyles = {
 const buttonStyles: Record<RoundButtonType, ButtonStyles> = {
   [RoundButtonType.Send]: sendStyle,
   [RoundButtonType.Receive]: receiveStyle,
-  [RoundButtonType.Swap]: swapStyle,
   [RoundButtonType.GoodDollar]: goodDollarStyle,
 }
 
 export const RoundButton = ({
   buttonType,
   onClick,
-  disabled,
   text,
 }: RoundButtonProps) => {
   const style = buttonStyles[buttonType]
 
   return (
-    <div
-      className={`flex flex-col items-center gap-2 ${disabled && "disabled"}`}
-    >
+    <div className={"flex flex-col items-center gap-2"}>
       <div className="rounded-full bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px">
         <div
           className="flex p-4 rounded-full justify-center bg-black"

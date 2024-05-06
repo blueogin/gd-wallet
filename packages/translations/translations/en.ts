@@ -11,7 +11,6 @@ const en: TypedTranslations = {
   home: {
     send: "Send",
     receive: "Receive",
-    swap: "Swap",
     claim: "Claim",
     deposit: "Deposit",
     crypto: "Crypto",
@@ -48,7 +47,6 @@ const en: TypedTranslations = {
     title: "Options",
     evmAddress: "EVM Address",
     activityHistory: "Activity History",
-    manageDapps: "Manage DApps",
     support: "Support",
     logout: "Logout",
     copyPublic: "Copy Public Address",

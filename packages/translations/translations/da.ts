@@ -11,7 +11,6 @@ const da: TypedTranslations = {
   home: {
     send: "Send",
     receive: "Modtag",
-    swap: "Byt",
     claim: "Gør krav på",
     deposit: "Indbetal",
     crypto: "Krypto",
@@ -49,7 +48,6 @@ const da: TypedTranslations = {
     title: "Indstillinger",
     evmAddress: "EVM Adresser",
     activityHistory: "Aktivitetshistorik",
-    manageDapps: "Administrer DApps",
     support: "Support",
     logout: "Log ud",
     copyPublic: "Kopier offentlig adresse",

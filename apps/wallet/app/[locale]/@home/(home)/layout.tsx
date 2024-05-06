@@ -130,9 +130,6 @@ export default function HomeLayout({
         <div className="px-6 flex flex-col gap-6">
           <ProfileCard
             address={address}
-            buttonDisabled={true}
-            buttonHidden={config.env === "production"}
-            buttonText={homeTranslations.deposit}
             userName={userName}
             profileImage={profileImage}
             aggregatedUsdValue={balances?.aggregatedUsdValue}
@@ -151,13 +148,6 @@ export default function HomeLayout({
                 text={homeTranslations.receive}
               />
             </Link>
-            {config.env !== "production" && (
-              <RoundButton
-                buttonType={RoundButtonType.Swap}
-                text={homeTranslations.swap}
-                disabled={true}
-              />
-            )}
             <Link href={`/${locale}/gooddollar`} scroll={false}>
               <RoundButton
                 buttonType={RoundButtonType.GoodDollar}

@@ -7,9 +7,6 @@ type ProfileCardProps = {
   profileImage?: string
   aggregatedUsdValue?: string
   aggregatedEthValue?: string
-  buttonText?: string
-  buttonHidden?: boolean
-  buttonDisabled?: boolean
   onClickOptions?: () => void
 }
 
@@ -19,9 +16,6 @@ export const ProfileCard = ({
   profileImage,
   aggregatedUsdValue,
   aggregatedEthValue,
-  buttonText,
-  buttonHidden,
-  buttonDisabled,
 }: ProfileCardProps) => {
   const ethFormatted =
     aggregatedEthValue !== undefined
@@ -38,9 +32,6 @@ export const ProfileCard = ({
       copyText={address}
       header={userName}
       image={profileImage}
-      buttonText={buttonText}
-      buttonHidden={buttonHidden}
-      buttonDisabled={buttonDisabled}
       secondRowHeader={
         <div className={isLoadingValue ? "invisible" : ""}>
           {ethFormatted ? (

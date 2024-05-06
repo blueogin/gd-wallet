@@ -176,7 +176,7 @@ export const ToolbarButton: FC<ToolbarButtonProps> = ({
   height = 25,
   ...props
 }) => (
-  <div className={`${props.disabled && "disabled"}`}>
+  <div>
     <IconButton
       {...props}
       width={width}

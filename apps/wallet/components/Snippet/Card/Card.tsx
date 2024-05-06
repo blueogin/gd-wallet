@@ -3,8 +3,6 @@
 import Image from "next/image"
 import React, { ReactNode } from "react"
 
-import btn from "./etoroBlueBtn.svg"
-
 export type CardProps = {
   image?: string
   header?: string
@@ -12,9 +10,6 @@ export type CardProps = {
   copyText?: string
   secondRowHeader?: string | ReactNode
   secondRow?: string | ReactNode
-  buttonText?: string
-  buttonHidden?: boolean
-  buttonDisabled?: boolean
   onClickOptions?: () => void
 }
 
@@ -24,9 +19,6 @@ export const Card = ({
   subheader,
   secondRowHeader,
   secondRow,
-  buttonText,
-  buttonHidden,
-  buttonDisabled,
 }: CardProps) => {
   return (
     <>
@@ -67,16 +59,6 @@ export const Card = ({
                 </div>
                 <h4>{secondRow}</h4>
               </div>
-              {!buttonHidden && (
-                <div
-                  className={`flex flex-col gap-1 items-center ${
-                    buttonDisabled && "disabled"
-                  }`}
-                >
-                  <Image src={btn} alt={"etoro btn"} width={48} />
-                  <div className="text-xs font-normal">{buttonText}</div>
-                </div>
-              )}
             </div>
           </div>
         </div>
