@@ -1,11 +1,15 @@
 import { TESTNETS } from "ethers-utils"
-import { type TokenIdentifier, type TokenInfo, type Tokens } from "tokens"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { Config } from "../config"
 import { FALLBACK_TOKENS } from "../fallbackTokens"
 import * as lifi from "../sdks/lifi"
 import { isEqual, toByChain } from "../utils"
+import {
+  type TokenIdentifier,
+  type TokenInfo,
+  type Tokens,
+} from "@/tokens/types"
 
 export async function getTokens([config]: [Config]): Promise<Tokens> {
   const tokensLifi = await lifi.getTokens(

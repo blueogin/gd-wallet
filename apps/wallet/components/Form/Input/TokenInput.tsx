@@ -10,12 +10,6 @@ import React, {
 
 import { getChainName, isAmountSafe, parseAmount } from "ethers-utils"
 import logger, { es6Name } from "logger"
-import {
-  type BalancesByChain,
-  type TokenIdentifier,
-  type Tokens,
-  mulWithTokenBalanceUsdPrice,
-} from "tokens"
 import { useTranslation } from "translations"
 
 import ArrowDownIcon from "../../Icons/arrow-down.svg"
@@ -31,6 +25,12 @@ import {
   formatValue,
 } from "@/components/Utils/format"
 import { isStrEmpty } from "@/components/Utils/string"
+import {
+  type BalancesByChain,
+  type TokenIdentifier,
+  type Tokens,
+} from "@/tokens/types"
+import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
 const log = logger.child({ from: es6Name(import.meta.url) })
 

@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo } from "react"
 
-import { TokenIdentifier } from "tokens"
 import { useTranslation } from "translations"
 
 import { useAmount, useHydrateTokenId, useTokenId } from "../../hooks/form"
@@ -24,6 +23,7 @@ import {
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { TokenIdentifier } from "@/tokens/types"
 
 export default function Page() {
   const { translations } = useTranslation()

@@ -1,10 +1,10 @@
 import { isAddress } from "ethers/address"
 
 import { isNativeToken } from "ethers-utils/utils"
-import type { BaseTokenIdentifier, ByChain } from "tokens"
-import { isEqual as isEqualTokens } from "tokens"
 
 import { NormalizedAddressMap } from "./NormalizedAddressMap"
+import type { BaseTokenIdentifier, ByChain } from "@/tokens/types"
+import { isEqual as isEqualTokens } from "@/tokens/utils"
 
 type ChainId = number
 type Address = string

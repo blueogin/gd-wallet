@@ -1,10 +1,9 @@
 "use client"
 
-import type { TokenIdentifier } from "tokens"
-
 import { TokenItemView } from "./TokenItem"
 import { TokenItemViewAlt } from "./TokenItemAlt"
 import type { TokenItem } from "./types"
+import type { TokenIdentifier } from "@/tokens/types"
 
 export type TokenListProps = {
   tokenList?: Array<TokenItem & TokenIdentifier>

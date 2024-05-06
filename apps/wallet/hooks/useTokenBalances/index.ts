@@ -3,13 +3,12 @@
 import { useEffect, useMemo } from "react"
 import useSWRImmutable from "swr/immutable"
 
-import type { Prices, Tokens } from "tokens"
-
 import { Config } from "./config"
 import { getAmounts } from "./fetchers/amounts"
 import { type Balances, getBalances } from "./fetchers/balances"
 import { getPrices } from "./fetchers/prices"
 import { getTokens } from "./fetchers/tokens"
+import type { Prices, Tokens } from "@/tokens/types"
 
 const TOKENS_REFRESH_INTERVAL_MS = 1000 * 60 * 60
 const PRICES_REFRESH_INTERVAL_MS = 1000 * 60 * 10

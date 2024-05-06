@@ -14009,19 +14009,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tokens@workspace:^, tokens@workspace:packages/tokens":
-  version: 0.0.0-use.local
-  resolution: "tokens@workspace:packages/tokens"
-  dependencies:
-    eslint: "npm:^8.56.0"
-    ethers: "npm:^6.12.1"
-    ethers-utils: "npm:*"
-    tsconfig: "npm:*"
-    type-fest: "npm:^4.17.0"
-    typescript: "npm:^5.4.5"
-  languageName: unknown
-  linkType: soft
-
 "totalist@npm:^3.0.0":
   version: 3.0.1
   resolution: "totalist@npm:3.0.1"
@@ -14879,9 +14866,9 @@ __metadata:
     styled-components: "npm:^6.1.9"
     swr: "npm:^2.2.5"
     tailwindcss: "npm:^3.4.3"
-    tokens: "workspace:^"
     translations: "workspace:^"
     tsconfig: "workspace:^"
+    type-fest: "npm:^4.17.0"
     typescript: "npm:^5.4.5"
     zod: "npm:^3.23.4"
   languageName: unknown

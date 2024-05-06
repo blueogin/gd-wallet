@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo } from "react"
 
-import { mulWithTokenBalanceUsdPrice } from "tokens"
 import { useTranslation } from "translations"
 
 import { useAmount, useToAddress, useToENS, useTokenId } from "../../hooks/form"
@@ -25,6 +24,7 @@ import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useLogger } from "@/hooks/useLogger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
+import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
 export default function Page() {
   const { locale, translations } = useTranslation()

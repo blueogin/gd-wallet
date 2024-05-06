@@ -2,11 +2,11 @@ import { FixedNumber } from "ethers"
 import { ifilter, imap } from "itertools"
 
 import { isNativeToken } from "ethers-utils"
-import type { Tokens } from "tokens"
 
 import { Config } from "../config"
 import * as alchemy from "../sdks/alchemy"
 import * as multicall from "../sdks/multicall"
+import type { Tokens } from "@/tokens/types"
 
 type ChainId = number
 type Address = string

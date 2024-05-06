@@ -1,11 +1,11 @@
 "use client"
 
 import { parseAmount } from "ethers-utils"
-import { TokenInfo } from "tokens"
 import { useTranslation } from "translations"
 
 import { Row } from "./Row"
 import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
+import { TokenInfo } from "@/tokens/types"
 
 type TotalCostsRowProps = {
   amount: string

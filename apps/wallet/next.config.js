@@ -2,13 +2,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: [
-    "gooddollar",
-    "gooddollar-react",
-    "ethers-utils",
-    "tokens",
-    "utils-react",
-  ],
+  transpilePackages: ["gooddollar", "ethers-utils"],
 }
 
 const withBundleAnalyzer = require("@next/bundle-analyzer")()

@@ -1,7 +1,7 @@
 import { Provider as JotaiProvider, atom, useAtom } from "jotai"
 import { useHydrateAtoms } from "jotai/utils"
 
-import type { TokenIdentifier } from "tokens"
+import type { TokenIdentifier } from "@/tokens/types"
 
 const addressAtom = atom<string | undefined>(undefined)
 const amountAtom = atom<string | undefined>(undefined)

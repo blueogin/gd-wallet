@@ -14,7 +14,6 @@ import {
   parseAmount,
   sendTx,
 } from "ethers-utils"
-import { mulWithTokenBalanceUsdPrice } from "tokens"
 import { useTranslation } from "translations"
 
 import { useAmount, useToAddress, useTokenId } from "./form"
@@ -26,6 +25,7 @@ import { config } from "@/config"
 import { useLogger } from "@/hooks/useLogger"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
 const defaultERC20GasLimit = BigInt(100_000)
 const defaultNativeGasLimit = BigInt(21_000)

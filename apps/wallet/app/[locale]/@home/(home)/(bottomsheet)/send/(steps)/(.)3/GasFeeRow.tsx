@@ -1,11 +1,6 @@
 "use client"
 
 import { BroadcastOptions, formatUnits, parseAmount } from "ethers-utils"
-import {
-  type TokenBalance,
-  type TokenInfo,
-  mulWithTokenBalanceUsdPrice,
-} from "tokens"
 import { useTranslation } from "translations"
 
 import { Row } from "./Row"
@@ -15,6 +10,8 @@ import {
   formatTokenWithUSDValue,
 } from "@/components/Utils/format"
 import { useLogger } from "@/hooks/useLogger"
+import { type TokenBalance, type TokenInfo } from "@/tokens/types"
+import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
 type GasCostsRowProps = {
   selectedNativeToken: TokenInfo

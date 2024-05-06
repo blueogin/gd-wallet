@@ -1,13 +1,13 @@
 import { flatmap, imap } from "itertools"
 
 import { TESTNETS } from "ethers-utils"
-import type { Prices } from "tokens"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { Config } from "../config"
 import * as coingecko from "../sdks/coingecko"
 import * as lifi from "../sdks/lifi"
 import { toByChain } from "../utils"
+import type { Prices } from "@/tokens/types"
 
 type ChainId = number
 type Address = string

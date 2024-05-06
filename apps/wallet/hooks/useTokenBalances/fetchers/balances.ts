@@ -3,9 +3,9 @@ import { flatmap, sorted } from "itertools"
 
 import { ETHEREUM } from "ethers-utils/constants"
 import { parseAmount } from "ethers-utils/utils"
-import type { BalancesByChain, Prices, TokenBalance } from "tokens"
 
 import { isEqual, toByChain } from "../utils"
+import type { BalancesByChain, Prices, TokenBalance } from "@/tokens/types"
 
 type ChainId = number
 type Address = string
