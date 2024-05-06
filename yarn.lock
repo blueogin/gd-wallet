@@ -2684,10 +2684,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/lodash@npm:^4.17.0":
-  version: 4.17.0
-  resolution: "@types/lodash@npm:4.17.0"
-  checksum: 10c0/4c5b41c9a6c41e2c05d08499e96f7940bcf194dcfa84356235b630da920c2a5e05f193618cea76006719bec61c76617dff02defa9d29934f9f6a76a49291bd8f
+"@types/lodash@npm:^4.17.1":
+  version: 4.17.1
+  resolution: "@types/lodash@npm:4.17.1"
+  checksum: 10c0/af2ad8a3c8d7deb170a7ec6e18afc5ae8980576e5f7fe798d8a95a1df7222c15bdf967a25a35879f575a3b64743de00145710ee461a0051e055e94e4fe253f45
   languageName: node
   linkType: hard
 
@@ -6922,7 +6922,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "ethers-utils@workspace:packages/ethers-utils"
   dependencies:
-    "@types/lodash": "npm:^4.17.0"
+    "@types/lodash": "npm:^4.17.1"
     eslint: "npm:^8.56.0"
     ethers: "npm:^6.12.1"
     lodash: "npm:^4.17.21"
@@ -7913,7 +7913,7 @@ __metadata:
   resolution: "gooddollar@workspace:packages/gooddollar"
   dependencies:
     "@gooddollar/goodprotocol": "npm:^2.0.24"
-    "@types/lodash": "npm:^4.17.0"
+    "@types/lodash": "npm:^4.17.1"
     "@types/luxon": "npm:^3.4.2"
     eslint: "npm:^8.56.0"
     ethers: "npm:^6.12.1"
@@ -8610,7 +8610,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "ipfs-utils@workspace:packages/ipfs-utils"
   dependencies:
-    "@types/lodash": "npm:^4.17.0"
+    "@types/lodash": "npm:^4.17.1"
     dexie: "npm:^4.0.4"
     eslint: "npm:^8.56.0"
     lodash: "npm:^4.17.21"
@@ -14846,7 +14846,7 @@ __metadata:
     "@supabase/supabase-js": "npm:^2.39.3"
     "@toruslabs/customauth": "npm:^18.1.0"
     "@types/hdkey": "npm:^2.0.1"
-    "@types/lodash": "npm:^4.17.0"
+    "@types/lodash": "npm:^4.17.1"
     "@types/node": "npm:^20.12.7"
     "@types/react": "npm:^18.3.1"
     "@types/react-dom": "npm:^18.3.0"
