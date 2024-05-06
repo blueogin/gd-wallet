@@ -36,8 +36,6 @@ const en: TypedTranslations = {
       "We take your privacy seriously. We only store some particularities/relief data in our database, not the photo of your face itself.",
     learnMore: "Learn more.",
     readyToClaim: "Ready to claim",
-    G$Fuse: "G$ Fuse",
-    G$Celo: "G$ Celo",
     justALittleLonger: "Just a little longer...",
     moreG$Coming: "More G$ coming soon",
     today: "Today:",

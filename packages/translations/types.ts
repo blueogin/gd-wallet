@@ -31,8 +31,6 @@ export type GoodDollarTranslations = {
   privacyDisclaimer: string
   learnMore: string
   readyToClaim: string
-  G$Fuse: string
-  G$Celo: string
   justALittleLonger: string
   moreG$Coming: string
   today: string

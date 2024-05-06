@@ -20,12 +20,13 @@ type UseG$ClaimMultichainOptions = {
   onClaimFailed?: (chainId: number, e: Error) => unknown
 }
 
+export type ClaimableAmount = { amount: number; chainDescription: string }
+
 type UseG$ClaimMultichainHook = {
   g$MultiClaim: () => void
   isWhiteListed: boolean
   hasClaimed: boolean
-  claimableAmountFuse: number
-  claimableAmountCelo: number
+  claimableAmounts: ClaimableAmount[]
   dailyNumberOfClaimers: number
   dailyClaimedAmount: number
   dailyTotalAmount: number
@@ -53,12 +54,12 @@ export const useG$ClaimMultichain = ({
   ...options
 }: UseG$ClaimMultichainOptions): UseG$ClaimMultichainHook => {
   const { signer, address } = options
-  const fuseClaim = useG$ClaimAtChain(FUSE, options)
-  const celoClaim = useG$ClaimAtChain(CELO, options)
+  const fuseClaimApi = useG$ClaimAtChain(FUSE, options)
+  const celoClaimApi = useG$ClaimAtChain(CELO, options)
 
   const claimApis = useMemo(
-    () => [fuseClaim, celoClaim],
-    [fuseClaim, celoClaim],
+    () => [fuseClaimApi, celoClaimApi],
+    [fuseClaimApi, celoClaimApi],
   )
 
   const aggregated = useMemo(() => {
@@ -76,6 +77,10 @@ export const useG$ClaimMultichain = ({
       { claimAmount: claimableAmountFuse },
       { claimAmount: claimableAmountCelo },
     ] = claimStats
+    const claimableAmounts = [
+      { amount: claimableAmountFuse, chainDescription: "G$ Fuse" },
+      { amount: claimableAmountCelo, chainDescription: "G$ Celo" },
+    ]
 
     const isWhiteListed = some(claimStats, "whitelisted")
     const hasClaimed = sum(map(claimStats, "claimAmount")) <= 0
@@ -83,8 +88,7 @@ export const useG$ClaimMultichain = ({
     return {
       hasClaimed,
       isWhiteListed,
-      claimableAmountFuse,
-      claimableAmountCelo,
+      claimableAmounts,
       dailyNumberOfClaimers: max(map(claimStats, "claimers")) as number,
       dailyClaimedAmount: sum(map(claimStats, "claimedAmount")),
       dailyTotalAmount: sum(map(claimStats, "distribution")),
@@ -106,7 +110,7 @@ export const useG$ClaimMultichain = ({
   }, [signer, address])
 
   const { whitelist, getWhitelistUrl, nextClaim, wasJustWhitelisted } =
-    fuseClaim
+    fuseClaimApi
 
   return {
     ...aggregated,

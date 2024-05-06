@@ -50,8 +50,7 @@ export default function Page() {
   const {
     g$MultiClaim,
     isWhiteListed,
-    claimableAmountFuse,
-    claimableAmountCelo,
+    claimableAmounts,
     dailyNumberOfClaimers,
     dailyClaimedAmount,
     dailyTotalAmount,
@@ -114,7 +113,7 @@ export default function Page() {
   const [showComponent, setShowComponent] = useState(false)
   const isVerified = isWhiteListed || justWhitelisted
 
-  // show animation for 3 seconds on open
+  // show animation for 5 seconds on open
   useTimeout(() => setShowComponent(true), 5000)
 
   useEffect(() => {
@@ -141,8 +140,7 @@ export default function Page() {
     <Claim
       isWhiteListed={isVerified}
       isReadyToClaim={isVerified && !hasClaimed}
-      claimableAmountFuse={claimableAmountFuse}
-      claimableAmountCelo={claimableAmountCelo}
+      claimableAmounts={claimableAmounts}
       nextClaim={nextClaim}
       dailyNumberOfClaimers={dailyNumberOfClaimers}
       dailyClaimedAmount={dailyClaimedAmount}

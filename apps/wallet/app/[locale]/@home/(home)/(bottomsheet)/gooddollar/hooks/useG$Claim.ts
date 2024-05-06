@@ -65,7 +65,7 @@ export const useG$Claim = ({
   const [claimStats, setClaimStats] = useState<ClaimStats>()
   const [claimAmount, setClaimAmount] = useState(0)
 
-  const syncStateRef = useRef<Promise<boolean>>()
+  const whitelistSyncStateRef = useRef<Promise<boolean>>()
   const goodIdRedirectProcessingRef = useRef<boolean>(false)
 
   const wasJustWhitelisted = useCallback(() => {
@@ -149,7 +149,7 @@ export const useG$Claim = ({
         throw new Error("No signer provided")
       }
 
-      const whitelisted = await syncStateRef.current
+      const whitelisted = await whitelistSyncStateRef.current
 
       if (!whitelisted) {
         throw new Error(
@@ -243,7 +243,7 @@ export const useG$Claim = ({
       return whitelisted
     }
 
-    syncStateRef.current = whitelistSync().then(fulfillFaucet)
+    whitelistSyncStateRef.current = whitelistSync().then(fulfillFaucet)
   }, [signer, address, chainId, setClaimAmount, updateClaim, g$Claim])
 
   return {

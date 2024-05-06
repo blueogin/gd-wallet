@@ -56,6 +56,7 @@ export const isWhitelistedAtChain = async (
   return contract.isWhitelisted(address)
 }
 
+// Has side-effects, see "whitelistSync"
 export const isWhitelisted = async (
   address: string,
   onGetStatus: (chainId: number, status: boolean) => unknown,

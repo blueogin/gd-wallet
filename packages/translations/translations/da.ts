@@ -37,8 +37,6 @@ const da: TypedTranslations = {
       "Vi tager dit privatliv alvorligt. Vi gemmer kun nogle udvalgte parametre i vores database, ikke selve billedet af dit ansigt.",
     learnMore: "Lær mere.",
     readyToClaim: "Klar til at gøre krav på",
-    G$Fuse: "G$ Fuse",
-    G$Celo: "G$ Celo",
     justALittleLonger: "Bare lidt længere...",
     moreG$Coming: "Flere G$ kommer snart",
     today: "I dag:",

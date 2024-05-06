@@ -10,12 +10,12 @@ import ArrowUpIcon from "../Icons/arrow-up.svg"
 import { BottomSlider, SliderRow } from "../Snippet/BottomSlider/BottomSlider"
 import { formatValue } from "../Utils/format"
 import Countdown from "./Countdown"
+import { ClaimableAmount } from "@/app/[locale]/@home/(home)/(bottomsheet)/gooddollar/hooks/useG$ClaimMultichain"
 
 type ClaimProps = {
   isWhiteListed: boolean
   isReadyToClaim: boolean
-  claimableAmountFuse: number
-  claimableAmountCelo: number
+  claimableAmounts: ClaimableAmount[]
   nextClaim?: Date
   dailyNumberOfClaimers: number
   dailyClaimedAmount: number
@@ -27,8 +27,7 @@ type ClaimProps = {
 export const Claim = ({
   isWhiteListed,
   isReadyToClaim,
-  claimableAmountFuse,
-  claimableAmountCelo,
+  claimableAmounts,
   nextClaim,
   dailyNumberOfClaimers,
   dailyClaimedAmount,
@@ -46,6 +45,11 @@ export const Claim = ({
   }, [onClaim, isReadyToClaim])
 
   const [isSliderOpen, setIsSliderOpen] = useState(Boolean)
+
+  const claimableAmountSum = claimableAmounts.reduce(
+    (acc, item) => acc + item.amount,
+    0,
+  )
 
   const RequireWhitelist = () => {
     return (
@@ -78,22 +82,20 @@ export const Claim = ({
         </div>
         <div className="text-5xl">
           <span className="text-white font-semibold">
-            {formatValue(claimableAmountCelo + claimableAmountFuse, {
-              precision: 2,
-            })}
+            {formatValue(claimableAmountSum, { precision: 2 })}
           </span>{" "}
           <span className="text-gray-5">G$</span>
         </div>
         <div className="text-base text-gray-5">
-          <span className="text-white">
-            {formatValue(claimableAmountFuse, { precision: 2 })}
-          </span>{" "}
-          {goodDollarTranslations.G$Fuse} &middot;
-          <span className="text-white">
-            {" "}
-            {formatValue(claimableAmountCelo, { precision: 2 })}
-          </span>{" "}
-          {goodDollarTranslations.G$Celo}
+          {claimableAmounts.map((item, index) => (
+            <span key={index}>
+              <span className="text-white">
+                {formatValue(item.amount, { precision: 2 })}
+              </span>{" "}
+              {item.chainDescription}
+              {index < claimableAmounts.length - 1 && " · "}
+            </span>
+          ))}
         </div>
       </>
     )
