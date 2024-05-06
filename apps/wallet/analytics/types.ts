@@ -23,6 +23,7 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.PageView
       $current_url: string
+      locale: string
     }
   | {
       type: AnalyticsEventTypes.LoggedIn
