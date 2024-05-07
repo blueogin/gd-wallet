@@ -18,5 +18,5 @@ type IBrowserSession = {
 
 type IPrivateKeySession = {
   type: "PRIVATE_KEY"
-  privateKey: string
+  masterSeed: string
 }

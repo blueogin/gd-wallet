@@ -18,7 +18,7 @@ import { postMessageToReactNative } from "@/utils/messageReactNative"
 export default function Page() {
   const { locale, translations } = useTranslation()
   const loginTranslations = translations.login
-  const { etoro, google, facebook, pwless, privateKey } =
+  const { etoro, google, facebook, pwless, testLogin } =
     config.enabledLoginOptions
 
   return (
@@ -48,14 +48,14 @@ export default function Page() {
             {google && <GoogleLoginButton />}
             {facebook && <FacebookLoginButton />}
             {pwless && <PwdlessLoginButton />}
-            {privateKey.enabled &&
-              privateKey.privateKey &&
-              privateKey.userName && (
+            {testLogin.enabled &&
+              testLogin.masterSeed &&
+              testLogin.userName && (
                 <PrivateKeyLoginButton
                   lang={locale}
-                  privateKey={privateKey.privateKey}
-                  userName={privateKey.userName}
-                  profileImage={privateKey.profileImage}
+                  masterSeed={testLogin.masterSeed}
+                  userName={testLogin.userName}
+                  profileImage={testLogin.profileImage}
                 />
               )}
           </div>

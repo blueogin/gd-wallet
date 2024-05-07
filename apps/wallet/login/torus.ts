@@ -6,7 +6,6 @@ import CustomAuth, {
   TorusAggregateLoginResponse,
   TorusLoginResponse,
 } from "@toruslabs/customauth"
-import HDKey from "hdkey"
 
 import { getPrivateKeySession } from "./adapters/privatekey"
 import { ISignerSession } from "./types"
@@ -63,14 +62,8 @@ export const getTorusSession = async (
   if (result?.finalKeyData?.privKey === undefined) {
     throw new Error("no privateKey from " + userInfo.typeOfLogin)
   }
-
-  const root = HDKey.fromMasterSeed(Buffer.from(result.finalKeyData.privKey))
-  const path = "m/44'/60'/0'/0/1"
-  const childkey = root.derive(path)
-  const privateKeyChild = childkey.privateKey.toString("hex")
-
   return getPrivateKeySession(
-    privateKeyChild,
+    result.finalKeyData.privKey,
     userInfo.typeOfLogin,
     userInfo.name,
     userInfo.profileImage,

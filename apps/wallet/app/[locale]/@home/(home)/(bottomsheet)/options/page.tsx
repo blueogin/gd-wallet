@@ -1,7 +1,7 @@
 "use client"
 
 import * as Sentry from "@sentry/browser"
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import { useCallback } from "react"
 import { MdContentCopy, MdOutlineWarningAmber } from "react-icons/md"
 
@@ -18,6 +18,7 @@ import { config } from "@/config"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
+import { getEvmPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
@@ -33,7 +34,7 @@ export default function Page() {
   const [isOpen, setIsOpen] = useState(false)
 
   const handleConfirm = () => {
-    getPrivateKey
+    getPrivateKey()
       .then((v) => navigator.clipboard.writeText(v ?? ""))
       .then(() =>
         captureEvent({
@@ -61,12 +62,12 @@ export default function Page() {
   }, [gotoRoot, _logout, captureEvent, logoutAnalytics])
 
   //We read it directly from localStorage, to not expose a getPrivateKey function in the SessionContext
-  const getPrivateKey = useMemo(async () => {
+  const getPrivateKey = useCallback(async () => {
     const session = await getSessionFromLocalStorage()
     if (session && session.type === "PRIVATE_KEY") {
-      return session.privateKey
+      return getEvmPrivateKey(session.masterSeed)
     }
-  }, [address])
+  }, [])
 
   return (
     <div className="flex flex-col p-4 h-full">

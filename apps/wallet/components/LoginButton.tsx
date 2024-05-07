@@ -116,12 +116,12 @@ export const PwdlessLoginButton: FC<ComponentProps<typeof PrimaryButton>> = (
 
 export const PrivateKeyLoginButton: FC<
   ComponentProps<typeof PrimaryButton> & {
-    privateKey: string
+    masterSeed: string
     userName: string
     profileImage: string
   }
-> = ({ privateKey, userName, profileImage, ...props }) => {
-  const onClick = usePKeyLogin(privateKey, userName, profileImage)
+> = ({ masterSeed, userName, profileImage, ...props }) => {
+  const onClick = usePKeyLogin(masterSeed, userName, profileImage)
 
   return (
     <PrimaryButton {...props} onClick={onClick}>

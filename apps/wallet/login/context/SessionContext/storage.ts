@@ -24,19 +24,17 @@ export const getSessionFromLocalStorage =
 const fromJSON = async (
   sessionJSON: Partial<ISignerSession>,
 ): Promise<ISignerSession | null> => {
-  const { type, userName, profileImage, authProvider } = sessionJSON
-  switch (type) {
+  switch (sessionJSON.type) {
     case "PRIVATE_KEY":
-      if (!sessionJSON.privateKey) {
-        throw new Error("Expected privateKey in session")
+      const { userName, profileImage, authProvider, masterSeed } = sessionJSON
+      if (masterSeed) {
+        return await getPrivateKeySession(
+          masterSeed,
+          authProvider ?? "NA",
+          userName,
+          profileImage,
+        )
       }
-      const session = await getPrivateKeySession(
-        sessionJSON.privateKey,
-        authProvider ?? "NA",
-        userName,
-        profileImage,
-      )
-      return session
   }
   return null
 }

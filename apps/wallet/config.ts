@@ -42,9 +42,9 @@ type EnabledLoginOptions = {
   google: boolean
   facebook: boolean
   pwless: boolean
-  privateKey: {
+  testLogin: {
     enabled: boolean
-    privateKey: string
+    masterSeed: string
     userName: string
     profileImage: string
   }
@@ -55,11 +55,11 @@ const enabledLoginOptions: EnabledLoginOptions = {
   google: process.env.NEXT_PUBLIC_LOGIN_GOOGLE_ENABLED === "true",
   facebook: process.env.NEXT_PUBLIC_LOGIN_FACEBOOK_ENABLED === "true",
   pwless: process.env.NEXT_PUBLIC_LOGIN_PWLESS_ENABLED === "true",
-  privateKey: {
-    privateKey: process.env.NEXT_PUBLIC_TEST_LOGIN_PRIVATE_KEY as string,
+  testLogin: {
+    masterSeed: process.env.NEXT_PUBLIC_TEST_LOGIN_MASTER_SEED as string,
     userName: process.env.NEXT_PUBLIC_TEST_LOGIN_USER_NAME as string,
     profileImage: process.env.NEXT_PUBLIC_TEST_LOGIN_PROFILE_IMAGE as string,
-    enabled: process.env.NEXT_PUBLIC_LOGIN_PRIVATEKEY_ENABLED === "true",
+    enabled: process.env.NEXT_PUBLIC_TEST_LOGIN_ENABLED === "true",
   },
 }
 

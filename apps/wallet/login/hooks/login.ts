@@ -12,12 +12,12 @@ import { ISignerSession } from "../types"
 import { useSessionContext } from "./context"
 
 export const usePKeyLogin = (
-  privateKey: string,
+  masterSeed: string,
   userName?: string,
   profileImage?: string,
 ) =>
   useLogin(async () =>
-    getPrivateKeySession(privateKey, "private_key", userName, profileImage),
+    getPrivateKeySession(masterSeed, "master_seed", userName, profileImage),
   )
 
 export const useTriggerTorusLogin = (
