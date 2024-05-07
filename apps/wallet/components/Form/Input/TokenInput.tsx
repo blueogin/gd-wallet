@@ -237,28 +237,6 @@ export function TokenInput({
   const [selectedChainId, setSelectedChainId] = useState<number | undefined>(
     chains[0],
   )
-  const tokensOnSelectedChain = useMemo(
-    () =>
-      selectedChainId !== undefined
-        ? Array.from(
-            balancesByChain.get(selectedChainId)?.values() ?? [],
-          ).flatMap((balance) => {
-            const token = tokens.getBy(balance)
-            if (token === undefined) {
-              return []
-            }
-
-            return [
-              {
-                ...balance,
-                ...token,
-                chainName: getChainName(balance.chainId),
-              },
-            ]
-          })
-        : undefined,
-    [balancesByChain, selectedChainId, tokens],
-  )
 
   const onFilter = (chainId: number) => setSelectedChainId(chainId)
   const onClose = () => setIsOpen(false)
@@ -431,7 +409,7 @@ export function TokenInput({
             ))}
           </div>
           <TokenList
-            tokenList={tokensOnSelectedChain}
+            selectedChainId={selectedChainId}
             selectedTokenIdentifier={selectedTokenIdentifier}
             onTokenIdentifierChange={onTokenIdentifierChangeAndClose}
             hasDivider={true}

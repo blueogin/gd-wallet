@@ -21,11 +21,11 @@ const MenuBeforeScroll: React.FC<{
 }> = ({ returnToDelta }) => {
   const { locale } = useTranslation()
   return (
-    <div className="flex justify-between items-center h-[72px] px-4">
-      <Link href={`/${locale}/options`} scroll={false}>
+    <div className="flex justify-between items-center h-[72px] px-4 relative">
+      <Link href={`/${locale}/options`} scroll={false} className="absolute">
         <MdSettings size={25} />
       </Link>
-      <Logo className="items-center justify-center pt-[3px]" />
+      <Logo className="items-center justify-center pt-[3px] m-auto" />
       {isDeltaMobile() ? (
         <MdClose size={25} onClick={returnToDelta} />
       ) : (
@@ -43,12 +43,12 @@ const MenuAfterScroll: React.FC<MenuProps & { returnToDelta: () => void }> = ({
   const { locale } = useTranslation()
 
   return (
-    <div className="sticky top-0 z-10 bg-black">
-      <div className="flex justify-between items-center h-[72px] px-4">
-        <Link href={`/${locale}/options`} scroll={false}>
+    <div className="sticky top-0 z-1 bg-black">
+      <div className="flex justify-between items-center h-[72px] px-4 relative">
+        <Link href={`/${locale}/options`} scroll={false} className="absolute">
           <MdSettings size={25} />
         </Link>
-        <div className="flex flex-col flex-center font-bold">
+        <div className="flex flex-col flex-center font-bold m-auto">
           <div className="text-gradient-color text-base">
             {balanceETH && formatTokenValue(balanceETH)}{" "}
             <span className="text-xs">ETH</span>

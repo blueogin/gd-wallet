@@ -13,12 +13,18 @@ import { IPFSConfig } from "ipfs-utils"
 import logger, { es6Name } from "logger"
 
 import type { PostHogConfig } from "@/analytics/types"
-import type { NewsStreamConfig } from "@/hooks/useNewsStream"
 import type { TorusConfig } from "@/login/torus"
 
 const log = logger.child({ from: es6Name(import.meta.url) })
 
 const env = process.env.NODE_ENV
+
+export type NewsStreamConfig = {
+  apiKey: string
+  origin: string
+  context: string
+  tag?: string
+}
 
 const sentryConfig = {
   // Omitting NEXT_PUBLIC_SENTRY_DSN will disable Sentry silently
@@ -140,12 +146,10 @@ const g$claim: ClaimConfig = {
 }
 
 const newsStream: NewsStreamConfig = {
-  pageSize: Number(process.env.NEXT_PUBLIC_NEWS_PAGE_SIZE ?? 3),
-  initialPages: Number(process.env.NEXT_PUBLIC_NEWS_INITIAL_PAGES ?? 2),
-  topNewsCount: Number(process.env.NEXT_PUBLIC_NEWS_TOP_COUNT ?? 3),
   origin: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_ORIGIN ?? "GoodDollar",
   context: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_CTX as string,
   tag: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_TAG,
+  apiKey: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_API_KEY ?? "",
 }
 
 const ipfs: IPFSConfig = {

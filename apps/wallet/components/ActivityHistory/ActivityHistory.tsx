@@ -22,19 +22,14 @@ import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { Chain } from "@/utils/chain"
 import { getAvailableChains } from "@/utils/getAvailableChains"
-
-type ActivityHistoryProps = {
-  selectedChain: Chain
-  setSelectedChain: (chain: Chain) => void
-}
+import { getDefaultChain } from "@/utils/getDefaultChain"
 
 const chainIds = config.includeTestnetTokens ? ALL : MAINNETS
 const availableChains = getAvailableChains(chainIds)
 
-export const ActivityHistory = ({
-  selectedChain,
-  setSelectedChain,
-}: ActivityHistoryProps) => {
+export const ActivityHistory = () => {
+  const [selectedChain, setSelectedChain] = useState<Chain>(getDefaultChain)
+
   const { translations } = useTranslation()
   const { captureEvent } = useAnalytics()
 

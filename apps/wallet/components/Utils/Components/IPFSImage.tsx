@@ -1,3 +1,5 @@
+"use client"
+
 import { memoize } from "lodash"
 import Image from "next/image"
 import { ComponentProps, FC, useEffect, useState } from "react"

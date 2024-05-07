@@ -24,6 +24,7 @@ export const BottomSheet: FC<BottomSheetProps> = ({
     <div
       style={{
         height: "100%",
+        top: 0,
       }}
       className={[
         "fixed w-full left-0 transition ease-in-out duration-[400ms] z-10",
