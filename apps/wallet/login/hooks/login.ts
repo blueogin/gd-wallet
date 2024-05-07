@@ -50,11 +50,8 @@ const useLogin = (
 ): (() => Promise<void>) => {
   const { setSession } = useSessionContext()
 
-  return useCallback(async () => {
-    const session = await connectSession()
-
-    if (session) {
-      setSession(session, true)
-    }
-  }, [connectSession, setSession])
+  return useCallback(
+    () => setSession(connectSession(), true),
+    [connectSession, setSession],
+  )
 }

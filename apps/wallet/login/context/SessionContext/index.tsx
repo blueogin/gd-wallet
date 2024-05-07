@@ -21,7 +21,7 @@ type ISessionContext = Partial<ISignerSession> & {
   isLoading: boolean
   address?: string
   logout?: () => Promise<void>
-  setSession(session: ISignerSession, persist: boolean): void
+  setSession(session: Promise<ISignerSession>, persist: boolean): Promise<void>
 }
 
 const throwUserContextMissing = throwContextMissing("SessionContext")
@@ -41,19 +41,25 @@ export const SessionProvider: FC<PropsWithChildren> = ({ children }) => {
   const [isLoading, setIsLoading] = useState(true)
 
   const setSession = useCallback(
-    async (session: ISignerSession, persist: boolean) => {
-      const { signer, profileImage, authProvider } = session
-      const address = await signer.getAddress()
-      const username = session.userName ?? address
+    async (sessionProm: Promise<ISignerSession>, persist: boolean) => {
+      try {
+        setIsLoading(true)
+        const session = await sessionProm
+        const { signer, profileImage, authProvider } = session
+        const address = await signer.getAddress()
+        const username = session.userName ?? address
 
-      setUserName(username)
-      setProfileImage(profileImage)
-      setAddress(address)
-      setSigner(signer)
-      setAuthProvider(authProvider)
+        setUserName(username)
+        setProfileImage(profileImage)
+        setAddress(address)
+        setSigner(signer)
+        setAuthProvider(authProvider)
 
-      if (persist) {
-        storeSessionToLocalStorage(session)
+        if (persist) {
+          storeSessionToLocalStorage(session)
+        }
+      } finally {
+        setIsLoading(false)
       }
     },
     [setUserName, setProfileImage, setSigner],
@@ -72,7 +78,9 @@ export const SessionProvider: FC<PropsWithChildren> = ({ children }) => {
   useEffectOnce(() => {
     getSessionFromLocalStorage().then((session) => {
       if (session) {
-        setSession(session, false)
+        setSession(Promise.resolve(session), false)
+      } else {
+        clearSessionFromLocalStorage()
       }
       setIsLoading(false)
     })
