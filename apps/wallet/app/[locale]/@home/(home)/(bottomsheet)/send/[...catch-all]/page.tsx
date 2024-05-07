@@ -1,8 +1,9 @@
 import { redirect } from "next/navigation"
 
-import { useTranslation } from "translations"
-
-export default function Default() {
-  const { locale } = useTranslation()
+export default function Default({
+  params: { locale },
+}: {
+  params: { locale: string }
+}) {
   redirect(`/${locale}/send`)
 }
