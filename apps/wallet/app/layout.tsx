@@ -17,7 +17,7 @@ export default function RootLayout({
   return (
     <html translate="no">
       <PHProvider>
-        <body>
+        <body className="max-w-screen-md mx-auto">
           <TrackPageView />
           <AppContextProvider>
             <div className="blue-theme">{children}</div>

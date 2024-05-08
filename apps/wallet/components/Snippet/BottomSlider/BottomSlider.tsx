@@ -87,6 +87,8 @@ export const BottomSlider = ({
           padding: "16px 24px",
           transform: springY.to((y) => `translate3d(0, ${y}px, 0)`),
           zIndex: 1000,
+          maxWidth: 768,
+          margin: "0 auto",
         }}
         onTouchMove={handleTouchMove}
       >

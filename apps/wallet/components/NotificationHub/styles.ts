@@ -13,6 +13,7 @@ export const NotificationContainer = styled.div`
   flex-direction: column;
   pointer-events: none;
   align-items: center;
+  max-width: 768px;
 `
 
 export const NotificationMessage = styled(animated.div)`

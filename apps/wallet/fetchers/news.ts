@@ -1,8 +1,8 @@
-import { config } from "../config";
-import updateQueryParams from "@/utils/updateQueryParams";
+import { config } from "../config"
+import updateQueryParams from "@/utils/updateQueryParams"
 
 const url =
-  "https://ylgfjdlgyjmdikqavpcj.supabase.co/rest/v1/rpc/default_posts_09";
+  "https://ylgfjdlgyjmdikqavpcj.supabase.co/rest/v1/rpc/default_posts_09"
 
 export const readNewsListFetcher = async ({
   offset = 0,
@@ -19,29 +19,29 @@ export const readNewsListFetcher = async ({
       q_context: config.newsStream.context,
       q_tag: config.newsStream.tag,
     }),
-  });
+  })
 
-  if (!res.ok) return null;
+  if (!res.ok) return null
 
-  const data: NewsItemType[] = await res.json();
+  const data: NewsItemType[] = await res.json()
 
-  return data;
-};
+  return data
+}
 
 export type NewsItemType = {
   content: {
-    body: string;
+    body: string
     data: {
-      link: string;
-      picture: string;
-      updated: string;
-      published: string;
-    };
+      link: string
+      picture: string
+      updated: string
+      published: string
+    }
     tags: Array<{
-      slug: string;
-      title: string;
-    }>;
-    title: string;
-    context: string;
-  };
-};
+      slug: string
+      title: string
+    }>
+    title: string
+    context: string
+  }
+}

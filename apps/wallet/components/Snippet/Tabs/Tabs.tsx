@@ -1,10 +1,12 @@
 "use client"
 
-import { AnalyticsEventTypes } from "@/analytics/types"
-import { useAnalytics } from "@/analytics/useAnalytics"
 import React, { Children, useState } from "react"
 import type { PropsWithChildren, ReactElement } from "react"
+
 import { useTranslation } from "translations"
+
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { useAnalytics } from "@/analytics/useAnalytics"
 
 type TabProps = PropsWithChildren<{
   disabled?: boolean

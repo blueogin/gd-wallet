@@ -1,12 +1,12 @@
-import { NewsItem } from "./NewsItem";
-import { readNewsListFetcher } from "@/fetchers/news";
+import { NewsItem } from "./NewsItem"
+import { readNewsListFetcher } from "@/fetchers/news"
 
 export async function News() {
-  const newsList = await readNewsListFetcher();
+  const newsList = await readNewsListFetcher()
 
-  if (!newsList) return null;
+  if (!newsList) return null
 
   return newsList.map((newsItem) => (
     <NewsItem key={newsItem.content.data.link} newsItem={newsItem} />
-  ));
+  ))
 }

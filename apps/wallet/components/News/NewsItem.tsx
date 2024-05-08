@@ -1,20 +1,19 @@
-"use client";
+"use client"
 
-import Link from "next/link";
+import Link from "next/link"
 
-import { config } from "../../config";
-import { IPFSImage } from "../Utils/Components/IPFSImage";
-import { useAnalytics } from "@/analytics/useAnalytics";
-import { AnalyticsEventTypes } from "@/analytics/types";
+import { config } from "../../config"
+import { IPFSImage } from "../Utils/Components/IPFSImage"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { useAnalytics } from "@/analytics/useAnalytics"
+import type { NewsItemType } from "@/fetchers/news"
 
-import type { NewsItemType } from "@/fetchers/news";
-
-const { ipfs } = config;
-const { ipfsGateways } = ipfs;
+const { ipfs } = config
+const { ipfsGateways } = ipfs
 
 export function NewsItem(props: { newsItem: NewsItemType }) {
-  const { newsItem } = props;
-  const { captureEvent } = useAnalytics();
+  const { newsItem } = props
+  const { captureEvent } = useAnalytics()
 
   return (
     <Link
@@ -22,7 +21,7 @@ export function NewsItem(props: { newsItem: NewsItemType }) {
         captureEvent({
           type: AnalyticsEventTypes.NewsItemClicked,
           url: newsItem.content.data.link,
-        });
+        })
       }}
       href={newsItem.content.data.link}
       target="_blank"
@@ -54,5 +53,5 @@ export function NewsItem(props: { newsItem: NewsItemType }) {
         </div>
       </div>
     </Link>
-  );
+  )
 }
