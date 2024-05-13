@@ -3158,6 +3158,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@zxing/library@npm:^0.21.0":
+  version: 0.21.0
+  resolution: "@zxing/library@npm:0.21.0"
+  dependencies:
+    "@zxing/text-encoding": "npm:~0.9.0"
+    ts-custom-error: "npm:^3.2.1"
+  dependenciesMeta:
+    "@zxing/text-encoding":
+      optional: true
+  checksum: 10c0/39259db6e724b869d147e692a1544b5d8140f728588f7c4073f8a96acd8c836ebf9b625df7c5ce7080de0be8ca90e2f3db450deefb8b18115c0cb49e832cf1a6
+  languageName: node
+  linkType: hard
+
 "@zxing/text-encoding@npm:~0.9.0":
   version: 0.9.0
   resolution: "@zxing/text-encoding@npm:0.9.0"
@@ -14971,7 +14984,7 @@ __metadata:
     "@types/react": "npm:^18.3.1"
     "@types/react-dom": "npm:^18.3.0"
     "@yudiel/react-qr-scanner": "npm:^1.2.10"
-    "@zxing/library": "npm:^0.20.0"
+    "@zxing/library": "npm:^0.21.0"
     ahooks: "npm:^3.7.11"
     autoprefixer: "npm:^10.4.19"
     eslint-config-custom: "workspace:^"
