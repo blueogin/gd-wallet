@@ -49,7 +49,7 @@ export async function getPrices([config, amounts]: [
             const priceUSD = await coingecko.getPriceUSD(chainId, tokenAddress)
             pricesOfChainLifi.set(tokenAddress, { priceUSD })
           } catch (e) {
-            console.error(
+            console.warn(
               `error fetching coingecko price for token (${chainId}, ${tokenAddress})`,
               e,
             )

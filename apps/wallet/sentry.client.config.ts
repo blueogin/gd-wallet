@@ -11,6 +11,7 @@ import { config } from "./config"
 
 SentryInit({
   ...config.sentryConfig,
+  ignoreErrors: ["coingecko"],
 
   integrations: [
     // Catches fetch errors
