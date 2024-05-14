@@ -156,9 +156,7 @@ const Backdrop = ({ enable }: { enable: boolean }) => {
         "z-[1] left-0 right-0 m-auto fixed transition opacity-0 ease-in-out duration-[300ms] z-4 rounded-xl " +
         (enable ? "opacity-100" : "")
       }
-    >
-      <div className="h-full w-full backdrop-grayscale-1 bg-gray-3/30 rounded-xl" />
-    </div>
+    ></div>
   )
 }
 

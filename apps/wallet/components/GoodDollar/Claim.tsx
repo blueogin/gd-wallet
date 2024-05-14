@@ -53,7 +53,7 @@ export const Claim = ({
 
   const RequireWhitelist = () => {
     return (
-      <div className="flex flex-col py-48 w-full h-dvh px-8 text-center gap-6">
+      <div className="flex flex-col py-48 w-full px-8 text-center gap-6">
         <h1>{goodDollarTranslations.whitelistRequired}</h1>
         <span>{goodDollarTranslations.faceVerificationRequired} </span>
         <PrimaryButton disabled={!whitelistUrl}>

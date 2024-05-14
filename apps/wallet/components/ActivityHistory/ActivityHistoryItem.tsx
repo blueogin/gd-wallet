@@ -69,7 +69,7 @@ export const ActivityHistoryItem = ({
   } = historyItem
 
   return (
-    <div className="flex justify-between py-2" onClick={onClick}>
+    <div className="flex justify-between py-2 cursor-pointer" onClick={onClick}>
       {/* left side */}
       <div className="flex items-center gap-3">
         <Image
