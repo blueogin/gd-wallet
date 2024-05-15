@@ -1,103 +1,68 @@
-import { animated, useSpring } from "@react-spring/web"
 import Image from "next/image"
-import { useEffect, useRef } from "react"
+import { useEffect, useState } from "react"
 
 import BarIcon from "../../Icons/bar.svg"
 
-export type BottomSliderProps = {
+export const BottomSlider = (props: {
   isOpen: boolean
-  setIsOpen: (isOpen: boolean) => void
+  setIsOpen: React.Dispatch<React.SetStateAction<boolean>>
   children: React.ReactNode
-}
+}) => {
+  const [startY, setStartY] = useState(0)
 
-/**
- * `BottomSlider` is a React component that renders a bottom slider.
- *
- * @component
- * @param {boolean} props.isOpen A boolean indicating whether the slider is open.
- * @param {function} props.setIsOpen A function to set the `isOpen` state.
- * @param {children} props.children A React node content that is inside of the slider
- * @returns {ReactElement} Returns a React element that represents the bottom slider.
- */
-export const BottomSlider = ({
-  isOpen,
-  setIsOpen,
-  children,
-}: BottomSliderProps) => {
-  const ref = useRef<HTMLDivElement>(null)
-
-  const { y: springY } = useSpring({
-    y: isOpen ? 0 : window.innerHeight,
-    onRest: () => {
-      if (!isOpen) {
-        ref.current?.scrollTo(0, 0)
-      }
-    },
-  })
-
-  // Closes slider when user slides down.
-  const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
-    const touchY = event.touches[0].clientY
-    if (touchY < window.innerHeight) {
-      if (touchY > 100) {
-        setIsOpen(false)
-      }
-    }
-  }
-
-  // Closes slider when user clicks outside
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (ref.current && !ref.current.contains(event.target as Node)) {
-        setIsOpen(false)
-      }
+    if (typeof window !== "undefined") {
+      document.body.style.overflow = props.isOpen ? "hidden" : "auto"
     }
-    document.addEventListener("mousedown", handleClickOutside)
+
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside)
+      document.body.style.overflow = "auto"
     }
-  }, [ref, setIsOpen])
+  }, [props.isOpen])
 
   return (
-    <>
-      {isOpen && (
-        <div
-          style={{
-            position: "fixed",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: "rgba(0, 0, 0, 0.7)",
-            zIndex: 999,
-          }}
-        />
-      )}
-      <animated.div
-        ref={ref}
+    <div
+      style={{
+        maxWidth: "100%",
+        visibility: props.isOpen ? "visible" : "hidden",
+        transform: props.isOpen ? "opacity(0.1)" : "opacity(0)",
+        transition: "all 0.3s",
+      }}
+      className="fixed top-0 left-0 right-0 bottom-0 bg-black bg-opacity-70 z-50"
+      onClick={() => {
+        props.setIsOpen(false)
+      }}
+    >
+      <div
+        onTouchStart={(e) => {
+          setStartY(e.touches[0].clientY)
+        }}
+        onTouchEnd={(e) => {
+          if (e.changedTouches[0].clientY - startY > 100) props.setIsOpen(false)
+        }}
         style={{
-          position: "fixed",
-          bottom: 0,
-          left: 0,
-          right: 0,
+          visibility: props.isOpen ? "visible" : "hidden",
+          width: 768,
+          maxWidth: "100%",
           maxHeight: "100%",
-          overflowY: "auto",
           background: "linear-gradient(180deg, #1e1e1e 0%, #000000 100%)",
           borderRadius: "11px",
           padding: "16px 24px",
-          transform: springY.to((y) => `translate3d(0, ${y}px, 0)`),
-          zIndex: 1000,
-          maxWidth: 768,
-          margin: "0 auto",
+          transform: props.isOpen ? "translateY(0)" : "translateY(100%)",
+          transition: "all 0.3s",
         }}
-        onTouchMove={handleTouchMove}
+        onClick={(e) => {
+          e.stopPropagation()
+        }}
+        className="divide-y-reverse divide-gray-2 px-1 text-sm fixed bottom-0 left-0 right-0 m-auto"
+        autoFocus
       >
         <div className="flex align-center justify-center mb-2">
           <Image src={BarIcon} width={40} alt="close" />
         </div>
-        {children}
-      </animated.div>
-    </>
+        {props.children}
+      </div>
+    </div>
   )
 }
 

@@ -21,16 +21,14 @@ const MenuBeforeScroll: React.FC<{
 }> = ({ returnToDelta }) => {
   const { locale } = useTranslation()
   return (
-    <div className="flex justify-between items-center h-[72px] px-4 relative">
-      <Link href={`/${locale}/options`} scroll={false} className="absolute">
+    <div className="flex justify-between items-center h-[72px] px-4">
+      <Link href={`/${locale}/options`} scroll={false}>
         <MdSettings size={25} />
       </Link>
       <Logo className="items-center justify-center pt-[3px] m-auto" />
-      {isDeltaMobile() ? (
-        <MdClose size={25} onClick={returnToDelta} />
-      ) : (
-        <div />
-      )}
+      <div className="w-[25px]">
+        {isDeltaMobile() ? <MdClose size={25} onClick={returnToDelta} /> : null}
+      </div>
     </div>
   )
 }
@@ -43,9 +41,9 @@ const MenuAfterScroll: React.FC<MenuProps & { returnToDelta: () => void }> = ({
   const { locale } = useTranslation()
 
   return (
-    <div className="sticky top-0 z-1 bg-black">
-      <div className="flex justify-between items-center h-[72px] px-4 relative">
-        <Link href={`/${locale}/options`} scroll={false} className="absolute">
+    <div className="sticky top-0 z-10 bg-black">
+      <div className="flex justify-between items-center h-[72px] px-4">
+        <Link href={`/${locale}/options`} scroll={false}>
           <MdSettings size={25} />
         </Link>
         <div className="flex flex-col flex-center font-bold m-auto">
@@ -57,11 +55,11 @@ const MenuAfterScroll: React.FC<MenuProps & { returnToDelta: () => void }> = ({
             {balanceUSD && formatUSDValue(balanceUSD)}
           </div>
         </div>
-        {isDeltaMobile() ? (
-          <MdClose size={25} onClick={returnToDelta} />
-        ) : (
-          <div />
-        )}
+        <div className="w-[25px]">
+          {isDeltaMobile() ? (
+            <MdClose size={25} onClick={returnToDelta} />
+          ) : null}
+        </div>
       </div>
     </div>
   )

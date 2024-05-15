@@ -14,6 +14,7 @@ export const NotificationContainer = styled.div`
   pointer-events: none;
   align-items: center;
   max-width: 768px;
+  margin: 0 auto;
 `
 
 export const NotificationMessage = styled(animated.div)`
@@ -21,6 +22,7 @@ export const NotificationMessage = styled(animated.div)`
   position: relative;
   overflow: hidden;
   width: 100%;
+  margin-bottom: 1rem;
 `
 
 export const NotificationContent = styled.div`
