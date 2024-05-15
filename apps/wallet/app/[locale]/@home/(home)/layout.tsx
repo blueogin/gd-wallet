@@ -7,7 +7,7 @@ export default function HomeLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="flex-1">
+    <div className="flex-1 overflow-y-scroll h-screen no-scrollbar">
       <WalletSection>{children}</WalletSection>
       <TabSection />
     </div>
