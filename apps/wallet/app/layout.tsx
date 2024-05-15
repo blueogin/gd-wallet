@@ -1,3 +1,4 @@
+import { Metadata, Viewport } from "next"
 import dynamic from "next/dynamic"
 
 import "./global.css"
@@ -8,6 +9,30 @@ import AppContextProvider from "@/context/AppContext"
 const TrackPageView = dynamic(() => import("./TrackPageView.tsx"), {
   ssr: false,
 })
+
+export const viewport: Viewport = {
+  themeColor: "#ffffff",
+}
+
+export const metadata: Metadata = {
+  title: "GoodWallet",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 24x24 32x32 48x48" },
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon.svg", type: "image/svg" },
+    ],
+    apple: "/apple-icon.png",
+    other: [
+      {
+        rel: "mask-icon",
+        url: "/safari-pinned-tab.svg",
+        color: "#0c263d",
+      },
+    ],
+  },
+}
 
 export default function RootLayout({
   children,
