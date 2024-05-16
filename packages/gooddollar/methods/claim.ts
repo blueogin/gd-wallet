@@ -6,8 +6,6 @@ import { DateTime } from "luxon"
 import {
   BroadcastRequest,
   BroadcastResult,
-  CELO,
-  FUSE,
   encodeMethodCall,
   estimateGasLimit,
   estimateTypeAndFees,
@@ -37,44 +35,26 @@ const getG$Format = memoize(
 const getAddressCacheKey = (address: string) =>
   `${address}_${getContractsVersion()}`
 
-const whitelistSync = memoize(async (address: string) => {
+export const syncWhitelist = memoize(async (address: string) => {
   try {
-    await fetchJson(`/syncWhitelist/${address}`, g$Api())
-    return true
-  } catch {
-    whitelistSync.cache.delete(getAddressCacheKey(address))
+    const res = await fetchJson(`/syncWhitelist/${address}`, g$Api())
+    return res?.whitelisted
+  } catch (e: unknown) {
+    if (e instanceof Error) {
+      console.log(`Failed to sync whitelist for ${address}: ${e.message}`)
+    }
+
+    syncWhitelist.cache.delete(getAddressCacheKey(address))
     return false
   }
 }, getAddressCacheKey)
 
-export const isWhitelistedAtChain = async (
-  address: string,
+export const isWhitelisted = async (
   chainId: number,
+  address: string,
 ): Promise<boolean> => {
   const contract = await getConnectedIdentityContract(chainId)
-
   return contract.isWhitelisted(address)
-}
-
-// Has side-effects, see "whitelistSync"
-export const isWhitelisted = async (
-  address: string,
-  onGetStatus: (chainId: number, status: boolean) => unknown,
-): Promise<boolean> => {
-  const [fuseWhitelisted, celoWhitelisted] = await Promise.all(
-    [FUSE, CELO].map(async (chainId) => {
-      const result = await isWhitelistedAtChain(address, chainId)
-
-      onGetStatus(chainId, result)
-      return result
-    }),
-  )
-
-  if (fuseWhitelisted && !celoWhitelisted) {
-    return whitelistSync(address)
-  }
-
-  return fuseWhitelisted
 }
 
 export const hasClaimed = async (

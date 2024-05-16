@@ -1,12 +1,13 @@
-export const ETHEREUM: number = 1
-export const FUSE: number = 122
-export const HOLESKY: number = 17000
-export const CELO: number = 42220
-export const SEPOLIA: number = 11155111
+export const ETHEREUM = 1 as const
+export const FUSE = 122 as const
+export const HOLESKY = 17000 as const
+export const CELO = 42220 as const
+export const SEPOLIA = 11155111 as const
 
-export const MAINNETS = [ETHEREUM, FUSE, CELO]
-export const TESTNETS = [HOLESKY, SEPOLIA]
-export const ALL = [...MAINNETS, ...TESTNETS]
+export const GOODDOLLAR_NETS = [FUSE, CELO] as const
+export const MAINNETS = [ETHEREUM, FUSE, CELO] as number[]
+export const TESTNETS = [HOLESKY, SEPOLIA] as number[]
+export const ALL = [...MAINNETS, ...TESTNETS] as number[]
 
 export const getChainName = (chain: number): string => {
   switch (chain) {

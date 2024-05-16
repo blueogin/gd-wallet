@@ -9,6 +9,7 @@ export enum AnalyticsEventTypes {
   GoodDollarClaimSucceeded = "GoodDollar_Claim_Succeeded",
   GoodDollarClaimFailed = "GoodDollar_Claim_Failed",
   GoodDollarWhiteListed = "GoodDollar_WhiteListed",
+  GoodDollarWhitelistSynced = "GoodDollar_Whitelist_Synced",
   SendSucceeded = "Send_Succeeded",
   SendFailed = "Send_Failed",
   ReceiveQRCodeScanned = "Receive_QRCode_Scanned",
@@ -55,6 +56,10 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.GoodDollarWhiteListed
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarWhitelistSynced
+      address: string
     }
   | {
       type: AnalyticsEventTypes.SendSucceeded
