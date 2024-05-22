@@ -36,19 +36,18 @@ export const BottomSheet: FC<BottomSheetProps> = ({
         <div className="flex flex-col h-full max-w-screen-md mx-auto">
           {/* header */}
           <div className="flex bg-gradient-to-b from-[#1B85FF]/40 via-[#6934FF]/20 via-50% to-black h-16 justify-center items-center relative">
-            <div className="flex relative">
-              {onBack && (
-                <div
-                  className="cursor-pointer rounded-full fixed left-4"
-                  onClick={onBack}
-                >
-                  <MdArrowBack size={25} />
-                </div>
-              )}
-              <div className="flex flex-col justify-center items-center">
-                {title && <div className="font-bold text-lg">{title}</div>}
-                {subtitle && <h6>{subtitle}</h6>}
+            {onBack && (
+              <div
+                className="cursor-pointer absolute rounded-full left-4"
+                onClick={onBack}
+              >
+                <MdArrowBack size={25} />
               </div>
+            )}
+
+            <div className="flex flex-col justify-center items-center">
+              {title && <div className="font-bold text-lg">{title}</div>}
+              {subtitle && <h6>{subtitle}</h6>}
             </div>
 
             <div
