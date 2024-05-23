@@ -40,29 +40,34 @@ export async function getAmounts([config, tokens, address]: [
         throw Error(`rpcUrl for chainId ${chainId} does not exist`)
       }
 
-      const amountsOfChainAlchemy = amountsAlchemy.get(chainId)
-      const tokensOfChainFiltered = amountsOfChainAlchemy
-        ? new Map(
-            ifilter(
-              tokensOfChain,
-              ([address]) =>
-                amountsOfChainAlchemy.has(address) || isNativeToken(address),
-            ),
-          )
-        : tokensOfChain
+      //In case of (rpc) errors on one chain, don't halt operation on the others
+      try {
+        const amountsOfChainAlchemy = amountsAlchemy.get(chainId)
+        const tokensOfChainFiltered = amountsOfChainAlchemy
+          ? new Map(
+              ifilter(
+                tokensOfChain,
+                ([address]) =>
+                  amountsOfChainAlchemy.has(address) || isNativeToken(address),
+              ),
+            )
+          : tokensOfChain
 
-      const amountsOfChainLifi = await multicall.getAmounts(
-        rpcUrl,
-        chainId,
-        tokensOfChainFiltered,
-        address,
-      )
+        const amountsOfChainLifi = await multicall.getAmounts(
+          rpcUrl,
+          chainId,
+          tokensOfChainFiltered,
+          address,
+        )
 
-      if (amountsOfChainLifi.size === 0) {
-        return
+        if (amountsOfChainLifi.size === 0) {
+          return
+        }
+
+        amounts.set(chainId, amountsOfChainLifi)
+      } catch (err) {
+        console.error(`error fetching token on Chain ${chainId}`, err)
       }
-
-      amounts.set(chainId, amountsOfChainLifi)
     }),
   )
 
