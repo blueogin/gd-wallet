@@ -13,7 +13,15 @@ import { ClaimFooter } from "./components/ClaimFooter"
 import { Claimed } from "./components/Claimed"
 import { ReadyToClaim } from "./components/ReadyToClaim"
 import { RequireWhitelist } from "./components/RequireWhitelist"
-import { ChainId, Claim, GOODDOLLAR_NETS, Whitelist } from "./hooks/types"
+import {
+  ChainId,
+  Claim,
+  ClaimOk,
+  GOODDOLLAR_NETS,
+  Whitelist,
+  isClaimOk,
+  isWhitelistOk,
+} from "./hooks/types"
 import { useClaimNotifications } from "./hooks/useClaimNotifications"
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import animationData from "./splash.json"
@@ -37,11 +45,14 @@ const getEligibleClaims = (
     w: whitelists[chainId],
     c: claims[chainId],
   }))
-    .filter(({ w, c }) => w.isWhitelisted && !c.hasClaimed)
-    .map(({ c }) => c)
+    .filter(
+      ({ w, c }) =>
+        isWhitelistOk(w) && w.isWhitelisted && isClaimOk(c) && !c.hasClaimed,
+    )
+    .map(({ c }) => c as ClaimOk)
 }
 
-const getClaimableAmounts = (claims: Claim[]) => {
+const getClaimableAmounts = (claims: ClaimOk[]) => {
   return claims.map(({ chainId, amount }) => {
     return {
       chainId,
@@ -50,7 +61,7 @@ const getClaimableAmounts = (claims: Claim[]) => {
   })
 }
 
-const getDailyStats = (claims: Record<ChainId, Claim>) => {
+const getDailyStats = (claims: ClaimOk[]) => {
   const perChainStats = Object.values(claims).map(({ stats }) => {
     return {
       claimers: stats.claimers,
@@ -108,7 +119,7 @@ export default function Page() {
       wl: whitelists[chainId],
       f: faucets[chainId],
     }))
-      .filter(({ wl }) => wl.isWhitelisted)
+      .filter(({ wl }) => isWhitelistOk(wl) && wl.isWhitelisted)
       .forEach(({ f }) => f.callFaucet())
   }, [whitelists, faucets])
 
@@ -118,11 +129,12 @@ export default function Page() {
       return
     }
 
-    const nonWhitelisted = Object.values(whitelists).find(
-      (wl) => !wl.isWhitelisted,
-    )
+    const nonWhitelisted = Object.values(whitelists)
+      .filter(isWhitelistOk)
+      .find((wl) => !wl.isWhitelisted)
 
-    if (whitelists[PRIMARY_CHAIN].isWhitelisted && nonWhitelisted) {
+    const primaryWl = whitelists[PRIMARY_CHAIN]
+    if (isWhitelistOk(primaryWl) && primaryWl.isWhitelisted && nonWhitelisted) {
       syncWhitelist(address).then((wasSynced) => {
         wasSynced &&
           captureEvent({
@@ -166,13 +178,17 @@ export default function Page() {
   }
 
   // If not whitelisted on Fuse, then trigger whitelist flow
-  if (!whitelists[PRIMARY_CHAIN].isWhitelisted) {
-    return (
-      <RequireWhitelist
-        onWhitelist={() => whitelists[PRIMARY_CHAIN].whitelist()}
-      />
-    )
+  const primaryWl = whitelists[PRIMARY_CHAIN]
+  if (isWhitelistOk(primaryWl) && !primaryWl.isWhitelisted) {
+    return <RequireWhitelist onWhitelist={() => primaryWl.whitelist()} />
   }
+
+  const okClaims = Object.values(claims).filter(isClaimOk)
+  const nextClaimDate =
+    okClaims.length > 0
+      ? okClaims[0].getNextClaimDate
+      : () => Promise.resolve(new Date())
+
   const isReadyToClaim = eligibleClaims.length > 0
   return (
     <div className="flex flex-col h-full justify-evenly items-center text-center">
@@ -190,14 +206,14 @@ export default function Page() {
       <div>
         <ClaimButton
           isReadyToClaim={isReadyToClaim}
-          getNextClaimDate={() => claims[PRIMARY_CHAIN].getNextClaimDate()}
+          getNextClaimDate={nextClaimDate}
           onClaim={onClaim}
         />
       </div>
 
       {/* bottom */}
       <div>
-        <ClaimFooter dailyStats={getDailyStats(claims)} />
+        <ClaimFooter dailyStats={getDailyStats(okClaims)} />
       </div>
     </div>
   )

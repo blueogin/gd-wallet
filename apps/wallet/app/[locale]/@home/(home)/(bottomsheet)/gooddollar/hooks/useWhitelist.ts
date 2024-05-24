@@ -26,6 +26,7 @@ export const useWhitelist = ({
   userName,
 }: UseWhitelistOptions): Whitelist | undefined => {
   const [whitelisted, setWhitelisted] = useState<boolean>()
+  const [error, setError] = useState<Error>()
 
   const getWhitelistUrl = useCallback(
     async (redirectUrl?: string) => {
@@ -50,18 +51,27 @@ export const useWhitelist = ({
       return
     }
     configureContracts(claimConfig.contracts)
-    isWhitelisted(chainId, address).then((whitelisted) => {
-      setWhitelisted(whitelisted)
-    })
+    isWhitelisted(chainId, address)
+      .then(setWhitelisted)
+      .then(() => setError(undefined))
+      .catch(setError)
   }, [address, chainId, claimConfig])
 
   return useMemo(() => {
-    return whitelisted
-      ? {
-          chainId,
-          isWhitelisted: whitelisted,
-          whitelist,
-        }
-      : undefined
-  }, [chainId, whitelisted, whitelist])
+    if (error) {
+      return {
+        isError: true,
+        error,
+      }
+    }
+    if (whitelisted) {
+      return {
+        isError: false,
+        chainId,
+        isWhitelisted: whitelisted,
+        whitelist,
+      }
+    }
+    return undefined
+  }, [chainId, error, whitelisted, whitelist])
 }

@@ -30,6 +30,7 @@ export const useClaim = ({
   const [hasClaimed, setHasClaimed] = useState(false)
   const [amount, setAmount] = useState<number>(0)
   const [stats, setStats] = useState<ClaimStats>()
+  const [error, setError] = useState<Error>()
 
   const updateHasClaimed = useCallback(
     async (address: string | undefined) => {
@@ -67,21 +68,33 @@ export const useClaim = ({
   // Fetch amount, stats and check whether user has claimed
   useEffect(() => {
     configureContracts(claimConfig.contracts)
-    dailyUbi(chainId).then(setAmount)
-    getClaimStats(chainId).then(setStats)
-    updateHasClaimed(address)
+    Promise.all([
+      dailyUbi(chainId).then(setAmount),
+      getClaimStats(chainId).then(setStats),
+      updateHasClaimed(address),
+    ])
+      .then(() => setError(undefined))
+      .catch(setError)
   }, [address, chainId, claimConfig, updateHasClaimed])
 
   return useMemo(() => {
-    return stats
-      ? {
-          chainId,
-          amount,
-          hasClaimed,
-          stats,
-          claim,
-          getNextClaimDate,
-        }
-      : undefined
-  }, [chainId, amount, hasClaimed, stats, claim, getNextClaimDate])
+    if (error) {
+      return {
+        isError: true,
+        error,
+      }
+    }
+    if (stats) {
+      return {
+        isError: false,
+        chainId,
+        amount,
+        hasClaimed,
+        stats,
+        claim,
+        getNextClaimDate,
+      }
+    }
+    return undefined
+  }, [error, chainId, amount, hasClaimed, stats, claim, getNextClaimDate])
 }
