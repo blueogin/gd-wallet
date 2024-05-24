@@ -1,11 +1,12 @@
+import { useCallback, useMemo } from "react"
+
 import { ClaimConfig, configureContracts, topWallet } from "gooddollar"
 
-import { FaucetAPI } from "./types"
-import { useEffectOnce } from "@/hooks/utils"
+import { ChainId, Faucet } from "./types"
 
 type UseFaucetOptions = {
   claimConfig: ClaimConfig
-  chainId: number
+  chainId: ChainId
   address?: string
 }
 
@@ -13,20 +14,20 @@ export const useFaucet = ({
   claimConfig,
   chainId,
   address,
-}: UseFaucetOptions): FaucetAPI => {
-  // Configure GoodDollar contracts
-  useEffectOnce(() => {
-    configureContracts(claimConfig.contracts)
-  }, [claimConfig])
-
-  const callFaucet = async () => {
+}: UseFaucetOptions): Faucet => {
+  const callFaucet = useCallback(async () => {
     if (!address) {
       throw new Error("No address provided")
     }
+    configureContracts(claimConfig.contracts)
     await topWallet(chainId, address)
-  }
+  }, [address, chainId, claimConfig.contracts])
 
-  return {
-    callFaucet,
-  }
+  return useMemo(
+    () => ({
+      chainId,
+      callFaucet,
+    }),
+    [chainId, callFaucet],
+  )
 }

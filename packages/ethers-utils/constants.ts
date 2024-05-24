@@ -4,7 +4,6 @@ export const HOLESKY = 17000 as const
 export const CELO = 42220 as const
 export const SEPOLIA = 11155111 as const
 
-export const GOODDOLLAR_NETS = [FUSE, CELO] as const
 export const MAINNETS = [ETHEREUM, FUSE, CELO] as number[]
 export const TESTNETS = [HOLESKY, SEPOLIA] as number[]
 export const ALL = [...MAINNETS, ...TESTNETS] as number[]

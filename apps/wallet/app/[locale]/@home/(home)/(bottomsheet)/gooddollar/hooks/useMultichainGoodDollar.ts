@@ -1,60 +1,71 @@
-import { CELO, FUSE } from "ethers-utils"
-import { syncWhitelist } from "gooddollar"
+import { useMemo } from "react"
 
-import {
-  Claim,
-  Faucet,
-  MultichainGoodDollarAPI,
-  UseMultichainGoodDollarOptions,
-  Whitelist,
-} from "./types"
+import { CELO, FUSE } from "ethers-utils"
+import { ClaimConfig } from "gooddollar"
+
+import { ChainId, Claim, Faucet, Whitelist } from "./types"
 import { useClaim } from "./useClaim"
 import { useFaucet } from "./useFaucet"
 import { useWhitelist } from "./useWhitelist"
-import { AnalyticsEventTypes } from "@/analytics/types"
-import { useAnalytics } from "@/analytics/useAnalytics"
+import { ISigner } from "@/login"
+
+export type UseMultichainGoodDollarOptions = {
+  claimConfig: ClaimConfig
+  address?: string
+  signer?: ISigner
+  userName?: string
+}
 
 export const useMultichainGoodDollar = (
   options: UseMultichainGoodDollarOptions,
-): MultichainGoodDollarAPI => {
-  const { captureEvent } = useAnalytics()
-  const fuseOptions = { chainId: FUSE, ...options }
-  const celoOptions = { chainId: CELO, ...options }
-
-  const whitelist: Whitelist = {
-    [FUSE]: useWhitelist(fuseOptions),
-    [CELO]: useWhitelist(celoOptions),
-  }
-  const areWhitelistsLoading = Object.values(whitelist).some((w) => w.isLoading)
-  const faucet: Faucet = {
-    [FUSE]: useFaucet(fuseOptions),
-    [CELO]: useFaucet(celoOptions),
-  }
-  const claim: Claim = {
-    [FUSE]: useClaim(fuseOptions),
-    [CELO]: useClaim(celoOptions),
-  }
-  const areClaimsLoading = Object.values(claim).some((w) => w.isLoading)
-
-  // Sync whitelisting to CELO
-  const syncWhitelists = async (address: string) => {
-    if (whitelist[FUSE].isWhitelisted && !whitelist[CELO].isWhitelisted) {
-      const wasSynced = await syncWhitelist(address)
-      if (wasSynced) {
-        captureEvent({
-          type: AnalyticsEventTypes.GoodDollarWhitelistSynced,
-          address,
-        })
-      }
+) => {
+  const { fuseOptions, celoOptions } = useMemo(() => {
+    return {
+      fuseOptions: { ...options, chainId: FUSE },
+      celoOptions: { ...options, chainId: CELO },
     }
-  }
+  }, [options])
+
+  const fuseWhitelist = useWhitelist(fuseOptions)
+  const celoWhitelist = useWhitelist(celoOptions)
+  const fuseClaim = useClaim(fuseOptions)
+  const celoClaim = useClaim(celoOptions)
+  const fuseFaucet = useFaucet(fuseOptions)
+  const celoFaucet = useFaucet(celoOptions)
+
+  const whitelists = useMemo(() => {
+    if (!fuseWhitelist || !celoWhitelist) {
+      return undefined
+    }
+    return {
+      [FUSE]: fuseWhitelist,
+      [CELO]: celoWhitelist,
+    }
+  }, [fuseWhitelist, celoWhitelist]) satisfies
+    | undefined
+    | Record<ChainId, Whitelist>
+
+  const claims = useMemo(() => {
+    if (!fuseClaim || !celoClaim) {
+      return undefined
+    }
+    return {
+      [FUSE]: fuseClaim,
+      [CELO]: celoClaim,
+    }
+  }, [fuseClaim, celoClaim]) satisfies undefined | Record<ChainId, Claim>
+
+  const faucets = useMemo(
+    () => ({
+      [FUSE]: fuseFaucet,
+      [CELO]: celoFaucet,
+    }),
+    [fuseFaucet, celoFaucet],
+  ) satisfies Record<ChainId, Faucet>
 
   return {
-    areWhitelistsLoading,
-    whitelist,
-    faucet,
-    areClaimsLoading,
-    claim,
-    syncWhitelists,
+    whitelists,
+    claims,
+    faucets,
   }
 }

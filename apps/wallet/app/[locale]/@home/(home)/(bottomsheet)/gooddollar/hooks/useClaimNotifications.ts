@@ -2,7 +2,7 @@ import { getChainName } from "ethers-utils"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
 
-import { Chains, UpdateNotification } from "./types"
+import { ChainId, UpdateNotification } from "./types"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { useNotificationHubContext } from "@/components/NotificationHub/NotificationHubContext"
@@ -21,7 +21,7 @@ export const useClaimNotifications = () => {
   const { captureEvent } = useAnalytics()
 
   const notifyOfClaimInitiation = (
-    chain: Chains,
+    chain: ChainId,
     amount: number,
   ): UpdateNotification => {
     const { updateNotification } = createNotification({
@@ -32,7 +32,7 @@ export const useClaimNotifications = () => {
   }
 
   const notifyOfClaimSuccess = (
-    chainId: Chains,
+    chainId: ChainId,
     amount: number,
     updateNotification: UpdateNotification,
   ) => {
@@ -59,7 +59,7 @@ export const useClaimNotifications = () => {
   }
 
   const notifyOfClaimFailure = (
-    chainId: Chains,
+    chainId: ChainId,
     updateNotification: UpdateNotification,
   ) => {
     // On claim failed

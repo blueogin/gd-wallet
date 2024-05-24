@@ -1,12 +1,12 @@
 import { getChainName } from "ethers-utils"
 import { useTranslation } from "translations"
 
-import { Chains } from "../hooks/types"
+import { ChainId } from "../hooks/types"
 import { formatValue } from "@/components/Utils/format"
 
 type ClaimableAmount = {
   amount: number
-  chainId: Chains
+  chainId: ChainId
 }
 
 type ReadyToClaimProps = {

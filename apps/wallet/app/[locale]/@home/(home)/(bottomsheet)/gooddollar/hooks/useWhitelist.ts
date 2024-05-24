@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
 import {
   ClaimConfig,
@@ -7,12 +7,12 @@ import {
   isWhitelisted,
 } from "gooddollar"
 
-import { ISigner, WhitelistAPI } from "./types"
-import { useEffectOnce } from "@/hooks/utils"
+import { ChainId, Whitelist } from "./types"
+import { type ISigner } from "@/login"
 
 type UseWhitelistOptions = {
   claimConfig: ClaimConfig
-  chainId: number
+  chainId: ChainId
   address?: string
   signer?: ISigner
   userName?: string
@@ -24,14 +24,8 @@ export const useWhitelist = ({
   address,
   signer,
   userName,
-}: UseWhitelistOptions): WhitelistAPI => {
-  const [isLoading, setIsLoading] = useState(true)
-  const [whitelisted, setWhitelisted] = useState(false)
-
-  // Configure GoodDollar contracts
-  useEffectOnce(() => {
-    configureContracts(claimConfig.contracts)
-  }, [claimConfig])
+}: UseWhitelistOptions): Whitelist | undefined => {
+  const [whitelisted, setWhitelisted] = useState<boolean>()
 
   const getWhitelistUrl = useCallback(
     async (redirectUrl?: string) => {
@@ -55,15 +49,19 @@ export const useWhitelist = ({
     if (!address) {
       return
     }
+    configureContracts(claimConfig.contracts)
     isWhitelisted(chainId, address).then((whitelisted) => {
       setWhitelisted(whitelisted)
-      setIsLoading(false)
     })
-  }, [address, chainId])
+  }, [address, chainId, claimConfig])
 
-  return {
-    isLoading,
-    isWhitelisted: whitelisted,
-    whitelist,
-  }
+  return useMemo(() => {
+    return whitelisted
+      ? {
+          chainId,
+          isWhitelisted: whitelisted,
+          whitelist,
+        }
+      : undefined
+  }, [chainId, whitelisted, whitelist])
 }

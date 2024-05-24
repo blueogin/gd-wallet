@@ -2,9 +2,10 @@
 
 import { Player } from "@lottiefiles/react-lottie-player"
 import { map, max, sum } from "lodash"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
-import { FUSE, GOODDOLLAR_NETS } from "ethers-utils"
+import { FUSE } from "ethers-utils"
+import { syncWhitelist } from "gooddollar"
 import { useTranslation } from "translations"
 
 import { ClaimButton } from "./components/ClaimButton"
@@ -12,10 +13,12 @@ import { ClaimFooter } from "./components/ClaimFooter"
 import { Claimed } from "./components/Claimed"
 import { ReadyToClaim } from "./components/ReadyToClaim"
 import { RequireWhitelist } from "./components/RequireWhitelist"
-import { Chains, Claim, Whitelist } from "./hooks/types"
+import { ChainId, Claim, GOODDOLLAR_NETS, Whitelist } from "./hooks/types"
 import { useClaimNotifications } from "./hooks/useClaimNotifications"
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import animationData from "./splash.json"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { useAnalytics } from "@/analytics/useAnalytics"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { config } from "@/config"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
@@ -24,33 +27,37 @@ import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTimeout } from "@/hooks/useTimeout"
 import { useSessionContext } from "@/login"
 
-const PRIMARY_CHAIN: Chains = FUSE
+const PRIMARY_CHAIN: ChainId = FUSE
 
-const getEligibleChains = (whitelist: Whitelist, claim: Claim) => {
-  return GOODDOLLAR_NETS.filter((chainId) => {
-    return whitelist[chainId].isWhitelisted && !claim[chainId].hasClaimed
-  })
+const getEligibleClaims = (
+  whitelists: Record<ChainId, Whitelist>,
+  claims: Record<ChainId, Claim>,
+) => {
+  return GOODDOLLAR_NETS.map((chainId) => ({
+    w: whitelists[chainId],
+    c: claims[chainId],
+  }))
+    .filter(({ w, c }) => w.isWhitelisted && !c.hasClaimed)
+    .map(({ c }) => c)
 }
 
-const getClaimableAmounts = (claim: Claim, eligibleChains: Chains[]) => {
-  return eligibleChains.map((chainId) => {
+const getClaimableAmounts = (claims: Claim[]) => {
+  return claims.map(({ chainId, amount }) => {
     return {
       chainId,
-      amount: claim[chainId].amount,
+      amount,
     }
   })
 }
 
-const getDailyStats = (claim: Claim) => {
-  const perChainStats = GOODDOLLAR_NETS.map((chainId) => claim[chainId].stats)
-    .filter((x) => x !== undefined)
-    .map((stats) => {
-      return {
-        claimers: stats?.claimers ?? 0,
-        claimedAmount: stats?.claimAmount ?? 0,
-        distribution: stats?.distribution ?? 0,
-      }
-    })
+const getDailyStats = (claims: Record<ChainId, Claim>) => {
+  const perChainStats = Object.values(claims).map(({ stats }) => {
+    return {
+      claimers: stats.claimers,
+      claimedAmount: stats.claimAmount,
+      distribution: stats.distribution,
+    }
+  })
   return {
     dailyNumberOfClaimers: max(map(perChainStats, "claimers")) as number,
     dailyClaimedAmount: sum(map(perChainStats, "claimedAmount")),
@@ -69,8 +76,8 @@ export default function Page() {
 
   const { signer, userName, address } = useSessionContext()
   const [showComponent, setShowComponent] = useState(false)
-  const hasCalledFaucetsRef = useRef(false)
-  const hasSyncedWhitelistsRef = useRef(false)
+
+  const { captureEvent } = useAnalytics()
 
   const {
     notifyOfClaimInitiation,
@@ -78,68 +85,72 @@ export default function Page() {
     notifyOfClaimFailure,
   } = useClaimNotifications()
 
-  const {
-    areWhitelistsLoading,
-    whitelist,
-    faucet,
-    areClaimsLoading,
-    claim,
-    syncWhitelists,
-  } = useMultichainGoodDollar({
+  const { whitelists, claims, faucets } = useMultichainGoodDollar({
     claimConfig: config.g$claim,
     address,
     signer,
     userName,
   })
 
-  // Call faucet for each whitelisted chain and sync whitelists on page load
+  const eligibleClaims = useMemo(() => {
+    if (!whitelists || !claims) {
+      return []
+    }
+    return getEligibleClaims(whitelists, claims)
+  }, [whitelists, claims])
+
+  //Call faucet for each whitelisted chain on page load
   useEffect(() => {
-    // Call faucets
-    if (!hasCalledFaucetsRef.current && !areWhitelistsLoading) {
-      GOODDOLLAR_NETS.filter(
-        (chainId) => whitelist[chainId].isWhitelisted,
-      ).forEach((chainId) => {
-        faucet[chainId].callFaucet()
+    if (!whitelists || !faucets) {
+      return
+    }
+    GOODDOLLAR_NETS.map((chainId) => ({
+      wl: whitelists[chainId],
+      f: faucets[chainId],
+    }))
+      .filter(({ wl }) => wl.isWhitelisted)
+      .forEach(({ f }) => f.callFaucet())
+  }, [whitelists, faucets])
+
+  // Check and call whitelist sync on page load
+  useEffect(() => {
+    if (!address || !whitelists) {
+      return
+    }
+
+    const nonWhitelisted = Object.values(whitelists).find(
+      (wl) => !wl.isWhitelisted,
+    )
+
+    if (whitelists[PRIMARY_CHAIN].isWhitelisted && nonWhitelisted) {
+      syncWhitelist(address).then((wasSynced) => {
+        wasSynced &&
+          captureEvent({
+            type: AnalyticsEventTypes.GoodDollarWhitelistSynced,
+            address,
+          })
       })
-
-      hasCalledFaucetsRef.current = true
     }
-
-    // Sync whitelists
-    if (address && !hasSyncedWhitelistsRef.current && !areWhitelistsLoading) {
-      syncWhitelists(address).then(
-        () => (hasSyncedWhitelistsRef.current = true),
-      )
-    }
-  }, [areWhitelistsLoading, whitelist, faucet, address, syncWhitelists])
-
-  const eligibleChains = useMemo(() => {
-    return getEligibleChains(whitelist, claim)
-  }, [whitelist, claim])
+  }, [address, whitelists, captureEvent])
 
   const goHome = useRouteTransition(`/${locale}`)
 
   const onClaim = () => {
-    eligibleChains.forEach((chainId) => {
+    eligibleClaims.forEach((claim) => {
       const updateNotification = notifyOfClaimInitiation(
-        chainId,
-        claim[chainId].amount,
+        claim.chainId,
+        claim.amount,
       )
-      claim[chainId]
+      claim
         .claim()
         .then(() =>
-          notifyOfClaimSuccess(
-            chainId,
-            claim[chainId].amount,
-            updateNotification,
-          ),
+          notifyOfClaimSuccess(claim.chainId, claim.amount, updateNotification),
         )
         .catch((e: Error) => {
-          notifyOfClaimFailure(chainId, updateNotification)
+          notifyOfClaimFailure(claim.chainId, updateNotification)
           log.error(e)
         })
     })
-
     goHome()
   }
 
@@ -150,25 +161,26 @@ export default function Page() {
   }
 
   // Show loading spinner if hooks are still loading after the player
-  if (areWhitelistsLoading || areClaimsLoading) {
+  if (!whitelists || !claims) {
     return <LoadingSpinner />
   }
 
   // If not whitelisted on Fuse, then trigger whitelist flow
-  const onWhitelist = () => whitelist[PRIMARY_CHAIN].whitelist()
-  if (!whitelist[PRIMARY_CHAIN].isWhitelisted) {
-    return <RequireWhitelist onWhitelist={onWhitelist} />
+  if (!whitelists[PRIMARY_CHAIN].isWhitelisted) {
+    return (
+      <RequireWhitelist
+        onWhitelist={() => whitelists[PRIMARY_CHAIN].whitelist()}
+      />
+    )
   }
-
-  const isReadyToClaim = eligibleChains.length > 0
-
+  const isReadyToClaim = eligibleClaims.length > 0
   return (
     <div className="flex flex-col h-full justify-evenly items-center text-center">
       {/* top */}
       <div>
         {isReadyToClaim ? (
           <ReadyToClaim
-            claimableAmounts={getClaimableAmounts(claim, eligibleChains)}
+            claimableAmounts={getClaimableAmounts(eligibleClaims)}
           />
         ) : (
           <Claimed />
@@ -178,14 +190,14 @@ export default function Page() {
       <div>
         <ClaimButton
           isReadyToClaim={isReadyToClaim}
-          getNextClaimDate={() => claim[PRIMARY_CHAIN].getNextClaimDate()}
+          getNextClaimDate={() => claims[PRIMARY_CHAIN].getNextClaimDate()}
           onClaim={onClaim}
         />
       </div>
 
       {/* bottom */}
       <div>
-        <ClaimFooter dailyStats={getDailyStats(claim)} />
+        <ClaimFooter dailyStats={getDailyStats(claims)} />
       </div>
     </div>
   )

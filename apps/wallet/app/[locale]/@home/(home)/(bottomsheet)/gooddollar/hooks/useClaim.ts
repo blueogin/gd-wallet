@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 
 import {
   ClaimConfig,
@@ -11,12 +11,12 @@ import {
   hasClaimed as hasClaimedAtChain,
 } from "gooddollar"
 
-import { ClaimAPI, ISigner } from "./types"
-import { useEffectOnce } from "@/hooks/utils"
+import { ChainId, Claim } from "./types"
+import { type ISigner } from "@/login"
 
 type UseClaimOptions = {
   claimConfig: ClaimConfig
-  chainId: number
+  chainId: ChainId
   address?: string
   signer?: ISigner
 }
@@ -26,16 +26,10 @@ export const useClaim = ({
   chainId,
   address,
   signer,
-}: UseClaimOptions): ClaimAPI => {
-  const [isLoading, setIsLoading] = useState(true)
+}: UseClaimOptions): Claim | undefined => {
   const [hasClaimed, setHasClaimed] = useState(false)
   const [amount, setAmount] = useState<number>(0)
-  const [stats, setStats] = useState<ClaimStats | undefined>(undefined)
-
-  // Configure GoodDollar contracts
-  useEffectOnce(() => {
-    configureContracts(claimConfig.contracts)
-  }, [claimConfig])
+  const [stats, setStats] = useState<ClaimStats>()
 
   const updateHasClaimed = useCallback(
     async (address: string | undefined) => {
@@ -65,20 +59,29 @@ export const useClaim = ({
     return res.txReceipt.hash
   }, [address, chainId, signer, updateHasClaimed])
 
+  const getNextClaimDate = useCallback(
+    async () => getNextClaim(chainId),
+    [chainId],
+  )
+
   // Fetch amount, stats and check whether user has claimed
   useEffect(() => {
-    dailyUbi(chainId).then((amount) => setAmount(amount))
-    getClaimStats(chainId).then((stats) => setStats(stats))
+    configureContracts(claimConfig.contracts)
+    dailyUbi(chainId).then(setAmount)
+    getClaimStats(chainId).then(setStats)
     updateHasClaimed(address)
-    setIsLoading(false)
-  }, [address, chainId, updateHasClaimed])
+  }, [address, chainId, claimConfig, updateHasClaimed])
 
-  return {
-    isLoading,
-    amount,
-    hasClaimed,
-    stats,
-    claim,
-    getNextClaimDate: async () => getNextClaim(chainId),
-  }
+  return useMemo(() => {
+    return stats
+      ? {
+          chainId,
+          amount,
+          hasClaimed,
+          stats,
+          claim,
+          getNextClaimDate,
+        }
+      : undefined
+  }, [chainId, amount, hasClaimed, stats, claim, getNextClaimDate])
 }
