@@ -13,6 +13,6 @@
     "typescript": "^5.4.5"
   },
   "dependencies": {
-    "pino": "^9.0.0"
+    "pino": "^9.1.0"
   }
 }
