@@ -22,7 +22,7 @@
     "ethers": "^6.12.1",
     "ethers-utils": "workspace:^",
     "gooddollar": "workspace:^",
-    "hdkey": "^1.1.2",
+    "hdkey": "^2.1.0",
     "ipfs-utils": "workspace:^",
     "itertools": "^2.3.1",
     "jotai": "^2.8.0",
