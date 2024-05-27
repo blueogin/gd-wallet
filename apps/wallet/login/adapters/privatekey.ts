@@ -26,17 +26,12 @@ export const getPrivateKeySession = async (
     .derive(DerivationPaths["EVM"])
     .privateKey.toString("hex")
   const evmWallet = new Wallet(evmPrivateKey)
-
   const dogePubKey = root
     .derive(DerivationPaths["DOGE"])
     .publicKey.toString("hex")
 
   const signer: ISigner = {
-    EVM: {
-      address: evmWallet.address,
-      signTransaction: evmWallet.signTransaction,
-      signMessage: evmWallet.signMessage,
-    },
+    EVM: evmWallet,
     DOGE: {
       address: dogePubKey,
     },
