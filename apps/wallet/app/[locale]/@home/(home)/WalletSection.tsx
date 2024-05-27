@@ -14,7 +14,6 @@ import {
   RoundButtonType,
 } from "@/components/Form/RoundButton/RoundButton"
 import { Menu } from "@/components/Menu"
-import { NotificationHub } from "@/components/NotificationHub/NotificationHub"
 import { ProfileCard } from "@/components/ProfileCard"
 import { BottomSheet } from "@/components/Snippet/BottomSheet/BottomSheet"
 import { Fallback } from "@/components/Snippet/Fallback"
@@ -137,7 +136,6 @@ export default function WalletSection({
       </BottomSheet>
 
       {/* Notification Hub */}
-      <NotificationHub />
     </Fallback>
   )
 }

@@ -7,10 +7,10 @@ import { useTranslation } from "translations"
 
 import { PrimaryButton } from "@/components/Form/Button/Button"
 import { Input } from "@/components/Form/Input/Input"
-import { useNotificationHubContext } from "@/components/NotificationHub/NotificationHubContext"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
+import { useNotifications } from "@/services/notifications/useNotifications"
 
 const isValidEmail = (email: string) => {
   const regex = /^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/
@@ -27,7 +27,7 @@ export default function Page() {
   })
 
   const { userName } = useSessionContext()
-  const { createNotification } = useNotificationHubContext()
+  const { createNotification } = useNotifications()
 
   const gotoHome = useRouteTransition(`/${locale}`)
 
@@ -46,18 +46,20 @@ export default function Page() {
       comments: feedback,
     }
     Sentry.captureUserFeedback(userFeedback)
+
     createNotification({
-      msg: supportTranslations.feedbackSent,
-      state: "resolved",
+      message: supportTranslations.feedbackSent,
+      status: "success",
+      autoClose: true,
     })
     gotoHome()
   }, [
     userName,
     email,
     feedback,
-    gotoHome,
     createNotification,
-    supportTranslations,
+    supportTranslations.feedbackSent,
+    gotoHome,
   ])
 
   const onEmailChange = ({ target }: ChangeEvent<HTMLInputElement>) =>

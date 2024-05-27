@@ -92,3 +92,11 @@
     @apply fixed bottom-0 left-0 right-0 px-4 pb-8;
   }
 }
+
+/* Variabiles */
+:root {
+  /* Blue  */
+  --color-goodwallet-gradient-from: #1a85ff;
+  --color-goodwallet-gradient-to: #6933ff;
+  --color-goodwallet-error: #ff2d78;
+}

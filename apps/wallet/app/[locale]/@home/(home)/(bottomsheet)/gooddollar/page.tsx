@@ -4,8 +4,9 @@ import { Player } from "@lottiefiles/react-lottie-player"
 import { map, max, sum } from "lodash"
 import { useEffect, useMemo, useState } from "react"
 
-import { FUSE } from "ethers-utils"
+import { FUSE, getChainName } from "ethers-utils"
 import { syncWhitelist } from "gooddollar"
+import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
 
 import { ClaimButton } from "./components/ClaimButton"
@@ -22,18 +23,21 @@ import {
   isClaimOk,
   isWhitelistOk,
 } from "./hooks/types"
-import { useClaimNotifications } from "./hooks/useClaimNotifications"
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import animationData from "./splash.json"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
+import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useLogger } from "@/hooks/useLogger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTimeout } from "@/hooks/useTimeout"
+import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { useNotifications } from "@/services/notifications/useNotifications"
+import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 const PRIMARY_CHAIN: ChainId = FUSE
 
@@ -80,7 +84,7 @@ export default function Page() {
   const log = useLogger()
   const { locale, translations } = useTranslation()
   const goodDollarTranslations = translations.gooddollar
-
+  const { captureEvent } = useAnalytics()
   useBottomSheetLayout({
     title: goodDollarTranslations.title,
   })
@@ -89,13 +93,8 @@ export default function Page() {
   const evmAddress = signer?.EVM.address
   const [showComponent, setShowComponent] = useState(false)
 
-  const { captureEvent } = useAnalytics()
-
-  const {
-    notifyOfClaimInitiation,
-    notifyOfClaimSuccess,
-    notifyOfClaimFailure,
-  } = useClaimNotifications()
+  const { createNotification, updateNotification } = useNotifications()
+  const { mutateBalances } = useTokenBalances(config, evmAddress)
 
   const { whitelists, claims, faucets } = useMultichainGoodDollar({
     claimConfig: config.g$claim,
@@ -148,18 +147,51 @@ export default function Page() {
   const goHome = useRouteTransition(`/${locale}`)
 
   const onClaim = () => {
-    eligibleClaims.forEach((claim) => {
-      const updateNotification = notifyOfClaimInitiation(
-        claim.chainId,
-        claim.amount,
-      )
+    eligibleClaims.forEach(async (claim) => {
+      const { amount, chainId } = claim
+
+      const notificationId = createNotification({
+        message: `${goodDollarTranslations.claimInitiated(formatValue(amount, { precision: 2 }), getChainName(chainId))}`,
+        status: "pending",
+      })
+
       claim
         .claim()
-        .then(() =>
-          notifyOfClaimSuccess(claim.chainId, claim.amount, updateNotification),
-        )
+        .then(() => {
+          captureEvent({
+            type: AnalyticsEventTypes.GoodDollarClaimSucceeded,
+            chainId,
+            amount,
+          })
+
+          updateNotification({
+            id: notificationId,
+            message: `${goodDollarTranslations.claimSucceeded(formatValue(amount, { precision: 2 }), getChainName(chainId))}`,
+            status: "success",
+            autoClose: true,
+          })
+          postMessageToReactNative({
+            type: "GOODDOLLAR_CLAIMED",
+            chainId,
+            amount,
+          })
+
+          const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
+          if (tokenAddress) {
+            mutateBalances()
+          }
+        })
         .catch((e: Error) => {
-          notifyOfClaimFailure(claim.chainId, updateNotification)
+          captureEvent({
+            type: AnalyticsEventTypes.GoodDollarClaimFailed,
+            chainId,
+          })
+          updateNotification({
+            id: notificationId,
+            message: "Claim failed",
+            status: "error",
+            autoClose: false,
+          })
           log.error(e)
         })
     })

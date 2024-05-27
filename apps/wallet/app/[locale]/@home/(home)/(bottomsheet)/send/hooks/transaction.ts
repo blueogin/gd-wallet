@@ -19,12 +19,12 @@ import { useTranslation } from "translations"
 import { useAmount, useToAddress, useTokenId } from "./form"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { useNotificationHubContext } from "@/components/NotificationHub/NotificationHubContext"
 import { formatTokenValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { useLogger } from "@/hooks/useLogger"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { useNotifications } from "@/services/notifications/useNotifications"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
 const defaultERC20GasLimit = BigInt(100_000)
@@ -343,7 +343,7 @@ export const useSubmitTransaction = () => {
   const { captureEvent } = useAnalytics()
 
   const { signer } = useSessionContext()
-  const { createNotification } = useNotificationHubContext()
+  const { createNotification, updateNotification } = useNotifications()
 
   const { mutateBalances } = useTokenBalancesConfigured()
 
@@ -374,11 +374,11 @@ export const useSubmitTransaction = () => {
 
     const formattedAmount = formatTokenValue(amount, selectedToken.symbol)
 
-    // Send "in background"
-    const { updateNotification } = createNotification({
-      msg: `${sendTranslations.sending} ${formattedAmount}`,
-      state: `pending`,
+    const notificationId = createNotification({
+      message: `${sendTranslations.sending} ${formattedAmount}`,
+      status: "pending",
     })
+
     const { address, chainId, symbol } = selectedToken
     return sendTx(signer.EVM, gasLimit, broadcastRequest, broadcastOptions)
       .then(() => {
@@ -391,10 +391,13 @@ export const useSubmitTransaction = () => {
         })
 
         updateNotification({
-          msg: `${sendTranslations.sendSuccess} ${formattedAmount}`,
-          state: `resolved`,
-        }),
-          mutateBalances()
+          id: notificationId,
+          message: `${sendTranslations.sendSuccess} ${formattedAmount}`,
+          status: "success",
+          autoClose: true,
+        })
+
+        mutateBalances()
       })
       .catch((e) => {
         captureEvent({
@@ -406,7 +409,12 @@ export const useSubmitTransaction = () => {
         })
 
         const msg = `${sendTranslations.sendFailure} ${formattedAmount}`
-        updateNotification({ msg, state: `rejected` })
+        updateNotification({
+          id: notificationId,
+          message: msg,
+          status: "error",
+          autoClose: false,
+        })
 
         if (e instanceof Error) {
           log.error(msg, e.message)
@@ -414,18 +422,21 @@ export const useSubmitTransaction = () => {
         throw e
       })
   }, [
-    amount,
-    broadcastOptions,
-    broadcastRequest,
-    createNotification,
-    gasLimit,
     isTransactionValid,
-    mutateBalances,
-    selectedToken,
+    amount,
     signer,
-    log,
+    selectedToken,
+    broadcastRequest,
+    broadcastOptions,
+    gasLimit,
+    createNotification,
+    sendTranslations.sending,
+    sendTranslations.sendSuccess,
+    sendTranslations.sendFailure,
     captureEvent,
-    sendTranslations,
+    updateNotification,
+    mutateBalances,
+    log,
   ])
 }
 
