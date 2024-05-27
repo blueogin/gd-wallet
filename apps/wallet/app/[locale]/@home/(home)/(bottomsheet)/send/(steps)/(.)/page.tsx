@@ -34,7 +34,8 @@ export default function Page() {
   }, [nextPage, router])
 
   // Input form and logic
-  const { address: from } = useSessionContext()
+  const { signer } = useSessionContext()
+  const from = signer?.EVM.address
   const searchParams = useSearchParams()
   const toParam = searchParams.get("to") ?? undefined
   const [addressLike, setAddressLike] = useState<string>(toParam ?? "")

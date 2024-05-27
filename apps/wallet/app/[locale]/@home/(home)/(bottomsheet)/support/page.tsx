@@ -26,7 +26,7 @@ export default function Page() {
     title: supportTranslations.title,
   })
 
-  const { userName, address } = useSessionContext()
+  const { userName } = useSessionContext()
   const { createNotification } = useNotificationHubContext()
 
   const gotoHome = useRouteTransition(`/${locale}`)
@@ -35,7 +35,7 @@ export default function Page() {
   const [feedback, setFeedback] = useState("")
 
   const submitUserFeedback = useCallback(() => {
-    if (!userName || !address) return
+    if (!userName) return
     if (!isValidEmail(email) || !isValidFeedback(feedback)) return
 
     const eventId = Sentry.captureMessage("User Feedback")
@@ -55,7 +55,6 @@ export default function Page() {
     userName,
     email,
     feedback,
-    address,
     gotoHome,
     createNotification,
     supportTranslations,
@@ -86,7 +85,7 @@ export default function Page() {
       />
       <div className="mt-auto mb-5">
         <PrimaryButton
-          loading={!address || !userName}
+          loading={!userName}
           disabled={!isValidEmail(email) || !isValidFeedback(feedback)}
           onClick={submitUserFeedback}
         >

@@ -7,7 +7,6 @@ export type CardProps = {
   image?: string
   header?: string
   subheader?: string
-  copyText?: string
   secondRowHeader?: string | ReactNode
   secondRow?: string | ReactNode
   onClickOptions?: () => void

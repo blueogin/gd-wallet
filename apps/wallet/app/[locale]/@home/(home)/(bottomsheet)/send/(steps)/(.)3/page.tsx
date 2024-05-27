@@ -31,7 +31,8 @@ export default function Page() {
   const sendTranslations = translations.send
   useBottomSheetLayout({ title: sendTranslations.titleConfirmSend })
   const log = useLogger()
-  const { address: from } = useSessionContext()
+  const { signer } = useSessionContext()
+  const from = signer?.EVM.address
 
   const [toAddress] = useToAddress()
   const [toENS] = useToENS()

@@ -61,7 +61,8 @@ export default function Page() {
     [setTokenId, setAmount, selectedToken],
   )
 
-  const { address: from } = useSessionContext()
+  const { signer } = useSessionContext()
+  const from = signer?.EVM.address
   const {
     tokens,
     balances,

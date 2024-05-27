@@ -8,13 +8,13 @@ import {
 } from "gooddollar"
 
 import { ChainId, Whitelist } from "./types"
-import { type ISigner } from "@/login"
+import { type EVMSigner } from "@/login"
 
 type UseWhitelistOptions = {
   claimConfig: ClaimConfig
   chainId: ChainId
   address?: string
-  signer?: ISigner
+  signer?: EVMSigner
   userName?: string
 }
 

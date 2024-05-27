@@ -3,7 +3,7 @@
 type LoginMessage = {
   type: "LOGIN"
   addresses: Array<{
-    type: "EVM" | "BTC"
+    type: "EVM" | "BTC" | "DOGE"
     address: string
   }>
   user: {

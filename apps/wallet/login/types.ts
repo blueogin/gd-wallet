@@ -1,9 +1,23 @@
 import type { Signer } from "ethers/providers"
 
-export type ISigner = Pick<
+type Address = {
+  address: string
+}
+
+export type EVMSigner = Pick<
   Signer,
   "getAddress" | "signTransaction" | "signMessage"
->
+> &
+  Address
+export type DogeSigner = Address
+
+export type ISigner = {
+  EVM: EVMSigner
+  DOGE: DogeSigner
+  DOGE_TESTNET?: DogeSigner
+}
+
+export type SupportedChainTypes = keyof ISigner
 
 export type ISignerSession = {
   signer: ISigner

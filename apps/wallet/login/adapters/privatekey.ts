@@ -1,11 +1,15 @@
 import HDKey from "hdkey"
 
-import { ISignerSession } from "../types"
+import { ISigner, ISignerSession, SupportedChainTypes } from "../types"
+import { config } from "@/config"
+import { DerivationPaths } from "@/utils/derivationPaths"
 
-export const getEvmPrivateKey = (masterSeed: string) => {
+export const getPrivateKey = (
+  chainType: SupportedChainTypes,
+  masterSeed: string,
+) => {
   const root = HDKey.fromMasterSeed(Buffer.from(masterSeed))
-  const path = "m/44'/60'/0'/0/1"
-  const childkey = root.derive(path)
+  const childkey = root.derive(DerivationPaths[chainType])
   return childkey.privateKey.toString("hex")
 }
 
@@ -15,16 +19,46 @@ export const getPrivateKeySession = async (
   userName?: string,
   profileImage?: string,
 ): Promise<ISignerSession> => {
-  const { Wallet } = await import("ethers/wallet")
+  const root = HDKey.fromMasterSeed(Buffer.from(masterSeed))
 
-  const privateKeyChild = getEvmPrivateKey(masterSeed)
+  const { Wallet } = await import("ethers/wallet")
+  const evmPrivateKey = root
+    .derive(DerivationPaths["EVM"])
+    .privateKey.toString("hex")
+  const evmWallet = new Wallet(evmPrivateKey)
+
+  const dogePubKey = root
+    .derive(DerivationPaths["DOGE"])
+    .publicKey.toString("hex")
+
+  const signer: ISigner = {
+    EVM: {
+      address: evmWallet.address,
+      getAddress: evmWallet.getAddress,
+      signTransaction: evmWallet.signTransaction,
+      signMessage: evmWallet.signMessage,
+    },
+    DOGE: {
+      address: dogePubKey,
+    },
+  }
+
+  if (config.includeTestnetTokens) {
+    const dogeTestnetPubKey = root
+      .derive(DerivationPaths["DOGE_TESTNET"])
+      .publicKey.toString("hex")
+
+    signer.DOGE_TESTNET = {
+      address: dogeTestnetPubKey,
+    }
+  }
 
   return {
     type: "PRIVATE_KEY",
     authProvider,
     userName,
     profileImage,
-    signer: new Wallet(privateKeyChild),
+    signer,
     masterSeed,
   }
 }

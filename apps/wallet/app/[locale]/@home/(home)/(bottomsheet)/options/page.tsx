@@ -18,7 +18,7 @@ import { config } from "@/config"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
-import { getEvmPrivateKey } from "@/login/adapters/privatekey"
+import { getPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
@@ -27,14 +27,14 @@ export default function Page() {
   const optionsTranslations = translations.options
   useBottomSheetLayout({ title: optionsTranslations.title })
 
-  const { address, logout: _logout } = useSessionContext()
+  const { signer, logout: _logout } = useSessionContext()
   const { captureEvent, logout: logoutAnalytics } = useAnalytics()
 
   const [isEVMAddressOpen, setIsEVMAddressOpen] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
 
   const handleConfirm = () => {
-    getPrivateKey()
+    getEvmPrivateKey()
       .then((v) => navigator.clipboard.writeText(v ?? ""))
       .then(() =>
         captureEvent({
@@ -62,10 +62,10 @@ export default function Page() {
   }, [gotoRoot, _logout, captureEvent, logoutAnalytics])
 
   //We read it directly from localStorage, to not expose a getPrivateKey function in the SessionContext
-  const getPrivateKey = useCallback(async () => {
+  const getEvmPrivateKey = useCallback(async () => {
     const session = await getSessionFromLocalStorage()
     if (session && session.type === "PRIVATE_KEY") {
-      return getEvmPrivateKey(session.masterSeed)
+      return getPrivateKey("EVM", session.masterSeed)
     }
   }, [])
 
@@ -78,7 +78,9 @@ export default function Page() {
               <div className="leading-normal text-gradient-color">
                 {optionsTranslations.evmAddress}
               </div>
-              <div className="text-gray-5">{truncateString(address)}</div>
+              <div className="text-gray-5">
+                {truncateString(signer?.EVM.address)}
+              </div>
             </div>
             <div className="ml-auto">
               <ThreeDotsButton onClick={() => setIsEVMAddressOpen(true)} />
@@ -106,7 +108,7 @@ export default function Page() {
                 className="flex justify-start gap-x-6 py-3"
                 onClick={() =>
                   navigator.clipboard
-                    .writeText(address ?? "")
+                    .writeText(signer?.EVM.address ?? "")
                     .then(() =>
                       captureEvent({
                         type: AnalyticsEventTypes.PublicKeyCopied,

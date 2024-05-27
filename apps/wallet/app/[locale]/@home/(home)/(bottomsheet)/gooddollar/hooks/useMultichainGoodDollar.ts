@@ -7,12 +7,12 @@ import { ChainId, Claim, Faucet, Whitelist } from "./types"
 import { useClaim } from "./useClaim"
 import { useFaucet } from "./useFaucet"
 import { useWhitelist } from "./useWhitelist"
-import { ISigner } from "@/login"
+import { EVMSigner } from "@/login"
 
 export type UseMultichainGoodDollarOptions = {
   claimConfig: ClaimConfig
   address?: string
-  signer?: ISigner
+  signer?: EVMSigner
   userName?: string
 }
 

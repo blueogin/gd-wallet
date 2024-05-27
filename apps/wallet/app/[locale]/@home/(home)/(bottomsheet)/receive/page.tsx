@@ -16,9 +16,10 @@ export default function Page() {
   const receiveTranslations = translations.receive
   useBottomSheetLayout({ title: receiveTranslations.title })
 
-  const { address } = useSessionContext()
-  const [copied, handleCopy] = useClipboardCopy(address)
-  const sendRequest = address && `ethereum:${address}`
+  const { signer } = useSessionContext()
+  const evmAddress = signer?.EVM.address
+  const [copied, handleCopy] = useClipboardCopy(evmAddress)
+  const sendRequest = evmAddress && `ethereum:${evmAddress}`
 
   return (
     <div className="flex flex-col p-6 h-full items-center justify-center gap-4">
@@ -38,7 +39,7 @@ export default function Page() {
 
       <div className="border-gray-3 border rounded-2xl p-4 w-full">
         <div className="flex gap-4 justify-between items-center">
-          {address && truncateString(address, 14)}
+          {evmAddress && truncateString(evmAddress, 14)}
           <CopyButton onClick={handleCopy} disabled={copied} />
         </div>
       </div>

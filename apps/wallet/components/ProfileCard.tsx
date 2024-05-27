@@ -2,7 +2,6 @@ import { Card } from "./Snippet/Card/Card"
 import { formatTokenValue, formatUSDValue } from "./Utils/format"
 
 type ProfileCardProps = {
-  address?: string
   userName?: string
   profileImage?: string
   aggregatedUsdValue?: string
@@ -11,7 +10,6 @@ type ProfileCardProps = {
 }
 
 export const ProfileCard = ({
-  address,
   userName,
   profileImage,
   aggregatedUsdValue,
@@ -29,7 +27,6 @@ export const ProfileCard = ({
 
   return (
     <Card
-      copyText={address}
       header={userName}
       image={profileImage}
       secondRowHeader={

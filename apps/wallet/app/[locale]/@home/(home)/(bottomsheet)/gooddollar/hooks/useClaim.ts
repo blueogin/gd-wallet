@@ -12,13 +12,13 @@ import {
 } from "gooddollar"
 
 import { ChainId, Claim } from "./types"
-import { type ISigner } from "@/login"
+import { type EVMSigner } from "@/login"
 
 type UseClaimOptions = {
   claimConfig: ClaimConfig
   chainId: ChainId
   address?: string
-  signer?: ISigner
+  signer?: EVMSigner
 }
 
 export const useClaim = ({

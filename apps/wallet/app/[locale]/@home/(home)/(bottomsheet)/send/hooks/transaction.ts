@@ -31,9 +31,9 @@ const defaultERC20GasLimit = BigInt(100_000)
 const defaultNativeGasLimit = BigInt(21_000)
 
 const useTokenBalancesConfigured = () => {
-  const { address: from } = useSessionContext()
+  const { signer } = useSessionContext()
 
-  return useTokenBalances(config, from)
+  return useTokenBalances(config, signer?.EVM.address)
 }
 
 export const useSelectedTokens = () => {
@@ -156,7 +156,8 @@ export const useBroadcastOptions = () => {
 const useGasLimit = () => {
   const { isSelectedTokenERC20 } = useSelectedTokens()
   const { data: broadcastRequest } = useBroadcastRequest()
-  const { address: from } = useSessionContext()
+  const { signer } = useSessionContext()
+  const from = signer?.EVM.address
   return useSWRImmutable(
     broadcastRequest && from && isSelectedTokenERC20 !== undefined
       ? [broadcastRequest, from, isSelectedTokenERC20, "estimateGasLimit"]
@@ -379,7 +380,7 @@ export const useSubmitTransaction = () => {
       state: `pending`,
     })
     const { address, chainId, symbol } = selectedToken
-    return sendTx(signer, gasLimit, broadcastRequest, broadcastOptions)
+    return sendTx(signer.EVM, gasLimit, broadcastRequest, broadcastOptions)
       .then(() => {
         captureEvent({
           type: AnalyticsEventTypes.SendSucceeded,

@@ -33,14 +33,15 @@ export const ActivityHistory = () => {
   const { translations } = useTranslation()
   const { captureEvent } = useAnalytics()
 
-  const { address } = useSessionContext()
+  const { signer } = useSessionContext()
+  const evmAddress = signer?.EVM.address
   const [isOpen, setIsOpen] = useState(false)
   const [isChainSelectorOpen, setIsChainSelectorOpen] = useState(false)
   const [item, setItem] = useState<ActivityHistoryItem>()
 
-  const { multiChainLedger, isLoading } = useLedger(address, chainIds)
+  const { multiChainLedger, isLoading } = useLedger(evmAddress, chainIds)
 
-  const { tokens, prices } = useTokenBalances(config, address)
+  const { tokens, prices } = useTokenBalances(config, evmAddress)
 
   const onExpandItem = useCallback(
     (item: ActivityHistoryItem) => () => {

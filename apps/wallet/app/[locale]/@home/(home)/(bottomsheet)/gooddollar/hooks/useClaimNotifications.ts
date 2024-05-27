@@ -15,8 +15,8 @@ import { postMessageToReactNative } from "@/utils/messageReactNative"
 export const useClaimNotifications = () => {
   const { translations } = useTranslation()
   const goodDollarTranslations = translations.gooddollar
-  const { address } = useSessionContext()
-  const { mutateBalances } = useTokenBalances(config, address)
+  const { signer } = useSessionContext()
+  const { mutateBalances } = useTokenBalances(config, signer?.EVM.address)
   const { createNotification } = useNotificationHubContext()
   const { captureEvent } = useAnalytics()
 

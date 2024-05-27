@@ -85,7 +85,8 @@ export default function Page() {
     title: goodDollarTranslations.title,
   })
 
-  const { signer, userName, address } = useSessionContext()
+  const { signer, userName } = useSessionContext()
+  const evmAddress = signer?.EVM.address
   const [showComponent, setShowComponent] = useState(false)
 
   const { captureEvent } = useAnalytics()
@@ -98,8 +99,7 @@ export default function Page() {
 
   const { whitelists, claims, faucets } = useMultichainGoodDollar({
     claimConfig: config.g$claim,
-    address,
-    signer,
+    signer: signer?.EVM,
     userName,
   })
 
@@ -125,7 +125,7 @@ export default function Page() {
 
   // Check and call whitelist sync on page load
   useEffect(() => {
-    if (!address || !whitelists) {
+    if (!evmAddress || !whitelists) {
       return
     }
 
@@ -135,15 +135,15 @@ export default function Page() {
 
     const primaryWl = whitelists[PRIMARY_CHAIN]
     if (isWhitelistOk(primaryWl) && primaryWl.isWhitelisted && nonWhitelisted) {
-      syncWhitelist(address).then((wasSynced) => {
+      syncWhitelist(evmAddress).then((wasSynced) => {
         wasSynced &&
           captureEvent({
             type: AnalyticsEventTypes.GoodDollarWhitelistSynced,
-            address,
+            address: evmAddress,
           })
       })
     }
-  }, [address, whitelists, captureEvent])
+  }, [evmAddress, whitelists, captureEvent])
 
   const goHome = useRouteTransition(`/${locale}`)
 

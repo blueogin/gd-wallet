@@ -26,9 +26,9 @@ export const TokenList = ({
   hasDivider,
   useAlt = false,
 }: TokenListProps) => {
-  const { address } = useSessionContext()
+  const { signer } = useSessionContext()
 
-  const { balances, tokens } = useTokenBalances(config, address)
+  const { balances, tokens } = useTokenBalances(config, signer?.EVM.address)
 
   const tokenList = useMemo(
     () =>

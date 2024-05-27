@@ -15,11 +15,14 @@ import {
 } from "./storage"
 import { throwContextMissing } from "@/context/utils"
 import { useEffectOnce } from "@/hooks/utils"
-import type { ISigner, ISignerSession } from "@/login/types"
+import type {
+  ISigner,
+  ISignerSession,
+  SupportedChainTypes,
+} from "@/login/types"
 
 type ISessionContext = Partial<ISignerSession> & {
   isLoading: boolean
-  address?: string
   logout?: () => Promise<void>
   setSession(session: Promise<ISignerSession>, persist: boolean): Promise<void>
 }
@@ -35,7 +38,8 @@ export const SessionContext = createContext<ISessionContext>({
 export const SessionProvider: FC<PropsWithChildren> = ({ children }) => {
   const [userName, setUserName] = useState<string>()
   const [profileImage, setProfileImage] = useState<string>()
-  const [address, setAddress] = useState<string>()
+  const [addresses, setAddresses] =
+    useState<Record<SupportedChainTypes, string>>()
   const [signer, setSigner] = useState<ISigner>()
   const [authProvider, setAuthProvider] = useState<string>()
   const [isLoading, setIsLoading] = useState(true)
@@ -46,12 +50,11 @@ export const SessionProvider: FC<PropsWithChildren> = ({ children }) => {
         setIsLoading(true)
         const session = await sessionProm
         const { signer, profileImage, authProvider } = session
-        const address = await signer.getAddress()
-        const username = session.userName ?? address
+        const username = session.userName ?? (await signer.EVM.getAddress())
 
         setUserName(username)
         setProfileImage(profileImage)
-        setAddress(address)
+        setAddresses(addresses)
         setSigner(signer)
         setAuthProvider(authProvider)
 
@@ -66,7 +69,7 @@ export const SessionProvider: FC<PropsWithChildren> = ({ children }) => {
   )
 
   const logout = useCallback(async () => {
-    setAddress(undefined)
+    setAddresses(undefined)
     setUserName(undefined)
     setProfileImage(undefined)
     setSigner(undefined)
@@ -92,7 +95,6 @@ export const SessionProvider: FC<PropsWithChildren> = ({ children }) => {
         isLoading,
         userName,
         profileImage,
-        address,
         signer,
         authProvider,
         setSession,

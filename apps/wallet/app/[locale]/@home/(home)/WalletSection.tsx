@@ -33,8 +33,8 @@ export default function WalletSection({
 }) {
   const { locale, translations } = useTranslation()
   const homeTranslations = translations.home
-  const { address, authProvider, userName, profileImage } = useSessionContext()
-  const { balances } = useTokenBalances(config, address)
+  const { signer, authProvider, userName, profileImage } = useSessionContext()
+  const { balances } = useTokenBalances(config, signer?.EVM.address)
 
   const { title, subtitle, onBack } = useBottomSheetContext()
   const isBottomSheetOpen = useSelectedLayoutSegment() === "(bottomsheet)"
@@ -42,34 +42,32 @@ export default function WalletSection({
   const onCloseBottomSheet = useRouteTransition(`/${locale}`)
 
   useEffect(() => {
-    if (address) {
-      const username = userName ?? address
+    if (signer) {
+      const evmAddress = signer.EVM.address
+      const dogeAddress = signer.DOGE.address
+      const username = userName ?? evmAddress
 
-      identifyUser(address)
+      identifyUser(evmAddress)
       captureEvent({
         type: AnalyticsEventTypes.LoggedIn,
         authProvider: authProvider ?? "None",
       })
 
-      Sentry.setUser({ id: address, username })
+      Sentry.setUser({ id: evmAddress, username })
 
       postMessageToReactNative({
         type: "LOGIN",
-        addresses: [{ type: "EVM", address }],
+        addresses: [
+          { type: "EVM", address: evmAddress },
+          { type: "DOGE", address: dogeAddress },
+        ],
         user: {
           username,
           profilePictureUrl: profileImage ?? null,
         },
       })
     }
-  }, [
-    address,
-    userName,
-    profileImage,
-    authProvider,
-    identifyUser,
-    captureEvent,
-  ])
+  }, [signer, userName, profileImage, authProvider, identifyUser, captureEvent])
 
   const dashboardRootDiv = useRef<HTMLDivElement>(null)
   useEffectScrollToTop(dashboardRootDiv, isBottomSheetOpen)
@@ -78,7 +76,7 @@ export default function WalletSection({
   const { hasScrolledPast } = useScrollObserver(menuScrollRef)
 
   return (
-    <Fallback showLoading={!address}>
+    <Fallback showLoading={!signer}>
       <Menu
         hasScrolledPast={hasScrolledPast}
         balanceUSD={balances?.aggregatedUsdValue}
@@ -95,7 +93,6 @@ export default function WalletSection({
       >
         <div className="px-6 flex flex-col gap-6">
           <ProfileCard
-            address={address}
             userName={userName}
             profileImage={profileImage}
             aggregatedUsdValue={balances?.aggregatedUsdValue}
