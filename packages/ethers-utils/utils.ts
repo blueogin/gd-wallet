@@ -1,7 +1,7 @@
 import { type BytesLike } from "ethers"
 import { isAddress } from "ethers/address"
 import type { Contract } from "ethers/contract"
-import type { Signer, TransactionRequest } from "ethers/providers"
+import type { TransactionRequest } from "ethers/providers"
 import { BigNumberish, FixedNumber, formatUnits } from "ethers/utils"
 
 import logger, { es6Name } from "logger"
@@ -12,10 +12,9 @@ import type {
   BroadcastOptions,
   BroadcastRequest,
   BroadcastResult,
+  EVMSigner,
   EncodedMethod,
 } from "./types"
-
-type ISigner = Pick<Signer, "getAddress" | "signTransaction">
 
 const log = logger.child({ from: es6Name(import.meta.url) })
 
@@ -33,7 +32,7 @@ export const encodeMethodCall = async (
 }
 
 const signTransaction = async (
-  signer: ISigner,
+  signer: EVMSigner,
   nonce: number,
   gasLimit: bigint,
   request: BroadcastRequest,
@@ -51,12 +50,12 @@ const signTransaction = async (
 }
 
 export const sendTx = async (
-  signer: ISigner,
+  signer: EVMSigner,
   gasLimit: bigint,
   broadcastRequest: BroadcastRequest,
   broadcastOptions: BroadcastOptions,
 ): Promise<BroadcastResult> => {
-  const from = await signer.getAddress()
+  const from = signer.address
   const provider = await getProvider(broadcastRequest.chainId)
   const nonce = await provider.getTransactionCount(from)
 

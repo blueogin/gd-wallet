@@ -34,7 +34,6 @@ export const getPrivateKeySession = async (
   const signer: ISigner = {
     EVM: {
       address: evmWallet.address,
-      getAddress: evmWallet.getAddress,
       signTransaction: evmWallet.signTransaction,
       signMessage: evmWallet.signMessage,
     },

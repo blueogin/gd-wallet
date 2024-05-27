@@ -13,7 +13,6 @@ import { type EVMSigner } from "@/login"
 type UseWhitelistOptions = {
   claimConfig: ClaimConfig
   chainId: ChainId
-  address?: string
   signer?: EVMSigner
   userName?: string
 }
@@ -21,7 +20,6 @@ type UseWhitelistOptions = {
 export const useWhitelist = ({
   claimConfig,
   chainId,
-  address,
   signer,
   userName,
 }: UseWhitelistOptions): Whitelist | undefined => {
@@ -30,12 +28,18 @@ export const useWhitelist = ({
 
   const getWhitelistUrl = useCallback(
     async (redirectUrl?: string) => {
-      if (!signer || !address || !userName) {
+      if (!signer || !userName) {
         throw new Error("No signer, address or userName provided")
       }
-      return generateGoodIDLink(signer, address, userName, chainId, redirectUrl)
+      return generateGoodIDLink(
+        signer,
+        signer.address,
+        userName,
+        chainId,
+        redirectUrl,
+      )
     },
-    [signer, address, userName, chainId],
+    [signer, userName, chainId],
   )
 
   const whitelist = useCallback(
@@ -47,15 +51,15 @@ export const useWhitelist = ({
   )
 
   useEffect(() => {
-    if (!address) {
+    if (!signer) {
       return
     }
     configureContracts(claimConfig.contracts)
-    isWhitelisted(chainId, address)
+    isWhitelisted(chainId, signer.address)
       .then(setWhitelisted)
       .then(() => setError(undefined))
       .catch(setError)
-  }, [address, chainId, claimConfig])
+  }, [signer, chainId, claimConfig])
 
   return useMemo(() => {
     if (error) {

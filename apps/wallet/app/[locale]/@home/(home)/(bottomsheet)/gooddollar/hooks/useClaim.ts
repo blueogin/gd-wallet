@@ -17,14 +17,12 @@ import { type EVMSigner } from "@/login"
 type UseClaimOptions = {
   claimConfig: ClaimConfig
   chainId: ChainId
-  address?: string
   signer?: EVMSigner
 }
 
 export const useClaim = ({
   claimConfig,
   chainId,
-  address,
   signer,
 }: UseClaimOptions): Claim | undefined => {
   const [hasClaimed, setHasClaimed] = useState(false)
@@ -33,10 +31,7 @@ export const useClaim = ({
   const [error, setError] = useState<Error>()
 
   const updateHasClaimed = useCallback(
-    async (address: string | undefined) => {
-      if (!address) {
-        return
-      }
+    async (address: string) => {
       const claimed = await hasClaimedAtChain(chainId, address)
       setHasClaimed(claimed)
     },
@@ -47,18 +42,15 @@ export const useClaim = ({
     if (!signer) {
       throw new Error("No signer provided")
     }
-    if (!address) {
-      throw new Error("No address provided")
-    }
     const res = await callClaim(chainId, signer)
-    await updateHasClaimed(address)
+    await updateHasClaimed(signer.address)
 
     if (res.txReceipt === null) {
       throw new Error("No transaction receipt found for claim")
     }
 
     return res.txReceipt.hash
-  }, [address, chainId, signer, updateHasClaimed])
+  }, [chainId, signer, updateHasClaimed])
 
   const getNextClaimDate = useCallback(
     async () => getNextClaim(chainId),
@@ -67,15 +59,18 @@ export const useClaim = ({
 
   // Fetch amount, stats and check whether user has claimed
   useEffect(() => {
+    if (!signer) {
+      return
+    }
     configureContracts(claimConfig.contracts)
     Promise.all([
       dailyUbi(chainId).then(setAmount),
       getClaimStats(chainId).then(setStats),
-      updateHasClaimed(address),
+      updateHasClaimed(signer?.address),
     ])
       .then(() => setError(undefined))
       .catch(setError)
-  }, [address, chainId, claimConfig, updateHasClaimed])
+  }, [signer, chainId, claimConfig, updateHasClaimed])
 
   return useMemo(() => {
     if (error) {

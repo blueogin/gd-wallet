@@ -1,6 +1,11 @@
+import { Signer } from "ethers"
 import type { AddressLike } from "ethers/address"
 import type { Contract } from "ethers/contract"
 import type { TransactionReceipt, TransactionResponse } from "ethers/providers"
+
+export type EVMSigner = Pick<Signer, "signTransaction" | "signMessage"> & {
+  address: string
+}
 
 export type ContractFactory = (chainId: number) => Promise<Contract>
 

@@ -50,7 +50,7 @@ export const SessionProvider: FC<PropsWithChildren> = ({ children }) => {
         setIsLoading(true)
         const session = await sessionProm
         const { signer, profileImage, authProvider } = session
-        const username = session.userName ?? (await signer.EVM.getAddress())
+        const username = session.userName ?? signer.EVM.address
 
         setUserName(username)
         setProfileImage(profileImage)

@@ -11,7 +11,6 @@ import { EVMSigner } from "@/login"
 
 export type UseMultichainGoodDollarOptions = {
   claimConfig: ClaimConfig
-  address?: string
   signer?: EVMSigner
   userName?: string
 }

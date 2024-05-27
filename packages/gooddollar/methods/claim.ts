@@ -1,4 +1,3 @@
-import type { Signer } from "ethers/providers"
 import type { BigNumberish } from "ethers/utils"
 import { max, memoize } from "lodash"
 import { DateTime } from "luxon"
@@ -6,6 +5,7 @@ import { DateTime } from "luxon"
 import {
   BroadcastRequest,
   BroadcastResult,
+  EVMSigner,
   encodeMethodCall,
   estimateGasLimit,
   estimateTypeAndFees,
@@ -21,8 +21,6 @@ import {
 } from "../contracts"
 import type { ClaimStats } from "../types"
 import { fetchJson, formatG$, g$Api } from "../utils"
-
-type ISigner = Pick<Signer, "getAddress" | "signTransaction">
 
 const log = logger.child({ from: es6Name(import.meta.url) })
 
@@ -75,7 +73,7 @@ export const dailyUbi = async (chainId: number): Promise<number> => {
 
 export const claim = async (
   chainId: number,
-  signer: ISigner,
+  signer: EVMSigner,
 ): Promise<BroadcastResult> => {
   const contract = await getUBIContract(chainId)
   const callData = await encodeMethodCall(contract, "claim", [])
@@ -86,7 +84,7 @@ export const claim = async (
     data,
     value: BigInt(0),
   }
-  const from = await signer.getAddress()
+  const from = signer.address
   const gasLimit = await estimateGasLimit(from, broadcastRequest)
   if (!gasLimit) {
     throw new Error("Failed to estimate gas limit")

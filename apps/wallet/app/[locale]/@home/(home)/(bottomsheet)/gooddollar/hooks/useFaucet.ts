@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react"
 
+import { EVMSigner } from "ethers-utils"
 import { ClaimConfig, configureContracts, topWallet } from "gooddollar"
 
 import { ChainId, Faucet } from "./types"
@@ -7,21 +8,21 @@ import { ChainId, Faucet } from "./types"
 type UseFaucetOptions = {
   claimConfig: ClaimConfig
   chainId: ChainId
-  address?: string
+  signer?: Pick<EVMSigner, "address">
 }
 
 export const useFaucet = ({
   claimConfig,
   chainId,
-  address,
+  signer,
 }: UseFaucetOptions): Faucet => {
   const callFaucet = useCallback(async () => {
-    if (!address) {
+    if (!signer) {
       throw new Error("No address provided")
     }
     configureContracts(claimConfig.contracts)
-    await topWallet(chainId, address)
-  }, [address, chainId, claimConfig.contracts])
+    await topWallet(chainId, signer.address)
+  }, [signer, chainId, claimConfig.contracts])
 
   return useMemo(
     () => ({
