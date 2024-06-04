@@ -53,7 +53,7 @@ export const Notifications = () => {
           <button onClick={() => removeNotification({ id: notification.id })}>
             <FaRegCircleXmark className={styles.notificationIcon} />
           </button>
-          <area
+          <div
             className={[
               notification.autoClose && styles.notificationProgressBar,
             ].join(" ")}
