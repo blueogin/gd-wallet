@@ -14,7 +14,7 @@
     "typescript": "^5.4.5"
   },
   "dependencies": {
-    "dexie": "^4.0.4",
+    "dexie": "^4.0.7",
     "lodash": "^4.17.21",
     "multiformats": "12.1.3"
   }
