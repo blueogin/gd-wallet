@@ -7,6 +7,12 @@ const da: TypedTranslations = {
     google: "Fortsæt ved Google",
     facebook: "Fortsæt ved Facebook",
     pwdless: "Fortsæt via engangskode",
+    legalText: {
+      preText: "Ved at logge ind og fortsætte, accepterer du vores",
+      terms: "Vilkår for brug",
+      midText: "og",
+      privacy: "Privatlivspolitik",
+    },
   },
   home: {
     send: "Send",
@@ -56,6 +62,7 @@ const da: TypedTranslations = {
     confirmation: "Bekræftelse",
     privateKeyExportDisclaimer:
       "Du er ved at eksportere din private nøgle, som giver fuld adgang til din wallet og alle dine aktiver. Du er ansvarlig for at holde den sikker.",
+    legal: "Juridisk",
   },
   receive: {
     title: "Modtag",
@@ -120,6 +127,11 @@ const da: TypedTranslations = {
     sponsoredBy: "Puljen af belønninger er sponsoreret af",
     joined: "Tilmeldt",
     pending: "Afventer",
+  },
+  legal: {
+    title: "Juridisk",
+    terms: "Vilkår",
+    privacy: "Privatliv",
   },
 }
 export default da

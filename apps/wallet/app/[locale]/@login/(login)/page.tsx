@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { MdClose } from "react-icons/md"
 
 import { useTranslation } from "translations"
@@ -59,6 +60,26 @@ export default function Page() {
                 />
               )}
           </div>
+        </div>
+        <div className="absolute inset-x-16 bottom-24 text-center">
+          <h6 className="text-center">
+            {loginTranslations.legalText.preText}{" "}
+            <Link
+              href={{ pathname: `/${locale}/legal`, query: { tab: "terms" } }}
+              scroll={false}
+              className="text-white underline bold"
+            >
+              {loginTranslations.legalText.terms}
+            </Link>{" "}
+            {loginTranslations.legalText.midText}{" "}
+            <Link
+              href={{ pathname: `/${locale}/legal`, query: { tab: "privacy" } }}
+              scroll={false}
+              className="text-white underline"
+            >
+              {loginTranslations.legalText.privacy}
+            </Link>
+          </h6>
         </div>
       </div>
     </div>

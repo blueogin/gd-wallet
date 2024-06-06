@@ -7,6 +7,12 @@ const en: TypedTranslations = {
     google: "Continue with Google",
     facebook: "Continue with Facebook",
     pwdless: "Continue via OTP code",
+    legalText: {
+      preText: "By signing in and entering, you're accepting our",
+      terms: "Terms of use",
+      midText: "and",
+      privacy: "Privacy Policy",
+    },
   },
   home: {
     send: "Send",
@@ -55,6 +61,7 @@ const en: TypedTranslations = {
     confirmation: "Confirmation",
     privateKeyExportDisclaimer:
       "You are about to export your private key which grants full access to your wallet and any held assets. You are responsible for keeping this secure.",
+    legal: "Legal",
   },
   receive: {
     title: "Receive",
@@ -116,6 +123,11 @@ const en: TypedTranslations = {
     sponsoredBy: "Rewards pool is sponsored by",
     joined: "Joined",
     pending: "Pending",
+  },
+  legal: {
+    title: "Legal",
+    terms: "Terms of Use",
+    privacy: "Privacy Policy",
   },
 }
 export default en

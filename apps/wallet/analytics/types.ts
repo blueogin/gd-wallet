@@ -6,6 +6,8 @@ export enum AnalyticsEventTypes {
   CryptoTabSelected = "Crypto_Tab_Selected",
   ActivityHistoryTabSelected = "ActivityHistory_Tab_Selected",
   NewsTabSelected = "News_Tab_Selected",
+  TermsOfUseTabSelected = "TermsOfUse_Tab_Selected",
+  PrivacyPolicyTabSelected = "PrivacyPolicy_Tab_Selected",
   GoodDollarClaimSucceeded = "GoodDollar_Claim_Succeeded",
   GoodDollarClaimFailed = "GoodDollar_Claim_Failed",
   GoodDollarWhiteListed = "GoodDollar_WhiteListed",
@@ -96,6 +98,12 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.PublicKeyCopied
+    }
+  | {
+      type: AnalyticsEventTypes.TermsOfUseTabSelected
+    }
+  | {
+      type: AnalyticsEventTypes.PrivacyPolicyTabSelected
     }
 
 export type PostHogConfig = {

@@ -7,13 +7,13 @@ export default function TabSection() {
   return (
     <div className="flex-1 px-6">
       <Tabs>
-        <Tab tabId="crypto">
+        <Tab tabPage="home" tabId="crypto">
           <TokenList />
         </Tab>
-        <Tab tabId="activity">
+        <Tab tabPage="home" tabId="activity">
           <ActivityHistory />
         </Tab>
-        <Tab tabId="news">
+        <Tab tabPage="home" tabId="news">
           <News />
         </Tab>
       </Tabs>

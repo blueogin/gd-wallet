@@ -11,6 +11,7 @@ import Delta from "./delta.svg"
 import Gift from "./gift.svg"
 import Info from "./info.svg"
 import Invite from "./invite.svg"
+import Legal from "./legal.svg"
 import Logout from "./logout.svg"
 import ManageDapps from "./manage-dapps.svg"
 import News from "./news.svg"
@@ -44,4 +45,5 @@ export {
   Support,
   Swap,
   Trash,
+  Legal,
 }

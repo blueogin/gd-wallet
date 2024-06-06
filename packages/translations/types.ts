@@ -4,6 +4,12 @@ export type LoginTranslations = {
   google: string
   facebook: string
   pwdless: string
+  legalText: {
+    preText: string
+    terms: string
+    midText: string
+    privacy: string
+  }
 }
 
 export type HomeTranslations = {
@@ -50,6 +56,7 @@ export type OptionsTranslations = {
   inviteFriends: string
   confirmation: string
   privateKeyExportDisclaimer: string
+  legal: string
 }
 
 export type ReceiveTranslations = {
@@ -114,6 +121,12 @@ export type InviteTranslations = {
   pending: string
 }
 
+export type LegalTranslations = {
+  title: string
+  terms: string
+  privacy: string
+}
+
 export type TypedTranslations = {
   login: LoginTranslations
   home: HomeTranslations
@@ -123,4 +136,5 @@ export type TypedTranslations = {
   send: SendTranslations
   support: SupportTranslations
   invite: InviteTranslations
+  legal: LegalTranslations
 }

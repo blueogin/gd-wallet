@@ -10,7 +10,7 @@ import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ThreeDotsButton, ToolbarButton } from "@/components/Form/Button/Button"
-import { Invite, Logout, Support } from "@/components/Icons"
+import { Invite, Legal, Logout, Support } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { PopupConfirm } from "@/components/Snippet/PopUp/popup"
 import { truncateString } from "@/components/Utils/format"
@@ -47,6 +47,7 @@ export default function Page() {
 
   const gotoSupport = useRouteTransition(`/${locale}/support`)
   const gotoInvite = useRouteTransition(`/${locale}/invite`)
+  const gotoLegal = useRouteTransition(`/${locale}/legal`)
   const gotoRoot = useRouteTransition(`/${locale}`)
 
   const logout = useCallback(async () => {
@@ -94,6 +95,9 @@ export default function Page() {
 
           <ToolbarButton icon={Support} onClick={gotoSupport}>
             {optionsTranslations.support}
+          </ToolbarButton>
+          <ToolbarButton icon={Legal} onClick={gotoLegal}>
+            {optionsTranslations.legal}
           </ToolbarButton>
           <ToolbarButton icon={Logout} onClick={logout}>
             {optionsTranslations.logout}

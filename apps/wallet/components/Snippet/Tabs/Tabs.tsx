@@ -8,36 +8,57 @@ import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 
+type TabsProps = PropsWithChildren<{
+  activeTab?: string
+}>
+
 type TabProps = PropsWithChildren<{
   disabled?: boolean
-  tabId: "crypto" | "activity" | "news"
-}>
+}> &
+  (
+    | {
+        tabPage: "home"
+        tabId: "crypto" | "activity" | "news"
+      }
+    | {
+        tabPage: "legal"
+        tabId: "terms" | "privacy"
+      }
+  )
+
+const eventType = {
+  crypto: AnalyticsEventTypes.CryptoTabSelected,
+  activity: AnalyticsEventTypes.ActivityHistoryTabSelected,
+  news: AnalyticsEventTypes.NewsTabSelected,
+  terms: AnalyticsEventTypes.TermsOfUseTabSelected,
+  privacy: AnalyticsEventTypes.PrivacyPolicyTabSelected,
+}
 
 export const Tab = ({ children }: TabProps) => children
 
-export const Tabs = ({ children }: PropsWithChildren) => {
+export const Tabs = ({ children, activeTab }: TabsProps) => {
   const childrenArray = Children.toArray(children) as ReactElement[]
-  const [activeTabId, setActiveTabId] = useState(childrenArray[0]?.props?.tabId)
+  const defaultTab =
+    childrenArray.find(({ props }) => props.tabId === activeTab) ??
+    childrenArray[0]
+  const [activeTabId, setActiveTabId] = useState(defaultTab.props.tabId)
 
   const activeChild = childrenArray.find(
     ({ props }) => props.tabId === activeTabId,
   )
 
   const { translations } = useTranslation()
-  const { captureEvent } = useAnalytics()
+  const legalTranslations = translations.legal
+  const homeTranslations = translations.home
 
-  const eventType = {
-    crypto: AnalyticsEventTypes.CryptoTabSelected,
-    activity: AnalyticsEventTypes.ActivityHistoryTabSelected,
-    news: AnalyticsEventTypes.NewsTabSelected,
-  }
+  const { captureEvent } = useAnalytics()
 
   return (
     <div className="flex flex-col h-full">
       <div className="flex">
         {childrenArray.map((child: ReactElement) => {
-          const { disabled, tabId }: TabProps = child.props
-          const label = translations?.home[tabId]
+          const { disabled, tabPage, tabId }: TabProps = child.props
+          //TODO How can we better narrow these types?
 
           return (
             <button
@@ -62,7 +83,9 @@ export const Tabs = ({ children }: PropsWithChildren) => {
                     : ""
                 }`}
               ></div>
-              {label}
+              {tabPage === "home"
+                ? homeTranslations[tabId]
+                : legalTranslations[tabId]}
             </button>
           )
         })}

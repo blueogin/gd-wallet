@@ -16,7 +16,6 @@ import {
 import { Menu } from "@/components/Menu"
 import { ProfileCard } from "@/components/ProfileCard"
 import { BottomSheet } from "@/components/Snippet/BottomSheet/BottomSheet"
-import { Fallback } from "@/components/Snippet/Fallback"
 import { config } from "@/config"
 import { useBottomSheetContext } from "@/hooks/context"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -75,7 +74,7 @@ export default function WalletSection({
   const { hasScrolledPast } = useScrollObserver(menuScrollRef)
 
   return (
-    <Fallback showLoading={!signer}>
+    <div>
       <Menu
         hasScrolledPast={hasScrolledPast}
         balanceUSD={balances?.aggregatedUsdValue}
@@ -134,9 +133,7 @@ export default function WalletSection({
       >
         {children}
       </BottomSheet>
-
-      {/* Notification Hub */}
-    </Fallback>
+    </div>
   )
 }
 
