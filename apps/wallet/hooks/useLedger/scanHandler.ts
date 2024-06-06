@@ -103,10 +103,10 @@ const transformTxList = async (
 }
 
 const fetchScanData = async (address: string, chainId: number) => {
-  const appUrl = `${window.location.protocol}//${window.location.host}`
-  const erc20Url = `${appUrl}/api/ledger?action=tokentx&address=${address}&chainId=${chainId}`
-  const nativeUrl = `${appUrl}/api/ledger?action=txlist&address=${address}&chainId=${chainId}`
-  const internalUrl = `${appUrl}/api/ledger?action=txlistinternal&address=${address}&chainId=${chainId}`
+  const { url, keys } = ledgerConfig[chainId]
+  const erc20Url = `${url}/api?module=account&action=tokentx&address=${address}&sort=desc&apikey=${keys.tokentx}`
+  const nativeUrl = `${url}/api?module=account&action=txlist&address=${address}&sort=desc&apikey=${keys.txlist}`
+  const internalUrl = `${url}/api?module=account&action=txlistinternal&address=${address}&sort=desc&apikey=${keys.txlistinternal}`
 
   const [parsedErc20, parsedNative, parsedInternal] =
     chainId === FUSE

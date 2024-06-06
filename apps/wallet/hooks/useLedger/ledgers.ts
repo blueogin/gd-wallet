@@ -1,3 +1,5 @@
+"use server"
+
 import { ALL } from "ethers-utils"
 import logger, { es6Name } from "logger"
 
