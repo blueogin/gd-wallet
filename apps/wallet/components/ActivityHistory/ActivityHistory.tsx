@@ -105,10 +105,12 @@ export const ActivityHistory = () => {
       }))
 
   const filteredTxList = multiChainLedger
-    ? mapTxListToActivityHistoryItemList(multiChainLedger).filter(
-        (e) =>
-          selectedChain.chainId === e.chainId || selectedChain.chainId === 0,
-      )
+    ? mapTxListToActivityHistoryItemList(multiChainLedger)
+        .filter(
+          (e) =>
+            selectedChain.chainId === e.chainId || selectedChain.chainId === 0,
+        )
+        .splice(0, 50)
     : []
 
   const ActivityList = () => {
@@ -161,14 +163,20 @@ export const ActivityHistory = () => {
         setIsOpen={setIsChainSelectorOpen}
       >
         <div className="divide-y divide-gray-2 px-1">
-          {availableChains.map((chain) => (
-            <ChainSelectorSliderRow
-              key={chain.chainId}
-              chain={chain}
-              onClick={() => onSelectChain(chain)}
-              selected={chain.chainId === selectedChain.chainId}
-            />
-          ))}
+          {availableChains
+            .filter(
+              (chain) =>
+                multiChainLedger?.some((e) => e.chainId === chain.chainId) ||
+                chain.chainId === 0,
+            )
+            .map((chain) => (
+              <ChainSelectorSliderRow
+                key={chain.chainId}
+                chain={chain}
+                onClick={() => onSelectChain(chain)}
+                selected={chain.chainId === selectedChain.chainId}
+              />
+            ))}
         </div>
       </BottomSlider>
 
