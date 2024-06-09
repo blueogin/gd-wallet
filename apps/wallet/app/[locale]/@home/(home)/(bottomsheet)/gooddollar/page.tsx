@@ -188,7 +188,7 @@ export default function Page() {
           })
           updateNotification({
             id: notificationId,
-            message: "Claim failed",
+            message: `${goodDollarTranslations.claimFailed(getChainName(chainId))}`,
             status: "error",
             autoClose: false,
           })
