@@ -38,6 +38,8 @@ import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { useNotifications } from "@/services/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+import { addPropagatingTx } from "@/hooks/useLedger"
+import { TxDirection } from "@/hooks/useLedger/types"
 
 const PRIMARY_CHAIN: ChainId = FUSE
 
@@ -157,7 +159,7 @@ export default function Page() {
 
       claim
         .claim()
-        .then(() => {
+        .then(({ txResponse, txReceipt }) => {
           captureEvent({
             type: AnalyticsEventTypes.GoodDollarClaimSucceeded,
             chainId,
@@ -170,6 +172,22 @@ export default function Page() {
             status: "success",
             autoClose: true,
           })
+
+          addPropagatingTx({
+            hash: txResponse.hash,
+            chainId: chainId,
+            method: "claim",
+            from: txResponse.from ?? "0x0",
+            to: evmAddress ?? "0x0",
+            tokenAddress: getG$ContractAddress(chainId, "GoodDollar"),
+            tokenName: "GoodDollar",
+            tokenSymbol: "G$",
+            amount: amount.toString(),
+            timestamp: new Date().getTime() / 1000,
+            txDirection: TxDirection.INCOMING,
+            gas: txReceipt?.gasUsed?.toString() ?? "0",
+          })
+
           postMessageToReactNative({
             type: "GOODDOLLAR_CLAIMED",
             chainId,

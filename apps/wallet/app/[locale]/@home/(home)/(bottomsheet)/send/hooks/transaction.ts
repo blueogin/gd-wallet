@@ -26,6 +26,8 @@ import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { useNotifications } from "@/services/notifications/useNotifications"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
+import { addPropagatingTx } from "@/hooks/useLedger"
+import { TxDirection } from "@/hooks/useLedger/types"
 
 const defaultERC20GasLimit = BigInt(100_000)
 const defaultNativeGasLimit = BigInt(21_000)
@@ -381,7 +383,7 @@ export const useSubmitTransaction = () => {
 
     const { address, chainId, symbol } = selectedToken
     return sendTx(signer.EVM, gasLimit, broadcastRequest, broadcastOptions)
-      .then(() => {
+      .then(({ txResponse, txReceipt }) => {
         captureEvent({
           type: AnalyticsEventTypes.SendSucceeded,
           chainId,
@@ -395,6 +397,21 @@ export const useSubmitTransaction = () => {
           message: `${sendTranslations.sendSuccess} ${formattedAmount}`,
           status: "success",
           autoClose: true,
+        })
+
+        addPropagatingTx({
+          hash: txResponse.hash,
+          chainId: chainId,
+          method: "Sent",
+          from: signer.EVM.address,
+          to: txResponse.to ?? "0x0",
+          tokenAddress: address,
+          tokenName: selectedToken.name,
+          tokenSymbol: symbol,
+          amount: amount,
+          timestamp: new Date().getTime() / 1000,
+          txDirection: TxDirection.OUTGOING,
+          gas: txReceipt?.gasUsed?.toString() ?? "0",
         })
 
         mutateBalances()

@@ -150,7 +150,7 @@ export const ActivityHistory = () => {
       <Fallback
         showLoading={isLoading}
         showText={
-          multiChainLedger?.length === 0
+          multiChainLedger?.length === 0 && !isLoading
             ? translations.home.noActivity
             : undefined
         }

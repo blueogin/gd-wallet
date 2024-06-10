@@ -49,7 +49,7 @@ export const useClaim = ({
       throw new Error("No transaction receipt found for claim")
     }
 
-    return res.txReceipt.hash
+    return res
   }, [chainId, signer, updateHasClaimed])
 
   const getNextClaimDate = useCallback(

@@ -2,32 +2,58 @@ import { uniqBy } from "lodash"
 import useSWRImmutable from "swr/immutable"
 
 import { getMultiChainLedger } from "./ledgers"
+import { Tx } from "./types"
+import { proxy, useSnapshot } from "valtio"
+import { useMemo } from "react"
+
+const propagatingListStore = proxy<{ [key: string]: Tx }>({})
+export const addPropagatingTx = (tx: Tx) => {
+  propagatingListStore[tx.hash + tx.chainId] = tx
+}
 
 export function useLedger(address: string | undefined, chainIds: number[]) {
+  const propagatingListSnap = useSnapshot(propagatingListStore)
+
   const { data: multiChainLedger, isLoading } = useSWRImmutable(
     [address, "multiChainLedger"],
     async ([address]) => {
       return address ? getMultiChainLedger([address, chainIds]) : undefined
     },
     {
-      refreshInterval: 15000,
+      // 10 minutes
+      refreshInterval: 10 * 60 * 1000,
+      keepPreviousData: true,
+      onSuccess: (newData) => {
+        if (!newData) return
+
+        for (const tx of newData) {
+          if (Object.values(propagatingListSnap).length === 0) break
+          delete propagatingListStore[tx.hash + tx.chainId]
+        }
+      },
     },
   )
 
-  const { data: recentTransfers } = useSWRImmutable(
-    [address, multiChainLedger, "recentTransfers"],
-    ([address, multiChainLedger]) => {
-      const transfers =
-        multiChainLedger &&
-        multiChainLedger.filter(
-          (e) =>
-            ["Transferred", "Sent"].includes(e.method) &&
-            e.from.toLowerCase() === address?.toLowerCase(),
-        )
-      const uniqueTransfers = uniqBy(transfers, "to")
-      return uniqueTransfers.slice(0, 5)
-    },
-  )
+  const txs = useMemo(() => {
+    return [
+      ...Object.values(propagatingListSnap),
+      ...(multiChainLedger || []),
+    ].sort((a, b) => b.timestamp - a.timestamp)
+  }, [multiChainLedger, propagatingListSnap])
 
-  return { multiChainLedger, isLoading, recentTransfers }
+  const recentTransfers = useMemo(() => {
+    const transfers = txs.filter(
+      (e) =>
+        ["Transferred", "Sent"].includes(e.method) &&
+        e.from.toLowerCase() === address?.toLowerCase(),
+    )
+    const uniqueTransfers = uniqBy(transfers, "to")
+    return uniqueTransfers.slice(0, 5)
+  }, [address, txs])
+
+  return {
+    multiChainLedger: txs,
+    isLoading,
+    recentTransfers,
+  }
 }

@@ -1,4 +1,4 @@
-import { CELO, FUSE } from "ethers-utils"
+import { BroadcastResult, CELO, FUSE } from "ethers-utils"
 import { ClaimStats } from "gooddollar"
 
 export const GOODDOLLAR_NETS = [FUSE, CELO] as const
@@ -15,7 +15,7 @@ export type ClaimOk = {
   amount: number
   hasClaimed: boolean
   stats: ClaimStats
-  claim: () => Promise<string>
+  claim: () => Promise<BroadcastResult>
   getNextClaimDate: () => Promise<Date>
 }
 
