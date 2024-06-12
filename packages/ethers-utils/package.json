@@ -14,7 +14,7 @@
     "typescript": "^5.4.5"
   },
   "dependencies": {
-    "ethers": "^6.12.1",
+    "ethers": "^6.13.0",
     "lodash": "^4.17.21",
     "logger": "workspace:^"
   }
