@@ -12,6 +12,8 @@ import type { Prices } from "@/tokens/types"
 type ChainId = number
 type Address = string
 
+const coinGeckoPricesCache: Map<string, string> = new Map()
+
 export async function getPrices([config, amounts]: [
   Config,
   Map<ChainId, Map<Address, unknown>>,
@@ -47,13 +49,17 @@ export async function getPrices([config, amounts]: [
         if (isPriceMissing) {
           try {
             const priceUSD = await coingecko.getPriceUSD(chainId, tokenAddress)
+            coinGeckoPricesCache.set(chainId + tokenAddress, priceUSD)
+
             pricesOfChainLifi.set(tokenAddress, { priceUSD })
           } catch (e) {
             console.warn(
               `error fetching coingecko price for token (${chainId}, ${tokenAddress})`,
               e,
             )
-            pricesOfChainLifi.set(tokenAddress, { priceUSD: "0.00" })
+            const priceUSD =
+              coinGeckoPricesCache.get(chainId + tokenAddress)
+            pricesOfChainLifi.set(tokenAddress, { priceUSD })
           }
         }
       })

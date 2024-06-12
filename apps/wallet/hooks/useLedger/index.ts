@@ -1,10 +1,10 @@
 import { uniqBy } from "lodash"
+import { useMemo } from "react"
 import useSWRImmutable from "swr/immutable"
+import { proxy, useSnapshot } from "valtio"
 
 import { getMultiChainLedger } from "./ledgers"
 import { Tx } from "./types"
-import { proxy, useSnapshot } from "valtio"
-import { useMemo } from "react"
 
 const propagatingListStore = proxy<{ [key: string]: Tx }>({})
 export const addPropagatingTx = (tx: Tx) => {

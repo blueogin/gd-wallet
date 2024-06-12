@@ -21,13 +21,13 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { formatTokenValue } from "@/components/Utils/format"
 import { config } from "@/config"
+import { addPropagatingTx } from "@/hooks/useLedger"
+import { TxDirection } from "@/hooks/useLedger/types"
 import { useLogger } from "@/hooks/useLogger"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { useNotifications } from "@/services/notifications/useNotifications"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
-import { addPropagatingTx } from "@/hooks/useLedger"
-import { TxDirection } from "@/hooks/useLedger/types"
 
 const defaultERC20GasLimit = BigInt(100_000)
 const defaultNativeGasLimit = BigInt(21_000)

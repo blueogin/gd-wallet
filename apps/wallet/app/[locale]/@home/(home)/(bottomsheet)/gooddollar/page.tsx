@@ -31,6 +31,8 @@ import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
+import { addPropagatingTx } from "@/hooks/useLedger"
+import { TxDirection } from "@/hooks/useLedger/types"
 import { useLogger } from "@/hooks/useLogger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTimeout } from "@/hooks/useTimeout"
@@ -38,8 +40,6 @@ import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { useNotifications } from "@/services/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
-import { addPropagatingTx } from "@/hooks/useLedger"
-import { TxDirection } from "@/hooks/useLedger/types"
 
 const PRIMARY_CHAIN: ChainId = FUSE
 
