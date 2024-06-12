@@ -3,7 +3,13 @@
   "globalDependencies": [
     "**/.env.*local"
   ],
-  "pipeline": {
+  "globalEnv": [
+    "NODE_ENV",
+    "NEXT_PUBLIC_\\*",
+    "LEDGER_\\*",
+    "ANALYZE"
+  ],
+  "tasks": {
     "build": {
       "dependsOn": [
         "^build"
@@ -21,11 +27,5 @@
     "clean": {
       "cache": false
     }
-  },
-  "globalEnv": [
-    "NODE_ENV",
-    "NEXT_PUBLIC_*",
-    "LEDGER_*",
-    "ANALYZE"
-  ]
+  }
 }
