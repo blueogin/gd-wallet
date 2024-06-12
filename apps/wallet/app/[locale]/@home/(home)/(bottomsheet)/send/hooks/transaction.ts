@@ -1,5 +1,5 @@
 import { isAddress } from "ethers/address"
-import { parseUnits } from "ethers/utils"
+import { formatUnits, parseUnits } from "ethers/utils"
 import { useCallback } from "react"
 import { SWRConfiguration, SWRResponse } from "swr"
 import { default as useSWRImmutable } from "swr/immutable"
@@ -349,7 +349,7 @@ export const useSubmitTransaction = () => {
 
   const { mutateBalances } = useTokenBalancesConfigured()
 
-  const { selectedToken } = useSelectedTokens()
+  const { selectedToken, selectedNativeToken } = useSelectedTokens()
   const [amount] = useAmount()
 
   const { data: broadcastRequest } = useBroadcastRequest()
@@ -398,6 +398,11 @@ export const useSubmitTransaction = () => {
           status: "success",
           autoClose: true,
         })
+        const gasUsed = txReceipt && txReceipt.gasUsed * txReceipt.gasPrice
+        const gas =
+          gasUsed && selectedNativeToken
+            ? formatUnits(gasUsed, selectedNativeToken.decimals)
+            : NaN.toString()
 
         addPropagatingTx({
           hash: txResponse.hash,
@@ -411,7 +416,7 @@ export const useSubmitTransaction = () => {
           amount: amount,
           timestamp: new Date().getTime() / 1000,
           txDirection: TxDirection.OUTGOING,
-          gas: txReceipt?.gasUsed?.toString() ?? "0",
+          gas,
         })
 
         mutateBalances()

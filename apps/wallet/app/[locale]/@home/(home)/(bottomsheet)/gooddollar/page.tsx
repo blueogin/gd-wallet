@@ -5,7 +5,7 @@ import { map, max, sum } from "lodash"
 import { useEffect, useMemo, useState } from "react"
 
 import { FUSE, getChainName } from "ethers-utils"
-import { syncWhitelist } from "gooddollar"
+import { formatG$, syncWhitelist } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
 
@@ -173,6 +173,9 @@ export default function Page() {
             autoClose: true,
           })
 
+          const gasUsed = txReceipt && txReceipt.gasUsed * txReceipt.gasPrice
+          const gas = gasUsed ? formatG$(gasUsed, chainId) : NaN.toString()
+
           addPropagatingTx({
             hash: txResponse.hash,
             chainId: chainId,
@@ -185,7 +188,7 @@ export default function Page() {
             amount: amount.toString(),
             timestamp: new Date().getTime() / 1000,
             txDirection: TxDirection.INCOMING,
-            gas: txReceipt?.gasUsed?.toString() ?? "0",
+            gas,
           })
 
           postMessageToReactNative({

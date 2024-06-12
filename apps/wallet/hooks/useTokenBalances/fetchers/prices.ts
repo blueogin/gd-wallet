@@ -57,8 +57,7 @@ export async function getPrices([config, amounts]: [
               `error fetching coingecko price for token (${chainId}, ${tokenAddress})`,
               e,
             )
-            const priceUSD =
-              coinGeckoPricesCache.get(chainId + tokenAddress)
+            const priceUSD = coinGeckoPricesCache.get(chainId + tokenAddress)
             pricesOfChainLifi.set(tokenAddress, { priceUSD })
           }
         }
