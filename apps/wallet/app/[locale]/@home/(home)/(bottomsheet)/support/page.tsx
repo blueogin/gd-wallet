@@ -1,6 +1,6 @@
 "use client"
 
-import * as Sentry from "@sentry/browser"
+import * as Sentry from "@sentry/nextjs"
 import { ChangeEvent, useCallback, useState } from "react"
 
 import { useTranslation } from "translations"
@@ -43,9 +43,9 @@ export default function Page() {
       event_id: eventId,
       name: userName,
       email: email,
-      comments: feedback,
+      message: feedback,
     }
-    Sentry.captureUserFeedback(userFeedback)
+    Sentry.captureFeedback(userFeedback)
 
     createNotification({
       message: supportTranslations.feedbackSent,

@@ -1,6 +1,6 @@
 "use client"
 
-import * as Sentry from "@sentry/browser"
+import * as Sentry from "@sentry/nextjs"
 import React, { useState } from "react"
 import { useCallback } from "react"
 import { MdContentCopy, MdOutlineWarningAmber } from "react-icons/md"

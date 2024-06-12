@@ -37,8 +37,6 @@ updates:
           - "@types/lodash"
       sentry-deps:
         patterns: 
-          - "@sentry/integrations"
-          - "@sentry/browser"
           - "@sentry/nextjs"
       prettier-deps:
         patterns:

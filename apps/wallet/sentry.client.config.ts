@@ -2,10 +2,11 @@
 // The config you add here will be used whenever a users loads a page in their browser.
 // https://docs.sentry.io/platforms/javascript/guides/nextjs/
 import {
+  init as SentryInit,
   captureConsoleIntegration,
   httpClientIntegration,
-} from "@sentry/integrations"
-import { init as SentryInit, replayIntegration } from "@sentry/nextjs"
+  replayIntegration,
+} from "@sentry/nextjs"
 
 import { config } from "./config"
 
