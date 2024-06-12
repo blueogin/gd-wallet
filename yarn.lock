@@ -13010,13 +13010,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"posthog-js@npm:^1.138.1":
-  version: 1.138.1
-  resolution: "posthog-js@npm:1.138.1"
+"posthog-js@npm:^1.139.0":
+  version: 1.139.0
+  resolution: "posthog-js@npm:1.139.0"
   dependencies:
     fflate: "npm:^0.4.8"
     preact: "npm:^10.19.3"
-  checksum: 10c0/7d5eaaf0ff5304400cf0911dcc051a51230b8772a7d44aeefe7e28fb4175870faa703dad3305429737ab1f8718349a132b92b47c0b6a9d440f29aa2fd5b0ae6d
+  checksum: 10c0/339f02e618ec35e6fe39cc4a6a38c73386b108eeb7b9a2356c28802bbfbba1d9e0a14ea151fa4778f6725a853ba34d97950235d53b62487658bb34b6a426f429
   languageName: node
   linkType: hard
 
@@ -16164,7 +16164,7 @@ __metadata:
     luxon: "npm:^3.4.4"
     next: "npm:^14.2.4"
     postcss: "npm:^8.4.38"
-    posthog-js: "npm:^1.138.1"
+    posthog-js: "npm:^1.139.0"
     qrcode.react: "npm:^3.1.0"
     react: "npm:^18.3.1"
     react-children-utilities: "npm:^2.10.0"
