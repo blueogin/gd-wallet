@@ -12,7 +12,6 @@ import { useAnalytics } from "@/analytics/useAnalytics"
 import { ThreeDotsButton, ToolbarButton } from "@/components/Form/Button/Button"
 import { Invite, Legal, Logout, Support } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
-import { PopupConfirm } from "@/components/Snippet/PopUp/popup"
 import { truncateString } from "@/components/Utils/format"
 import { config } from "@/config"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
@@ -21,6 +20,7 @@ import { useSessionContext } from "@/login"
 import { getPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+import { openDialog } from "@/services/dialog/dialogStore"
 
 export default function Page() {
   const { locale, translations } = useTranslation()
@@ -31,7 +31,6 @@ export default function Page() {
   const { captureEvent, logout: logoutAnalytics } = useAnalytics()
 
   const [isEVMAddressOpen, setIsEVMAddressOpen] = useState(false)
-  const [isOpen, setIsOpen] = useState(false)
 
   const handleConfirm = () => {
     getEvmPrivateKey()
@@ -42,7 +41,6 @@ export default function Page() {
         }),
       )
       .finally(() => setIsEVMAddressOpen(false))
-    setIsOpen(false)
   }
 
   const gotoSupport = useRouteTransition(`/${locale}/support`)
@@ -127,7 +125,22 @@ export default function Page() {
 
               <div
                 className="flex justify-start gap-x-6 py-3"
-                onClick={() => setIsOpen(true)}
+                onClick={async () => {
+                  const status = await openDialog({
+                    title: optionsTranslations.confirmation,
+                    bodyText: optionsTranslations.privateKeyExportDisclaimer,
+                    acceptBtnText: "OK",
+                    rejectBtnText: "Cancel",
+                  })
+
+                  console.log("status", status)
+
+                  if (status === "accepted") {
+                    handleConfirm()
+                  }
+
+                  //  setIsOpen(true)
+                }}
               >
                 <MdOutlineWarningAmber size={24} />
                 <p>{optionsTranslations.copyPrivate}</p>
@@ -136,19 +149,6 @@ export default function Page() {
           </BottomSlider>
         </div>
       </div>
-
-      <PopupConfirm
-        isOpen={isOpen}
-        setIsOpen={setIsOpen}
-        handleConfirm={handleConfirm}
-      >
-        <h2 className="text-lg font-semibold mb-2">
-          {optionsTranslations.confirmation}
-        </h2>
-        <p className="text-sm mb-4">
-          {optionsTranslations.privateKeyExportDisclaimer}
-        </p>
-      </PopupConfirm>
     </div>
   )
 }

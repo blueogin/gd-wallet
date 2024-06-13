@@ -61,8 +61,9 @@ export default function Page() {
               )}
           </div>
         </div>
-        <div className="absolute inset-x-16 bottom-24 text-center">
-          <h6 className="text-center">
+
+        <div className="inset-x-16 pt-10 flex justify-center absolute bottom-[5%] w-full m-auto left-0">
+          <h6 className="text-center max-w-[300px]">
             {loginTranslations.legalText.preText}{" "}
             <Link
               href={{ pathname: `/${locale}/legal`, query: { tab: "terms" } }}

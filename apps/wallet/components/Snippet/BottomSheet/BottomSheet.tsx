@@ -59,9 +59,7 @@ export const BottomSheet: FC<BottomSheetProps> = ({
           </div>
 
           {/* body */}
-          <div className="flex-1 overflow-y-auto">
-            <div className="h-full min-h-[600px]">{children}</div>
-          </div>
+          <div className="flex-1 overflow-y-auto">{children}</div>
         </div>
       </div>
     </div>
