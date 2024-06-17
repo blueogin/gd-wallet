@@ -68,14 +68,14 @@ export const useWhitelist = ({
         error,
       }
     }
-    if (whitelisted) {
-      return {
-        isError: false,
-        chainId,
-        isWhitelisted: whitelisted,
-        whitelist,
-      }
+    if (whitelisted === undefined) {
+      return undefined
     }
-    return undefined
+    return {
+      isError: false,
+      chainId,
+      isWhitelisted: whitelisted,
+      whitelist,
+    }
   }, [chainId, error, whitelisted, whitelist])
 }
