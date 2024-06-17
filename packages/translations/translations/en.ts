@@ -57,6 +57,8 @@ const en: TypedTranslations = {
     logout: "Logout",
     copyPublic: "Copy Public Address",
     copyPrivate: "Copy Private Key",
+    copiedPublicKey: "Public address copied",
+    copiedPrivateKey: "Private key copied",
     inviteFriends: "Invite Friends",
     confirmation: "Confirmation",
     privateKeyExportDisclaimer:

@@ -58,6 +58,8 @@ const da: TypedTranslations = {
     logout: "Log ud",
     copyPublic: "Kopier offentlig adresse",
     copyPrivate: "Kopier privat adresse",
+    copiedPublicKey: "Offentlig adresse kopieret",
+    copiedPrivateKey: "Privat adresse kopieret",
     inviteFriends: "Inviter Venner",
     confirmation: "Bekræftelse",
     privateKeyExportDisclaimer:

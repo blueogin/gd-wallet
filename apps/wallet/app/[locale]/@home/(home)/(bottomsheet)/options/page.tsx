@@ -20,10 +20,12 @@ import { useSessionContext } from "@/login"
 import { getPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+import { useNotifications } from "@/services/notifications/useNotifications"
 import { openDialog } from "@/services/dialog/dialogStore"
 
 export default function Page() {
   const { locale, translations } = useTranslation()
+  const { createNotification } = useNotifications()
   const optionsTranslations = translations.options
   useBottomSheetLayout({ title: optionsTranslations.title })
 
@@ -32,15 +34,47 @@ export default function Page() {
 
   const [isEVMAddressOpen, setIsEVMAddressOpen] = useState(false)
 
-  const handleConfirm = () => {
-    getEvmPrivateKey()
-      .then((v) => navigator.clipboard.writeText(v ?? ""))
+  const handleCopyPrivateKey = async () => {
+    const status = await openDialog({
+      title: optionsTranslations.confirmation,
+      bodyText: optionsTranslations.privateKeyExportDisclaimer,
+      acceptBtnText: "OK",
+      rejectBtnText: "Cancel",
+    })
+
+    if (status === "accepted") {
+      createNotification({
+        message: optionsTranslations.copiedPrivateKey,
+        status: "success",
+        autoClose: true,
+      })
+
+      getEvmPrivateKey()
+        .then((v) => navigator.clipboard.writeText(v ?? ""))
+        .then(() =>
+          captureEvent({
+            type: AnalyticsEventTypes.PrivateKeyCopied,
+          }),
+        )
+        .finally(() => setIsEVMAddressOpen(false))
+    }
+  }
+
+  const handleCopyPublicKey = async () => {
+    navigator.clipboard
+      .writeText(signer?.EVM.address ?? "")
       .then(() =>
         captureEvent({
-          type: AnalyticsEventTypes.PrivateKeyCopied,
+          type: AnalyticsEventTypes.PublicKeyCopied,
         }),
       )
       .finally(() => setIsEVMAddressOpen(false))
+
+    createNotification({
+      message: optionsTranslations.copiedPublicKey,
+      status: "success",
+      autoClose: true,
+    })
   }
 
   const gotoSupport = useRouteTransition(`/${locale}/support`)
@@ -108,16 +142,7 @@ export default function Page() {
             <div className="divide-y divide-gray-2 px-1">
               <div
                 className="flex justify-start gap-x-6 py-3"
-                onClick={() =>
-                  navigator.clipboard
-                    .writeText(signer?.EVM.address ?? "")
-                    .then(() =>
-                      captureEvent({
-                        type: AnalyticsEventTypes.PublicKeyCopied,
-                      }),
-                    )
-                    .finally(() => setIsEVMAddressOpen(false))
-                }
+                onClick={handleCopyPublicKey}
               >
                 <MdContentCopy size={24} />
                 <p>{optionsTranslations.copyPublic}</p>
@@ -125,22 +150,7 @@ export default function Page() {
 
               <div
                 className="flex justify-start gap-x-6 py-3"
-                onClick={async () => {
-                  const status = await openDialog({
-                    title: optionsTranslations.confirmation,
-                    bodyText: optionsTranslations.privateKeyExportDisclaimer,
-                    acceptBtnText: "OK",
-                    rejectBtnText: "Cancel",
-                  })
-
-                  console.log("status", status)
-
-                  if (status === "accepted") {
-                    handleConfirm()
-                  }
-
-                  //  setIsOpen(true)
-                }}
+                onClick={handleCopyPrivateKey}
               >
                 <MdOutlineWarningAmber size={24} />
                 <p>{optionsTranslations.copyPrivate}</p>

@@ -5,11 +5,12 @@
   position: fixed;
   top: 0;
   z-index: 100;
+  display: flex;
+  align-items: center;
+  max-width: 768px;
 }
 
 .dialogContainer {
-  position: fixed;
-  top: 40%;
   background-color: #212121;
   color: #ffffff;
   padding: 32px 24px;

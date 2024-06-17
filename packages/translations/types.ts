@@ -53,6 +53,8 @@ export type OptionsTranslations = {
   logout: string
   copyPublic: string
   copyPrivate: string
+  copiedPublicKey: string
+  copiedPrivateKey: string
   inviteFriends: string
   confirmation: string
   privateKeyExportDisclaimer: string
