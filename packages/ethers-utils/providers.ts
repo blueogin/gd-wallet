@@ -1,11 +1,7 @@
 import type { Provider } from "ethers/providers"
 import { isEmpty, memoize } from "lodash"
 
-import logger, { es6Name } from "logger"
-
 import { rpcUrls } from "./config"
-
-const log = logger.child({ from: es6Name(import.meta.url) })
 
 export const getProvider = memoize(
   async (chainId: number): Promise<Provider> => {
@@ -22,7 +18,6 @@ export const getProvider = memoize(
 
     const { JsonRpcProvider } = await import("ethers/providers")
 
-    log.info("getProvider: creating provider", { chainId, rpcUrl })
     return new JsonRpcProvider(rpcUrl)
   },
 )

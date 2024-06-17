@@ -23,7 +23,6 @@ import { formatTokenValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
-import { useLogger } from "@/hooks/useLogger"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { useNotifications } from "@/services/notifications/useNotifications"
@@ -282,8 +281,6 @@ export const useIsTransactionValid = (): boolean => {
   const gasCosts = useGasCosts()
   const amountLimits = useAmountLimits()
 
-  const log = useLogger()
-
   if (
     !to ||
     !amount ||
@@ -294,28 +291,28 @@ export const useIsTransactionValid = (): boolean => {
     !gasCosts ||
     !amountLimits
   ) {
-    log.debug("Transaction is not valid: undefined inputs")
+    console.debug("Transaction is not valid: undefined inputs")
     return false
   }
 
   if (isAddress(to) === false) {
-    log.debug("Transaction is not valid: `to` is not a valid address")
+    console.debug("Transaction is not valid: `to` is not a valid address")
     return false
   }
 
   if (gasCosts.isOutOfGas) {
-    log.debug("Transaction is not valid: out of gas")
+    console.debug("Transaction is not valid: out of gas")
     return false
   }
 
   if (!isAmountSafe(amount)) {
-    log.debug("Transaction is not valid: amount is not safe")
+    console.debug("Transaction is not valid: amount is not safe")
     return false
   }
 
   const isAmountZero = parseAmount(amount).isZero()
   if (isAmountZero) {
-    log.debug("Transaction is not valid: amount is zero")
+    console.debug("Transaction is not valid: amount is zero")
     return false
   }
 
@@ -323,7 +320,7 @@ export const useIsTransactionValid = (): boolean => {
     parseAmount(amountLimits.maxAmount),
   )
   if (isAmountExceedingMax) {
-    log.debug("Transaction is not valid: amount is exceeding max amount")
+    console.debug("Transaction is not valid: amount is exceeding max amount")
     return false
   }
 
@@ -331,7 +328,7 @@ export const useIsTransactionValid = (): boolean => {
     parseAmount(amountLimits.minAmount),
   )
   if (isAmountExceedingMin) {
-    log.debug("Transaction is not valid: amount is exceeding min amount")
+    console.debug("Transaction is not valid: amount is exceeding min amount")
     return false
   }
 
@@ -341,7 +338,6 @@ export const useIsTransactionValid = (): boolean => {
 export const useSubmitTransaction = () => {
   const { translations } = useTranslation()
   const sendTranslations = translations.send
-  const log = useLogger()
   const { captureEvent } = useAnalytics()
 
   const { signer } = useSessionContext()
@@ -439,7 +435,7 @@ export const useSubmitTransaction = () => {
         })
 
         if (e instanceof Error) {
-          log.error(msg, e.message)
+          console.error(msg, e.message)
         }
         throw e
       })
@@ -457,8 +453,8 @@ export const useSubmitTransaction = () => {
     sendTranslations.sendFailure,
     captureEvent,
     updateNotification,
+    selectedNativeToken,
     mutateBalances,
-    log,
   ])
 }
 

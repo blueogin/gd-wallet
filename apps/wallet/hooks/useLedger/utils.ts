@@ -1,13 +1,9 @@
 import { z } from "zod"
 
-import logger, { es6Name } from "logger"
-
 import {
   FourByteResponse,
   fourBytesResponseSchema,
 } from "@/schemas/api/ledger/TransactionsSchema"
-
-const log = logger.child({ from: es6Name(import.meta.url) })
 
 const MethodRecord: Record<string, string> = {
   "0x": "Sent",
@@ -76,7 +72,7 @@ export async function fetchAndParse<T>(url: string, schema: z.ZodSchema<T>) {
     .then((res) => res.json())
     .then((json) => schema.parseAsync(json.result))
     .catch((error) => {
-      log.error(`Error fetching and parsing data from ${url}: ${error}`)
+      console.error(`Error fetching and parsing data from ${url}: ${error}`)
       return Promise.resolve([])
     })
 }

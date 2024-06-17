@@ -21,7 +21,6 @@ import { Fallback } from "@/components/Snippet/Fallback"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatUSDValue, formatValue } from "@/components/Utils/format"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
-import { useLogger } from "@/hooks/useLogger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
@@ -30,7 +29,6 @@ export default function Page() {
   const { locale, translations } = useTranslation()
   const sendTranslations = translations.send
   useBottomSheetLayout({ title: sendTranslations.titleConfirmSend })
-  const log = useLogger()
   const { signer } = useSessionContext()
   const from = signer?.EVM.address
 
@@ -103,12 +101,12 @@ export default function Page() {
 
   useEffect(() => {
     if (isError) {
-      log.error(
+      console.error(
         "error in send flow",
         tokenBalancesError || broadcastOptionsError,
       )
     }
-  }, [isError, tokenBalancesError, broadcastOptionsError, log])
+  }, [isError, tokenBalancesError, broadcastOptionsError])
 
   if (isError) {
     return <Fallback showText={sendTranslations.error} />

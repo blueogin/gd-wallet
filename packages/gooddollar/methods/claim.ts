@@ -11,7 +11,6 @@ import {
   estimateTypeAndFees,
   sendTx,
 } from "ethers-utils"
-import logger, { es6Name } from "logger"
 
 import { getContractsVersion } from "../config"
 import {
@@ -21,8 +20,6 @@ import {
 } from "../contracts"
 import type { ClaimStats } from "../types"
 import { fetchJson, formatG$, g$Api } from "../utils"
-
-const log = logger.child({ from: es6Name(import.meta.url) })
 
 const getG$Format = memoize(
   (chainId: number) =>
@@ -92,7 +89,7 @@ export const claim = async (
 
   const broadcastOptions = await estimateTypeAndFees(chainId)
 
-  log.info("claim got data", { chainId, ...callData })
+  console.info("claim got data", { chainId, ...callData })
   return sendTx(signer, gasLimit, broadcastRequest, broadcastOptions)
 }
 

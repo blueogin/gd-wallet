@@ -33,7 +33,6 @@ import { config } from "@/config"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
-import { useLogger } from "@/hooks/useLogger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTimeout } from "@/hooks/useTimeout"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -83,7 +82,6 @@ const getDailyStats = (claims: ClaimOk[]) => {
 }
 
 export default function Page() {
-  const log = useLogger()
   const { locale, translations } = useTranslation()
   const goodDollarTranslations = translations.gooddollar
   const { captureEvent } = useAnalytics()
@@ -213,7 +211,7 @@ export default function Page() {
             status: "error",
             autoClose: false,
           })
-          log.error(e)
+          console.error(e)
         })
     })
     goHome()

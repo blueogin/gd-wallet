@@ -24,7 +24,6 @@
     "itertools": "^2.3.2",
     "jotai": "^2.8.3",
     "lodash": "^4.17.21",
-    "logger": "workspace:^",
     "luxon": "^3.4.4",
     "next": "^14.2.4",
     "posthog-js": "^1.139.0",

@@ -9,7 +9,6 @@ import {
   formatTokenValue,
   formatTokenWithUSDValue,
 } from "@/components/Utils/format"
-import { useLogger } from "@/hooks/useLogger"
 import { type TokenBalance, type TokenInfo } from "@/tokens/types"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
@@ -27,9 +26,8 @@ export const GasFeeRow = ({
   maxGasCost,
 }: GasCostsRowProps) => {
   const { translations } = useTranslation()
-  const log = useLogger()
 
-  const onInfoClick = () => log.warn("TODO: info")
+  const onInfoClick = () => console.warn("TODO: info")
   const maxFeePerGasUnits =
     broadcastOptions &&
     (broadcastOptions.type === 0

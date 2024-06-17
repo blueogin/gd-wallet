@@ -9,7 +9,6 @@ import React, {
 } from "react"
 
 import { getChainName, isAmountSafe, parseAmount } from "ethers-utils"
-import logger, { es6Name } from "logger"
 import { useTranslation } from "translations"
 
 import ArrowDownIcon from "../../Icons/arrow-down.svg"
@@ -31,8 +30,6 @@ import {
   type Tokens,
 } from "@/tokens/types"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
-
-const log = logger.child({ from: es6Name(import.meta.url) })
 
 const numbers = range(1, 10)
 
@@ -241,7 +238,7 @@ export function TokenInput({
   const onFilter = (chainId: number) => setSelectedChainId(chainId)
   const onClose = () => setIsOpen(false)
   const onOpen = () => setIsOpen(true)
-  const onSwap = () => log.info("swap")
+  const onSwap = () => console.info("swap")
 
   const hasInputValue = inputValue !== undefined && !isStrEmpty(inputValue)
   const decimals = selectedToken?.decimals ?? 18

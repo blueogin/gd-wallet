@@ -10,12 +10,10 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { QRCodeReader } from "@/components/QR/QRCodeReader"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
-import { useLogger } from "@/hooks/useLogger"
 
 export default function Page() {
   const { locale } = useTranslation()
   const router = useRouter()
-  const log = useLogger()
   const { captureEvent } = useAnalytics()
   useBottomSheetLayout({ title: "QR Code Scanner" })
   const [URI, setURI] = useState<string | null>(null)
@@ -35,7 +33,7 @@ export default function Page() {
   }
 
   const onError = (err: Error) => {
-    log.error(err)
+    console.error(err)
   }
 
   // This is set to clear QR BottomSheet before

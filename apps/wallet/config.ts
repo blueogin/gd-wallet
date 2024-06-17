@@ -10,12 +10,9 @@ import { RpcUrls } from "ethers-utils"
 import { setCustomRpcUrls, setGasFeeOverrides } from "ethers-utils/config"
 import { ClaimConfig } from "gooddollar"
 import { IPFSConfig } from "ipfs-utils"
-import logger, { es6Name } from "logger"
 
 import type { PostHogConfig } from "@/analytics/types"
 import type { TorusConfig } from "@/login/torus"
-
-const log = logger.child({ from: es6Name(import.meta.url) })
 
 const env = process.env.NODE_ENV
 
@@ -176,10 +173,5 @@ export const config = Object.freeze({
   posthog,
 })
 
-type Config = typeof config
-
 setCustomRpcUrls(config.rpcUrls)
 setGasFeeOverrides(config.gasFeeOverrides)
-
-log.info("App config:")
-log.info(config)

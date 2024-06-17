@@ -3,7 +3,6 @@
 import { ComponentProps, FC } from "react"
 import { FaFacebook, FaGoogle, FaSms } from "react-icons/fa"
 
-import logger, { es6Name } from "logger"
 import { localeKey, useTranslation } from "translations"
 
 import { config } from "../config"
@@ -14,8 +13,6 @@ import {
   useTriggerTorusAggregateLogin,
   useTriggerTorusLogin,
 } from "@/login"
-
-const log = logger.child({ from: es6Name(import.meta.url) })
 
 const { env, torus } = config
 const { network, web3AuthClientId, providers, captchaKey } = torus
@@ -28,7 +25,7 @@ export const EtoroLogin: FC<ComponentProps<typeof PrimaryButton>> = (props) => {
   return (
     <PrimaryButton
       {...props}
-      onClick={() => log.info("etoro login")}
+      onClick={() => console.info("etoro login")}
       className="flex rounded-full bg-gradient-to-r from-etoro-green-from to-etoro-green-to p-px"
       btnClassName="rounded-full px-6 w-full"
     >

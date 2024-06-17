@@ -4,8 +4,6 @@ import type { Contract } from "ethers/contract"
 import type { TransactionRequest } from "ethers/providers"
 import { BigNumberish, FixedNumber, formatUnits } from "ethers/utils"
 
-import logger, { es6Name } from "logger"
-
 import { CELO_ADDRESS, ETHEREUM, ZERO_ADDRESS } from "./constants"
 import { getProvider } from "./providers"
 import type {
@@ -15,8 +13,6 @@ import type {
   EVMSigner,
   EncodedMethod,
 } from "./types"
-
-const log = logger.child({ from: es6Name(import.meta.url) })
 
 export { formatUnits }
 
@@ -45,7 +41,7 @@ const signTransaction = async (
     nonce,
   }
 
-  log.info("Signing Transaction", { txRequest })
+  console.info("Signing Transaction", { txRequest })
   return await signer.signTransaction(txRequest)
 }
 
@@ -68,11 +64,11 @@ export const sendTx = async (
   )
 
   const txResponse = await provider.broadcastTransaction(signedTx)
-  log.info("sendTx got response", { txResponse })
+  console.info("sendTx got response", { txResponse })
 
   const txReceipt = await txResponse.wait()
 
-  log.info("sendTx got receipt", { txReceipt })
+  console.info("sendTx got receipt", { txReceipt })
   return { txResponse, txReceipt }
 }
 

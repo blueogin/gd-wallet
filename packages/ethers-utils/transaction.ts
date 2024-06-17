@@ -1,13 +1,9 @@
 import { AddressLike } from "ethers/address"
 
-import logger, { es6Name } from "logger"
-
 import { FUSE } from "."
 import { gasOverrides } from "./config"
 import { getProvider } from "./providers"
 import { BroadcastOptions, BroadcastRequest } from "./types"
-
-const log = logger.child({ from: es6Name(import.meta.url) })
 
 export const estimateTypeAndFees = async (
   chainId: number,
@@ -54,8 +50,8 @@ export const estimateGasLimit = async (
   request: BroadcastRequest,
 ): Promise<bigint | null> => {
   const provider = await getProvider(request.chainId)
-  return provider.estimateGas({ from, ...request }).catch((e) => {
-    log.warn(`estimateGas failed on chain ${request.chainId}`, e)
+  return provider.estimateGas({ from, ...request }).catch(() => {
+    console.warn(`estimateGas failed on chain ${request.chainId}`)
     return null
   })
 }
