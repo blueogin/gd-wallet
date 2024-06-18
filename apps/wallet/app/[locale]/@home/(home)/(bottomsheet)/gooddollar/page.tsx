@@ -204,9 +204,10 @@ export default function Page() {
           addPropagatingTx({
             hash: txResponse.hash,
             chainId: chainId,
-            method: type === "daily" ? "claim" : "claimReward",
-            from: txResponse.from ?? "0x0",
-            to: evmAddress ?? "0x0",
+            method: type === "daily" ? "Claimed" : "Welcome Reward",
+            //The tx-response received, is for the wallet -> contract invocation :
+            from: txResponse.to ?? "0x0",
+            to: txResponse.from ?? "0x0",
             tokenAddress: getG$ContractAddress(chainId, "GoodDollar"),
             tokenName: "GoodDollar",
             tokenSymbol: "G$",

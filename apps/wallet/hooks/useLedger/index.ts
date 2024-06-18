@@ -35,10 +35,12 @@ export function useLedger(address: string | undefined, chainIds: number[]) {
   )
 
   const txs = useMemo(() => {
-    return [
+    const transactions = [
       ...Object.values(propagatingListSnap),
       ...(multiChainLedger || []),
     ].sort((a, b) => b.timestamp - a.timestamp)
+    //ActivityHistory could be fetched before adding to the propagatingList
+    return uniqBy(transactions, (v) => v.hash+v.chainId)
   }, [multiChainLedger, propagatingListSnap])
 
   const recentTransfers = useMemo(() => {
