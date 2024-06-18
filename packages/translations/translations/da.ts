@@ -49,6 +49,11 @@ const da: TypedTranslations = {
     outOf: "ud af",
     available: "tilgængelig",
     G$Stats: "Flere G$ Statistikker",
+    welcomeRewardDialog: {
+      title: "Velkomst bonus indløst",
+      bodyText: "Tillykke! Du har indløst din velkomst bonus.",
+      acceptBtnText: "OK",
+    },
   },
   options: {
     title: "Indstillinger",
@@ -65,6 +70,7 @@ const da: TypedTranslations = {
     privateKeyExportDisclaimer:
       "Du er ved at eksportere din private nøgle, som giver fuld adgang til din wallet og alle dine aktiver. Du er ansvarlig for at holde den sikker.",
     legal: "Juridisk",
+    welcomeReward: "Velkomstbelønning",
   },
   receive: {
     title: "Modtag",
@@ -134,6 +140,13 @@ const da: TypedTranslations = {
     title: "Juridisk",
     terms: "Vilkår",
     privacy: "Privatliv",
+  },
+  welcomeReward: {
+    header: "Velkomment til GoodWallet!",
+    eligibility: "Du er berettiget til",
+    description: (amount: string) =>
+      `Til at få dig startet med GoodWallet vil vi tilføje en ${amount} G$ velkomst bonus til din wallet balance, når du har "gjort krav" for første gang`,
+    continueButton: "Fortsæt",
   },
 }
 export default da

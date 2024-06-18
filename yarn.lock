@@ -1094,9 +1094,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gooddollar/goodprotocol@npm:^2.0.24":
-  version: 2.0.24
-  resolution: "@gooddollar/goodprotocol@npm:2.0.24"
+"@gooddollar/goodprotocol@npm:^2.0.25-beta.7":
+  version: 2.0.25-beta.7
+  resolution: "@gooddollar/goodprotocol@npm:2.0.25-beta.7"
   dependencies:
     "@gooddollar/goodcontracts": "npm:^2.6.6"
     "@jsier/retrier": "npm:^1.2.4"
@@ -1112,7 +1112,7 @@ __metadata:
     press-any-key: "npm:^0.1.1"
     truffle-plugin-verify: "npm:^0.6.1"
     truffle-source-verify: "npm:^0.0.6"
-  checksum: 10c0/25b4713ac5c05943c9d0fdf52b8d7aa30bbbf1815f4dd1db07a91bc780359a2fd94d52aa2fe8676691dfea74fd1594a35d6cb06df07c5e0ec2c64f2b2c91bffa
+  checksum: 10c0/563611b62205a348cd8d5e6ee0953cfddae47bc4525bd7edef5fec176a2aeaaa7e0e7b6666aea0af25a4b63b85db7c8663dace309e29a14b3a5762132774ba54
   languageName: node
   linkType: hard
 
@@ -8972,7 +8972,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "gooddollar@workspace:packages/gooddollar"
   dependencies:
-    "@gooddollar/goodprotocol": "npm:^2.0.24"
+    "@gooddollar/goodprotocol": "npm:^2.0.25-beta.7"
     "@types/lodash": "npm:^4.17.5"
     "@types/luxon": "npm:^3.4.2"
     eslint: "npm:^8.56.0"

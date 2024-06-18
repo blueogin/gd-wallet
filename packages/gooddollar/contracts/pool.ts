@@ -3,6 +3,7 @@
 import Faucet from "@gooddollar/goodprotocol/artifacts/abis/Faucet.min.json"
 import GoodDollar from "@gooddollar/goodprotocol/artifacts/abis/GoodDollar.min.json"
 import Identity from "@gooddollar/goodprotocol/artifacts/abis/IdentityV2.min.json"
+import OneTimeReward from "@gooddollar/goodprotocol/artifacts/abis/OneTimeReward.min.json"
 import UBIScheme from "@gooddollar/goodprotocol/artifacts/abis/UBIScheme.min.json"
 import ContractsAddress from "@gooddollar/goodprotocol/releases/deployment.json"
 import type { InterfaceAbi } from "ethers/abi"
@@ -18,10 +19,25 @@ const abis: Record<string, { abi: InterfaceAbi }> = {
   Identity,
   Faucet,
   GoodDollar,
+  OneTimeReward,
+}
+
+//TODO OneTimeReward not yet added to deployment.json
+const getIfOneTimeRewardContract = (network: string, name: string) => {
+  if (network === "development-celo" && name === "OneTimeReward") {
+    return "0xF58E641d74149E50Ab8B79579b1d3eF9451F7B82"
+  }
+  return undefined
 }
 
 export const getG$ContractAddress = (chainId: number, name: string): string => {
   const network = getContractsNetwork(chainId)
+
+  const oneTimeRewardAddress = getIfOneTimeRewardContract(network, name)
+  if (oneTimeRewardAddress) {
+    return oneTimeRewardAddress
+  }
+
   const address = (ContractsAddress as Record<string, Record<string, unknown>>)[
     network
   ]?.[name] as string

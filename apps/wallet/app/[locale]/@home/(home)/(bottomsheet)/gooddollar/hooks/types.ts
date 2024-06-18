@@ -42,3 +42,21 @@ export type Whitelist = GoodDollarError | WhitelistOk
 export function isWhitelistOk(whitelist: Whitelist): whitelist is WhitelistOk {
   return !whitelist.isError
 }
+
+export type OneTimeRewardOk = {
+  isError: false
+  chainId: ChainId
+  isActive: boolean
+  rewardAmount: number
+  canClaimReward?: boolean
+  hasClaimedReward?: boolean
+  claimReward?: () => Promise<BroadcastResult>
+}
+
+export type OneTimeReward = GoodDollarError | OneTimeRewardOk
+
+export function isOneTimeRewardOk(
+  oneTimeReward: OneTimeReward,
+): oneTimeReward is OneTimeRewardOk {
+  return !oneTimeReward.isError
+}

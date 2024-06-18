@@ -4,7 +4,7 @@ import { Player } from "@lottiefiles/react-lottie-player"
 import { map, max, sum } from "lodash"
 import { useEffect, useMemo, useState } from "react"
 
-import { FUSE, getChainName } from "ethers-utils"
+import { BroadcastResult, CELO, FUSE, getChainName } from "ethers-utils"
 import { formatG$, syncWhitelist } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
@@ -19,11 +19,13 @@ import {
   Claim,
   ClaimOk,
   GOODDOLLAR_NETS,
+  OneTimeReward,
   Whitelist,
   isClaimOk,
   isWhitelistOk,
 } from "./hooks/types"
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
+import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
@@ -37,16 +39,25 @@ import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTimeout } from "@/hooks/useTimeout"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { openDialog } from "@/services/dialog/dialogStore"
 import { useNotifications } from "@/services/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 const PRIMARY_CHAIN: ChainId = FUSE
 
+export type EligibleClaim = {
+  chainId: ChainId
+  amount: number
+  claim: () => Promise<BroadcastResult>
+  type: "daily" | "oneTime"
+}
+
 const getEligibleClaims = (
   whitelists: Record<ChainId, Whitelist>,
   claims: Record<ChainId, Claim>,
+  oneTimeReward: OneTimeReward,
 ) => {
-  return GOODDOLLAR_NETS.map((chainId) => ({
+  const eligibleClaims: EligibleClaim[] = GOODDOLLAR_NETS.map((chainId) => ({
     w: whitelists[chainId],
     c: claims[chainId],
   }))
@@ -54,16 +65,23 @@ const getEligibleClaims = (
       ({ w, c }) =>
         isWhitelistOk(w) && w.isWhitelisted && isClaimOk(c) && !c.hasClaimed,
     )
-    .map(({ c }) => c as ClaimOk)
-}
-
-const getClaimableAmounts = (claims: ClaimOk[]) => {
-  return claims.map(({ chainId, amount }) => {
-    return {
-      chainId,
-      amount,
-    }
-  })
+    .map(({ c }) => ({ ...c, type: "daily" }) as EligibleClaim)
+  if (
+    !oneTimeReward.isError &&
+    oneTimeReward.isActive &&
+    !oneTimeReward.hasClaimedReward &&
+    oneTimeReward.canClaimReward &&
+    oneTimeReward.rewardAmount > 0 &&
+    oneTimeReward.claimReward
+  ) {
+    eligibleClaims.push({
+      chainId: oneTimeReward.chainId,
+      amount: oneTimeReward.rewardAmount,
+      claim: oneTimeReward.claimReward,
+      type: "oneTime",
+    })
+  }
+  return eligibleClaims
 }
 
 const getDailyStats = (claims: ClaimOk[]) => {
@@ -90,6 +108,12 @@ export default function Page() {
   })
 
   const { signer, userName } = useSessionContext()
+  const oneTimeReward = useOneTimeReward({
+    claimConfig: config.g$claim,
+    chainId: CELO,
+    signer: signer?.EVM,
+  })
+
   const evmAddress = signer?.EVM.address
   const [showComponent, setShowComponent] = useState(false)
 
@@ -103,11 +127,11 @@ export default function Page() {
   })
 
   const eligibleClaims = useMemo(() => {
-    if (!whitelists || !claims) {
+    if (!whitelists || !claims || !oneTimeReward) {
       return []
     }
-    return getEligibleClaims(whitelists, claims)
-  }, [whitelists, claims])
+    return getEligibleClaims(whitelists, claims, oneTimeReward)
+  }, [whitelists, claims, oneTimeReward])
 
   //Call faucet for each whitelisted chain on page load
   useEffect(() => {
@@ -148,7 +172,7 @@ export default function Page() {
 
   const onClaim = () => {
     eligibleClaims.forEach(async (claim) => {
-      const { amount, chainId } = claim
+      const { amount, chainId, type } = claim
 
       const notificationId = createNotification({
         message: `${goodDollarTranslations.claimInitiated(formatValue(amount, { precision: 2 }), getChainName(chainId))}`,
@@ -159,7 +183,10 @@ export default function Page() {
         .claim()
         .then(({ txResponse, txReceipt }) => {
           captureEvent({
-            type: AnalyticsEventTypes.GoodDollarClaimSucceeded,
+            type:
+              type === "daily"
+                ? AnalyticsEventTypes.GoodDollarClaimSucceeded
+                : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded,
             chainId,
             amount,
           })
@@ -177,7 +204,7 @@ export default function Page() {
           addPropagatingTx({
             hash: txResponse.hash,
             chainId: chainId,
-            method: "claim",
+            method: type === "daily" ? "claim" : "claimReward",
             from: txResponse.from ?? "0x0",
             to: evmAddress ?? "0x0",
             tokenAddress: getG$ContractAddress(chainId, "GoodDollar"),
@@ -189,11 +216,21 @@ export default function Page() {
             gas,
           })
 
-          postMessageToReactNative({
-            type: "GOODDOLLAR_CLAIMED",
-            chainId,
-            amount,
-          })
+          if (type === "daily") {
+            postMessageToReactNative({
+              type: "GOODDOLLAR_CLAIMED",
+              chainId,
+              amount,
+            })
+          } else {
+            const { title, bodyText, acceptBtnText } =
+              goodDollarTranslations.welcomeRewardDialog
+            openDialog({
+              title,
+              bodyText,
+              acceptBtnText,
+            })
+          }
 
           const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
           if (tokenAddress) {
@@ -202,7 +239,10 @@ export default function Page() {
         })
         .catch((e: Error) => {
           captureEvent({
-            type: AnalyticsEventTypes.GoodDollarClaimFailed,
+            type:
+              type === "daily"
+                ? AnalyticsEventTypes.GoodDollarClaimFailed
+                : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed,
             chainId,
           })
           updateNotification({
@@ -224,7 +264,7 @@ export default function Page() {
   }
 
   // Show loading spinner if hooks are still loading after the player
-  if (!whitelists || !claims) {
+  if (!whitelists || !claims || !oneTimeReward) {
     return <LoadingSpinner />
   }
 
@@ -246,9 +286,7 @@ export default function Page() {
       {/* top */}
       <div>
         {isReadyToClaim ? (
-          <ReadyToClaim
-            claimableAmounts={getClaimableAmounts(eligibleClaims)}
-          />
+          <ReadyToClaim claimableAmounts={eligibleClaims} />
         ) : (
           <Claimed />
         )}

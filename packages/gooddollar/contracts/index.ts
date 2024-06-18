@@ -19,3 +19,11 @@ export const getConnectedFaucetContract: ContractFactory = async (
 export const getConnectedIdentityContract: ContractFactory = async (
   chainId: number,
 ) => getConnectedG$Contract(chainId, "Identity")
+
+export const getOneTimeRewardContract: ContractFactory = async (
+  chainId: number,
+) => getG$Contract(chainId, "OneTimeReward")
+
+export const getConnectedOneTimeRewardContract: ContractFactory = async (
+  chainId: number,
+) => getConnectedG$Contract(chainId, "OneTimeReward")

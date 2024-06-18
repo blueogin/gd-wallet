@@ -1,10 +1,11 @@
 "use client"
 
-import { FaRegCircleXmark } from "react-icons/fa6"
-import styles from "./styles.module.css"
-import { useSnapshot } from "valtio"
-import { dialogStore, updateStatus } from "./dialogStore"
 import { useEffect } from "react"
+import { FaRegCircleXmark } from "react-icons/fa6"
+import { useSnapshot } from "valtio"
+
+import { dialogStore, updateStatus } from "./dialogStore"
+import styles from "./styles.module.css"
 
 export const Dialog = () => {
   const dialogSnap = useSnapshot(dialogStore)

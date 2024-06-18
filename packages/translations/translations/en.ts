@@ -48,6 +48,11 @@ const en: TypedTranslations = {
     outOf: "out of",
     available: "available",
     G$Stats: "More G$ Stats",
+    welcomeRewardDialog: {
+      title: "Welcome reward claimed",
+      bodyText: "Congratulations! You have claimed your welcome reward.",
+      acceptBtnText: "OK",
+    },
   },
   options: {
     title: "Options",
@@ -64,6 +69,7 @@ const en: TypedTranslations = {
     privateKeyExportDisclaimer:
       "You are about to export your private key which grants full access to your wallet and any held assets. You are responsible for keeping this secure.",
     legal: "Legal",
+    welcomeReward: "Welcome Reward",
   },
   receive: {
     title: "Receive",
@@ -130,6 +136,13 @@ const en: TypedTranslations = {
     title: "Legal",
     terms: "Terms of Use",
     privacy: "Privacy Policy",
+  },
+  welcomeReward: {
+    header: "Welcome to GoodWallet!",
+    eligibility: "You are eligible for",
+    description: (amount: string) =>
+      `To get you started with GoodWallet we'll add ${amount} G$ to your wallet balance once you've claimed for the first time`,
+    continueButton: "Continue",
   },
 }
 export default en

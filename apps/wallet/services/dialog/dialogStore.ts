@@ -1,4 +1,4 @@
-import { subscribe, proxy } from "valtio"
+import { proxy, subscribe } from "valtio"
 
 type Dialog = {
   title: string

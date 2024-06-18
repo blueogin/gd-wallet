@@ -19,9 +19,9 @@ import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { getPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
-import { postMessageToReactNative } from "@/utils/messageReactNative"
-import { useNotifications } from "@/services/notifications/useNotifications"
 import { openDialog } from "@/services/dialog/dialogStore"
+import { useNotifications } from "@/services/notifications/useNotifications"
+import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function Page() {
   const { locale, translations } = useTranslation()

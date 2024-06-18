@@ -15,7 +15,9 @@ import {
 import { getContractsVersion } from "../config"
 import {
   getConnectedIdentityContract,
+  getConnectedOneTimeRewardContract,
   getConnectedUBIContract,
+  getOneTimeRewardContract,
   getUBIContract,
 } from "../contracts"
 import type { ClaimStats } from "../types"
@@ -132,4 +134,58 @@ export const getNextClaim = async (chainId: number) => {
   const startRef = period < now ? period.plus({ days: currentDay + 1 }) : period
 
   return startRef.toJSDate()
+}
+
+export const isOneTimeRewardActive = async (chainId: number) => {
+  const contract = await getConnectedOneTimeRewardContract(chainId)
+  return contract.checkActiveAndBalance()
+}
+
+export const hasClaimedOneTimeReward = async (
+  chainId: number,
+  address: string,
+) => {
+  const contract = await getConnectedOneTimeRewardContract(chainId)
+  return contract.claimed(address)
+}
+
+export const checkCanClaimOneTimeReward = async (
+  chainId: number,
+  address: string,
+) => {
+  const contract = await getConnectedOneTimeRewardContract(chainId)
+  return contract.checkCanClaimReward(address)
+}
+
+export const getOneTimeRewardAmount = async (chainId: number) => {
+  const contract = await getConnectedOneTimeRewardContract(chainId)
+  const amount = await contract.rewardAmount()
+  return getG$Format(chainId)(amount)
+}
+
+export const claimOneTimeReward = async (
+  chainId: number,
+  signer: EVMSigner,
+) => {
+  const contract = await getOneTimeRewardContract(chainId)
+  const callData = await encodeMethodCall(contract, "claimReward", [
+    signer.address,
+  ])
+  const { contractAddress, data } = callData
+  const broadcastRequest: BroadcastRequest = {
+    chainId,
+    to: contractAddress,
+    data,
+    value: BigInt(0),
+  }
+  const from = signer.address
+  const gasLimit = await estimateGasLimit(from, broadcastRequest)
+  if (!gasLimit) {
+    throw new Error("Failed to estimate gas limit")
+  }
+
+  const broadcastOptions = await estimateTypeAndFees(chainId)
+
+  console.info("claim onetime reward got data", { chainId, ...callData })
+  return sendTx(signer, gasLimit, broadcastRequest, broadcastOptions)
 }

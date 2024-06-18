@@ -15,7 +15,7 @@
     "typescript": "^5.4.5"
   },
   "dependencies": {
-    "@gooddollar/goodprotocol": "^2.0.24",
+    "@gooddollar/goodprotocol": "^2.0.25-beta.7",
     "ethers": "^6.13.0",
     "ethers-utils": "*",
     "lodash": "^4.17.21",

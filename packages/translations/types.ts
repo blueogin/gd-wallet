@@ -43,6 +43,11 @@ export type GoodDollarTranslations = {
   outOf: string
   available: string
   G$Stats: string
+  welcomeRewardDialog: {
+    title: string
+    bodyText: string
+    acceptBtnText: string
+  }
 }
 
 export type OptionsTranslations = {
@@ -59,6 +64,7 @@ export type OptionsTranslations = {
   confirmation: string
   privateKeyExportDisclaimer: string
   legal: string
+  welcomeReward: string
 }
 
 export type ReceiveTranslations = {
@@ -129,6 +135,13 @@ export type LegalTranslations = {
   privacy: string
 }
 
+export type WelcomeRewardTranslations = {
+  header: string
+  eligibility: string
+  description: (amount: string) => string
+  continueButton: string
+}
+
 export type TypedTranslations = {
   login: LoginTranslations
   home: HomeTranslations
@@ -139,4 +152,5 @@ export type TypedTranslations = {
   support: SupportTranslations
   invite: InviteTranslations
   legal: LegalTranslations
+  welcomeReward: WelcomeRewardTranslations
 }
