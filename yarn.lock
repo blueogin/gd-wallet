@@ -7956,7 +7956,7 @@ __metadata:
   dependencies:
     "@types/lodash": "npm:^4.17.5"
     eslint: "npm:^8.56.0"
-    ethers: "npm:^6.13.0"
+    ethers: "npm:^6.13.1"
     lodash: "npm:^4.17.21"
     tsconfig: "workspace:^"
     typescript: "npm:^5.4.5"
@@ -8018,9 +8018,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ethers@npm:^6.13.0":
-  version: 6.13.0
-  resolution: "ethers@npm:6.13.0"
+"ethers@npm:^6.13.1":
+  version: 6.13.1
+  resolution: "ethers@npm:6.13.1"
   dependencies:
     "@adraffy/ens-normalize": "npm:1.10.1"
     "@noble/curves": "npm:1.2.0"
@@ -8028,8 +8028,8 @@ __metadata:
     "@types/node": "npm:18.15.13"
     aes-js: "npm:4.0.0-beta.5"
     tslib: "npm:2.4.0"
-    ws: "npm:8.5.0"
-  checksum: 10c0/53865383d2c6d5ab23b23853a169a62165fc4631da6e48967063a763b2419637c62d89bf8b024c0e1b2feb40065e05c64b44ccf47b195de5e853b447f8fad77d
+    ws: "npm:8.17.1"
+  checksum: 10c0/a5af271c9b51f8f968da7ab011d6956f64541731468557e9204344bc2ff43f16f52e6ed846e2b88479524bf8219cefb960fc4a1ac6f4a9340926142ba39caf90
   languageName: node
   linkType: hard
 
@@ -8992,7 +8992,7 @@ __metadata:
     "@types/lodash": "npm:^4.17.5"
     "@types/luxon": "npm:^3.4.2"
     eslint: "npm:^8.56.0"
-    ethers: "npm:^6.13.0"
+    ethers: "npm:^6.13.1"
     ethers-utils: "npm:*"
     lodash: "npm:^4.17.21"
     luxon: "npm:^3.4.4"
@@ -16045,7 +16045,7 @@ __metadata:
     ahooks: "npm:^3.7.11"
     autoprefixer: "npm:^10.4.19"
     eslint-config-custom: "workspace:^"
-    ethers: "npm:^6.13.0"
+    ethers: "npm:^6.13.1"
     ethers-utils: "workspace:^"
     gooddollar: "workspace:^"
     hdkey: "npm:^2.1.0"
@@ -16949,18 +16949,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ws@npm:8.5.0":
-  version: 8.5.0
-  resolution: "ws@npm:8.5.0"
+"ws@npm:8.17.1":
+  version: 8.17.1
+  resolution: "ws@npm:8.17.1"
   peerDependencies:
     bufferutil: ^4.0.1
-    utf-8-validate: ^5.0.2
+    utf-8-validate: ">=5.0.2"
   peerDependenciesMeta:
     bufferutil:
       optional: true
     utf-8-validate:
       optional: true
-  checksum: 10c0/0baeee03e97865accda8fad51e8e5fa17d19b8e264529efdf662bbba2acc1c7f1de8316287e6df5cb639231a96009e6d5234b57e6ff36ee2d04e49a0995fec2f
+  checksum: 10c0/f4a49064afae4500be772abdc2211c8518f39e1c959640457dcee15d4488628620625c783902a52af2dd02f68558da2868fd06e6fd0e67ebcd09e6881b1b5bfe
   languageName: node
   linkType: hard
 
