@@ -1,7 +1,7 @@
 import { getChainName } from "ethers-utils"
 import { useTranslation } from "translations"
 
-import { EligibleClaim } from "../page"
+import { EligibleClaim } from "../GoodDollarView"
 import { formatValue } from "@/components/Utils/format"
 
 type ReadyToClaimProps = {

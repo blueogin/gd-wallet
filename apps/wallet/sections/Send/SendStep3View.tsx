@@ -4,8 +4,8 @@ import { useCallback, useEffect, useMemo } from "react"
 
 import { useTranslation } from "translations"
 
-import { useAmount, useToAddress, useToENS, useTokenId } from "../../hooks/form"
-import { useLayoutMainButton } from "../../hooks/layoutMainButton"
+import { useAmount, useToAddress, useToENS, useTokenId } from "./hooks/form"
+import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import {
   useBroadcastOptions,
   useGasCosts,
@@ -13,9 +13,9 @@ import {
   useSelectedTokens,
   useSubmitTransaction,
   useTotalCosts,
-} from "../../hooks/transaction"
-import { GasFeeRow } from "./GasFeeRow"
-import { TotalCostRow } from "./TotalCostRow"
+} from "./hooks/transaction"
+import { GasFeeRow } from "./components/GasFeeRow"
+import { TotalCostRow } from "./components/TotalCostRow"
 import { Input } from "@/components/Form/Input/Input"
 import { Fallback } from "@/components/Snippet/Fallback"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
@@ -25,7 +25,7 @@ import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
-export default function Page() {
+export default function SendStep3View() {
   const { locale, translations } = useTranslation()
   const sendTranslations = translations.send
   useBottomSheetLayout({ title: sendTranslations.titleConfirmSend })

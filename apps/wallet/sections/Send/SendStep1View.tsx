@@ -9,8 +9,8 @@ import useSWRImmutable from "swr/immutable"
 import { getAddressENSName, getENSAddress, isValidAddress } from "ethers-utils"
 import { useTranslation } from "translations"
 
-import { useToAddress, useToENS } from "../../hooks/form"
-import { useLayoutMainButton } from "../../hooks/layoutMainButton"
+import { useToAddress, useToENS } from "./hooks/form"
+import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import { Input } from "@/components/Form/Input/Input"
 import { RecentHistory } from "@/components/RecentHistory/RecentHistory"
 import { Fallback } from "@/components/Snippet/Fallback"
@@ -20,7 +20,7 @@ import { useLedger } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 
-export default function Page() {
+export default function SendStep1View() {
   const { locale, translations } = useTranslation()
   const sendTranslations = translations.send
 

@@ -1,51 +1,5 @@
-"use client"
-
-import { useEffect, useState } from "react"
-
-import { CELO } from "ethers-utils"
-import { useTranslation } from "translations"
-
-import { useOneTimeReward } from "../gooddollar/hooks/useOneTimeReward"
-import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
-import WelcomeRewards from "@/components/WelcomeRewards/WelcomeRewards"
-import { config } from "@/config"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
-import { useRouteTransition } from "@/hooks/useRouteTransition"
-import { useSessionContext } from "@/login"
+import PromoAuthView from "@/sections/PromoAuth/PromoAuthView"
 
 export default function Page() {
-  const { locale, translations } = useTranslation()
-  const gotoRoot = useRouteTransition(`/${locale}`)
-
-  const { signer } = useSessionContext()
-  const [showWelcomeReward, setShowWelcomeReward] = useState(false)
-
-  const oneTimeReward = useOneTimeReward({
-    claimConfig: config.g$claim,
-    chainId: CELO,
-    signer: signer?.EVM,
-  })
-  useBottomSheetLayout({
-    title: translations.options.welcomeReward,
-  })
-
-  useEffect(() => {
-    if (oneTimeReward) {
-      if (
-        oneTimeReward.isError ||
-        !oneTimeReward.isActive ||
-        oneTimeReward.hasClaimedReward
-      ) {
-        gotoRoot()
-      } else {
-        setShowWelcomeReward(true)
-      }
-    }
-  }, [oneTimeReward, gotoRoot])
-
-  if (!oneTimeReward || oneTimeReward.isError || !showWelcomeReward) {
-    return <LoadingSpinner />
-  }
-
-  return <WelcomeRewards rewardAmount={oneTimeReward.rewardAmount} />
+  return <PromoAuthView />
 }

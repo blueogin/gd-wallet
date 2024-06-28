@@ -5,14 +5,14 @@ import { useCallback, useEffect, useMemo } from "react"
 
 import { useTranslation } from "translations"
 
-import { useAmount, useHydrateTokenId, useTokenId } from "../../hooks/form"
-import { useLayoutMainButton } from "../../hooks/layoutMainButton"
+import { useAmount, useHydrateTokenId, useTokenId } from "./hooks/form"
+import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import {
   useAmountLimits,
   useGasCosts,
   useIsTransactionValid,
   useSelectedTokens,
-} from "../../hooks/transaction"
+} from "./hooks/transaction"
 import { TokenInput } from "@/components/Form/Input/TokenInput"
 import { Fallback } from "@/components/Snippet/Fallback"
 import { config } from "@/config"
@@ -25,7 +25,7 @@ import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { TokenIdentifier } from "@/tokens/types"
 
-export default function Page() {
+export default function SendStep2View() {
   const { translations } = useTranslation()
   const sendTranslations = translations.send
 
