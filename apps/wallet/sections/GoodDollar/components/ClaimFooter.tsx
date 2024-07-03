@@ -1,5 +1,6 @@
 import { useTranslation } from "translations"
 
+import { EligibleClaim, formatOptions } from "../GoodDollarView"
 import { formatValue } from "@/components/Utils/format"
 
 type DailyClaimStats = {
@@ -21,26 +22,15 @@ export const ClaimFooter = ({ dailyStats }: ClaimFooterProps) => {
       <div>{goodDollarTranslations.today}</div>
       <div className="px-16 leading-[17px]">
         <span className="text-gray-7">
-          {formatValue(dailyStats.dailyNumberOfClaimers, {
-            precision: 2,
-            useLargeNumberFormat: true,
-          })}
+          {formatValue(dailyStats.dailyNumberOfClaimers, formatOptions)}
         </span>{" "}
         {goodDollarTranslations.claimersReceived}{" "}
         <span className="text-gray-7">
-          {formatValue(dailyStats.dailyClaimedAmount, {
-            precision: 2,
-            useLargeNumberFormat: true,
-          })}{" "}
-          G$
+          {formatValue(dailyStats.dailyClaimedAmount, formatOptions)} G$
         </span>{" "}
         {goodDollarTranslations.outOf}{" "}
         <span className="text-gray-7">
-          {formatValue(dailyStats.dailyTotalAmount, {
-            precision: 2,
-            useLargeNumberFormat: true,
-          })}{" "}
-          G$
+          {formatValue(dailyStats.dailyTotalAmount, formatOptions)} G$
         </span>{" "}
         {goodDollarTranslations.available}
       </div>

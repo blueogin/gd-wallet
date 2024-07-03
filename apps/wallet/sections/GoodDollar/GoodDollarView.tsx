@@ -42,6 +42,9 @@ import { useSessionContext } from "@/login"
 import { openDialog } from "@/services/dialog/dialogStore"
 import { useNotifications } from "@/services/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+import { isEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
+
+export const formatOptions = { precision: 2, useLargeNumberFormat: true }
 
 const PRIMARY_CHAIN: ChainId = FUSE
 
@@ -66,7 +69,9 @@ const getEligibleClaims = (
         isWhitelistOk(w) && w.isWhitelisted && isClaimOk(c) && !c.hasClaimed,
     )
     .map(({ c }) => ({ ...c, type: "daily" }) as EligibleClaim)
+
   if (
+    isEligibleForWelcomeReward() &&
     !oneTimeReward.isError &&
     oneTimeReward.isActive &&
     !oneTimeReward.hasClaimedReward &&
@@ -175,7 +180,7 @@ export default function GoodDollarView() {
       const { amount, chainId, type } = claim
 
       const notificationId = createNotification({
-        message: `${goodDollarTranslations.claimInitiated(formatValue(amount, { precision: 2 }), getChainName(chainId))}`,
+        message: `${goodDollarTranslations.claimInitiated(formatValue(amount, formatOptions), getChainName(chainId))}`,
         status: "pending",
       })
 
@@ -193,7 +198,7 @@ export default function GoodDollarView() {
 
           updateNotification({
             id: notificationId,
-            message: `${goodDollarTranslations.claimSucceeded(formatValue(amount, { precision: 2 }), getChainName(chainId))}`,
+            message: `${goodDollarTranslations.claimSucceeded(formatValue(amount, formatOptions), getChainName(chainId))}`,
             status: "success",
             autoClose: true,
           })

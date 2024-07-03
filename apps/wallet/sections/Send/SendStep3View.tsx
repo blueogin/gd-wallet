@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo } from "react"
 
 import { useTranslation } from "translations"
 
+import { GasFeeRow } from "./components/GasFeeRow"
+import { TotalCostRow } from "./components/TotalCostRow"
 import { useAmount, useToAddress, useToENS, useTokenId } from "./hooks/form"
 import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import {
@@ -14,8 +16,6 @@ import {
   useSubmitTransaction,
   useTotalCosts,
 } from "./hooks/transaction"
-import { GasFeeRow } from "./components/GasFeeRow"
-import { TotalCostRow } from "./components/TotalCostRow"
 import { Input } from "@/components/Form/Input/Input"
 import { Fallback } from "@/components/Snippet/Fallback"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"

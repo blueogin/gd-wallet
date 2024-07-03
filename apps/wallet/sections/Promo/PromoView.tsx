@@ -6,13 +6,14 @@ import { MdClose } from "react-icons/md"
 import { CELO } from "ethers-utils"
 import { useTranslation } from "translations"
 
-import { useOneTimeReward } from "@/sections/GoodDollar/hooks/useOneTimeReward"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import WelcomeRewards from "@/components/WelcomeRewards/WelcomeRewards"
 import { config } from "@/config"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
+import { useOneTimeReward } from "@/sections/GoodDollar/hooks/useOneTimeReward"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+import { setIsEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
 
 export default function PromoView() {
   const { locale } = useTranslation()
@@ -29,6 +30,9 @@ export default function PromoView() {
       if (oneTimeReward.isError || !oneTimeReward.isActive) {
         gotoRoot()
       } else {
+        // Before login, so we don't know if the user has already claimed the reward.
+        // Checks on the actual Claim page, prevents recurring users from seeing/claiming it again despite this flag.
+        setIsEligibleForWelcomeReward(true)
         setShowWelcomeReward(true)
       }
     }

@@ -12,6 +12,7 @@ import { config } from "@/config"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
+import { setIsEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
 
 export default function PromoAuthView() {
   const { locale, translations } = useTranslation()
@@ -38,6 +39,7 @@ export default function PromoAuthView() {
       ) {
         gotoRoot()
       } else {
+        setIsEligibleForWelcomeReward(true)
         setShowWelcomeReward(true)
       }
     }
