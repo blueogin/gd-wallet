@@ -1,6 +1,7 @@
 import { TESTNETS } from "ethers-utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
+import { BLACKLIST_TOKENS } from "../blacklistTokens"
 import { Config } from "../config"
 import { FALLBACK_TOKENS } from "../fallbackTokens"
 import * as lifi from "../sdks/lifi"
@@ -30,6 +31,14 @@ export async function getTokens([config]: [Config]): Promise<Tokens> {
       }
     }
     tokensLifi.set(chainId, tokensOfChain)
+  }
+
+  // Remove blacklisted tokens
+  for (const [chainId, tokensOfChainBlacklist] of BLACKLIST_TOKENS.entries()) {
+    const tokensOfChain = tokensLifi.get(chainId)
+    for (const address of tokensOfChainBlacklist.keys()) {
+      tokensOfChain?.delete(address)
+    }
   }
 
   return toByChain(tokensLifi, toToken)

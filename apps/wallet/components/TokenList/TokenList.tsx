@@ -63,14 +63,14 @@ export const TokenList = ({
         tokenList.map((token) =>
           useAlt ? (
             <TokenItemViewAlt
-              key={`${token.symbol}-${token.chainId}`}
+              key={`${token.address}-${token.chainId}`}
               token={token}
               isSelected={selectedTokenIdentifier?.isEqual(token)}
               onClick={() => onTokenIdentifierChange?.(token)}
             />
           ) : (
             <TokenItemView
-              key={`${token.symbol}-${token.chainId}`}
+              key={`${token.address}-${token.chainId}`}
               token={token}
               isSelected={selectedTokenIdentifier?.isEqual(token)}
               onClick={() => onTokenIdentifierChange?.(token)}

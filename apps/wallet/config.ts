@@ -73,7 +73,7 @@ const lifiConfig = {
   apiUrl: includeTestnetTokens
     ? "https://staging.li.quest/v1"
     : "https://li.quest/v1",
-  chainIds: [ETHEREUM, FUSE],
+  chainIds: [ETHEREUM, FUSE, CELO],
 }
 
 const alchemyConfig = {
