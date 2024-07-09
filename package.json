@@ -17,7 +17,7 @@
     "turbo": "^2.0.6"
   },
   "name": "goodwallet-v2",
-  "packageManager": "yarn@4.2.2",
+  "packageManager": "yarn@4.3.1",
   "workspaces": [
     "apps/*",
     "packages/*"

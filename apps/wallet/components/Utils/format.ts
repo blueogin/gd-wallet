@@ -39,7 +39,6 @@ export const formatValue = (
     maximumFractionDigits: isSymbol ? display.precision : undefined,
     notation: isSymbol && display.useLargeNumberFormat ? "compact" : "standard",
     useGrouping: true,
-    // @ts-expect-error is incorrectly not part of types
     trailingZeroDisplay:
       isSymbol && display.stripIfInteger ? "stripIfInteger" : undefined,
     roundingMode: "trunc",
@@ -54,7 +53,7 @@ export const formatValue = (
 
   const valueAsNumber = Number(value)
   const precision = numberFormat.resolvedOptions().maximumFractionDigits
-  const inversePrecision = 1 / 10 ** precision
+  const inversePrecision = 1 / 10 ** (precision ?? 2)
   const isLessThanPrecision =
     valueAsNumber !== 0 && valueAsNumber < inversePrecision
   if (isLessThanPrecision) {
