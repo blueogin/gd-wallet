@@ -3,7 +3,7 @@ import { TokenInfo } from "@/tokens/types"
 
 type ChainId = number
 type Address = string
-type Token = TokenInfo & { priceUSD?: string }
+type Token = TokenInfo
 
 const ethFallbackTokens = new NormalizedAddressMap([
   [
@@ -83,7 +83,6 @@ const fuseFallbackTokens = new NormalizedAddressMap([
       symbol: "G$",
       decimals: 2,
       name: "GoodDollar",
-      priceUSD: "0.000047",
       logoURI:
         "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
     },
@@ -107,7 +106,6 @@ const celoFallbackTokens = new NormalizedAddressMap([
       symbol: "G$",
       decimals: 18,
       name: "GoodDollar",
-      priceUSD: "0.000047",
       logoURI:
         "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
     },

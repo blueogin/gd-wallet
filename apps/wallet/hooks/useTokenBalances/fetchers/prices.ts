@@ -1,8 +1,10 @@
+import { flatmap, imap } from "itertools"
+
 import { TESTNETS } from "ethers-utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { Config } from "../config"
-import { FALLBACK_TOKENS } from "../fallbackTokens"
+import * as coingecko from "../sdks/coingecko"
 import * as lifi from "../sdks/lifi"
 import { toByChain } from "../utils"
 import type { Prices } from "@/tokens/types"
@@ -10,7 +12,9 @@ import type { Prices } from "@/tokens/types"
 type ChainId = number
 type Address = string
 
-export async function getPrices([config]: [
+const coinGeckoPricesCache: Map<string, string> = new Map()
+
+export async function getPrices([config, amounts]: [
   Config,
   Map<ChainId, Map<Address, unknown>>,
 ]): Promise<Prices> {
@@ -23,22 +27,43 @@ export async function getPrices([config]: [
     getPricesCacheParams(),
   )
 
-  // Add fallback prices from FallbackTokens
-  for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {
-    if (!config.includeTestnetTokens && TESTNETS.includes(chainId)) {
-      continue
-    }
-    const pricesOfChain =
-      pricesLifi.get(chainId) ??
-      new NormalizedAddressMap<string, { priceUSD?: string }>()
-    for (const [address, tokenFallback] of tokensOfChainFallback.entries()) {
-      const priceUSD = tokenFallback.priceUSD
-      if (!pricesOfChain.has(address) && priceUSD) {
-        pricesOfChain.set(address, { priceUSD })
+  // Add coingecko prices for missing lifi prices
+  await Promise.all(
+    flatmap(amounts.entries(), ([chainId, amountsOfChain]) => {
+      if (TESTNETS.includes(chainId)) {
+        return []
       }
-    }
-    pricesLifi.set(chainId, pricesOfChain)
-  }
+
+      let pricesOfChainLifi = pricesLifi.get(chainId)
+      if (!pricesOfChainLifi) {
+        pricesOfChainLifi = new NormalizedAddressMap<
+          Address,
+          { priceUSD?: string }
+        >()
+        pricesLifi.set(chainId, pricesOfChainLifi)
+      }
+
+      return imap(amountsOfChain.keys(), async (tokenAddress) => {
+        const priceLifi = pricesOfChainLifi.get(tokenAddress)
+        const isPriceMissing = priceLifi?.priceUSD === undefined
+        if (isPriceMissing) {
+          try {
+            const priceUSD = await coingecko.getPriceUSD(chainId, tokenAddress)
+            coinGeckoPricesCache.set(chainId + tokenAddress, priceUSD)
+
+            pricesOfChainLifi.set(tokenAddress, { priceUSD })
+          } catch (e) {
+            console.warn(
+              `error fetching coingecko price for token (${chainId}, ${tokenAddress})`,
+              e,
+            )
+            const priceUSD = coinGeckoPricesCache.get(chainId + tokenAddress)
+            pricesOfChainLifi.set(tokenAddress, { priceUSD })
+          }
+        }
+      })
+    }),
+  )
 
   return toByChain(pricesLifi, toPrice)
 }
