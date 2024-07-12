@@ -17,6 +17,7 @@ const da: TypedTranslations = {
   home: {
     send: "Send",
     receive: "Modtag",
+    swap: "Byt",
     claim: "Gør krav på",
     deposit: "Indbetal",
     crypto: "Krypto",
@@ -147,6 +148,9 @@ const da: TypedTranslations = {
     description: (amount: string) =>
       `Til at få dig startet med GoodWallet vil vi tilføje en ${amount} G$ velkomst bonus til din wallet balance, når du har "gjort krav" for første gang`,
     continueButton: "Fortsæt",
+  },
+  swap: {
+    title: "Byt",
   },
 }
 export default da

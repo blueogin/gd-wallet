@@ -6,6 +6,7 @@ import React, { ComponentProps } from "react"
 import ReceiveIcon from "./arrow-down-alt.svg"
 import SendIcon from "./arrow-up-alt.svg"
 import ClaimIcon from "./claim.svg"
+import { Swap as SwapIcon } from "../../Icons"
 
 export type RoundButtonProps = {
   onClick?: () => void
@@ -17,6 +18,7 @@ export const enum RoundButtonType {
   Send,
   Receive,
   GoodDollar,
+  Swap,
 }
 
 interface ButtonStyles {
@@ -35,10 +37,15 @@ const goodDollarStyle: ButtonStyles = {
   icon: ClaimIcon,
 }
 
+const swapStyle: ButtonStyles = {
+  icon: SwapIcon,
+}
+
 const buttonStyles: Record<RoundButtonType, ButtonStyles> = {
   [RoundButtonType.Send]: sendStyle,
   [RoundButtonType.Receive]: receiveStyle,
   [RoundButtonType.GoodDollar]: goodDollarStyle,
+  [RoundButtonType.Swap]: swapStyle,
 }
 
 export const RoundButton = ({

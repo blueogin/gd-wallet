@@ -15,6 +15,7 @@ export type LoginTranslations = {
 export type HomeTranslations = {
   send: string
   receive: string
+  swap: string
   claim: string
   deposit: string
   crypto: string
@@ -70,6 +71,10 @@ export type OptionsTranslations = {
 export type ReceiveTranslations = {
   title: string
   scan: string
+}
+
+export type SwapTranslations = {
+  title: string
 }
 
 export type SendTranslations = {
@@ -148,6 +153,7 @@ export type TypedTranslations = {
   gooddollar: GoodDollarTranslations
   options: OptionsTranslations
   receive: ReceiveTranslations
+  swap: SwapTranslations
   send: SendTranslations
   support: SupportTranslations
   invite: InviteTranslations

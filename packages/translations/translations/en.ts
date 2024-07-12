@@ -17,6 +17,7 @@ const en: TypedTranslations = {
   home: {
     send: "Send",
     receive: "Receive",
+    swap: "Swap",
     claim: "Claim",
     deposit: "Deposit",
     crypto: "Crypto",
@@ -143,6 +144,9 @@ const en: TypedTranslations = {
     description: (amount: string) =>
       `To get you started with GoodWallet we'll add ${amount} G$ to your wallet balance once you've claimed for the first time`,
     continueButton: "Continue",
+  },
+  swap: {
+    title: "Swap",
   },
 }
 export default en
