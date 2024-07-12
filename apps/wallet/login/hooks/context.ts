@@ -1,7 +1,19 @@
-"use client"
+import { useSnapshot } from "valtio"
 
-import { useContext } from "react"
+import {
+  logout,
+  sessionState,
+  setSession,
+} from "../context/SessionContext/storage"
+import { ISignerSession } from "../types"
 
-import { SessionContext } from "../context/SessionContext"
+export type ISessionContext = Partial<ISignerSession> & {
+  isLoading: boolean
+  logout?: () => void
+  setSession(session: ISignerSession): void
+}
 
-export const useSessionContext = () => useContext(SessionContext)
+export const useSessionContext = (): ISessionContext => {
+  const { session, isLoading } = useSnapshot(sessionState)
+  return { ...session, isLoading, setSession, logout }
+}

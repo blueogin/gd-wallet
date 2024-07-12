@@ -51,7 +51,7 @@ const useLogin = (
   const { setSession } = useSessionContext()
 
   return useCallback(
-    () => setSession(connectSession(), true),
+    () => connectSession().then(setSession),
     [connectSession, setSession],
   )
 }
