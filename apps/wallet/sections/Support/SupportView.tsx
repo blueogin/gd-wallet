@@ -10,7 +10,7 @@ import { Input } from "@/components/Form/Input/Input"
 import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
-import { useNotifications } from "@/services/notifications/useNotifications"
+import { useNotifications } from "@/ui/notifications/useNotifications"
 
 const isValidEmail = (email: string) => {
   const regex = /^((?!\.)[\w\-_.]*[^.])(@\w+)(\.\w+(\.\w+)?[^.\W])$/

@@ -1,0 +1,7 @@
+.wrapper {
+  line-height: normal;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  user-select: none;
+}

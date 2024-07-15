@@ -1,0 +1,69 @@
+.wrapper {
+  gap: 16px;
+  width: 100%;
+  height: 70vh;
+  padding: 24px 16px;
+  bottom: 0;
+  position: fixed;
+  background-color: black;
+  border-radius: 10px 10px 0 0;
+  max-width: 768px;
+  border: 1px solid tomato;
+  z-index: 2;
+  overflow: visible;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  overflow: visible;
+  height: 100%;
+  width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.content::-webkit-scrollbar {
+  display: none;
+}
+.open {
+  animation: openDrawer 0.3s ease-in-out;
+}
+
+.closed {
+  display: none;
+  animation: closeDrawer 0.3s ease-in-out;
+}
+
+.closeIcon {
+  margin-bottom: 2px;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 1;
+  margin-left: auto;
+}
+
+@keyframes openDrawer {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes closeDrawer {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}

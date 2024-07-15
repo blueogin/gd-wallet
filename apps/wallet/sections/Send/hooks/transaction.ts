@@ -25,7 +25,7 @@ import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
-import { useNotifications } from "@/services/notifications/useNotifications"
+import { useNotifications } from "@/ui/notifications/useNotifications"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
 const defaultERC20GasLimit = BigInt(100_000)

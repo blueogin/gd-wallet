@@ -19,8 +19,8 @@ import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { getPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
-import { openDialog } from "@/services/dialog/dialogStore"
-import { useNotifications } from "@/services/notifications/useNotifications"
+import { openDialog } from "@/ui/dialog/dialogStore"
+import { useNotifications } from "@/ui/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function OptionsView() {
