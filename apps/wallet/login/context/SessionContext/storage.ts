@@ -1,5 +1,5 @@
 import localStorage from "react-secure-storage"
-import { proxy } from "valtio"
+import { proxy, ref } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
 import { getPrivateKeySession } from "@/login/adapters/privatekey"
@@ -44,18 +44,16 @@ export const sessionState = proxy<SessionState>({
   isLoading: true,
 })
 
-getSessionFromLocalStorage().then((session) => {
-  sessionState.session = session
+export const setSession = (session: ISignerSession | null) => {
+  sessionState.session = session && ref(session)
   sessionState.isLoading = false
-})
-
-export const setSession = (session: ISignerSession) => {
-  sessionState.session = session
 }
 
 export const logout = () => {
-  sessionState.session = null
+  setSession(null)
 }
+
+getSessionFromLocalStorage().then(setSession)
 
 subscribeKey(sessionState, "session", (session) => {
   if (session) {
