@@ -6,8 +6,8 @@ import { PreloadResources } from "./preload-resources.tsx"
 import { PHProvider } from "@/analytics/phProvider.tsx"
 import AppContextProvider from "@/context/AppContext"
 import { Dialog } from "@/ui/dialog/Dialog.tsx"
+import { contentSizes, textColors } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
-import { textColors, contentSizes } from "@/ui/global-styles.ts"
 
 const TrackPageView = dynamic(() => import("./TrackPageView.tsx"), {
   ssr: false,

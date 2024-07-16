@@ -32,7 +32,7 @@ const eventType = {
   news: AnalyticsEventTypes.NewsTabSelected,
   terms: AnalyticsEventTypes.TermsOfUseTabSelected,
   privacy: AnalyticsEventTypes.PrivacyPolicyTabSelected,
-}
+} as const
 
 export const Tab = ({ children }: TabProps) => children
 
@@ -70,7 +70,7 @@ export const Tabs = ({ children, activeTab }: TabsProps) => {
                 if (disabled) return
                 if (activeTabId !== tabId) {
                   setActiveTabId(tabId)
-                  captureEvent({ type: eventType[tabId] as any })
+                  captureEvent({ type: eventType[tabId] })
                 }
 
                 e.preventDefault()

@@ -1,4 +1,4 @@
-import { textColors, fontSizes } from "../global-styles"
+import { fontSizes, textColors } from "../global-styles"
 import styles from "./Input.module.css"
 
 export default function Input(

@@ -1,6 +1,7 @@
 import { ReactNode } from "react"
+
 import styles from "./Button.module.css"
-import { textColors, fontSizes } from "@/ui/global-styles"
+import { fontSizes, textColors } from "@/ui/global-styles"
 
 export default function Button(
   props: {

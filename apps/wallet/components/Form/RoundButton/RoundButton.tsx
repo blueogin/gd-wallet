@@ -3,10 +3,10 @@
 import Image from "next/image"
 import React, { ComponentProps } from "react"
 
+import { Swap as SwapIcon } from "../../Icons"
 import ReceiveIcon from "./arrow-down-alt.svg"
 import SendIcon from "./arrow-up-alt.svg"
 import ClaimIcon from "./claim.svg"
-import { Swap as SwapIcon } from "../../Icons"
 
 export type RoundButtonProps = {
   onClick?: () => void

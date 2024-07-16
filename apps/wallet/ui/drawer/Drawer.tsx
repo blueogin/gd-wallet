@@ -1,6 +1,7 @@
 import { ReactNode } from "react"
-import styles from "./Drawer.module.css"
 import { IoMdCloseCircle } from "react-icons/io"
+
+import styles from "./Drawer.module.css"
 
 export default function Drawer(props: {
   children?: ReactNode

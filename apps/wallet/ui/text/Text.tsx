@@ -1,5 +1,5 @@
+import { fontSizes, fontWeights, textColors } from "../global-styles"
 import styles from "./Text.module.css"
-import { textColors, fontSizes, fontWeights } from "../global-styles"
 
 export default function Text(
   props: {
