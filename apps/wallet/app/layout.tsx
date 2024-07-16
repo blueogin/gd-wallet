@@ -1,17 +1,14 @@
+import { GoogleAnalytics } from "@next/third-parties/google"
 import { Metadata, Viewport } from "next"
-import dynamic from "next/dynamic"
 
 import "./global.css"
 import { PreloadResources } from "./preload-resources.tsx"
-import { PHProvider } from "@/analytics/phProvider.tsx"
+import { config } from "@/config"
 import AppContextProvider from "@/context/AppContext"
 import { Dialog } from "@/ui/dialog/Dialog.tsx"
 import { contentSizes, textColors } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
 
-const TrackPageView = dynamic(() => import("./TrackPageView.tsx"), {
-  ssr: false,
-})
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
@@ -44,23 +41,20 @@ export default function RootLayout({
 }) {
   return (
     <html translate="no">
-      <PHProvider>
-        <body
-          style={{
-            maxWidth: contentSizes["--max-content-width"],
-            margin: "0 auto",
-            ...textColors,
-          }}
-        >
-          <TrackPageView />
-          <AppContextProvider>
-            <div className="blue-theme">{children}</div>
-          </AppContextProvider>
-
-          <Notifications />
-          <Dialog />
-        </body>
-      </PHProvider>
+      <GoogleAnalytics gaId={config.googleAnalyticsConfig.id} />
+      <body
+        style={{
+          maxWidth: contentSizes["--max-content-width"],
+          margin: "0 auto",
+          ...textColors,
+        }}
+      >
+        <AppContextProvider>
+          <div className="blue-theme">{children}</div>
+        </AppContextProvider>
+        <Notifications />
+        <Dialog />
+      </body>
     </html>
   )
 }

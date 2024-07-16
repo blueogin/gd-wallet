@@ -11,7 +11,6 @@ import { setCustomRpcUrls, setGasFeeOverrides } from "ethers-utils/config"
 import { ClaimConfig } from "gooddollar"
 import { IPFSConfig } from "ipfs-utils"
 
-import type { PostHogConfig } from "@/analytics/types"
 import type { TorusConfig } from "@/login/torus"
 
 const env = process.env.NODE_ENV
@@ -153,8 +152,8 @@ const ipfs: IPFSConfig = {
   ipfsGateways: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_IPFS_GATEWAYS,
 }
 
-const posthog: PostHogConfig = {
-  apiKey: process.env.NEXT_PUBLIC_POSTHOG_KEY as string,
+const googleAnalyticsConfig = {
+  id: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID as string,
 }
 
 export const config = Object.freeze({
@@ -170,7 +169,7 @@ export const config = Object.freeze({
   newsStream,
   sentryConfig,
   ipfs,
-  posthog,
+  googleAnalyticsConfig,
 })
 
 setCustomRpcUrls(config.rpcUrls)

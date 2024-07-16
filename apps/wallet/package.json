@@ -11,6 +11,7 @@
   "dependencies": {
     "@hcaptcha/react-hcaptcha": "^1.10.1",
     "@lottiefiles/react-lottie-player": "^3.5.4",
+    "@next/third-parties": "^14.2.5",
     "@sentry/nextjs": "^8.15.0",
     "@toruslabs/customauth": "^18.1.0",
     "@yudiel/react-qr-scanner": "^1.2.10",
@@ -26,7 +27,6 @@
     "lodash": "^4.17.21",
     "luxon": "^3.4.4",
     "next": "^14.2.5",
-    "posthog-js": "^1.144.2",
     "qrcode.react": "^3.1.0",
     "react": "^18.3.1",
     "react-children-utilities": "^2.10.0",

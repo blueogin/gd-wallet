@@ -1,5 +1,4 @@
 export enum AnalyticsEventTypes {
-  PageView = "$pageview",
   LoggedIn = "LoggedIn",
   LoggedOut = "LoggedOut",
   ReturnToDelta = "Return_To_Delta",
@@ -25,11 +24,6 @@ export enum AnalyticsEventTypes {
 }
 
 export type AnalyticsEvent =
-  | {
-      type: AnalyticsEventTypes.PageView
-      $current_url: string
-      locale: string
-    }
   | {
       type: AnalyticsEventTypes.LoggedIn
       authProvider: string
@@ -116,7 +110,3 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.PrivacyPolicyTabSelected
     }
-
-export type PostHogConfig = {
-  apiKey: string
-}

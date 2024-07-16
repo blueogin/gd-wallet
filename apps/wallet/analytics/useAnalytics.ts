@@ -1,32 +1,27 @@
 "use client"
 
-import { PostHogContext } from "posthog-js/react"
-import { useCallback, useContext } from "react"
+import { sendGAEvent } from "@next/third-parties/google"
+import { useCallback } from "react"
 
 import type { AnalyticsEvent } from "./types"
 
 export function useAnalytics() {
-  const { client } = useContext(PostHogContext)
+  const identifyUser = useCallback((id: string) => {
+    sendGAEvent("set", {
+      user_id: id,
+    })
+  }, [])
 
-  const identifyUser = useCallback(
-    (id: string) => {
-      client.identify(id)
-    },
-    [client],
-  )
-
-  const captureEvent = useCallback(
-    (event: AnalyticsEvent) => {
-      const { type, ...rest } = event
-
-      client.capture(type, rest)
-    },
-    [client],
-  )
+  const captureEvent = useCallback((event: AnalyticsEvent) => {
+    const { type, ...rest } = event
+    sendGAEvent("event", type, { ...rest })
+  }, [])
 
   const logout = useCallback(() => {
-    client.reset()
-  }, [client])
+    sendGAEvent("set", {
+      user_id: null,
+    })
+  }, [])
 
   return { identifyUser, captureEvent, logout }
 }
