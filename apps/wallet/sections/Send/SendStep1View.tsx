@@ -9,7 +9,7 @@ import useSWRImmutable from "swr/immutable"
 import { getAddressENSName, getENSAddress, isValidAddress } from "ethers-utils"
 import { useTranslation } from "translations"
 
-import { useToAddress, useToENS } from "./hooks/form"
+import { setToAddress, setToEns, useFormSnapshot } from "./hooks/form"
 import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import { Input } from "@/components/Form/Input/Input"
 import { RecentHistory } from "@/components/RecentHistory/RecentHistory"
@@ -37,8 +37,11 @@ export default function SendStep1View() {
   const { signer } = useSessionContext()
   const from = signer?.EVM.address
   const searchParams = useSearchParams()
+  const { toAddress } = useFormSnapshot()
   const toParam = searchParams.get("to") ?? undefined
-  const [addressLike, setAddressLike] = useState<string>(toParam ?? "")
+  const [addressLike, setAddressLike] = useState<string>(
+    toParam ?? toAddress ?? "",
+  )
 
   const checkAddress = async (addressLike: string) => {
     if (isValidAddress(addressLike)) {
@@ -56,12 +59,10 @@ export default function SendStep1View() {
 
   // onNext Logic
   const [isInvalidAlert, setIsInvalidAlert] = useState(false)
-  const [, setToAddress] = useToAddress()
-  const [, setToENS] = useToENS()
 
   const onNext = () => {
     if (addressState?.isValid) {
-      setToENS(addressState.ens)
+      setToEns(addressState.ens)
       setToAddress(addressState.address)
       router.push(nextPage)
     } else {

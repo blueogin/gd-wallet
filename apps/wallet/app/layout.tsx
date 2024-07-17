@@ -9,7 +9,6 @@ import { Dialog } from "@/ui/dialog/Dialog.tsx"
 import { contentSizes, textColors } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
 
-
 export const viewport: Viewport = {
   themeColor: "#ffffff",
 }

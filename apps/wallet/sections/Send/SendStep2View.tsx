@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo } from "react"
 
 import { useTranslation } from "translations"
 
-import { useAmount, useHydrateTokenId, useTokenId } from "./hooks/form"
+import { setAmount, setTokenId, useFormSnapshot } from "./hooks/form"
 import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import {
   useAmountLimits,
@@ -39,8 +39,7 @@ export default function SendStep2View() {
 
   useBottomSheetOnBack(router.back)
 
-  const [amount, setAmount] = useAmount()
-  const [, setTokenId] = useTokenId()
+  const { amount, tokenId } = useFormSnapshot()
   const { minAmount, maxAmount } = useAmountLimits() ?? {}
   const { isOutOfGas } = useGasCosts() ?? {}
   const { selectedToken, selectedNativeToken } = useSelectedTokens() ?? {}
@@ -58,7 +57,7 @@ export default function SendStep2View() {
       setTokenId(t)
       !selectedToken?.isEqual(t) && setAmount(undefined)
     },
-    [setTokenId, setAmount, selectedToken],
+    [selectedToken],
   )
 
   const { signer } = useSessionContext()
@@ -70,9 +69,10 @@ export default function SendStep2View() {
   } = useTokenBalances(config, from)
 
   const defaultToken = useMemo(() => balances?.byUsdValue[0], [balances])
+  if (!tokenId) {
+    setTokenId(defaultToken)
+  }
   const balancesByChain = balances?.byChain
-
-  useHydrateTokenId(defaultToken)
 
   if (isTokenBalancesLoading) {
     return <Fallback showLoading={true} />

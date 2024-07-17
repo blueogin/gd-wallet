@@ -1,19 +1,34 @@
-import { Provider as JotaiProvider, atom, useAtom } from "jotai"
-import { useHydrateAtoms } from "jotai/utils"
+import { proxy, useSnapshot } from "valtio"
 
 import type { TokenIdentifier } from "@/tokens/types"
 
-const addressAtom = atom<string | undefined>(undefined)
-const amountAtom = atom<string | undefined>(undefined)
-const tokenIdAtom = atom<TokenIdentifier | undefined>(undefined)
-const ensAtom = atom<string | undefined>(undefined)
+type SendForm = {
+  toAddress: string | undefined
+  toEns: string | undefined
+  amount: string | undefined
+  tokenId: TokenIdentifier | undefined
+}
 
-export const Provider = JotaiProvider
+const formState = proxy<SendForm>({
+  toAddress: undefined,
+  toEns: undefined,
+  amount: undefined,
+  tokenId: undefined,
+})
 
-export const useHydrateTokenId = (token: TokenIdentifier | undefined) =>
-  useHydrateAtoms([[tokenIdAtom, token]])
+export const useFormSnapshot = () => useSnapshot(formState)
 
-export const useToAddress = () => useAtom(addressAtom)
-export const useAmount = () => useAtom(amountAtom)
-export const useTokenId = () => useAtom(tokenIdAtom)
-export const useToENS = () => useAtom(ensAtom)
+export const setToAddress = (toAddress: string | undefined) =>
+  (formState.toAddress = toAddress)
+export const setToEns = (toEns: string | undefined) => (formState.toEns = toEns)
+export const setAmount = (amount: string | undefined) =>
+  (formState.amount = amount)
+export const setTokenId = (tokenId: TokenIdentifier | undefined) =>
+  (formState.tokenId = tokenId)
+
+export const resetFormData = () => {
+  formState.toAddress = undefined
+  formState.toEns = undefined
+  formState.amount = undefined
+  formState.tokenId = undefined
+}

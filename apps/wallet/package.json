@@ -23,7 +23,6 @@
     "hdkey": "^2.1.0",
     "ipfs-utils": "workspace:^",
     "itertools": "^2.3.2",
-    "jotai": "^2.9.0",
     "lodash": "^4.17.21",
     "luxon": "^3.4.4",
     "next": "^14.2.5",

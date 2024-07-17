@@ -1,17 +1,13 @@
 "use client"
 
-import { PropsWithChildren, useCallback, useState } from "react"
+import { PropsWithChildren, useCallback, useEffect, useState } from "react"
 
-import { Provider } from "./hooks/form"
+import { resetFormData } from "./hooks/form"
 import { useGetLayoutMainButton } from "./hooks/layoutMainButton"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 
 export default function SendView(props: PropsWithChildren) {
-  return (
-    <Provider>
-      <Layout {...props} />
-    </Provider>
-  )
+  return <Layout {...props} />
 }
 
 function Layout({ children }: PropsWithChildren) {
@@ -26,6 +22,13 @@ function Layout({ children }: PropsWithChildren) {
       setLoading(false)
     }
   }, [onNext])
+
+  useEffect(() => {
+    return () => {
+      resetFormData()
+    }
+  }, [])
+
   return (
     <div className="flex flex-col p-6 h-full">
       {children}

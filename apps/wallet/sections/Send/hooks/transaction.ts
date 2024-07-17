@@ -16,7 +16,7 @@ import {
 } from "ethers-utils"
 import { useTranslation } from "translations"
 
-import { useAmount, useToAddress, useTokenId } from "./form"
+import { useFormSnapshot } from "./form"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { formatTokenValue } from "@/components/Utils/format"
@@ -38,7 +38,7 @@ const useTokenBalancesConfigured = () => {
 }
 
 export const useSelectedTokens = () => {
-  const [tokenId] = useTokenId()
+  const { tokenId } = useFormSnapshot()
   const { balances, tokens, isLoading, isValidating, error } =
     useTokenBalancesConfigured()
 
@@ -68,7 +68,7 @@ export const useSelectedTokens = () => {
 
 const useAmountUnits = () => {
   const { selectedToken } = useSelectedTokens()
-  const [amount] = useAmount()
+  const { amount } = useFormSnapshot()
 
   if (!selectedToken || !amount) {
     return
@@ -117,7 +117,7 @@ export const useAmountLimits = () => {
 }
 
 const useBroadcastRequest = () => {
-  const [to] = useToAddress()
+  const { toAddress } = useFormSnapshot()
   const amountUnits = useAmountUnits()
 
   const { selectedToken, isSelectedTokenERC20 } = useSelectedTokens()
@@ -125,7 +125,9 @@ const useBroadcastRequest = () => {
   const formIsReady = selectedToken
 
   return useSWRImmutable(
-    formIsReady ? [to, amountUnits, selectedToken, isSelectedTokenERC20] : null,
+    formIsReady
+      ? [toAddress, amountUnits, selectedToken, isSelectedTokenERC20]
+      : null,
     ([_to, _amountUnits, selectedToken, isSelectedTokenERC20]) => {
       const chainId = selectedToken.chainId
       const amountUnits = _amountUnits ?? BigInt(0)
@@ -148,7 +150,7 @@ const useBroadcastRequest = () => {
 }
 
 export const useBroadcastOptions = () => {
-  const [tokenId] = useTokenId()
+  const { tokenId } = useFormSnapshot()
   const selectedChainId = tokenId?.chainId
 
   return useEstimateTypeAndFees(selectedChainId)
@@ -219,7 +221,7 @@ export const useGasCosts = () => {
 }
 
 export const useTotalCosts = () => {
-  const [amount] = useAmount()
+  const { amount } = useFormSnapshot()
   const amountUnits = useAmountUnits()
   const {
     selectedToken,
@@ -270,8 +272,7 @@ export const useTotalCosts = () => {
 }
 
 export const useIsTransactionValid = (): boolean => {
-  const [to] = useToAddress()
-  const [amount] = useAmount()
+  const { toAddress, amount } = useFormSnapshot()
   const {
     selectedToken,
     selectedTokenBalance,
@@ -282,7 +283,7 @@ export const useIsTransactionValid = (): boolean => {
   const amountLimits = useAmountLimits()
 
   if (
-    !to ||
+    !toAddress ||
     !amount ||
     !selectedToken ||
     !selectedTokenBalance ||
@@ -295,7 +296,7 @@ export const useIsTransactionValid = (): boolean => {
     return false
   }
 
-  if (isAddress(to) === false) {
+  if (isAddress(toAddress) === false) {
     console.debug("Transaction is not valid: `to` is not a valid address")
     return false
   }
@@ -346,7 +347,7 @@ export const useSubmitTransaction = () => {
   const { mutateBalances } = useTokenBalancesConfigured()
 
   const { selectedToken, selectedNativeToken } = useSelectedTokens()
-  const [amount] = useAmount()
+  const { amount } = useFormSnapshot()
 
   const { data: broadcastRequest } = useBroadcastRequest()
   const { data: broadcastOptions } = useBroadcastOptions()

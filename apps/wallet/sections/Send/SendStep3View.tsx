@@ -6,7 +6,7 @@ import { useTranslation } from "translations"
 
 import { GasFeeRow } from "./components/GasFeeRow"
 import { TotalCostRow } from "./components/TotalCostRow"
-import { useAmount, useToAddress, useToENS, useTokenId } from "./hooks/form"
+import { useFormSnapshot } from "./hooks/form"
 import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import {
   useBroadcastOptions,
@@ -32,10 +32,7 @@ export default function SendStep3View() {
   const { signer } = useSessionContext()
   const from = signer?.EVM.address
 
-  const [toAddress] = useToAddress()
-  const [toENS] = useToENS()
-  const [amount] = useAmount()
-  const [tokenId] = useTokenId()
+  const { toAddress, toEns, amount, tokenId } = useFormSnapshot()
 
   const isTransactionValid = useIsTransactionValid()
   const gotoHome = useRouteTransition(`/${locale}`)
@@ -149,7 +146,7 @@ export default function SendStep3View() {
         <Input
           type="input"
           label={sendTranslations.to}
-          value={toENS ?? toAddress ?? ""}
+          value={toEns ?? toAddress ?? ""}
           isValid={true}
         />
       </div>
