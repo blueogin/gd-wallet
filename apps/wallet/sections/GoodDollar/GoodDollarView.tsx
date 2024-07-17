@@ -29,10 +29,10 @@ import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -108,9 +108,7 @@ export default function GoodDollarView() {
   const { locale, translations } = useTranslation()
   const goodDollarTranslations = translations.gooddollar
   const { captureEvent } = useAnalytics()
-  useBottomSheetLayout({
-    title: goodDollarTranslations.title,
-  })
+  setBottomSheetProps({ title: goodDollarTranslations.title })
 
   const { signer, userName } = useSessionContext()
   const oneTimeReward = useOneTimeReward({

@@ -4,7 +4,6 @@ import { Metadata, Viewport } from "next"
 import "./global.css"
 import { PreloadResources } from "./preload-resources.tsx"
 import { config } from "@/config"
-import AppContextProvider from "@/context/AppContext"
 import { Dialog } from "@/ui/dialog/Dialog.tsx"
 import { contentSizes, textColors } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
@@ -48,9 +47,7 @@ export default function RootLayout({
           ...textColors,
         }}
       >
-        <AppContextProvider>
-          <div className="blue-theme">{children}</div>
-        </AppContextProvider>
+        <div className="blue-theme">{children}</div>
         <Notifications />
         <Dialog />
       </body>

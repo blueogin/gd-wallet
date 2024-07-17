@@ -16,8 +16,8 @@ import {
 import { Menu } from "@/components/Menu"
 import { ProfileCard } from "@/components/ProfileCard"
 import { BottomSheet } from "@/components/Snippet/BottomSheet/BottomSheet"
+import { useBottomSheetSnapshot } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { config } from "@/config"
-import { useBottomSheetContext } from "@/hooks/context"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useScrollObserver } from "@/hooks/useScrollObserver"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -34,7 +34,7 @@ export default function WalletSection({
   const { signer, authProvider, userName, profileImage } = useSessionContext()
   const { balances } = useTokenBalances(config, signer?.EVM.address)
 
-  const { title, subtitle, onBack } = useBottomSheetContext()
+  const { title, subtitle, onBack } = useBottomSheetSnapshot()
   const isBottomSheetOpen = useSelectedLayoutSegment() === "(bottomsheet)"
   const { identifyUser, captureEvent } = useAnalytics()
   const onCloseBottomSheet = useRouteTransition(`/${locale}`)

@@ -6,10 +6,10 @@ import { CELO } from "ethers-utils"
 import { useTranslation } from "translations"
 
 import { useOneTimeReward } from "../GoodDollar/hooks/useOneTimeReward"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import WelcomeRewards from "@/components/WelcomeRewards/WelcomeRewards"
 import { config } from "@/config"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { setIsEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
@@ -26,10 +26,7 @@ export default function PromoAuthView() {
     chainId: CELO,
     signer: signer?.EVM,
   })
-  useBottomSheetLayout({
-    title: translations.options.welcomeReward,
-  })
-
+  setBottomSheetProps({ title: translations.options.welcomeReward })
   useEffect(() => {
     if (oneTimeReward) {
       if (

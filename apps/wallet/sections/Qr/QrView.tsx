@@ -9,13 +9,13 @@ import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { QRCodeReader } from "@/components/QR/QRCodeReader"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 
 export default function QrView() {
   const { locale } = useTranslation()
   const router = useRouter()
   const { captureEvent } = useAnalytics()
-  useBottomSheetLayout({ title: "QR Code Scanner" })
+  setBottomSheetProps({ title: "QR Code Scanner" })
   const [URI, setURI] = useState<string | null>(null)
 
   function genSendURI(ethQRLink: string) {

@@ -13,18 +13,15 @@ import { useTranslation } from "translations"
 import { CopyButton, TextButton } from "@/components/Form/Button/Button"
 import { Celo, Gift, Person } from "@/components/Icons"
 import { GradientCircle } from "@/components/Misc/GradientCircle"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { Fallback } from "@/components/Snippet/Fallback"
 import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 
 export default function InviteView() {
   const { translations } = useTranslation()
   const inviteTranslations = translations.invite
-
-  useBottomSheetLayout({
-    title: inviteTranslations.title,
-  })
+  setBottomSheetProps({ title: inviteTranslations.title })
 
   const link = "www.goodwallet.com/123"
 

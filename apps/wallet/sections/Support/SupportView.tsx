@@ -7,7 +7,7 @@ import { useTranslation } from "translations"
 
 import { PrimaryButton } from "@/components/Form/Button/Button"
 import { Input } from "@/components/Form/Input/Input"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { useNotifications } from "@/ui/notifications/useNotifications"
@@ -22,9 +22,7 @@ const isValidFeedback = (feedback: string) => feedback.trim().length > 0
 export default function SupportView() {
   const { locale, translations } = useTranslation()
   const supportTranslations = translations.support
-  useBottomSheetLayout({
-    title: supportTranslations.title,
-  })
+  setBottomSheetProps({ title: supportTranslations.title })
 
   const { userName } = useSessionContext()
   const { createNotification } = useNotifications()

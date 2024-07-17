@@ -1,5 +1,6 @@
 "use client"
 
+import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo } from "react"
 
 import { useTranslation } from "translations"
@@ -17,10 +18,10 @@ import {
   useTotalCosts,
 } from "./hooks/transaction"
 import { Input } from "@/components/Form/Input/Input"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { Fallback } from "@/components/Snippet/Fallback"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatUSDValue, formatValue } from "@/components/Utils/format"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
@@ -28,7 +29,13 @@ import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 export default function SendStep3View() {
   const { locale, translations } = useTranslation()
   const sendTranslations = translations.send
-  useBottomSheetLayout({ title: sendTranslations.titleConfirmSend })
+
+  const router = useRouter()
+  setBottomSheetProps({
+    title: sendTranslations.titleConfirmSend,
+    onBack: router.back,
+  })
+
   const { signer } = useSessionContext()
   const from = signer?.EVM.address
 

@@ -6,15 +6,15 @@ import { useTranslation } from "translations"
 
 import { CopyButton } from "@/components/Form/Button/Button"
 import { QRCodeWithLogo } from "@/components/QR/QRCodeWithLogo"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import { truncateString } from "@/components/Utils/format"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useSessionContext } from "@/login"
 
 export default function ReceiveView() {
   const { translations } = useTranslation()
   const receiveTranslations = translations.receive
-  useBottomSheetLayout({ title: receiveTranslations.title })
+  setBottomSheetProps({ title: receiveTranslations.title })
 
   const { signer } = useSessionContext()
   const evmAddress = signer?.EVM.address

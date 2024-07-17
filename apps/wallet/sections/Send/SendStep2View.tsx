@@ -14,12 +14,9 @@ import {
   useSelectedTokens,
 } from "./hooks/transaction"
 import { TokenInput } from "@/components/Form/Input/TokenInput"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { Fallback } from "@/components/Snippet/Fallback"
 import { config } from "@/config"
-import {
-  useBottomSheetLayout,
-  useBottomSheetOnBack,
-} from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
@@ -29,15 +26,17 @@ export default function SendStep2View() {
   const { translations } = useTranslation()
   const sendTranslations = translations.send
 
-  useBottomSheetLayout({ title: sendTranslations.titleAmount })
   const router = useRouter()
+  setBottomSheetProps({
+    title: sendTranslations.titleAmount,
+    onBack: router.back,
+  })
+
   const nextPage = "3"
 
   useEffect(() => {
     router.prefetch(nextPage)
   }, [nextPage, router])
-
-  useBottomSheetOnBack(router.back)
 
   const { amount, tokenId } = useFormSnapshot()
   const { minAmount, maxAmount } = useAmountLimits() ?? {}

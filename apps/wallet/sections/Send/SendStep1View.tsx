@@ -13,9 +13,9 @@ import { setToAddress, setToEns, useFormSnapshot } from "./hooks/form"
 import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import { Input } from "@/components/Form/Input/Input"
 import { RecentHistory } from "@/components/RecentHistory/RecentHistory"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { Fallback } from "@/components/Snippet/Fallback"
 import { config } from "@/config"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useLedger } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
@@ -25,7 +25,7 @@ export default function SendStep1View() {
   const sendTranslations = translations.send
 
   // Initalize and prefecth
-  useBottomSheetLayout({ title: sendTranslations.title })
+  setBottomSheetProps({ title: sendTranslations.title })
   const router = useRouter()
   const pathname = usePathname()
   const nextPage = pathname + "/2"

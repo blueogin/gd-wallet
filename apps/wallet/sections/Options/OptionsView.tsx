@@ -11,10 +11,10 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ThreeDotsButton, ToolbarButton } from "@/components/Form/Button/Button"
 import { Invite, Legal, Logout, Support } from "@/components/Icons"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { truncateString } from "@/components/Utils/format"
 import { config } from "@/config"
-import { useBottomSheetLayout } from "@/hooks/useBottomSheetLayout"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { getPrivateKey } from "@/login/adapters/privatekey"
@@ -27,7 +27,7 @@ export default function OptionsView() {
   const { locale, translations } = useTranslation()
   const { createNotification } = useNotifications()
   const optionsTranslations = translations.options
-  useBottomSheetLayout({ title: optionsTranslations.title })
+  setBottomSheetProps({ title: optionsTranslations.title })
 
   const { signer, logout: _logout } = useSessionContext()
   const { captureEvent, logout: logoutAnalytics } = useAnalytics()
