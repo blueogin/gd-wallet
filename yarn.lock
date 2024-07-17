@@ -7222,6 +7222,7 @@ __metadata:
     eslint-config-prettier: "npm:^9.1.0"
     eslint-config-turbo: "npm:^2.0.6"
     eslint-plugin-react: "npm:^7.34.4"
+    eslint-plugin-valtio: "npm:^0.6.4"
   languageName: unknown
   linkType: soft
 
@@ -7438,6 +7439,13 @@ __metadata:
   peerDependencies:
     eslint: ">6.6.0"
   checksum: 10c0/94b60f6329977d4c812a080ada97fff969dac5fe8846c25fabe84f3c9297934557aaa1ff8b7c75309ca718154fc39413896e2895372f6ee1607d7df37ab217c0
+  languageName: node
+  linkType: hard
+
+"eslint-plugin-valtio@npm:^0.6.4":
+  version: 0.6.4
+  resolution: "eslint-plugin-valtio@npm:0.6.4"
+  checksum: 10c0/e8147833bf0d0eecaf7e36add2ee5bfe4a3ce8c2a5793f06f1c7072814589b37b73cd44e3d725ce6c0e47f70f7b4965d66f6097c74c0b1298336ad1aca1259f4
   languageName: node
   linkType: hard
 

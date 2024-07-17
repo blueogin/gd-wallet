@@ -42,6 +42,10 @@ updates:
         patterns:
           - "prettier"
           - "eslint-config-prettier"
+      valtio-deps:
+        patterns:
+          - "valtio"
+          - "eslint-plugin-valtio"
       
       
 

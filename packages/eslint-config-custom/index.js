@@ -8,6 +8,7 @@ module.exports = {
     "turbo",
     "prettier",
     "plugin:@typescript-eslint/recommended",
+    "plugin:valtio/recommended",
   ],
   rules: {
     "@next/next/no-html-link-for-pages": "off",
