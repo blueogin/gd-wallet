@@ -3,7 +3,6 @@
 import Faucet from "@gooddollar/goodprotocol/artifacts/abis/Faucet.min.json"
 import GoodDollar from "@gooddollar/goodprotocol/artifacts/abis/GoodDollar.min.json"
 import Identity from "@gooddollar/goodprotocol/artifacts/abis/IdentityV2.min.json"
-import OneTimeReward from "@gooddollar/goodprotocol/artifacts/abis/OneTimeReward.min.json"
 import UBIScheme from "@gooddollar/goodprotocol/artifacts/abis/UBIScheme.min.json"
 import ContractsAddress from "@gooddollar/goodprotocol/releases/deployment.json"
 import type { InterfaceAbi } from "ethers/abi"
@@ -11,6 +10,7 @@ import type { Contract } from "ethers/contract"
 
 import { getConnectedContract, getContract } from "ethers-utils"
 
+import OneTimeReward from "../abi/OneTimeReward.min.json"
 import { getContractsNetwork } from "../config"
 
 const abis: Record<string, { abi: InterfaceAbi }> = {
@@ -24,9 +24,16 @@ const abis: Record<string, { abi: InterfaceAbi }> = {
 
 //TODO OneTimeReward not yet added to deployment.json
 const getIfOneTimeRewardContract = (network: string, name: string) => {
-  if (network === "development-celo" && name === "OneTimeReward") {
-    return "0xF58E641d74149E50Ab8B79579b1d3eF9451F7B82"
+  if (name == "OneTimeReward") {
+    switch (network) {
+      case "development-celo":
+      case "staging-celo":
+        return "0xF58E641d74149E50Ab8B79579b1d3eF9451F7B82"
+      case "production-celo":
+        return "0xD0ff9EB4f7cf171358591596fb6BAb2DA203c2A5"
+    }
   }
+
   return undefined
 }
 
