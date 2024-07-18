@@ -109,7 +109,7 @@ export default function WalletSection({
                 text={homeTranslations.receive}
               />
             </Link>
-            {config.env ? (
+            {config.env !== "production" ? (
               <Link href={`/${locale}/swap`} scroll={false}>
                 <RoundButton
                   buttonType={RoundButtonType.Swap}
