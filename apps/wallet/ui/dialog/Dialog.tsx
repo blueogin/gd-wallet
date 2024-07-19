@@ -6,6 +6,8 @@ import { useSnapshot } from "valtio"
 
 import { dialogStore, updateStatus } from "./dialogStore"
 import styles from "./styles.module.css"
+import Image from "next/image"
+import Text from "../text/Text"
 
 export const Dialog = () => {
   const dialogSnap = useSnapshot(dialogStore)
@@ -21,19 +23,34 @@ export const Dialog = () => {
   return (
     <div
       className={styles.dialogOverlay}
-      onClick={() => updateStatus("rejected")}
+      onClick={(e) => {
+        updateStatus("rejected")
+        e.stopPropagation()
+      }}
     >
       <dialog
         className={[
           styles.dialogContainer,
           dialogSnap.exiting && styles.dialogContainerExiting,
         ].join(" ")}
+        onClick={(e) => e.stopPropagation()}
       >
         <FaRegCircleXmark
           className={styles.closeBtn}
           onClick={() => updateStatus("rejected")}
         />
         <h1 className={styles.dialogTitle}>{dialogSnap.title}</h1>
+        {dialogSnap.imgSrc && (
+          <div className={styles.imageContainer}>
+            <Image
+              src={dialogSnap.imgSrc}
+              alt={dialogSnap.imgCaption || ""}
+              width={64}
+              height={64}
+            />
+            <Text fontSize="--font-size-12">{dialogSnap.imgCaption}</Text>
+          </div>
+        )}
         <p className={styles.dialogBodyText}>{dialogSnap?.bodyText}</p>
         <div className={styles.btnBox}>
           {dialogSnap.rejectBtnText && (

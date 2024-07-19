@@ -44,6 +44,8 @@
   font-weight: 600;
   font-size: 20px;
   line-height: 24px;
+  max-width: 90%;
+  text-align: center;
 }
 
 .dialogBodyText {
@@ -52,6 +54,19 @@
   font-size: 14px;
   line-height: 17px;
   text-align: center;
+}
+
+.imageContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.imageContainer img {
+  border: 1px solid var(--color-blue);
+  border-radius: 14px;
 }
 
 .btnBox {
@@ -85,6 +100,7 @@
   width: 100%;
   padding: 10px;
   border-radius: 20px;
+  font-weight: 600;
   background: linear-gradient(
     -90deg,
     var(--color-goodwallet-gradient-from),

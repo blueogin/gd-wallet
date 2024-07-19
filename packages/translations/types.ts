@@ -77,6 +77,11 @@ export type SwapTranslations = {
   title: string
 }
 
+export type InstallAppTranslations = {
+  title: string
+  bodyText: string
+}
+
 export type SendTranslations = {
   title: string
   next: string
@@ -159,4 +164,5 @@ export type TypedTranslations = {
   invite: InviteTranslations
   legal: LegalTranslations
   welcomeReward: WelcomeRewardTranslations
+  installApp: InstallAppTranslations
 }

@@ -3,6 +3,8 @@ import { proxy, subscribe } from "valtio"
 type Dialog = {
   title: string
   bodyText?: string
+  imgSrc?: string
+  imgCaption?: string
   rejectBtnText?: string
   acceptBtnText?: string
   status: "pending" | "accepted" | "rejected"
@@ -13,9 +15,14 @@ export const dialogStore = proxy<Dialog>()
 
 export const openDialog = async (args: Omit<Dialog, "status" | "exiting">) => {
   Object.assign(dialogStore, {
-    ...args,
     status: "pending",
     exiting: false,
+    acceptBtnText: args.acceptBtnText,
+    rejectBtnText: args.rejectBtnText,
+    imgCaption: args.imgCaption,
+    imgSrc: args.imgSrc,
+    bodyText: args.bodyText,
+    title: args.title,
   })
 
   await new Promise((resolve) => {

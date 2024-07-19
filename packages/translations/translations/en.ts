@@ -148,5 +148,10 @@ const en: TypedTranslations = {
   swap: {
     title: "Swap",
   },
+  installApp: {
+    title: "Add GoodWallet to home screen",
+    bodyText:
+      "For easy access to collecting your daily GoodDollars add this shortcut to your home screen.",
+  },
 }
 export default en

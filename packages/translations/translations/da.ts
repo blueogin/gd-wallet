@@ -152,5 +152,10 @@ const da: TypedTranslations = {
   swap: {
     title: "Byt",
   },
+  installApp: {
+    title: "Tilføj GoodWallet til hjemmeskærmen",
+    bodyText:
+      "For nem adgang til at indsamle dine daglige GoodDollars, tilføj denne genvej til din hjemmeskærm.",
+  },
 }
 export default da
