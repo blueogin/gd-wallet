@@ -143,10 +143,10 @@ const da: TypedTranslations = {
     privacy: "Privatliv",
   },
   welcomeReward: {
-    header: "Velkomment til GoodWallet!",
+    header: "Velkommen til den nye GoodWallet!",
     eligibility: "Du er berettiget til",
     description: (amount: string) =>
-      `Til at få dig startet med GoodWallet vil vi tilføje en ${amount} G$ velkomst bonus til din wallet balance, når du har "gjort krav" for første gang`,
+      `${amount} G$ vil blive sendt til din wallet, efter du har "gjort krav på" for første gang i den nye GoodWallet!`,
     continueButton: "Fortsæt",
   },
   swap: {

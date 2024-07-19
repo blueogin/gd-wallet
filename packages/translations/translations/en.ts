@@ -139,10 +139,10 @@ const en: TypedTranslations = {
     privacy: "Privacy Policy",
   },
   welcomeReward: {
-    header: "Welcome to GoodWallet!",
+    header: "Welcome to the new GoodWallet!",
     eligibility: "You are eligible for",
     description: (amount: string) =>
-      `To get you started with GoodWallet we'll add ${amount} G$ to your wallet balance once you've claimed for the first time`,
+      `${amount} G$ will be sent to your wallet after you've claimed for the first time in the new GoodWallet!`,
     continueButton: "Continue",
   },
   swap: {
