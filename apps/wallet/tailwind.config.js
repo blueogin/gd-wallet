@@ -28,7 +28,7 @@ module.exports = {
     },
     fontFamily: {
       sans: [
-        "Public Sans",
+        "Inter",
         "-apple-system",
         "BlinkMacSystemFont",
         "San Francisco",
