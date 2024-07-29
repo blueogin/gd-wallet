@@ -11,19 +11,16 @@ import React, {
 import { getChainName, isAmountSafe, parseAmount } from "ethers-utils"
 import { useTranslation } from "translations"
 
-import ArrowDownIcon from "../../Icons/arrow-down.svg"
-import DeleteIcon from "../../Icons/delete.svg"
-import QuestionMarkIcon from "../../Icons/questionmark.png"
-import SwapIcon from "../../Icons/swap.svg"
-import { ChainIcon } from "../../Typo/ChainIcon"
+import { ArrowDown, Delete, Questionmark, Swap } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
-import { TokenList } from "@/components/TokenList/TokenList"
+import { ChainIcon } from "@/components/Typo/ChainIcon"
 import {
   formatTokenValue,
   formatUSDValue,
   formatValue,
 } from "@/components/Utils/format"
 import { isStrEmpty } from "@/components/Utils/string"
+import { TokenList } from "@/sections/Home/components/TokenList/TokenList"
 import {
   type BalancesByChain,
   type TokenIdentifier,
@@ -281,14 +278,14 @@ export function TokenInput({
                 >
                   <Image
                     className="rounded-full"
-                    src={selectedToken?.logoURI ?? QuestionMarkIcon}
+                    src={selectedToken?.logoURI ?? Questionmark}
                     unoptimized
                     width="25"
                     height="25"
                     alt="token"
                   />{" "}
                   {selectedToken?.name}
-                  <Image src={ArrowDownIcon} alt="down" />
+                  <Image src={ArrowDown} alt="down" />
                 </div>
               </TokenButton>
             </div>
@@ -333,7 +330,7 @@ export function TokenInput({
               <TokenButton onClick={onSwap}>
                 <div className="flex justify-center items-center gap-1">
                   {formatUSDValue(inputValueInUSD ?? "0")}{" "}
-                  <Image src={SwapIcon} alt="swap" priority={true} />
+                  <Image src={Swap} alt="swap" priority={true} />
                 </div>
               </TokenButton>
             </div>
@@ -385,7 +382,7 @@ export function TokenInput({
         />
         <div className="flex justify-center items-center">
           <KeyboardButton
-            text={<Image src={DeleteIcon} alt="Delete" />}
+            text={<Image src={Delete} alt="Delete" />}
             onClick={handleDeleteClick}
             disabled={inputValue === undefined}
           />

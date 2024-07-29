@@ -4,8 +4,8 @@ import React from "react"
 
 import { useTranslation } from "translations"
 
+import { QRCodeWithLogo } from "./components/QRCodeWithLogo"
 import { CopyButton } from "@/components/Form/Button/Button"
-import { QRCodeWithLogo } from "@/components/QR/QRCodeWithLogo"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import { truncateString } from "@/components/Utils/format"

@@ -1,13 +1,13 @@
 "use client"
 
+import Image from "next/image"
 import { useEffect } from "react"
 import { FaRegCircleXmark } from "react-icons/fa6"
 import { useSnapshot } from "valtio"
 
+import Text from "../text/Text"
 import { dialogStore, updateStatus } from "./dialogStore"
 import styles from "./styles.module.css"
-import Image from "next/image"
-import Text from "../text/Text"
 
 export const Dialog = () => {
   const dialogSnap = useSnapshot(dialogStore)

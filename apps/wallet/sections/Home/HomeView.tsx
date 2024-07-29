@@ -1,6 +1,6 @@
-import InstallApp from "@/components/InstallApp/InstallApp"
 import TabSection from "./components/TabSection"
 import WalletSection from "./components/WalletSection"
+import InstallApp from "@/components/InstallApp/InstallApp"
 
 export default function HomeView({ children }: { children: React.ReactNode }) {
   return (

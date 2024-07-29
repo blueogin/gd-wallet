@@ -1,7 +1,7 @@
-import { ActivityHistory } from "@/components/ActivityHistory/ActivityHistory"
-import { News } from "@/components/News/News"
+import { ActivityHistory } from "./ActivityHistory/ActivityHistory"
+import { News } from "./News/News"
+import { TokenList } from "./TokenList/TokenList"
 import { Tab, Tabs } from "@/components/Snippet/Tabs/Tabs"
-import { TokenList } from "@/components/TokenList/TokenList"
 
 export default function TabSection() {
   return (

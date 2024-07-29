@@ -4,11 +4,11 @@ import { MdClose, MdSettings } from "react-icons/md"
 
 import { useTranslation } from "translations"
 
-import { postMessageToReactNative } from "../utils/messageReactNative"
-import { Logo } from "./Typo/Logo"
-import { formatTokenValue, formatUSDValue } from "./Utils/format"
+import { postMessageToReactNative } from "../../../utils/messageReactNative"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { Logo } from "@/components/Typo/Logo"
+import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 
 interface MenuProps {

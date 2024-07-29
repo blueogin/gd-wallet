@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react"
 
 import { useTranslation } from "translations"
 
-import Countdown from "@/components/GoodDollar/Countdown"
+import Countdown from "./Countdown"
 
 type ClaimButtonProps = {
   isReadyToClaim: boolean

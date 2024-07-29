@@ -7,14 +7,14 @@ import { RefObject, useEffect, useRef } from "react"
 
 import { useTranslation } from "translations"
 
+import { Menu } from "./Menu"
+import { ProfileCard } from "./ProfileCard"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import {
   RoundButton,
   RoundButtonType,
 } from "@/components/Form/RoundButton/RoundButton"
-import { Menu } from "@/components/Menu"
-import { ProfileCard } from "@/components/ProfileCard"
 import { BottomSheet } from "@/components/Snippet/BottomSheet/BottomSheet"
 import { useBottomSheetSnapshot } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { config } from "@/config"

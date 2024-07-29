@@ -3,9 +3,9 @@
 import Image from "next/image"
 import { MdCheck } from "react-icons/md"
 
-import QuestionMarkIcon from "../Icons/questionmark.png"
-import { formatTokenValue, formatUSDValue } from "../Utils/format"
 import type { TokenItem } from "./types"
+import { Questionmark } from "@/components/Icons"
+import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
 
 type TokenItemViewProps = {
   token: TokenItem
@@ -27,7 +27,7 @@ export const TokenItemView = ({
         <div className="flex items-center gap-3">
           <Image
             className="rounded-full"
-            src={logoURI ?? QuestionMarkIcon}
+            src={logoURI ?? Questionmark}
             alt={name ?? ""}
             unoptimized
             width={32}

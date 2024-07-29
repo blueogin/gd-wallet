@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo } from "react"
 
 import { useTranslation } from "translations"
 
+import { TokenInput } from "./components/TokenInput"
 import { setAmount, setTokenId, useFormSnapshot } from "./hooks/form"
 import { useLayoutMainButton } from "./hooks/layoutMainButton"
 import {
@@ -13,7 +14,6 @@ import {
   useIsTransactionValid,
   useSelectedTokens,
 } from "./hooks/transaction"
-import { TokenInput } from "@/components/Form/Input/TokenInput"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { Fallback } from "@/components/Snippet/Fallback"
 import { config } from "@/config"

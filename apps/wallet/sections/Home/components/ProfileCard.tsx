@@ -1,5 +1,5 @@
-import { Card } from "./Snippet/Card/Card"
-import { formatTokenValue, formatUSDValue } from "./Utils/format"
+import { Card } from "@/components/Snippet/Card/Card"
+import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
 
 type ProfileCardProps = {
   userName?: string

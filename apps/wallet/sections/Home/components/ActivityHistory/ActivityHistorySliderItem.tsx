@@ -4,19 +4,19 @@ import useSWRImmutable from "swr/immutable"
 
 import { getAddressENSName } from "ethers-utils"
 
-import { CopyButtonBW } from "../Form/Button/Button"
-import QuestionMarkIcon from "../Icons/questionmark.png"
+import { ActivityHistoryItem } from "./ActivityHistoryItem"
+import { CopyButtonBW } from "@/components/Form/Button/Button"
+import { Questionmark } from "@/components/Icons"
 import {
   SliderRow,
   TwoElementStacked,
-} from "../Snippet/BottomSlider/BottomSlider"
-import { useClipboardCopy } from "../Utils/Hooks/useClipboardCopy"
+} from "@/components/Snippet/BottomSlider/BottomSlider"
+import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import {
   formatTokenValue,
   formatUSDValue,
   truncateString,
-} from "../Utils/format"
-import { ActivityHistoryItem } from "./ActivityHistoryItem"
+} from "@/components/Utils/format"
 
 export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
   const [copiedFrom, onClipboardCopyFrom] = useClipboardCopy(sliderItem.from)
@@ -53,7 +53,7 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
           <div>
             <Image
               className="rounded-full"
-              src={sliderItem.logoURI ?? QuestionMarkIcon}
+              src={sliderItem.logoURI ?? Questionmark}
               alt={sliderItem.name ?? ""}
               unoptimized
               width={32}

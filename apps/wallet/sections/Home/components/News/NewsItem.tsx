@@ -2,11 +2,11 @@
 
 import Link from "next/link"
 
-import { config } from "../../config"
-import { IPFSImage } from "../Utils/Components/IPFSImage"
+import type { NewsItemType } from "./readNewsListFetcher"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import type { NewsItemType } from "@/fetchers/news"
+import { IPFSImage } from "@/components/Utils/Components/IPFSImage"
+import { config } from "@/config"
 
 const { ipfs } = config
 const { ipfsGateways } = ipfs

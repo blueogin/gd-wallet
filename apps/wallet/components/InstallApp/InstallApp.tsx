@@ -1,9 +1,11 @@
 "use client"
 
-import { dialogStore, openDialog } from "@/ui/dialog/dialogStore"
-import { useTimeoutEffect, useLocalStorageValue } from "@react-hookz/web"
-import { useTranslation } from "translations"
+import { useLocalStorageValue, useTimeoutEffect } from "@react-hookz/web"
 import { useSnapshot } from "valtio"
+
+import { useTranslation } from "translations"
+
+import { dialogStore, openDialog } from "@/ui/dialog/dialogStore"
 
 const isMobile = typeof window !== "undefined" && window.innerWidth < 768
 

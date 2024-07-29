@@ -1,7 +1,7 @@
 import React, { useCallback } from "react"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 
-import { truncateString } from "../Utils/format"
+import { truncateString } from "@/components/Utils/format"
 
 export type HistoryItem = { address: string; ens?: string }
 

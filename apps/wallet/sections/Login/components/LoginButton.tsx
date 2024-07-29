@@ -5,8 +5,8 @@ import { FaFacebook, FaGoogle, FaSms } from "react-icons/fa"
 
 import { localeKey, useTranslation } from "translations"
 
-import { config } from "../config"
-import { PrimaryButton } from "./Form/Button/Button"
+import { PrimaryButton } from "@/components/Form/Button/Button"
+import { config } from "@/config"
 import {
   Captcha,
   usePKeyLogin,

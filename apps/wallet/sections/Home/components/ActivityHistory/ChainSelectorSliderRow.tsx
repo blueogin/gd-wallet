@@ -1,6 +1,6 @@
 import { MdCheck } from "react-icons/md"
 
-import { ChainIcon } from "../Typo/ChainIcon"
+import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { Chain } from "@/utils/chain"
 
 export const ChainSelectorSliderRow = ({

@@ -1,5 +1,7 @@
+import React from "react"
+
 import { NewsItem } from "./NewsItem"
-import { readNewsListFetcher } from "@/fetchers/news"
+import { readNewsListFetcher } from "./readNewsListFetcher"
 
 export async function News() {
   const newsList = await readNewsListFetcher()

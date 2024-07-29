@@ -2,8 +2,8 @@ import Image from "next/image"
 
 import { getChainName } from "ethers-utils"
 
-import QuestionMarkIcon from "../Icons/questionmark.png"
-import { formatTokenValue } from "../Utils/format"
+import { Questionmark } from "@/components/Icons"
+import { formatTokenValue } from "@/components/Utils/format"
 import { TokenInfo } from "@/tokens/types"
 
 export type ActivityHistoryItem = {
@@ -74,7 +74,7 @@ export const ActivityHistoryItem = ({
       <div className="flex items-center gap-3">
         <Image
           className="rounded-full"
-          src={logoURI ?? QuestionMarkIcon}
+          src={logoURI ?? Questionmark}
           alt={name ?? ""}
           unoptimized
           width={32}

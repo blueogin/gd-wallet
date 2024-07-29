@@ -11,7 +11,7 @@ import {
   GoogleLoginButton,
   PrivateKeyLoginButton,
   PwdlessLoginButton,
-} from "@/components/LoginButton"
+} from "./components/LoginButton"
 import { config } from "@/config"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"

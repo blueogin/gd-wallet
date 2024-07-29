@@ -6,9 +6,9 @@ import React, { useEffect, useState } from "react"
 
 import { useTranslation } from "translations"
 
+import { QRCodeReader } from "./components/QRCodeReader"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { QRCodeReader } from "@/components/QR/QRCodeReader"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 
 export default function QrView() {

@@ -1,7 +1,7 @@
 import { DateTime } from "luxon"
 import React, { useEffect, useState } from "react"
 
-import { zeroPad } from "../Utils/format"
+import { zeroPad } from "@/components/Utils/format"
 
 interface CountdownProps {
   nextClaim: Date

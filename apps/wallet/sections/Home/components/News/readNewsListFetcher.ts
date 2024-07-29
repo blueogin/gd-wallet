@@ -1,4 +1,4 @@
-import { config } from "../config"
+import { config } from "@/config"
 import updateQueryParams from "@/utils/updateQueryParams"
 
 const url =
