@@ -1,7 +1,6 @@
 "use client"
 
 import { useLocalStorageValue, useTimeoutEffect } from "@react-hookz/web"
-import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
 
@@ -11,17 +10,13 @@ const isMobile = typeof window !== "undefined" && window.innerWidth < 768
 
 export default function InstallApp() {
   const translations = useTranslation()
-  const dialogSnap = useSnapshot(dialogStore)
 
   const appIsInstalledLocalStorage = useLocalStorageValue("appIsInstalled")
   const [, reset] = useTimeoutEffect(() => inviteToAddToScreen(), 2 * 60 * 1000)
 
   const inviteToAddToScreen = async () => {
     if (appIsInstalledLocalStorage.value || !isMobile) return
-    if (dialogSnap.status && dialogSnap.status === "pending") {
-      reset()
-      return
-    }
+    if (dialogStore.status && dialogStore.status === "pending") return reset()
 
     const dialogStatus = await openDialog({
       title: translations.translations.installApp.title,
