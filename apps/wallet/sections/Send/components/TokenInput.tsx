@@ -391,7 +391,7 @@ export function TokenInput({
 
       <BottomSlider isOpen={isOpen} setIsOpen={setIsOpen}>
         <div className="flex flex-col gap-6 h-screen">
-          <div className="flex gap-3 overflow-x-scroll justify-center items-center">
+          <div className="flex gap-3 overflow-x-auto no-scrollbar justify-center items-center">
             {chains.map((chainId) => (
               <FilterButton
                 chainId={chainId}

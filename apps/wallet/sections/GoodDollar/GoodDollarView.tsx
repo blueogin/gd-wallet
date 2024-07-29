@@ -264,7 +264,11 @@ export default function GoodDollarView() {
   // Show animation for 5 seconds on page open
   useTimeout(() => setShowComponent(true), 5000)
   if (!showComponent) {
-    return <Player autoplay src={animationData} className="player" />
+    return (
+      <div style={{ height: "100%", overflow: "hidden" }}>
+        <Player autoplay src={animationData} className="player " />
+      </div>
+    )
   }
 
   // Show loading spinner if hooks are still loading after the player

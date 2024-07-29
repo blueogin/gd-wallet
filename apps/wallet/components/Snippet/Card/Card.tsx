@@ -3,6 +3,8 @@
 import Image from "next/image"
 import React, { ReactNode } from "react"
 
+import { Questionmark } from "@/components/Icons"
+
 export type CardProps = {
   image?: string
   header?: string
@@ -31,13 +33,18 @@ export const Card = ({
                 <div>
                   {image ? (
                     <Image
-                      className="rounded-full"
                       alt={header ?? ""}
-                      src={image}
+                      src={image ?? Questionmark}
                       unoptimized
                       placeholder="empty"
-                      height={35}
-                      width={35}
+                      height={34}
+                      width={34}
+                      style={{
+                        borderRadius: "50%",
+                        height: "34px",
+                        width: "34px",
+                        objectFit: "cover",
+                      }}
                     />
                   ) : (
                     <div className="rounded-full w-[35px] h-[35px]" />

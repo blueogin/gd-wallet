@@ -79,7 +79,9 @@ export const ClaimButton = ({
         </div>
       </div>
       <div className="flex flex-col relative z-0">
-        <h2 className={`text-center text-gradient-color font-bold`}>{text}</h2>
+        <h2 className={`text-center text-gradient-color font-bold h-[32px]`}>
+          {text}
+        </h2>
       </div>
     </button>
   )
