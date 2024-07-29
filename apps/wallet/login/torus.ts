@@ -1,5 +1,6 @@
-import CustomAuth, {
+import {
   AggregateLoginParams,
+  CustomAuth,
   RedirectResult,
   SingleLoginParams,
   TORUS_METHOD,
