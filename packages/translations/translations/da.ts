@@ -153,9 +153,16 @@ const da: TypedTranslations = {
     title: "Byt",
   },
   installApp: {
-    title: "Tilføj GoodWallet til hjemmeskærmen",
-    bodyText:
-      "For nem adgang til at indsamle dine daglige GoodDollars, tilføj denne genvej til din hjemmeskærm.",
+    automatic: {
+      title: "Installér GoodWallet",
+      bodyText:
+        "For nem adgang til at indsamle dine daglige GoodDollars, tryk ok for at installere. ",
+    },
+    manual: {
+      title: "Husk at installere eller bogmærke denne side",
+      bodyText:
+        "For nem adgang til at indsamle dine daglige GoodDollars, husk at bogmærke eller tilføje en genvej på din hjemmeskærm.",
+    },
   },
 }
 export default da

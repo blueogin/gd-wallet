@@ -149,9 +149,16 @@ const en: TypedTranslations = {
     title: "Swap",
   },
   installApp: {
-    title: "Add GoodWallet to home screen",
-    bodyText:
-      "For easy access to collecting your daily GoodDollars add this shortcut to your home screen.",
+    automatic: {
+      title: "Install GoodWallet",
+      bodyText:
+        "For easy access to collecting your daily GoodDollars, press Ok to install it.",
+    },
+    manual: {
+      title: "Remember to install or bookmark this page",
+      bodyText:
+        "For easy access to collecting your daily GoodDollars, remember to bookmark or add this shortcut to your home screen.",
+    },
   },
 }
 export default en

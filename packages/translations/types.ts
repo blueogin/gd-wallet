@@ -78,8 +78,14 @@ export type SwapTranslations = {
 }
 
 export type InstallAppTranslations = {
-  title: string
-  bodyText: string
+  manual: {
+    title: string
+    bodyText: string
+  }
+  automatic: {
+    title: string
+    bodyText: string
+  }
 }
 
 export type SendTranslations = {

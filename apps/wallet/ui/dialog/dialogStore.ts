@@ -23,7 +23,7 @@ export const openDialog = async (args: Omit<Dialog, "status" | "exiting">) => {
     imgSrc: args.imgSrc,
     bodyText: args.bodyText,
     title: args.title,
-  })
+  } satisfies Dialog)
 
   await new Promise((resolve) => {
     subscribe(dialogStore, () => {

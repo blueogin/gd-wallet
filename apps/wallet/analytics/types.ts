@@ -21,6 +21,7 @@ export enum AnalyticsEventTypes {
   NewsItemClicked = "News_Item_Clicked",
   PrivateKeyCopied = "PrivateKey_Copied",
   PublicKeyCopied = "PublicKey_Copied",
+  AppInstalled = "App_Installed",
 }
 
 export type AnalyticsEvent =
@@ -109,4 +110,7 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.PrivacyPolicyTabSelected
+    }
+  | {
+      type: AnalyticsEventTypes.AppInstalled
     }
