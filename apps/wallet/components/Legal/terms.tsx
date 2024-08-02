@@ -6,41 +6,38 @@ export const TermsOfUse = () => (
       <strong>Terms Of Use - GoodDollar</strong>
     </h1>
     <p>
-      <strong>Last Updated</strong>: November 2023{" "}
+      <strong>Last Updated</strong>: July 2024
     </p>
     <p>
       <strong>‍</strong>These Terms of Use, together with the referenced
       documents (together hereinafter: the "Terms"), govern your use of our
-      website <a href="http://www.gooddollar.org">www.gooddollar.org</a>,
-      including any of its connected websites, sub-domains and API's (the
-      "Website") provided by Good Labs, an exempted limited guarantee foundation
-      company organized under the laws of Cayman ("Good Labs", "we" or "us"),
-      including our mobile and desktop apps, such as the GoodWallet, and other
-      services or content provided by third parties which are integrated with
-      the Website , which all may be available via our Website (together: the
-      "Services").Please read these Terms carefully before using our Website or
-      Services. By using our Website or Services, you ("User", "you", "your")
-      indicate that you accept these Terms and agree to abide by them. If you do
-      not agree to any of these Terms, please refrain from using our Website or
-      Services.Please read these Terms carefully before using our Website or
-      Services. By using our Website or Services, you ("User", "you", "your")
-      indicate that you accept these Terms and agree to abide by them. If you do
-      not agree to any of these Terms, please refrain from using our Website or
-      Services.Good Labs shall be entitled to modify, change, or amend the Terms
-      at any time in accordance with its governing law and regulations. Good
-      Labs shall post the amended Terms on the Website, stating the date of the
-      last amendment, and you are advised to check for any such updates from
-      time to time. To the extent that any such amendment imposes material
-      obligations on users and/or would require their preparation or action,
-      Good Labs shall give reasonable advance notice before such amendment comes
-      into force. Your continued use of the Website, Services, and/or your use
-      of the G$ and GOOD tokens, digital assets generated and managed by the
-      GoodDollar Protocol to access, interact or transact with the Services or
-      with connection to the Services ("GD Token Related Services"), following
-      any amendment to these Terms constitutes your acceptance of the amendment
-      and consent to be bound by the amended Terms. In the event you do not
-      accept any amendment, your sole and exclusive remedy shall be to cease
-      using our Website, Services, and/or GD Token Related Services.
+      website <a href="http://www.gooddollar.org/">www.gooddollar.org</a>,
+      including any of its connected websites (such as goodwallet.xyz),
+      sub-domains and API's, (the "Website") provided by Good Labs, an exempted
+      limited guarantee foundation company organized under the laws of Cayman
+      ("Good Labs", "we" or "us"), including our mobile and desktop apps, such
+      as the GoodWallet, and other services or content provided by third parties
+      which are integrated with the Website , which all may be available via our
+      Website (together: the "Services"). Please read these Terms carefully
+      before using our Website or Services. By using our Website or Services,
+      you ("User", "you", "your") indicate that you accept these Terms and agree
+      to abide by them. If you do not agree to any of these Terms, please
+      refrain from using our Website or Services.‍Good Labs shall be entitled to
+      modify, change, or amend the Terms at any time in accordance with its
+      governing law and regulations. Good Labs shall post the amended Terms on
+      the Website, stating the date of the last amendment, and you are advised
+      to check for any such updates from time to time. To the extent that any
+      such amendment imposes material obligations on users and/or would require
+      their preparation or action, Good Labs shall give reasonable advance
+      notice before such amendment comes into force. Your continued use of the
+      Website, Services, and/or your use of the G$ and GOOD tokens, digital
+      assets generated and managed by the GoodDollar Protocol to access,
+      interact or transact with the Services or with connection to the Services
+      ("GD Token Related Services"), following any amendment to these Terms
+      constitutes your acceptance of the amendment and consent to be bound by
+      the amended Terms. In the event you do not accept any amendment, your sole
+      and exclusive remedy shall be to cease using our Website, Services, and/or
+      GD Token Related Services.
     </p>
     <h2>
       <strong>1. Information about Us</strong>
@@ -63,7 +60,7 @@ export const TermsOfUse = () => (
     <p>
       By using our Services, you represent and warrant that you are 18 years of
       age or older. If you are not 18 years of age or older, you must not access
-      our website or use any of our Services.
+      our website or use any of our Services
     </p>
     <h2>
       <strong>3. GoodDollar; Mission & Vision</strong>
@@ -101,7 +98,7 @@ export const TermsOfUse = () => (
       GoodDollar Protocol being deployed on public blockchains thus open-sourced
       by nature, anyone can access the GoodDollar Protocol and develop tools,
       solutions and products that interact with it, or integrate it on different
-      blockchains.
+      blockchains. ‍
     </p>
     <h2>
       <strong>4. Our Services</strong>
@@ -121,37 +118,114 @@ export const TermsOfUse = () => (
     </p>
     <p>4.2.</p>
     <p>
-      <strong>Wallet Services ("GoodWallet")</strong>‍GoodWallet is a
+      <strong>Wallet Services ("GoodWallet")</strong>‍GoodWallet available at{" "}
+      <a href="http://www.goodwallet.xyz/">www.goodwallet.xyz</a>, is a
       cryptocurrencies e-wallet designated for receiving, and transferring G$
       Tokens from one GoodWallet, to another GoodWallet, and/or other compatible
-      cryptocurrencies. The Wallet is a non-custodial wallet compatible with the
-      ERC20 token standard. The access and control over User's Wallet shall be
-      solely in the User's hand, and Good Labs has no and Dollar shall have no
-      access to such Wallet in any event, including in the event of User's loss
-      of access to its Wallet.‍Your GoodWallet, or any other type of
-      crypto-asset wallet compatible with the protocols relevant to the
-      GoodDollar Protocol ("Wallet"), enables you to send and receive G$ Tokens
-      and other supported cryptocurrencies to/from other compatible Wallet. When
-      making a transfer to or from a wallet other than GoodDollar's e-wallet,
-      you are solely responsible for executing the transaction properly, which
-      may include, among other things, payment of sufficient network or miner's
-      fees in order for the transaction to be successful. Insufficient network
-      fees may cause a transfer to remain in a pending state and may result in
-      delays or loss incurred as a result of an error in the initiation of the
-      transaction (it is clarified that the Good Labs may decide from time to
-      time, at its sole discretion, to participate in the applicable transaction
-      network fees, or any part thereof, without it creating any liability or
-      commitment upon GoodLabs to do so. Good Labs shall have complete
-      discretion over such participation, its scale, rates and duration). You
-      should verify all transaction information prior to submitting any
-      transaction. You must guard and backup the private key and/or other access
-      credentials given to you during your e-wallet registration. Good Labs
-      shall bear no liability or responsibility in the event you enter an
-      incorrect blockchain destination address. Good Labs does not control the
-      blockchain network and makes no guarantees that a transfer will be
-      confirmed by the network.
+      cryptocurrencies. The GoodWallet is a non-custodial wallet compatible with
+      the ERC20 token standard. The GoodWallet may also support other standards
+      and protocols as shall be updated from time to time, which currently
+      include BTC, LTC, USDT, USDC, SHIB, WETH, WBTC, LINK, UNI, G$, cUSD, cEUR
+      and Doge ("<strong>Supported Standards</strong>"). We may add or remove
+      the different Supported Standards at our complete discretion, from time to
+      time and make no guarantee to continue supporting any of the Supported
+      Standards. The access and control over your GoodWallet, or any other type
+      of crypto-asset wallet compatible with the protocols relevant to the
+      GoodDollar Protocol ("Wallet") shall be solely in the User's hand, and
+      Good Labs has no and Dollar shall have no access to such Wallet in any
+      event, including in the event of User's loss of access to its Wallet
     </p>
     <p>4.3.</p>
+    <p>
+      <strong>Main GoodWallet Features</strong>4.3.1 GoodWallet enables you to
+      send and receive G$ Tokens and other supported cryptocurrencies to/from
+      other compatible Wallet.4.3.2 In addition, GoodWallet supports additional
+      features that may vary, change and be updated from time to time, at our
+      own discretion. We may choose to discontinue any such additional features
+      of the GoodWallet, at any time at our sole discretion without notice, and
+      for any reason.4.3.3 Additional Features, may include the following
+      features, out of which some are third party developed and operated, and
+      simply integrated in GoodWallet:(A)Track on chain transactions and display
+      on chain information (read from supported protocols, provided by third
+      party services such as Etherscan, Celoscan and FuseExplorer);(B) Display
+      token balances for relevant supported tokens (retrieved from Ethereum,
+      Fuse, Celo and other supported protocols);(C)Display US$ price quotations
+      (information provided by a third party service);(D)Receive
+      QRCodes;(E)Display GoodDollar news;(F)Claim G$ on supported
+      chains;(G)Easily access third party token Bridge & Swap protocols and
+      services;4.3.4 When making a transfer to or from a wallet other than
+      GoodDollar's e-wallet, claiming or engaging in any other transaction, you
+      are solely responsible for executing the transaction properly, which may
+      include, among other things, payment of sufficient network or miner's fees
+      in order for the transaction to be successful. Insufficient network fees
+      may cause a transfer or other transactions to remain in a pending state
+      and may result in delays or loss incurred as a result of an error in the
+      initiation of the transaction (it is clarified that the Good Labs may
+      decide from time to time, at its sole discretion, to participate in the
+      applicable transaction network fees, or any part thereof, without it
+      creating any liability or commitment upon GoodLabs to do so. Good Labs
+      shall have complete discretion over such participation, its scale, rates
+      and duration). You should verify all transaction information prior to
+      submitting any transaction. You must guard and backup the private key
+      and/or other access credentials given to you during your e-wallet
+      registration. Good Labs shall bear no liability or responsibility in the
+      event you enter an incorrect blockchain destination address. Good Labs
+      does not control the blockchain network and makes no guarantees that a
+      transfer will be confirmed by the network.4.3.5 Also, all quantitative
+      information, including amounts, percentages, costs as well as information
+      regarding protocols, crypto-assets, smart contracts, defi projects and
+      services (such as bridging and swapping, etc.) - are all read from the
+      blockchain or third party servers, and automatically displayed on the
+      Wallet. The content displayed in the Wallet or suggested through the
+      Services may be incomplete, inaccurate or outdated. GoodDollar gives no
+      guarantees, warranties or representations, nor shall assume any
+      responsibility with respect to any content displayed on the GoodWallet or
+      suggested through the Services, its integrity, accuracy and/or
+      reliability.4.3.6 As mentioned, due to some Supported Features, the
+      GoodWallet serve as an interface that helps you, through your GoodWallet,
+      access and use different applications and services operating on applicable
+      blockchains, provided, supported, operated and/or offered by third parties
+      (either in a decentralized way or not) ("
+      <strong>Third Party Services</strong>"). Instead of accessing each
+      applicable Third Party Service directly, by using GoodWallet you can
+      access them all, view information and transact with them, all at one
+      place. Therefore, at their core, the Supported Features are based on
+      integrating and aggregating information from external sources,
+      specifically Third Party Services and enabling you to access them
+      easily.4.3.7 You hereby acknowledge and accept that any and all data
+      displayed through the GoodWallet is generated by external sources,
+      including all data presented with respect to the forgoing features. Any
+      amount or quote pertaining to price, return, cost, fee, earnings,
+      schedule, etc., are displayed based on the original source of such
+      information available at the time such information is displayed and viewed
+      by you on the GoodWallet. Therefore, any amount or quote that is the
+      result of a calculation or prediction, either based on elapsing time,
+      aggregating or compounding, should be treated and viewed only as an
+      estimate, whereas actual features may vary from such estimates, and should
+      be expected to.4.3.8 Essentially, while using the GoodWallet, you will be
+      engaging in transactions and actions using Third Party Services. Any and
+      all such Third Party Services, including information and materials made
+      available by them, which may be imported, referenced or linked, are not
+      controlled by GoodDollar, nor associated or affiliated to it. Any such
+      integrations should not be considered as an endorsement, representation or
+      advice with respect to such Third Party Services, and shall not imply any
+      recommendation, approval, affiliation, or sponsorship of any respective
+      property, product, service, or process. You understand that Third Party
+      Services are the responsibility of the third party that created or
+      provided it and acknowledge that the use of such Third Party Services,
+      including through the GoodWallet and Services, is solely at your own risk.
+      It is your own responsibility to read and make sure you understand and
+      agree to any terms and conditions applicable to such Third Party Services,
+      and that you use Third Party Services you trust.4.3.9 GoodDollar makes no
+      representations and excludes all warranties and liabilities arising out of
+      or pertaining to such Third Party Services, including functionality,
+      accuracy or completeness. GoodDollar shall not be liable for the acts or
+      omissions of any other third party site, product or service that you might
+      access, visit or use, nor shall they be liable for any damage that You may
+      suffer as a result of your transactions or any other interaction with any
+      such Third Party Services.
+    </p>
+    <p>4.4.</p>
     <p>
       In addition to the GoodWallet, the Service include additional dapp
       services (at https://gooddapp.org/), you can access and use by connecting
@@ -160,39 +234,46 @@ export const TermsOfUse = () => (
       such that is made available by Good Labs. When connected to the GoodDapp
       interface, you may access the GoodDapp features through your Wallet, such
       as claiming, swapping or staking as may be developed and made accessible
-      from time to time.{" "}
-    </p>
-    <p>4.4.</p>
-    <p>
-      <strong>Creating your GoodWallet</strong> For you to create your
-      GoodWallet, you must register, by either using your Facebook or Google
-      account profiles, or mobile phone number (note that the verification is
-      processed by third parties). Good Labs reserves the right to change or add
-      to the methods through which you may register, from time to time.{" "}
+      from time to time.
     </p>
     <p>4.5.</p>
     <p>
-      <strong>Supporting Claiming Rewards‍</strong>The GoodWallet and other
-      interfaces (such as GoodDapp) also include a feature that enables claiming
-      G$ Grants (the "<strong>Claiming Feature ''</strong>). Only users that
-      complete the applicable verification process may be able to use the
-      Claiming Feature. The registration to the Claiming Feature, allows the
-      users to access the following Services, which may be provided to you by us
-      and/or by a third party, as described below:‍(A) The digital Wallet
-      enabling you to store G$ Tokens; and ‍(B) Claiming the G$ Grant, via the
-      Claiming Feature; and‍(C) Performing certain payment actions enabling you
-      to send and receive G$ Tokens; and‍(D) a third party marketplace, provided
-      by Sharetribe Oy (see{" "}
-      <a href="http://www.sharetribe.com">www.sharetribe.com</a>), and the
-      execution of transactions via the marketplace, using G$ Tokens, via the
-      aforementioned Sharetribe marketplace, which is subject to{" "}
-      <a href="https://gooddollar.notion.site/GoodMarket-Terms-of-Use-dfa3bba10f06409789f35c112423b755">
-        MARKETPLACE T&amp;C
-      </a>
-      .The use of our Services is free of charge and no funds or other form of
-      payment is required while transferring G$ Tokens and/or G$ Grant.
+      <strong>Creating your GoodWallet</strong> 4.5.1 For you to create your
+      GoodWallet, you must register, by either using your Facebook or Google
+      account profiles, or mobile phone number (note that the verification is
+      processed by third parties). Good Labs reserves the right to change or add
+      to the methods through which you may register, from time to time.
     </p>
     <p>4.6.</p>
+    <p>
+      <strong>Supporting Claiming Rewards</strong>Supporting Claiming Rewards.
+      The GoodWallet and other interfaces (such as GoodDapp) also include a
+      feature that enables claiming G$ Grants (the "Claiming Feature ''). Only
+      users that complete the applicable verification process may be able to use
+      the Claiming Feature. The registration to the Claiming Feature, allows the
+      users to access the following Services, which may be provided to you by us
+      and/or by a third party, as described below: (A) The digital Wallet
+      enabling you to store G$ Tokens; and (B) Claiming the G$ Grant, via the
+      Claiming Feature; and(C) Performing certain payment actions enabling you
+      to send and receive G$ Tokens; andThe use of our Services is free of
+      charge and no funds or other form of payment is required while
+      transferring G$ Tokens and/or G$ Grant.We may elect to offer special
+      benefits to new Users who have created a new Good Wallet and who have
+      successfully completed the verification process ("New Verified Accounts").
+      These special benefits may include the offering of a welcoming reward that
+      may be claimed upon the first use of the Claiming Feature via a New
+      Verified Account, as shall be advertised and made available from time to
+      time by us, subject to our complete discretion on GoodDollar designated
+      web-pages ("Welcoming Sites"). The eligibility criteria and required
+      process Users must complete to receive such welcoming rewards shall be
+      made available on such Welcoming Sites from time to time. GoodLabs may, at
+      its sole discretion, provide or discontinue to provide such welcoming
+      rewards, with or without prior notice, at any given time. Good Labs makes
+      no representations or warranties whatsoever with respect to such welcoming
+      rewards, including their scope and nature, and shall have no liability to
+      offer or provide such rewards. <strong> </strong>
+    </p>
+    <p>4.7</p>
     <p>
       Verification of users' unique identity is enabled by face-verification and
       liveness testing by using methods via a third-party service provider.
@@ -206,13 +287,11 @@ export const TermsOfUse = () => (
       also invited to read our Blog post about it
       https://medium.com/gooddollar/gooddollar-identity-pillar-balancing-identity-and-privacy-part-i-face-matching-d6864bcebf54.
       In case of contradiction between these terms of use and the Privacy
-      Policy, the Privacy Policy shall prevail.
+      Policy, the Privacy Policy shall prevail
     </p>
-    <p>4.7.</p>
-    <p>
-      <strong>Good Collective</strong>‍
-    </p>
-    <p>4.7.1.</p>
+    <p>4.8</p>
+    <p>Good Collective</p>
+    <p>4.8.1.</p>
     <p>
       The GoodDollar Protocol allows members of the community that wish to
       support a specific purpose or initiative (of those certain fields
@@ -222,15 +301,15 @@ export const TermsOfUse = () => (
       for the benefit of such purpose or initiative (a "
       <strong>Good Collective</strong>").
     </p>
-    <p>4.7.2.</p>
+    <p>4.8.2.</p>
     <p>
       Each Good Collective is designed to provide targeted distribution of
       segmented UBI (also referred to as Conservation Basic Income) to
       compensate individuals for their contribution for the relevant purpose or
       initiative, and to disburse the Good Collective's funds among specific
-      groups of people.{" "}
+      groups of people.
     </p>
-    <p>4.7.3.</p>
+    <p>4.8.3.</p>
     <p>
       Under the scope of Good Labs promotional activities, Good Labs may offer
       educational and technical support to potential Collective Creators which
@@ -242,14 +321,14 @@ export const TermsOfUse = () => (
       display information about the Collective Creators and their Good
       Collectives on the Website.{" "}
     </p>
-    <p>4.7.4.</p>
+    <p>4.8.4.</p>
     <p>
       Good Labs may subject any of our Services relating to Good Collectives to
       additional terms and conditions at our sole and complete discretion,
       including such that will be provided directly to the Collective Creators
-      for their direct approval.{" "}
+      for their direct approval.
     </p>
-    <p>4.7.5.</p>
+    <p>4.8.5.</p>
     <p>
       Good Labs maintains full and complete discretion regarding its Services
       relating to the Good Collectives, and to the potential Collective Creators
@@ -258,7 +337,7 @@ export const TermsOfUse = () => (
       and/or discontinue any Services provided to Good Collective, and you shall
       have no claim or demands in such regard.{" "}
     </p>
-    <p>4.7.6.</p>
+    <p>4.8.6.</p>
     <p>
       All activities related to each Good Collective, including with relation to
       any person or party interacting with such Good Collective, are the sole
@@ -268,7 +347,7 @@ export const TermsOfUse = () => (
       hereby waive and release Good Labs from any claims or demands whatsoever
       with regard to any Good Collective.
     </p>
-    <p>4.7.7.</p>
+    <p>4.8.7.</p>
     <p>
       The Website provides information about the available Good Collectives, as
       provided by the relevant Collective Creators. This information is provided
@@ -312,7 +391,7 @@ export const TermsOfUse = () => (
     </p>
     <p>5.4.</p>
     <p>
-      <strong>No Contractual Relationship and Rights</strong> - User understands
+      <strong>No Contractual Relationship and Rights -</strong> User understands
       and accepts that claiming the G$ Grant does not represent or constitute
       any alleged right regarding ownership right or stake, share or security or
       equivalent rights nor any right to receive future revenues, shares or any
@@ -464,7 +543,7 @@ export const TermsOfUse = () => (
       You represent and warrant that you are not a citizen of a nation or
       geographic area in which access to or use of the Website and/or Services
       is prohibited by applicable law, decree, regulation, treaty, or
-      administrative act.‍We do not provide the Services in a country or
+      administrative act.We do not provide the Services in a country or
       territory that is, or whose government is, the subject of sanctions by the
       US Department of the Treasury's Office of Foreign Assets Control, the US
       Department of State, the United Nations Security Council, the European
@@ -472,7 +551,7 @@ export const TermsOfUse = () => (
       including (but not limited to) Belarus, Burma (Myanmar), Central African
       Republic, the Crimea region, Cuba, Democratic Republic of the Congo, Iran,
       Iraq, Libya, Mali, North Korea, South Sudan, Somalia, Sudan, Syria, Yemen,
-      Venezuela or Zimbabwe (as amended from time to time).‍You represent and
+      Venezuela or Zimbabwe (as amended from time to time).You represent and
       warrant that your use of the Services complies with applicable law and/or
       regulation in your jurisdiction, including, but not limited to, (i) legal
       capacity and any other applicable legal requirements, (ii) any foreign
@@ -517,14 +596,14 @@ export const TermsOfUse = () => (
       must not modify the paper or digital copies of any materials you have
       printed off or downloaded in any way, and you must not use any
       illustrations, photographs, video or audio sequences or any graphics
-      separately from anyaccompanying text. ‍Our status (and that of any
+      separately from anyaccompanying text. Our status (and that of any
       identified contributors) as the authors of material must always be
       acknowledged. You must not use any part of the materials for commercial
       purposes without obtaining a license to do so from us or our licensors.If
       you print off, copy or download any part of our website or our Services in
       breach of these terms of use, your right to use our site will cease
       immediately and you must, at our option, return or destroy any copies of
-      the materials you have made.
+      the materials you have made
     </p>
     <h2>
       <strong>11. Trade Marks</strong>
@@ -535,7 +614,7 @@ export const TermsOfUse = () => (
       other designs, symbols, logos, or trade-names relating to, associated with
       or that include the words GoodDollar, Good Labs and/or G$ in a manner that
       contradicts this Terms or any other applicable policy published by Good
-      Labs, without obtaining Good Labs explicit approval in advance.{" "}
+      Labs, without obtaining Good Labs explicit approval in advance.
     </p>
     <h2>
       <strong>12. Reliance on Information Posted</strong>
@@ -545,7 +624,7 @@ export const TermsOfUse = () => (
       amount to advice on which reliance should be placed. We, therefore,
       disclaim all liability and responsibility arising from any reliance placed
       on such materials by any visitor to our website, or by anyone who may be
-      informed of any of its contents.‍Good Labs takes no representation or
+      informed of any of its contents.Good Labs takes no representation or
       warranty, express or implied, to the extent not prohibited by applicable
       law, regarding the advisability of investing in securities, funds,
       commodity interests, partnership interests or other investments or funding
@@ -572,10 +651,10 @@ export const TermsOfUse = () => (
       service providers harmless from and against any claims, liabilities,
       damages, judgments, awards, losses, costs, expenses or fees (including
       reasonable attorneys' fees) arising out of or relating to your violation
-      of these terms of use or otherwise.‍As the GD Grant is granted to you free
+      of these terms of use or otherwise.As the GD Grant is granted to you free
       of any charge and you hereby waive any claim against Good Labs in
       connection with any malfunction of the Services and/or your
-      dissatisfaction thereof.‍Whilst we take reasonable precaution and care in
+      dissatisfaction thereof.Whilst we take reasonable precaution and care in
       relation to our Website and Services, our Website and Services are
       provided without any guarantees, conditions or warranties as to its
       accuracy. To the extent permitted by law, we expressly exclude all
@@ -583,7 +662,7 @@ export const TermsOfUse = () => (
       including but not limited to any warranties of merchantability,
       non-infringement and fitness for particular purpose, and any other terms
       which might otherwise be implied by statute, common law or the law of
-      equity.‍In particular, we will not be liable for any loss or damage caused
+      equity.In particular, we will not be liable for any loss or damage caused
       by a distributed denial-of-service attack, viruses or other
       technologically harmful material that may affect your mobile phone,
       computer equipment, computer programs, data or other proprietary material
@@ -645,74 +724,13 @@ export const TermsOfUse = () => (
       MONTHS PRECEDING SUCH CLAIM.
     </p>
     <h2>
-      <strong>14. Linking To Our Website</strong>
-    </h2>
-    <p>
-      Where our website contains links to other sites and resources provided by
-      third parties, these links are provided for your information only. We have
-      no control over the contents of those sites or resources, and accept no
-      responsibility for them or for any loss or damage that may arise from your
-      use of them.
-    </p>
-    <p>14.1.</p>
-    <p>
-      mistakes made by the user of our website, Services, or any Third Party
-      software or service, including forgotten passwords, accidental deletion of
-      wallets, or payments sent to wrong addresses;
-    </p>
-    <p>14.2.</p>
-    <p>
-      software problems of our website, Services and/or any Third Party software
-      or service, including corrupted wallet files, incorrectly constructed
-      transactions, unsafe cryptographic libraries, malware affecting the
-      website, Services and/or any Third Party software or service;
-    </p>
-    <p>14.3.</p>
-    <p>
-      technical failures in the hardware or security problems experienced of the
-      user of our Services or any Third Party software or service, including
-      data loss due to a faulty or damaged storage device, unauthorized access
-      tousers' wallets and/or accounts;
-    </p>
-    <p>14.4.</p>
-    <p>
-      actions or inactions of third parties and/or events experienced by third
-      parties, including bankruptcy of service providers, information security
-      attacks on service providers, and fraud conducted by third parties; or
-    </p>
-    <p>14.5.</p>
-    <p>
-      events, circumstances or causes beyond our reasonable control (force
-      majeure).
-    </p>
-    <p>
-      This does not affect our liability which cannot be excluded or limited
-      under applicable law. IN NO EVENT SHALL GOOD LABS OR ANYONE ON ITS BEHALF
-      BE LIABLE FOR ANY INDIRECT, CONSEQUENTIAL, INCIDENTAL, SPECIAL OR PUNITIVE
-      DAMAGES OF ANY KIND, INCLUDING WITHOUT LIMITATION DAMAGES FOR LOSS OF
-      BUSINESS OR PROFITS, BUSINESS INTERRUPTION, LOSS OF BUSINESS INFORMATION
-      OR LOSS OR DAMAGES TO GOODWILL, IN CONNECTION WITH THIS AGREEMENT
-      REGARDLESS OF THE CAUSE AND WHETHER ARISING IN CONTRACT (INCLUDING
-      FUNDAMENTAL BREACH), TORT (INCLUDING NEGLIGENCE), OR OTHERWISE, EVEN IF
-      GOOD LABS HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES OR LOSS.
-      NOTWITHSTANDING ANYTHING TO THE CONTRARY HEREIN, UNDER NO CIRCUMSTANCES
-      WILL GOOD LABS'S TOTAL AND AGGREGATE LIABILITY TO CUSTOMER FROM ALL CAUSES
-      OF ACTION OF ANY KIND, INCLUDING WITHOUT LIMITATION CONTRACT, TORT,
-      NEGLIGENCE, STRICT LIABILITY, BREACH OF WARRANTY, OR OTHERWISE, ARISING
-      OUT OF OR RELATED TO THIS AGREEMENT, EXCEED THE FEES ACTUALLY PAID BY
-      CUSTOMER TO GOOD LABS FOR THE RIGHT TO USE THE SERVICES IN THE TWELVE (12)
-      MONTHS PRECEDING SUCH CLAIM.
-    </p>
-    <h2>
       <strong>15. Information about You and Your Visits to Our Site</strong>
     </h2>
     <p>
-      We process information about you in accordance with our Privacy Policy(
-      <a href="https://www.gooddollar.org/privacy-policy/">
-        https://www.gooddollar.org/privacy-policy/
-      </a>
-      ). By using our website and Services, you consent to such processing and
-      you warrant that all data provided by you is accurate.
+      We process information about you in accordance with our Privacy
+      Policy(https://www.gooddollar.org/privacy-policy/). By using our website
+      and Services, you consent to such processing and you warrant that all data
+      provided by you is accurate.
     </p>
     <h2>
       <strong>16. Merger or Acquisition</strong>
@@ -736,7 +754,7 @@ export const TermsOfUse = () => (
       access to ourwebsite or Service, the server on which our website or
       Service is stored or any server, computer or database connected to our
       website or Service. You must not attack our website or Service via a
-      denial-of-service attack or a distributed denial-of service attack. ‍
+      denial-of-service attack or a distributed denial-of service attack.{" "}
       <strong>
         By breaching this provision, you would commit a criminal offense under
         the Computer Misuse Act 1990. We will report any such breach to the
@@ -813,59 +831,32 @@ export const TermsOfUse = () => (
     <p>
       User understands and accepts the risks in connection with the use of the
       Services and/or ownership of G$ or GD Tokens, including but not limited to
-      the risks set forth hereinafter:‍
+      the risks set forth hereinafter: ▪ Risk of software weaknesses: User
+      understands and accepts that the underlying software is still in
+      development stage and unproven, that there is no warranty that the process
+      for receipt, use and ownership of G$ or GD Tokens will be uninterrupted or
+      error-free and that there is an inherent risk that the software and
+      related technologies could contain weaknesses, vulnerabilities or bugs
+      causing, inter alia, the complete loss of your GoodDollar Tokens.▪
+      Regulatory risk: User understands and accepts that blockchain technology
+      allows new forms of interaction and that it is possible that certain
+      jurisdictions will apply existing regulations on, or introduce new
+      regulations addressing, blockchain technology-based applications, which
+      may be contrary to the current setup of GoodDollar and which may, inter
+      alia, result in substantial modifications of the GoodDollar model,
+      including its termination and the loss of G$ or GOOD Tokens. ▪ Risk of
+      abandonment: User understands and accepts that the distribution and the
+      development of the GoodDollar platform may be abandoned for a number of
+      reasons, including lack of interest from the public and lack offunding. ▪
+      Risk of loss of private key: GoodWallet and tokens may only be accessed
+      using your private credentials and/or private key that corresponds to the
+      address at which it is stored. User understands andaccepts that if his
+      private key is lost or stolen, the GoodDollar Tokens stored on his Wallet
+      will be unrecoverable and permanently lost.▪ Risk of theft: User
+      understands and accepts that Good Labs's underlying software or the
+      blockchain network on which G$ or GOOD Token is based, may be exposed to
+      attacks by hackers that could result in theft or loss of his Tokens.
     </p>
-    <ul>
-      <li>
-        <p>
-          Risk of software weaknesses: User understands and accepts that the
-          underlying software is still in development stage and unproven, that
-          there is no warranty that the process for receipt, use and ownership
-          of G$ or GD Tokens will be uninterrupted or error-free and that there
-          is an inherent risk that the software and related technologies could
-          contain weaknesses, vulnerabilities or bugs causing, inter alia, the
-          complete loss of your GoodDollar Tokens.‍
-        </p>
-      </li>
-      <li>
-        <p>
-          Regulatory risk: User understands and accepts that blockchain
-          technology allows new forms of interaction and that it is possible
-          that certain jurisdictions will apply existing regulations on, or
-          introduce new regulations addressing, blockchain technology-based
-          applications, which may be contrary to the current setup of GoodDollar
-          and which may, inter alia, result in substantial modifications of the
-          GoodDollar model, including its termination and the loss of G$ or GOOD
-          Tokens.‍
-        </p>
-      </li>
-      <li>
-        <p>
-          Risk of abandonment: User understands and accepts that the
-          distribution and the development of the GoodDollar platform may be
-          abandoned for a number of reasons, including lack of interest from the
-          public and lack of funding.‍
-        </p>
-      </li>
-      <li>
-        <p>
-          Risk of loss of private key: GoodWallet and tokens may only be
-          accessed using your private credentials and/or private key that
-          corresponds to the address at which it is stored. User understands
-          andaccepts that if his private key is lost or stolen, the GoodDollar
-          Tokens stored on his Wallet will be unrecoverable and permanently
-          lost.‍
-        </p>
-      </li>
-      <li>
-        <p>
-          Risk of theft: User understands and accepts that Good Labs's
-          underlying software or the blockchain network on which G$ or GOOD
-          Token is based, may be exposed to attacks by hackers that could result
-          in theft or loss of his Tokens.‍
-        </p>
-      </li>
-    </ul>
     <h2>
       <strong>22. Jurisdiction and Applicable Law</strong>
     </h2>
