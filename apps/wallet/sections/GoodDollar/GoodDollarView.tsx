@@ -174,6 +174,8 @@ export default function GoodDollarView() {
   const goHome = useRouteTransition(`/${locale}`)
 
   const onClaim = () => {
+    const ongoingClaims = new Map<ChainId, Promise<void>>()
+
     eligibleClaims.forEach(async (claim) => {
       const { amount, chainId, type } = claim
 
@@ -182,7 +184,17 @@ export default function GoodDollarView() {
         status: "pending",
       })
 
-      claim
+      //If there's another claim on the same chain, wait for it to finish to not issues tx's with duplicate nonces
+      while (true) {
+        const ongoingClaim = ongoingClaims.get(chainId)
+        if (ongoingClaim) {
+          await ongoingClaim
+        } else {
+          break
+        }
+      }
+
+      const currentClaim = claim
         .claim()
         .then(({ txResponse, txReceipt }) => {
           captureEvent({
@@ -257,6 +269,10 @@ export default function GoodDollarView() {
           })
           console.error(e)
         })
+        .finally(() => {
+          ongoingClaims.delete(chainId)
+        })
+      ongoingClaims.set(chainId, currentClaim)
     })
     goHome()
   }
