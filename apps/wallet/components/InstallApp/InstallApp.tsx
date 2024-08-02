@@ -1,10 +1,14 @@
 "use client"
 
 import { useLocalStorageValue, useTimeoutEffect } from "@react-hookz/web"
+import { useState } from "react"
+import { FaRegCircleXmark } from "react-icons/fa6"
+import { MdOutlineAddBox, MdOutlineIosShare } from "react-icons/md"
 
 import { useTranslation } from "translations"
 
 import { dialogStore, openDialog } from "@/ui/dialog/dialogStore"
+import { contentSizes } from "@/ui/global-styles"
 import { installPrompt } from "@/utils/pwa"
 
 export default function InstallApp() {
@@ -13,6 +17,8 @@ export default function InstallApp() {
   const showPromptInstall = useLocalStorageValue<boolean>("showPromptInstall", {
     defaultValue: true,
   })
+
+  const [showBookInstruct, setShowBookInstruct] = useState(false)
 
   const [, reset] = useTimeoutEffect(() => inviteToAddToScreen(), 2 * 60 * 1000)
 
@@ -30,6 +36,8 @@ export default function InstallApp() {
       return
     }
 
+    const isIPhone = /iPhone/.test(navigator.userAgent)
+
     //If another dialogue is open, try again later
     if (dialogStore.status && dialogStore.status === "pending") return reset()
 
@@ -46,9 +54,48 @@ export default function InstallApp() {
     })
 
     if (dialogStatus === "accepted") {
-      installPrompt?.prompt()
+      if (installPrompt) {
+        installPrompt.prompt()
+      } else if (isIPhone) {
+        setShowBookInstruct(true)
+      }
       showPromptInstall.set(false)
     }
   }
-  return null
+
+  return (
+    <div
+      style={{
+        display: showBookInstruct ? "flex" : "none",
+        bottom: 20,
+        position: "fixed",
+        marginInline: "auto",
+        justifyContent: "center",
+        padding: 20,
+        backgroundColor: "#212121",
+        borderRadius: 10,
+        margin: 20,
+        fontSize: 16,
+        alignItems: "center",
+        flexWrap: "wrap",
+        width: "-webkit-fill-available",
+        maxWidth: contentSizes["--max-content-width"],
+      }}
+    >
+      <FaRegCircleXmark
+        style={{ position: "absolute", top: 10, right: 10, cursor: "pointer" }}
+        onClick={() => {
+          setShowBookInstruct(false)
+        }}
+      />
+      Click the share icon
+      <MdOutlineIosShare
+        size={24}
+        color="lightblue"
+        style={{ marginInline: 4 }}
+      />
+      and then Add to Home Screen
+      <MdOutlineAddBox size={24} style={{ marginInline: 4 }} />
+    </div>
+  )
 }
