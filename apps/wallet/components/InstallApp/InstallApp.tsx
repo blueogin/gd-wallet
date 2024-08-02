@@ -27,15 +27,6 @@ export default function InstallApp() {
       return
     }
 
-    //Don't show prompt if running as PWA
-    const isPWA =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      ("standalone" in window.navigator &&
-        (window.navigator.standalone as boolean))
-    if (isPWA) {
-      return
-    }
-
     const isIPhone = /iPhone/.test(navigator.userAgent)
 
     //If another dialogue is open, try again later
