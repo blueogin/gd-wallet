@@ -89,6 +89,12 @@ const rpcUrls: RpcUrls = {
 }
 
 const gasFeeOverrides: GasFeeOverrides = {
+  [FUSE]: {
+    type: 0,
+    gasPrice: BigInt(
+      process.env.NEXT_PUBLIC_FUSE_GAS_PRICE_WEI ?? "20000000000",
+    ),
+  },
   [CELO]: {
     type: 0,
     gasPrice: BigInt(
