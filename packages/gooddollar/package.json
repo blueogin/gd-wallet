@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@gooddollar/goodprotocol": "^2.0.24",
-    "ethers": "^6.13.1",
+    "ethers": "^6.13.2",
     "ethers-utils": "*",
     "lodash": "^4.17.21",
     "luxon": "^3.4.4"
