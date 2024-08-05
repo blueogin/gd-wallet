@@ -23,15 +23,8 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
   )
 
   const claimableUbiAmounts = claimableAmounts.filter((c) => c.type === "daily")
-  const showInsufficientGasWarningUbi = claimableUbiAmounts.find(
-    (c) => !c.sufficientGas,
-  )
-
   const claimableOneTimeAmounts = claimableAmounts.filter(
-    (c) => c.type === "oneTime",
-  )
-  const showInsufficientGasWarningOneTimeReward = claimableOneTimeAmounts.find(
-    (c) => !c.sufficientGas,
+    (c, index) => c.type === "oneTime" && index === 0,
   )
 
   return (
@@ -75,47 +68,51 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
               {formatValue(item.amount, formatOptions)}{" "}
               {`G$ ${getChainName(item.chainId)}`}
             </span>
-
+            {!item.sufficientGas && (
+              <IoWarning
+                style={{ cursor: "pointer" }}
+                onClick={() => {
+                  setDrawerOpen(true)
+                }}
+                color="orange"
+              />
+            )}
             {index < claimableUbiAmounts.length - 1 && " · "}
           </span>
         ))}
-        {showInsufficientGasWarningUbi && (
-          <IoWarning
-            style={{ cursor: "pointer" }}
-            onClick={() => {
-              setDrawerOpen(true)
-            }}
-            color="orange"
-          />
-        )}
       </div>
 
       <div className="text-base font-bold">
-        <span className="text-gradient-color">
-          {claimableOneTimeAmounts.length > 0 && `+ Reward `}
-        </span>
         {claimableOneTimeAmounts.map((item, index) => (
-          <span key={index}>
+          <span
+            key={index}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "4px",
+            }}
+          >
+            {index === 0 && (
+              <span className="text-gradient-color">+ Reward </span>
+            )}
             <span
               className={`${item.sufficientGas ? "text-gradient-color" : "text-gray-5 line-through"} `}
             >
               {formatValue(item.amount, formatOptions)}
               {`G$ ${getChainName(item.chainId)}!`}
             </span>
-            <span className="text-gradient-color">
-              {index < claimableOneTimeAmounts.length - 1 && " · "}
-            </span>
+            {!item.sufficientGas && (
+              <IoWarning
+                style={{ cursor: "pointer" }}
+                onClick={() => {
+                  setDrawerOpen(true)
+                }}
+                color="orange"
+              />
+            )}
+            {index < claimableOneTimeAmounts.length - 1 && " · "}
           </span>
         ))}
-        {showInsufficientGasWarningOneTimeReward && (
-          <IoWarning
-            style={{ cursor: "pointer" }}
-            onClick={() => {
-              setDrawerOpen(true)
-            }}
-            color="orange"
-          />
-        )}
       </div>
       <Drawer isOpen={isDrawerOpen} onClose={() => setDrawerOpen(false)}>
         <div
