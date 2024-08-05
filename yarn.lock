@@ -9735,7 +9735,7 @@ __metadata:
     dexie: "npm:^4.0.8"
     eslint: "npm:^8.56.0"
     lodash: "npm:^4.17.21"
-    multiformats: "npm:13.1.3"
+    multiformats: "npm:13.2.2"
     tsconfig: "workspace:^"
     typescript: "npm:^5.5.4"
   languageName: unknown
@@ -11659,10 +11659,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"multiformats@npm:13.1.3":
-  version: 13.1.3
-  resolution: "multiformats@npm:13.1.3"
-  checksum: 10c0/7fadfe594393255b4a5b19dc8fd4a311324357800016b7a87a6cd17298e08be5bd93ba2c0ea1bca68dd2f9da58a980e09ad1c2c2915e7a887b7b5ee25e6f9a7f
+"multiformats@npm:13.2.2":
+  version: 13.2.2
+  resolution: "multiformats@npm:13.2.2"
+  checksum: 10c0/d2925d3a68c8ff14cc88af5073261dc49798fc26108c8a3d481c7479a9b3ddc0131139b5d1b7dfc220ea3fe40c8d9b4ce91c4a7143d8c88e9f47f4cfd8dd21bb
   languageName: node
   linkType: hard
 
