@@ -2,12 +2,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  height: 100%;
   margin: auto;
   margin-inline: 24px;
-  gap: 48px;
-  overflow: hidden;
+  justify-content: space-evenly;
+  overflow-y: auto;
 }
 
 .rewardsTitle {
@@ -30,6 +28,8 @@
 .rewardsImgRainContainer {
   position: absolute;
   transform: translateY(-10px);
+  max-width: 100%;
+  overflow: hidden;
 }
 .rewardsImgRain {
   animation: rotate 50s linear infinite;

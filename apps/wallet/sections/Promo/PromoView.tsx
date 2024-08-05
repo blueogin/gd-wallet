@@ -1,5 +1,6 @@
 "use client"
 
+import { useWindowSize } from "@react-hookz/web"
 import { useEffect, useState } from "react"
 import { MdClose } from "react-icons/md"
 
@@ -19,6 +20,7 @@ export default function PromoView() {
   const { locale } = useTranslation()
   const gotoRoot = useRouteTransition(`/${locale}`)
   const [showWelcomeReward, setShowWelcomeReward] = useState(false)
+  const { height } = useWindowSize()
 
   const oneTimeReward = useOneTimeReward({
     claimConfig: config.g$claim,
@@ -43,7 +45,7 @@ export default function PromoView() {
   }
 
   return (
-    <div className="h-screen flex items-center flex-col">
+    <div className="flex items-center flex-col" style={{ height }}>
       <div className="cursor-pointer rounded-full fixed right-4 top-4">
         {isDeltaMobile() && (
           <div className="cursor-pointer rounded-full fixed right-4 top-4">
