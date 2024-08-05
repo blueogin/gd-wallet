@@ -15,6 +15,7 @@ export type ClaimOk = {
   amount: number
   hasClaimed: boolean
   stats: ClaimStats
+  gasLimit: bigint
   claim: () => Promise<BroadcastResult>
   getNextClaimDate: () => Promise<Date>
 }
@@ -50,6 +51,7 @@ export type OneTimeRewardOk = {
   rewardAmount: number
   canClaimReward?: boolean
   hasClaimedReward?: boolean
+  gasLimit?: bigint
   claimReward?: () => Promise<BroadcastResult>
 }
 

@@ -1,10 +1,19 @@
 "use client"
 
 import { Player } from "@lottiefiles/react-lottie-player"
-import { map, max, sum } from "lodash"
+import { ethers } from "ethers"
+import { map, max, sum, uniqBy } from "lodash"
 import { useEffect, useMemo, useState } from "react"
+import useSWRImmutable from "swr/immutable"
 
-import { BroadcastResult, CELO, FUSE, getChainName } from "ethers-utils"
+import {
+  BroadcastOptions,
+  BroadcastResult,
+  CELO,
+  FUSE,
+  estimateTypeAndFees,
+  getChainName,
+} from "ethers-utils"
 import { formatG$, syncWhitelist } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
@@ -48,11 +57,16 @@ export const formatOptions = { precision: 2, useLargeNumberFormat: true }
 
 const PRIMARY_CHAIN: ChainId = FUSE
 
-export type EligibleClaim = {
+type EligibleClaim = {
   chainId: ChainId
   amount: number
+  gasLimit: bigint
   claim: () => Promise<BroadcastResult>
   type: "daily" | "oneTime"
+}
+
+export type EligibleClaimWithGas = EligibleClaim & {
+  sufficientGas: boolean
 }
 
 const getEligibleClaims = (
@@ -77,11 +91,13 @@ const getEligibleClaims = (
     !oneTimeReward.hasClaimedReward &&
     oneTimeReward.canClaimReward &&
     oneTimeReward.rewardAmount > 0 &&
-    oneTimeReward.claimReward
+    oneTimeReward.claimReward &&
+    oneTimeReward.gasLimit
   ) {
     eligibleClaims.push({
       chainId: oneTimeReward.chainId,
       amount: oneTimeReward.rewardAmount,
+      gasLimit: oneTimeReward.gasLimit,
       claim: oneTimeReward.claimReward,
       type: "oneTime",
     })
@@ -121,7 +137,10 @@ export default function GoodDollarView() {
   const [showComponent, setShowComponent] = useState(false)
 
   const { createNotification, updateNotification } = useNotifications()
-  const { mutateBalances } = useTokenBalances(config, evmAddress)
+  const { balances, tokens, mutateBalances } = useTokenBalances(
+    config,
+    evmAddress,
+  )
 
   const { whitelists, claims, faucets } = useMultichainGoodDollar({
     claimConfig: config.g$claim,
@@ -133,14 +152,73 @@ export default function GoodDollarView() {
     if (!whitelists || !claims || !oneTimeReward) {
       return []
     }
+
     return getEligibleClaims(whitelists, claims, oneTimeReward)
   }, [whitelists, claims, oneTimeReward])
+
+  const uniqueChains = useMemo(() => {
+    return uniqBy(eligibleClaims, "chainId").map(({ chainId }) => chainId)
+  }, [eligibleClaims])
+
+  const { data: broadcastOptions } = useSWRImmutable(
+    [uniqueChains, "gasPrices"],
+    async ([chains]) => {
+      const chaintoGasPrice = new Map<
+        (typeof chains)[number],
+        BroadcastOptions
+      >()
+      await Promise.all(
+        chains.map(async (chainId) => {
+          const broadcastOption = await estimateTypeAndFees(chainId)
+          chaintoGasPrice.set(chainId, broadcastOption)
+        }),
+      )
+      return chaintoGasPrice
+    },
+    {
+      refreshInterval: 30000,
+      keepPreviousData: true,
+    },
+  )
+
+  const eligibleClaimsWithGasInfo = useMemo(() => {
+    if (!eligibleClaims || !broadcastOptions || !balances || !tokens) {
+      return []
+    }
+
+    return eligibleClaims.map((claim) => {
+      const broadcastOption = broadcastOptions.get(claim.chainId)
+      const maxFeePerGas =
+        broadcastOption &&
+        (broadcastOption.type === 0
+          ? broadcastOption.gasPrice
+          : broadcastOption.maxFeePerGas)
+      let sufficientGas = true
+      if (maxFeePerGas) {
+        const maxGasCost = claim.gasLimit * maxFeePerGas
+        const nativeBalance = balances.byChain.getNativeBy({
+          chainId: claim.chainId,
+        })
+        const nativeToken = tokens.getNativeBy({ chainId: claim.chainId })
+        if (nativeBalance && nativeToken) {
+          sufficientGas =
+            maxGasCost <=
+            ethers.parseUnits(nativeBalance.amount, nativeToken.decimals)
+        }
+      }
+      return {
+        ...claim,
+        sufficientGas,
+      }
+    })
+  }, [balances, tokens, eligibleClaims, broadcastOptions])
 
   //Call faucet for each whitelisted chain on page load
   useEffect(() => {
     if (!whitelists || !faucets) {
       return
     }
+
     GOODDOLLAR_NETS.map((chainId) => ({
       wl: whitelists[chainId],
       f: faucets[chainId],
@@ -176,104 +254,106 @@ export default function GoodDollarView() {
   const onClaim = () => {
     const ongoingClaims = new Map<ChainId, Promise<void>>()
 
-    eligibleClaims.forEach(async (claim) => {
-      const { amount, chainId, type } = claim
+    eligibleClaimsWithGasInfo
+      .filter((claim) => claim.sufficientGas)
+      .forEach(async (claim) => {
+        const { amount, chainId, type } = claim
 
-      const notificationId = createNotification({
-        message: `${goodDollarTranslations.claimInitiated(formatValue(amount, formatOptions), getChainName(chainId))}`,
-        status: "pending",
-      })
+        const notificationId = createNotification({
+          message: `${goodDollarTranslations.claimInitiated(formatValue(amount, formatOptions), getChainName(chainId))}`,
+          status: "pending",
+        })
 
-      //If there's another claim on the same chain, wait for it to finish to not issues tx's with duplicate nonces
-      while (true) {
-        const ongoingClaim = ongoingClaims.get(chainId)
-        if (ongoingClaim) {
-          await ongoingClaim
-        } else {
-          break
+        //If there's another claim on the same chain, wait for it to finish to not issues tx's with duplicate nonces
+        while (true) {
+          const ongoingClaim = ongoingClaims.get(chainId)
+          if (ongoingClaim) {
+            await ongoingClaim
+          } else {
+            break
+          }
         }
-      }
 
-      const currentClaim = claim
-        .claim()
-        .then(({ txResponse, txReceipt }) => {
-          captureEvent({
-            type:
-              type === "daily"
-                ? AnalyticsEventTypes.GoodDollarClaimSucceeded
-                : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded,
-            chainId,
-            amount,
-          })
-
-          updateNotification({
-            id: notificationId,
-            message: `${goodDollarTranslations.claimSucceeded(formatValue(amount, formatOptions), getChainName(chainId))}`,
-            status: "success",
-            autoClose: true,
-          })
-
-          const gasUsed = txReceipt && txReceipt.gasUsed * txReceipt.gasPrice
-          const gas = gasUsed ? formatG$(gasUsed, chainId) : NaN.toString()
-
-          addPropagatingTx({
-            hash: txResponse.hash,
-            chainId: chainId,
-            method: type === "daily" ? "Claimed" : "Welcome Reward",
-            //The tx-response received, is for the wallet -> contract invocation :
-            from: txResponse.to ?? "0x0",
-            to: txResponse.from ?? "0x0",
-            tokenAddress: getG$ContractAddress(chainId, "GoodDollar"),
-            tokenName: "GoodDollar",
-            tokenSymbol: "G$",
-            amount: amount.toString(),
-            timestamp: new Date().getTime() / 1000,
-            txDirection: TxDirection.INCOMING,
-            gas,
-          })
-
-          if (type === "daily") {
-            postMessageToReactNative({
-              type: "GOODDOLLAR_CLAIMED",
+        const currentClaim = claim
+          .claim()
+          .then(({ txResponse, txReceipt }) => {
+            captureEvent({
+              type:
+                type === "daily"
+                  ? AnalyticsEventTypes.GoodDollarClaimSucceeded
+                  : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded,
               chainId,
               amount,
             })
-          } else {
-            const { title, bodyText, acceptBtnText } =
-              goodDollarTranslations.welcomeRewardDialog
-            openDialog({
-              title,
-              bodyText,
-              acceptBtnText,
-            })
-          }
 
-          const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
-          if (tokenAddress) {
-            mutateBalances()
-          }
-        })
-        .catch((e: Error) => {
-          captureEvent({
-            type:
-              type === "daily"
-                ? AnalyticsEventTypes.GoodDollarClaimFailed
-                : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed,
-            chainId,
+            updateNotification({
+              id: notificationId,
+              message: `${goodDollarTranslations.claimSucceeded(formatValue(amount, formatOptions), getChainName(chainId))}`,
+              status: "success",
+              autoClose: true,
+            })
+
+            const gasUsed = txReceipt && txReceipt.gasUsed * txReceipt.gasPrice
+            const gas = gasUsed ? formatG$(gasUsed, chainId) : NaN.toString()
+
+            addPropagatingTx({
+              hash: txResponse.hash,
+              chainId: chainId,
+              method: type === "daily" ? "Claimed" : "Welcome Reward",
+              //The tx-response received, is for the wallet -> contract invocation :
+              from: txResponse.to ?? "0x0",
+              to: txResponse.from ?? "0x0",
+              tokenAddress: getG$ContractAddress(chainId, "GoodDollar"),
+              tokenName: "GoodDollar",
+              tokenSymbol: "G$",
+              amount: amount.toString(),
+              timestamp: new Date().getTime() / 1000,
+              txDirection: TxDirection.INCOMING,
+              gas,
+            })
+
+            if (type === "daily") {
+              postMessageToReactNative({
+                type: "GOODDOLLAR_CLAIMED",
+                chainId,
+                amount,
+              })
+            } else {
+              const { title, bodyText, acceptBtnText } =
+                goodDollarTranslations.welcomeRewardDialog
+              openDialog({
+                title,
+                bodyText,
+                acceptBtnText,
+              })
+            }
+
+            const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
+            if (tokenAddress) {
+              mutateBalances()
+            }
           })
-          updateNotification({
-            id: notificationId,
-            message: `${goodDollarTranslations.claimFailed(getChainName(chainId))}`,
-            status: "error",
-            autoClose: false,
+          .catch((e: Error) => {
+            captureEvent({
+              type:
+                type === "daily"
+                  ? AnalyticsEventTypes.GoodDollarClaimFailed
+                  : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed,
+              chainId,
+            })
+            updateNotification({
+              id: notificationId,
+              message: `${goodDollarTranslations.claimFailed(getChainName(chainId))}`,
+              status: "error",
+              autoClose: false,
+            })
+            console.error(e)
           })
-          console.error(e)
-        })
-        .finally(() => {
-          ongoingClaims.delete(chainId)
-        })
-      ongoingClaims.set(chainId, currentClaim)
-    })
+          .finally(() => {
+            ongoingClaims.delete(chainId)
+          })
+        ongoingClaims.set(chainId, currentClaim)
+      })
     goHome()
   }
 
@@ -288,7 +368,7 @@ export default function GoodDollarView() {
   }
 
   // Show loading spinner if hooks are still loading after the player
-  if (!whitelists || !claims || !oneTimeReward) {
+  if (!whitelists || !claims || !oneTimeReward || !broadcastOptions) {
     return <LoadingSpinner />
   }
 
@@ -304,13 +384,13 @@ export default function GoodDollarView() {
       ? okClaims[0].getNextClaimDate
       : () => Promise.resolve(new Date())
 
-  const isReadyToClaim = eligibleClaims.length > 0
+  const isReadyToClaim = eligibleClaimsWithGasInfo.length > 0
   return (
     <div className="flex flex-col h-full justify-evenly items-center text-center">
       {/* top */}
       <div>
         {isReadyToClaim ? (
-          <ReadyToClaim claimableAmounts={eligibleClaims} />
+          <ReadyToClaim claimableAmounts={eligibleClaimsWithGasInfo} />
         ) : (
           <Claimed />
         )}
@@ -319,6 +399,10 @@ export default function GoodDollarView() {
       <div>
         <ClaimButton
           isReadyToClaim={isReadyToClaim}
+          disabled={
+            eligibleClaimsWithGasInfo.filter((claim) => claim.sufficientGas)
+              .length === 0
+          }
           getNextClaimDate={nextClaimDate}
           onClaim={onClaim}
         />

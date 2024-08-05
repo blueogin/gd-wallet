@@ -6,9 +6,11 @@ import {
   claimOneTimeReward,
   configureContracts,
   getOneTimeRewardAmount,
+  getTx,
   hasClaimedOneTimeReward,
   isOneTimeRewardActive,
 } from "gooddollar"
+import { getOneTimeRewardContract } from "gooddollar/contracts"
 
 import { ChainId, OneTimeReward } from "./types"
 import { type EVMSigner } from "@/login"
@@ -26,6 +28,7 @@ export const useOneTimeReward = ({
 }: OneTimeRewardOptions): OneTimeReward | undefined => {
   const [isActive, setIsActive] = useState<boolean>()
   const [rewardAmount, setAmount] = useState<number>()
+  const [gasLimit, setGasLimit] = useState<bigint>()
   const [canClaimReward, setCanClaim] = useState<boolean>()
   const [hasClaimedReward, setHasClaimed] = useState<boolean>()
   const [error, setError] = useState<Error>()
@@ -63,6 +66,14 @@ export const useOneTimeReward = ({
       promises.push(
         checkCanClaimOneTimeReward(chainId, signer.address).then(setCanClaim),
       )
+      promises.push(
+        getTx(
+          chainId,
+          signer.address,
+          getOneTimeRewardContract,
+          "claimReward",
+        ).then(({ gasLimit }) => setGasLimit(gasLimit)),
+      )
     }
     Promise.all(promises)
       .then(() => setError(undefined))
@@ -82,7 +93,11 @@ export const useOneTimeReward = ({
     }
 
     if (signer) {
-      if (canClaimReward === undefined || hasClaimedReward === undefined) {
+      if (
+        canClaimReward === undefined ||
+        hasClaimedReward === undefined ||
+        gasLimit === undefined
+      ) {
         return undefined
       }
       return {
@@ -92,6 +107,7 @@ export const useOneTimeReward = ({
         rewardAmount,
         canClaimReward,
         hasClaimedReward,
+        gasLimit,
         claimReward,
       }
     } else {
@@ -110,6 +126,7 @@ export const useOneTimeReward = ({
     rewardAmount,
     canClaimReward,
     hasClaimedReward,
+    gasLimit,
     claimReward,
   ])
 }

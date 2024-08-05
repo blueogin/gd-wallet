@@ -49,6 +49,10 @@ export type GoodDollarTranslations = {
     bodyText: string
     acceptBtnText: string
   }
+  insufficientGas: {
+    title: string
+    bodyText: string
+  }
 }
 
 export type OptionsTranslations = {

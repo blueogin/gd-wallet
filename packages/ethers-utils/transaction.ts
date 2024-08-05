@@ -50,8 +50,8 @@ export const estimateGasLimit = async (
   request: BroadcastRequest,
 ): Promise<bigint | null> => {
   const provider = await getProvider(request.chainId)
-  return provider.estimateGas({ from, ...request }).catch(() => {
-    console.warn(`estimateGas failed on chain ${request.chainId}`)
+  return provider.estimateGas({ from, ...request }).catch((e) => {
+    console.warn(`estimateGas failed on chain ${request.chainId}`, e)
     return null
   })
 }

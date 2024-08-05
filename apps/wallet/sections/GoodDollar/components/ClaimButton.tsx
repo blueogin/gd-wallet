@@ -6,12 +6,14 @@ import Countdown from "./Countdown"
 
 type ClaimButtonProps = {
   isReadyToClaim: boolean
+  disabled: boolean
   getNextClaimDate: () => Promise<Date>
   onClaim: () => void
 }
 
 export const ClaimButton = ({
   isReadyToClaim,
+  disabled,
   getNextClaimDate,
   onClaim,
 }: ClaimButtonProps) => {
@@ -53,9 +55,10 @@ export const ClaimButton = ({
     }
   }, [onClaim, isReadyToClaim])
 
-  const claimGradientColor = isReadyToClaim
-    ? "from-goodwallet-gradient-from to-goodwallet-gradient-to"
-    : "from-gray-600 to-gray-600"
+  const claimGradientColor =
+    isReadyToClaim && !disabled
+      ? "from-goodwallet-gradient-from to-goodwallet-gradient-to"
+      : "from-gray-600 to-gray-600"
 
   const text = isReadyToClaim
     ? goodDollarTranslations.claim
@@ -66,7 +69,11 @@ export const ClaimButton = ({
       )
 
   return (
-    <button className="relative cursor-pointer" onClick={handleClaim}>
+    <button
+      className="relative cursor-pointer"
+      onClick={handleClaim}
+      disabled={disabled}
+    >
       <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
         <div className="bg-black p-px w-40 h-40 relative -z-9 rounded-full">
           <div
@@ -79,7 +86,9 @@ export const ClaimButton = ({
         </div>
       </div>
       <div className="flex flex-col relative z-0">
-        <h2 className={`text-center text-gradient-color font-bold h-[32px]`}>
+        <h2
+          className={`text-center ${disabled ? "text-gray-600" : "text-gradient-color"} font-bold h-[32px]`}
+        >
           {text}
         </h2>
       </div>

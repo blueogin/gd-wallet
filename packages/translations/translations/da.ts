@@ -55,6 +55,11 @@ const da: TypedTranslations = {
       bodyText: "Tillykke! Du har indløst din velkomst bonus.",
       acceptBtnText: "OK",
     },
+    insufficientGas: {
+      title: "Utilstrækkelig gas",
+      bodyText:
+        "Du har ikke nok gas til at gøre krav på dine GoodDollars. Venligst fyld din wallet op med gas og prøv igen.",
+    },
   },
   options: {
     title: "Indstillinger",

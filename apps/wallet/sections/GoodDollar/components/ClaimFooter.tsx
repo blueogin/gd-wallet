@@ -1,6 +1,6 @@
 import { useTranslation } from "translations"
 
-import { EligibleClaim, formatOptions } from "../GoodDollarView"
+import { formatOptions } from "../GoodDollarView"
 import { formatValue } from "@/components/Utils/format"
 
 type DailyClaimStats = {

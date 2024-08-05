@@ -8,8 +8,10 @@ import {
   dailyUbi,
   getClaimStats,
   getNextClaim,
+  getTx,
   hasClaimed as hasClaimedAtChain,
 } from "gooddollar"
+import { getUBIContract } from "gooddollar/contracts"
 
 import { ChainId, Claim } from "./types"
 import { type EVMSigner } from "@/login"
@@ -27,6 +29,7 @@ export const useClaim = ({
 }: UseClaimOptions): Claim | undefined => {
   const [hasClaimed, setHasClaimed] = useState(false)
   const [amount, setAmount] = useState<number>(0)
+  const [gasLimit, setGasLimit] = useState<bigint>()
   const [stats, setStats] = useState<ClaimStats>()
   const [error, setError] = useState<Error>()
 
@@ -66,7 +69,10 @@ export const useClaim = ({
     Promise.all([
       dailyUbi(chainId).then(setAmount),
       getClaimStats(chainId).then(setStats),
-      updateHasClaimed(signer?.address),
+      getTx(chainId, signer.address, getUBIContract, "claim").then(
+        ({ gasLimit }) => setGasLimit(gasLimit),
+      ),
+      updateHasClaimed(signer.address),
     ])
       .then(() => setError(undefined))
       .catch(setError)
@@ -79,17 +85,27 @@ export const useClaim = ({
         error,
       }
     }
-    if (stats) {
+    if (stats && gasLimit) {
       return {
         isError: false,
         chainId,
         amount,
         hasClaimed,
         stats,
+        gasLimit,
         claim,
         getNextClaimDate,
       }
     }
     return undefined
-  }, [error, chainId, amount, hasClaimed, stats, claim, getNextClaimDate])
+  }, [
+    error,
+    chainId,
+    amount,
+    hasClaimed,
+    stats,
+    gasLimit,
+    claim,
+    getNextClaimDate,
+  ])
 }

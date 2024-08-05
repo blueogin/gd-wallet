@@ -1,3 +1,4 @@
+import { Contract } from "ethers"
 import type { BigNumberish } from "ethers/utils"
 import { max, memoize } from "lodash"
 import { DateTime } from "luxon"
@@ -70,28 +71,48 @@ export const dailyUbi = async (chainId: number): Promise<number> => {
   return getG$Format(chainId)(ubi)
 }
 
-export const claim = async (
+export const getTx = async (
   chainId: number,
-  signer: EVMSigner,
-): Promise<BroadcastResult> => {
-  const contract = await getUBIContract(chainId)
-  const callData = await encodeMethodCall(contract, "claim", [])
+  fromAddress: string,
+  getContract: (chainId: number) => Promise<Contract>,
+  method: "claim" | "claimReward",
+): Promise<BroadcastRequest & { gasLimit: bigint }> => {
+  const contract = await getContract(chainId)
+  const callData = await encodeMethodCall(contract, method, [])
   const { contractAddress, data } = callData
-  const broadcastRequest: BroadcastRequest = {
+
+  const broadcastRequest = {
     chainId,
     to: contractAddress,
     data,
     value: BigInt(0),
   }
-  const from = signer.address
-  const gasLimit = await estimateGasLimit(from, broadcastRequest)
+  const gasLimit = await estimateGasLimit(fromAddress, broadcastRequest)
   if (!gasLimit) {
     throw new Error("Failed to estimate gas limit")
   }
 
+  return {
+    chainId,
+    to: contractAddress,
+    data,
+    gasLimit,
+    value: BigInt(0),
+  }
+}
+
+export const claim = async (
+  chainId: number,
+  signer: EVMSigner,
+): Promise<BroadcastResult> => {
+  const { gasLimit, ...broadcastRequest } = await getTx(
+    chainId,
+    signer.address,
+    getUBIContract,
+    "claim",
+  )
   const broadcastOptions = await estimateTypeAndFees(chainId)
 
-  console.info("claim got data", { chainId, ...callData })
   return sendTx(signer, gasLimit, broadcastRequest, broadcastOptions)
 }
 
@@ -166,26 +187,14 @@ export const getOneTimeRewardAmount = async (chainId: number) => {
 export const claimOneTimeReward = async (
   chainId: number,
   signer: EVMSigner,
-) => {
-  const contract = await getOneTimeRewardContract(chainId)
-  const callData = await encodeMethodCall(contract, "claimReward", [
-    signer.address,
-  ])
-  const { contractAddress, data } = callData
-  const broadcastRequest: BroadcastRequest = {
+): Promise<BroadcastResult> => {
+  const { gasLimit, ...broadcastRequest } = await getTx(
     chainId,
-    to: contractAddress,
-    data,
-    value: BigInt(0),
-  }
-  const from = signer.address
-  const gasLimit = await estimateGasLimit(from, broadcastRequest)
-  if (!gasLimit) {
-    throw new Error("Failed to estimate gas limit")
-  }
-
+    signer.address,
+    getOneTimeRewardContract,
+    "claimReward",
+  )
   const broadcastOptions = await estimateTypeAndFees(chainId)
 
-  console.info("claim onetime reward got data", { chainId, ...callData })
   return sendTx(signer, gasLimit, broadcastRequest, broadcastOptions)
 }

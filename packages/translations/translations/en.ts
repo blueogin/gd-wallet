@@ -54,6 +54,11 @@ const en: TypedTranslations = {
       bodyText: "Congratulations! You have claimed your welcome reward.",
       acceptBtnText: "OK",
     },
+    insufficientGas: {
+      title: "Insufficient gas",
+      bodyText:
+        "You don't have enough gas to claim your GoodDollars. Please top up your wallet with gas and try again.",
+    },
   },
   options: {
     title: "Options",
