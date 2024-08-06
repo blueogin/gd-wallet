@@ -52,6 +52,10 @@ export default function InstallApp() {
       }
       showPromptInstall.set(false)
     }
+
+    if (dialogStatus === "rejected") {
+      showPromptInstall.set(false)
+    }
   }
 
   return (
