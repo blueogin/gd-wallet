@@ -1,4 +1,10 @@
-import { TESTNETS } from "ethers-utils"
+import {
+  CELO,
+  CELO_ADDRESS,
+  TESTNETS,
+  ZERO_ADDRESS,
+  isNativeToken,
+} from "ethers-utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { Config } from "../config"
@@ -32,9 +38,18 @@ export async function getPrices([config]: [
       pricesLifi.get(chainId) ??
       new NormalizedAddressMap<string, { priceUSD?: string }>()
     for (const [address, tokenFallback] of tokensOfChainFallback.entries()) {
-      const priceUSD = tokenFallback.priceUSD
-      if (!pricesOfChain.has(address) && priceUSD) {
-        pricesOfChain.set(address, { priceUSD })
+      let priceUSD = tokenFallback.priceUSD
+      if (!pricesOfChain.has(address)) {
+        //Special case for CELO where LIFI only provides prices for the ERC20 representation
+        if (chainId === CELO && address === ZERO_ADDRESS) {
+          const celoPrice = pricesOfChain.get(CELO_ADDRESS)?.priceUSD
+          if (celoPrice) {
+            priceUSD = celoPrice
+          }
+        }
+        if (priceUSD) {
+          pricesOfChain.set(address, { priceUSD })
+        }
       }
     }
     pricesLifi.set(chainId, pricesOfChain)
