@@ -78,7 +78,11 @@ export const getTx = async (
   method: "claim" | "claimReward",
 ): Promise<BroadcastRequest & { gasLimit: bigint }> => {
   const contract = await getContract(chainId)
-  const callData = await encodeMethodCall(contract, method, [])
+  const callData = await encodeMethodCall(
+    contract,
+    method,
+    method === "claimReward" ? [fromAddress] : [],
+  )
   const { contractAddress, data } = callData
 
   const broadcastRequest = {

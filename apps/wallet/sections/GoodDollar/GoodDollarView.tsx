@@ -193,7 +193,7 @@ export default function GoodDollarView() {
         (broadcastOption.type === 0
           ? broadcastOption.gasPrice
           : broadcastOption.maxFeePerGas)
-      let sufficientGas = true
+      let sufficientGas = false
       if (maxFeePerGas) {
         const maxGasCost = claim.gasLimit * maxFeePerGas
         const nativeBalance = balances.byChain.getNativeBy({
@@ -384,12 +384,12 @@ export default function GoodDollarView() {
       ? okClaims[0].getNextClaimDate
       : () => Promise.resolve(new Date())
 
-  const isReadyToClaim = eligibleClaimsWithGasInfo.length > 0
+  const hasClaims = eligibleClaimsWithGasInfo.length > 0
   return (
     <div className="flex flex-col h-full justify-evenly items-center text-center">
       {/* top */}
       <div>
-        {isReadyToClaim ? (
+        {hasClaims ? (
           <ReadyToClaim claimableAmounts={eligibleClaimsWithGasInfo} />
         ) : (
           <Claimed />
@@ -398,8 +398,9 @@ export default function GoodDollarView() {
       {/* middle */}
       <div>
         <ClaimButton
-          isReadyToClaim={isReadyToClaim}
-          disabled={
+          hasClaims={hasClaims}
+          claimsOutOfGas={
+            hasClaims &&
             eligibleClaimsWithGasInfo.filter((claim) => claim.sufficientGas)
               .length === 0
           }
