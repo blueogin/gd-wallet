@@ -24,7 +24,7 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
 
   const claimableUbiAmounts = claimableAmounts.filter((c) => c.type === "daily")
   const claimableOneTimeAmounts = claimableAmounts.filter(
-    (c, index) => c.type === "oneTime" && index === 0,
+    (c) => c.type === "oneTime",
   )
 
   return (
