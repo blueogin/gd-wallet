@@ -1,47 +1,64 @@
 import { AddressLike } from "ethers/address"
 
-import { FUSE } from "."
 import { gasOverrides } from "./config"
 import { getProvider } from "./providers"
 import { BroadcastOptions, BroadcastRequest } from "./types"
 
+const getMin = (a: bigint | undefined | null, b: bigint | undefined | null) => {
+  if (a && b) {
+    return a < b ? a : b
+  }
+  if (a && !b) {
+    return a
+  }
+  if (!a && b) {
+    return b
+  }
+}
+
 export const estimateTypeAndFees = async (
   chainId: number,
 ): Promise<BroadcastOptions> => {
-  const gasOverride = gasOverrides[chainId]
-  if (gasOverride) {
-    return gasOverride
-  }
-
   const provider = await getProvider(chainId)
+  const gasOverride = gasOverrides[chainId]
+  const { gasPrice, maxFeePerGas, maxPriorityFeePerGas } = await provider
+    .getFeeData()
+    .catch(() => {
+      console.warn(`getFeeData failed on chain ${chainId}`, gasOverride)
+      //Return null, such that the value can be picked from the gasOverrides, if any
+      return { gasPrice: null, maxFeePerGas: null, maxPriorityFeePerGas: null }
+    })
 
-  const { gasPrice, maxFeePerGas, maxPriorityFeePerGas } =
-    await provider.getFeeData()
-
-  // FUSE uses LegacyTxs
-  if (chainId === FUSE) {
-    if (!gasPrice) {
+  if (gasOverride?.type === 0) {
+    //If the estimated gas, is less than the override, use the estimated;
+    const currentGasPrice = getMin(gasPrice, gasOverride.gasPrice)
+    if (!currentGasPrice) {
       throw new Error("gasPrice not found!")
     }
 
     return {
       type: 0,
-      gasPrice,
+      gasPrice: currentGasPrice,
     }
   }
 
-  if (!maxFeePerGas) {
+  const currentMaxFeePerGas = getMin(maxFeePerGas, gasOverride?.maxFeePerGas)
+  if (!currentMaxFeePerGas) {
     throw new Error("maxFeePerGas not found!")
   }
 
-  if (!maxPriorityFeePerGas) {
+  const currentMaxPriorityFeePerGas = getMin(
+    maxPriorityFeePerGas,
+    gasOverride?.maxPriorityFeePerGas,
+  )
+  if (!currentMaxPriorityFeePerGas) {
     throw new Error("maxPriorityFeePerGas not found!")
   }
 
   return {
     type: 2,
-    maxFeePerGas,
-    maxPriorityFeePerGas,
+    maxFeePerGas: currentMaxFeePerGas,
+    maxPriorityFeePerGas: currentMaxPriorityFeePerGas,
   }
 }
 
