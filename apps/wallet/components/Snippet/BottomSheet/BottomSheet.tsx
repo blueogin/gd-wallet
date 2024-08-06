@@ -1,4 +1,4 @@
-import React, { FC } from "react"
+import React, { FC, useEffect } from "react"
 import { MdArrowBack, MdClose } from "react-icons/md"
 
 export type BottomSheetProps = {
@@ -20,10 +20,17 @@ export const BottomSheet: FC<BottomSheetProps> = ({
   onBack,
   className,
 }) => {
+  useEffect(() => {
+    document.body.style.overflow = isOpen ? "hidden" : "auto"
+    // scroll to top
+    if (isOpen && typeof window !== "undefined") {
+      window.scrollTo(0, 0)
+    }
+  }, [isOpen])
   return (
     <div
       style={{
-        height: "100%",
+        height: "100vh",
         top: 0,
       }}
       className={[

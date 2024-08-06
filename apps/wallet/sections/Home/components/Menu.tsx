@@ -41,7 +41,7 @@ const MenuAfterScroll: React.FC<MenuProps & { returnToDelta: () => void }> = ({
   const { locale } = useTranslation()
 
   return (
-    <div className="sticky top-0 z-10 bg-black">
+    <div className="fixed w-full top-0 z-9 bg-black">
       <div className="flex justify-between items-center h-[72px] px-4">
         <Link href={`/${locale}/options`} scroll={false}>
           <MdSettings size={25} />
