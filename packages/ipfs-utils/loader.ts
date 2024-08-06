@@ -8,7 +8,7 @@ import { createGatewayUrlFactory, toV1 } from "./utils"
 const emptyCacheItem = { dataurl: "" }
 
 const defaultIPFSGateways =
-  "https://cloudflare-ipfs.com/ipfs/{cid},https://ipfs.io/ipfs/{cid},https://{cid}.ipfs.dweb.link"
+  "https://ipfs.io/ipfs/{cid},https://{cid}.ipfs.dweb.link"
 
 const fallback = async <T = unknown>(asyncFns: (() => Promise<T>)[]) =>
   asyncFns.reduce(
