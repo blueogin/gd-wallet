@@ -6,6 +6,7 @@ import { getChainName } from "ethers-utils"
 
 import { TokenItemView } from "./TokenItem"
 import { TokenItemViewAlt } from "./TokenItemAlt"
+import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { config } from "@/config"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
@@ -59,8 +60,8 @@ export const TokenList = ({
     <div
       className={`flex flex-col overflow-y-auto ${hasDivider && "divide-y divide-gray-3"}`}
     >
-      {tokenList &&
-        tokenList.map((token) =>
+      {tokenList ? (
+        tokenList?.map((token) =>
           useAlt ? (
             <TokenItemViewAlt
               key={`${token.address}-${token.chainId}`}
@@ -76,7 +77,12 @@ export const TokenList = ({
               onClick={() => onTokenIdentifierChange?.(token)}
             />
           ),
-        )}
+        )
+      ) : (
+        <div style={{ marginTop: "20%" }}>
+          <LoadingSpinner />
+        </div>
+      )}
     </div>
   )
 }

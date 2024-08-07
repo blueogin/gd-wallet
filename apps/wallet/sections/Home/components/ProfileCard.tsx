@@ -1,7 +1,6 @@
 import Image from "next/image"
 
 import { Questionmark } from "@/components/Icons"
-import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
 
 type ProfileCardProps = {
@@ -29,10 +28,19 @@ export const ProfileCard = ({
   const isLoadingValue = aggregatedUsdValue === undefined
 
   return (
-    <div className="bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px relative rounded-2xl">
-      <div className="flex bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to blur-xl absolute -z-10 stick-to-parent" />
-      <div className="flex flex-col p-5 rounded-2xl bg-black">
-        <div className="flex flex-col gap-8">
+    <div
+      className={[
+        "bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px relative rounded-2xl",
+        isLoadingValue ? "animate-pulse " : "",
+      ].join(" ")}
+    >
+      <div
+        className={
+          "flex bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to blur-xl absolute -z-10 stick-to-parent"
+        }
+      />
+      <div className={"flex flex-col p-5 rounded-2xl bg-black"}>
+        <div className={"flex flex-col gap-8"}>
           <div className="flex gap-3 justify-between">
             <div className="flex items-center gap-3">
               <div>
@@ -61,19 +69,15 @@ export const ProfileCard = ({
             </div>
           </div>
 
-          {isLoadingValue ? (
-            <LoadingSpinner />
-          ) : (
-            <div className="flex gap-3 justify-between items-end">
-              <div>
-                <div className="text-4xl text-gradient-color">
-                  <span className="font-semibold">{ethFormatted ?? "N/A"}</span>{" "}
-                  <span className="text-xl">ETH</span>
-                </div>
-                <h4>{usdFormatted ?? "N/A"}</h4>
+          <div className={"flex gap-3 justify-between items-end"}>
+            <div className={isLoadingValue ? "opacity-10" : ""}>
+              <div className="text-4xl text-gradient-color">
+                <span className="font-semibold">{ethFormatted ?? "N/A"}</span>{" "}
+                <span className="text-xl">ETH</span>
               </div>
+              <h4>{usdFormatted ?? "N/A"}</h4>
             </div>
-          )}
+          </div>
         </div>
       </div>
     </div>

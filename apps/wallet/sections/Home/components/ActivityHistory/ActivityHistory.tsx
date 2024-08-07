@@ -13,7 +13,7 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ArrowDown } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
-import { Fallback } from "@/components/Snippet/Fallback"
+import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { config } from "@/config"
 import { useLedger } from "@/hooks/useLedger"
@@ -129,7 +129,7 @@ export const ActivityHistory = () => {
 
   return (
     <div className="h-full">
-      <div className="flex px-2 py-4">
+      <div className="flex p-2">
         <div className="flex rounded-full bg-gradient-to-r from-goodwallet-gradient-from to-goodwallet-gradient-to p-px">
           <button
             className="flex rounded-full bg-black px-1 py-1 h-[32px] "
@@ -147,16 +147,20 @@ export const ActivityHistory = () => {
           </button>
         </div>
       </div>
-      <Fallback
-        showLoading={isLoading}
-        showText={
-          multiChainLedger?.length === 0 && !isLoading
-            ? translations.home.noActivity
-            : undefined
-        }
-      >
+
+      {isLoading && (
+        <div style={{ marginTop: "20%" }}>
+          <LoadingSpinner />
+        </div>
+      )}
+
+      {multiChainLedger?.length === 0 && !isLoading ? (
+        <div className="text-white text-center">
+          {translations.home.noActivity}
+        </div>
+      ) : (
         <ActivityList />
-      </Fallback>
+      )}
 
       <BottomSlider
         isOpen={isChainSelectorOpen}
