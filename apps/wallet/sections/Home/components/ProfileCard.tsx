@@ -1,4 +1,7 @@
-import { Card } from "@/components/Snippet/Card/Card"
+import Image from "next/image"
+
+import { Questionmark } from "@/components/Icons"
+import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
 
 type ProfileCardProps = {
@@ -26,26 +29,53 @@ export const ProfileCard = ({
   const isLoadingValue = aggregatedUsdValue === undefined
 
   return (
-    <Card
-      header={userName}
-      image={profileImage}
-      secondRowHeader={
-        <div className={isLoadingValue ? "invisible" : ""}>
-          {ethFormatted ? (
-            <>
-              <span className="font-semibold">{ethFormatted}</span>{" "}
-              <span className="text-xl">ETH</span>
-            </>
+    <div className="bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px relative rounded-2xl">
+      <div className="flex bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to blur-xl absolute -z-10 stick-to-parent" />
+      <div className="flex flex-col p-5 rounded-2xl bg-black">
+        <div className="flex flex-col gap-8">
+          <div className="flex gap-3 justify-between">
+            <div className="flex items-center gap-3">
+              <div>
+                {profileImage ? (
+                  <Image
+                    alt={userName ?? ""}
+                    src={profileImage ?? Questionmark}
+                    unoptimized
+                    placeholder="empty"
+                    height={34}
+                    width={34}
+                    style={{
+                      borderRadius: "50%",
+                      height: "34px",
+                      width: "34px",
+                      objectFit: "cover",
+                    }}
+                  />
+                ) : (
+                  <div className="rounded-full w-[35px] h-[35px]" />
+                )}
+              </div>
+              <div className="items-start">
+                <h5>{userName}</h5>
+              </div>
+            </div>
+          </div>
+
+          {isLoadingValue ? (
+            <LoadingSpinner />
           ) : (
-            "N/A"
+            <div className="flex gap-3 justify-between items-end">
+              <div>
+                <div className="text-4xl text-gradient-color">
+                  <span className="font-semibold">{ethFormatted ?? "N/A"}</span>{" "}
+                  <span className="text-xl">ETH</span>
+                </div>
+                <h4>{usdFormatted ?? "N/A"}</h4>
+              </div>
+            </div>
           )}
         </div>
-      }
-      secondRow={
-        <div className={isLoadingValue ? "invisible" : ""}>
-          {usdFormatted ? usdFormatted : "N/A"}
-        </div>
-      }
-    />
+      </div>
+    </div>
   )
 }
