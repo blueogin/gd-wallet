@@ -1,5 +1,6 @@
 import { GoogleAnalytics } from "@next/third-parties/google"
 import { Metadata, Viewport } from "next"
+import { Inter } from "next/font/google"
 
 import "./global.css"
 import { PreloadResources } from "./preload-resources.tsx"
@@ -7,6 +8,12 @@ import { config } from "@/config"
 import { Dialog } from "@/ui/dialog/Dialog.tsx"
 import { contentSizes, textColors } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
+})
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
@@ -38,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html translate="no">
+    <html translate="no" className={inter.variable}>
       <GoogleAnalytics gaId={config.googleAnalyticsConfig.id} />
       <body
         style={{

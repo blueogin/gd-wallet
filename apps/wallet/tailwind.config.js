@@ -25,18 +25,9 @@ module.exports = {
         "goodwallet-pnl-red": "#F0162F",
         "goodwallet-pnl-green": "#34D96C",
       },
-    },
-    fontFamily: {
-      sans: [
-        "Inter",
-        "-apple-system",
-        "BlinkMacSystemFont",
-        "San Francisco",
-        "Segoe UI",
-        "Helvetica Neue",
-        "Lucida Grande",
-        "sans-serif",
-      ],
+      fontFamily: {
+        sans: ["var(--font-inter)"],
+      },
     },
   },
   plugins: [],
