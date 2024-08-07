@@ -73,7 +73,6 @@ export const getTorusSession = async (
 
 const initTorus = async (network: TorusNetwork, web3AuthClientId: string) => {
   const torus = new CustomAuth({
-    enableLogging: true,
     uxMode: "redirect",
     baseUrl: window.location.origin,
     redirectPathName: "Welcome/Auth",
