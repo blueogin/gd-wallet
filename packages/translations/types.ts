@@ -162,6 +162,11 @@ export type WelcomeRewardTranslations = {
   continueButton: string
 }
 
+export type QrReaderTranslations = {
+  cameraAccessDeniedTitle: string
+  cameraAccessDeniedBody: string
+}
+
 export type TypedTranslations = {
   login: LoginTranslations
   home: HomeTranslations
@@ -175,4 +180,5 @@ export type TypedTranslations = {
   legal: LegalTranslations
   welcomeReward: WelcomeRewardTranslations
   installApp: InstallAppTranslations
+  qrReader: QrReaderTranslations
 }

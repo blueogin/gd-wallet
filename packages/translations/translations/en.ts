@@ -165,5 +165,10 @@ const en: TypedTranslations = {
         "For easy access to collecting your daily GoodDollars, remember to bookmark or add this shortcut to your home screen.",
     },
   },
+  qrReader: {
+    cameraAccessDeniedTitle: "Camera access denied!",
+    cameraAccessDeniedBody:
+      "Please allow this app to access your camera to scan QR codes. Then reload this page.",
+  },
 }
 export default en

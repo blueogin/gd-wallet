@@ -10,13 +10,15 @@ import { QRCodeReader } from "./components/QRCodeReader"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
+import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 
 export default function QrView() {
-  const { locale } = useTranslation()
+  const { locale, translations } = useTranslation()
   const router = useRouter()
   const { captureEvent } = useAnalytics()
   setBottomSheetProps({ title: "QR Code Scanner" })
   const [URI, setURI] = useState<string | null>(null)
+  const [isCameraAllowed, setIsCameraAllowed] = useState<boolean | undefined>()
 
   function genSendURI(ethQRLink: string) {
     const appSendLink = `/${locale}/send?to=`
@@ -36,6 +38,12 @@ export default function QrView() {
     console.error(err)
   }
 
+  useEffect(() => {
+    navigator.mediaDevices
+      .getUserMedia({ video: true })
+      .then(() => setIsCameraAllowed(true))
+      .catch(() => setIsCameraAllowed(false))
+  }, [])
   // This is set to clear QR BottomSheet before
   // re-opening send Bottomsheet
   useEffect(() => {
@@ -44,6 +52,19 @@ export default function QrView() {
       setURI(null)
     }
   }, [URI, router])
+
+  if (isCameraAllowed === undefined) {
+    return <LoadingSpinner />
+  }
+
+  if (isCameraAllowed === false) {
+    return (
+      <div className="flex flex-col p-4 my-8 h-full gap-y-5 text-center">
+        <h3>{translations.qrReader.cameraAccessDeniedTitle}</h3>
+        <p>{translations.qrReader.cameraAccessDeniedBody}</p>
+      </div>
+    )
+  }
 
   return (
     <div className="flex flex-col p-4 h-full">

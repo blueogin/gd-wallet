@@ -169,5 +169,10 @@ const da: TypedTranslations = {
         "For nem adgang til at indsamle dine daglige GoodDollars, husk at bogmærke eller tilføje en genvej på din hjemmeskærm.",
     },
   },
+  qrReader: {
+    cameraAccessDeniedTitle: "Adgang til kamera nægtet!",
+    cameraAccessDeniedBody:
+      "Venligst tillad denne app at få adgang til dit kamera, så du kan scanne QR-koder. Derefter skal du genindlæse denne side.",
+  },
 }
 export default da
