@@ -1,7 +1,7 @@
 "use client"
 
 import { Player } from "@lottiefiles/react-lottie-player"
-import { ethers } from "ethers"
+import { ethers, formatUnits } from "ethers"
 import { map, max, sum, uniqBy } from "lodash"
 import { useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
@@ -40,7 +40,7 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
-import { formatValue } from "@/components/Utils/format"
+import { formatTokenValue, formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
@@ -301,8 +301,15 @@ export default function GoodDollarView() {
               autoClose: true,
             })
 
+            const nativeToken = tokens?.getNativeBy({ chainId })
             const gasUsed = txReceipt && txReceipt.gasUsed * txReceipt.gasPrice
-            const gas = gasUsed ? formatG$(gasUsed, chainId) : NaN.toString()
+            const gasUsedNative =
+              gasUsed && nativeToken
+                ? formatUnits(gasUsed, nativeToken.decimals)
+                : undefined
+            const gas = gasUsedNative
+              ? formatTokenValue(gasUsedNative, nativeToken?.symbol)
+              : "N/A"
 
             addPropagatingTx({
               hash: txResponse.hash,
