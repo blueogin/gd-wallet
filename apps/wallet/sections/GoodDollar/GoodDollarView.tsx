@@ -303,13 +303,10 @@ export default function GoodDollarView() {
 
             const nativeToken = tokens?.getNativeBy({ chainId })
             const gasUsed = txReceipt && txReceipt.gasUsed * txReceipt.gasPrice
-            const gasUsedNative =
+            const gas =
               gasUsed && nativeToken
                 ? formatUnits(gasUsed, nativeToken.decimals)
                 : undefined
-            const gas = gasUsedNative
-              ? formatTokenValue(gasUsedNative, nativeToken?.symbol)
-              : "N/A"
 
             addPropagatingTx({
               hash: txResponse.hash,
