@@ -131,6 +131,7 @@ export default function GoodDollarView() {
     claimConfig: config.g$claim,
     chainId: CELO,
     signer: signer?.EVM,
+    skip: !isEligibleForWelcomeReward(),
   })
 
   const evmAddress = signer?.EVM.address

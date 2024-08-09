@@ -19,12 +19,14 @@ type OneTimeRewardOptions = {
   claimConfig: ClaimConfig
   chainId: ChainId
   signer?: EVMSigner
+  skip?: boolean
 }
 
 export const useOneTimeReward = ({
   claimConfig,
   chainId,
   signer,
+  skip = false,
 }: OneTimeRewardOptions): OneTimeReward | undefined => {
   const [isActive, setIsActive] = useState<boolean>()
   const [rewardAmount, setAmount] = useState<number>()
@@ -56,6 +58,9 @@ export const useOneTimeReward = ({
   }, [chainId, signer, updateHasClaimed])
 
   useEffect(() => {
+    if (skip) {
+      return
+    }
     configureContracts(claimConfig.contracts)
     const promises = [
       getOneTimeRewardAmount(chainId).then(setAmount),
@@ -78,9 +83,15 @@ export const useOneTimeReward = ({
     Promise.all(promises)
       .then(() => setError(undefined))
       .catch(setError)
-  }, [signer, chainId, claimConfig.contracts, updateHasClaimed])
+  }, [skip, signer, chainId, claimConfig.contracts, updateHasClaimed])
 
   return useMemo(() => {
+    if (skip) {
+      return {
+        isError: true,
+        error: new Error("OneTimeReward hook is skipped"),
+      }
+    }
     if (error) {
       return {
         isError: true,
@@ -119,6 +130,7 @@ export const useOneTimeReward = ({
       }
     }
   }, [
+    skip,
     signer,
     error,
     chainId,
