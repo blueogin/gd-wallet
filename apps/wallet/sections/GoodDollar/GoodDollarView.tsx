@@ -14,7 +14,7 @@ import {
   estimateTypeAndFees,
   getChainName,
 } from "ethers-utils"
-import { formatG$, syncWhitelist } from "gooddollar"
+import { syncWhitelist } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
 
@@ -40,7 +40,7 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
-import { formatTokenValue, formatValue } from "@/components/Utils/format"
+import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"

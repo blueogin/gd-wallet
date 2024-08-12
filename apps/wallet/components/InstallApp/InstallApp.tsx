@@ -9,6 +9,7 @@ import { useTranslation } from "translations"
 
 import { dialogStore, openDialog } from "@/ui/dialog/dialogStore"
 import { contentSizes } from "@/ui/global-styles"
+import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { installPrompt } from "@/utils/pwa"
 
 export default function InstallApp() {
@@ -20,10 +21,10 @@ export default function InstallApp() {
 
   const [showBookInstruct, setShowBookInstruct] = useState(false)
 
-  const [, reset] = useTimeoutEffect(() => inviteToAddToScreen(), 2 * 60 * 1000)
+  const [, reset] = useTimeoutEffect(() => inviteToAddToScreen(), 1 * 60 * 1000)
 
   const inviteToAddToScreen = async () => {
-    if (showPromptInstall.value === false) {
+    if (isDeltaMobile() || showPromptInstall.value === false) {
       return
     }
 
