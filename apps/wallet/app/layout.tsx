@@ -38,6 +38,7 @@ export const metadata: Metadata = {
     ],
   },
 }
+const gaId = config.googleAnalyticsConfig.id
 
 export default function RootLayout({
   children,
@@ -46,7 +47,7 @@ export default function RootLayout({
 }) {
   return (
     <html translate="no" className={inter.variable}>
-      <GoogleAnalytics gaId={config.googleAnalyticsConfig.id} />
+      {gaId && <GoogleAnalytics gaId={gaId} />}
       <body
         style={{
           maxWidth: contentSizes["--max-content-width"],

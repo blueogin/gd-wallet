@@ -164,7 +164,11 @@ const ipfs: IPFSConfig = {
 }
 
 const googleAnalyticsConfig = {
-  id: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID as string,
+  id: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,
+}
+
+const amplitudeConfig = {
+  apiKey: process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY,
 }
 
 export const config = Object.freeze({
@@ -181,6 +185,7 @@ export const config = Object.freeze({
   sentryConfig,
   ipfs,
   googleAnalyticsConfig,
+  amplitudeConfig,
 })
 
 setCustomRpcUrls(config.rpcUrls)
