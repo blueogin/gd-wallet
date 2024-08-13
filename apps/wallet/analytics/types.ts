@@ -28,6 +28,7 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.LoggedIn
       authProvider: string
+      isDeltaMobile: boolean
     }
   | {
       type: AnalyticsEventTypes.LoggedOut

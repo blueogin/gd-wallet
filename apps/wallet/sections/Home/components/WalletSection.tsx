@@ -22,6 +22,7 @@ import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useScrollObserver } from "@/hooks/useScrollObserver"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function WalletSection({
@@ -49,6 +50,7 @@ export default function WalletSection({
       captureEvent({
         type: AnalyticsEventTypes.LoggedIn,
         authProvider: authProvider ?? "None",
+        isDeltaMobile: isDeltaMobile(),
       })
 
       Sentry.setUser({ id: evmAddress, username })
