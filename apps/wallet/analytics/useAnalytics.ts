@@ -1,32 +1,44 @@
 "use client"
 
+import { init, reset, setUserId, track } from "@amplitude/analytics-browser"
 import { sendGAEvent } from "@next/third-parties/google"
-import { useCallback, useContext } from "react"
+import { useCallback } from "react"
 
 import type { AnalyticsEvent } from "./types"
-import { AmplitudeContext } from "@/context/AmplitudeContext"
+import { config } from "@/config"
+
+const amplitudeApiKey = config.amplitudeConfig.apiKey
+const gaId = config.googleAnalyticsConfig.id
+
+amplitudeApiKey &&
+  init(amplitudeApiKey, undefined, {
+    identityStorage: "none",
+    defaultTracking: {
+      sessions: true,
+    },
+  })
 
 export function useAnalytics() {
-  const { track, setUserId, reset } = useContext(AmplitudeContext)
-
   const identifyUser = useCallback((id: string) => {
-    setUserId(id)
-    sendGAEvent("set", {
-      user_id: id,
-    })
+    amplitudeApiKey && setUserId(id)
+    gaId &&
+      sendGAEvent("set", {
+        user_id: id,
+      })
   }, [])
 
   const captureEvent = useCallback((event: AnalyticsEvent) => {
     const { type, ...rest } = event
-    track(type, { ...rest })
-    sendGAEvent("event", type, { ...rest })
+    amplitudeApiKey && track(type, { ...rest })
+    gaId && sendGAEvent("event", type, { ...rest })
   }, [])
 
   const logout = useCallback(() => {
-    reset()
-    sendGAEvent("set", {
-      user_id: null,
-    })
+    amplitudeApiKey && reset()
+    gaId &&
+      sendGAEvent("set", {
+        user_id: null,
+      })
   }, [])
 
   return { identifyUser, captureEvent, logout }

@@ -5,7 +5,6 @@ import { Inter } from "next/font/google"
 import "./global.css"
 import { PreloadResources } from "./preload-resources.tsx"
 import { config } from "@/config"
-import AmplitudeContextProvider from "@/context/AmplitudeContext.tsx"
 import { Dialog } from "@/ui/dialog/Dialog.tsx"
 import { contentSizes, textColors } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
@@ -56,11 +55,9 @@ export default function RootLayout({
           ...textColors,
         }}
       >
-        <AmplitudeContextProvider>
-          <div className="blue-theme">{children}</div>
-          <Notifications />
-          <Dialog />
-        </AmplitudeContextProvider>
+        <div className="blue-theme">{children}</div>
+        <Notifications />
+        <Dialog />
       </body>
     </html>
   )
