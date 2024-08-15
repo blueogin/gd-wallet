@@ -12,7 +12,7 @@ import { config } from "./config"
 
 SentryInit({
   ...config.sentryConfig,
-  ignoreErrors: ["coingecko"],
+  ignoreErrors: ["Amplitude", "ipfs"],
 
   integrations: [
     // Catches fetch errors
