@@ -1,4 +1,4 @@
-import { DateTime } from "luxon"
+import { useIntervalEffect } from "@react-hookz/web"
 import React, { useEffect, useState } from "react"
 
 import { zeroPad } from "@/components/Utils/format"
@@ -7,22 +7,16 @@ interface CountdownProps {
   nextClaim: Date
 }
 
+const getTimeLeft = (nextClaim: Date) =>
+  Math.floor((nextClaim.getTime() - Date.now()) / 1000)
+
 const Countdown: React.FC<CountdownProps> = ({ nextClaim }) => {
-  const diffInSeconds = DateTime.fromJSDate(nextClaim).diff(
-    DateTime.local(),
-    "seconds",
-  ).seconds
-  const [timeLeft, setTimeLeft] = useState(Math.floor(diffInSeconds))
+  const [timeLeft, setTimeLeft] = useState<number>(getTimeLeft(nextClaim))
 
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      setTimeLeft(timeLeft - 1)
-    }, 1000)
-
-    return () => {
-      clearInterval(intervalId)
-    }
-  }, [nextClaim, timeLeft])
+  //Re-set timeLeft every 250ms
+  useIntervalEffect(() => {
+    setTimeLeft(getTimeLeft(nextClaim))
+  }, 250)
 
   function convertSecondsToTime(totalSeconds: number) {
     const hours = Math.floor(totalSeconds / 3600)
@@ -32,7 +26,7 @@ const Countdown: React.FC<CountdownProps> = ({ nextClaim }) => {
     return `${zeroPad(hours)}:${zeroPad(minutes)}:${zeroPad(seconds)}`
   }
 
-  return convertSecondsToTime(timeLeft)
+  return convertSecondsToTime(timeLeft < 0 ? 0 : timeLeft)
 }
 
 export default Countdown

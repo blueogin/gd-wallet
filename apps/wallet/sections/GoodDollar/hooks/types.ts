@@ -16,8 +16,8 @@ export type ClaimOk = {
   hasClaimed: boolean
   stats: ClaimStats
   gasLimit: bigint
+  nextClaimDate: Date
   claim: () => Promise<BroadcastResult>
-  getNextClaimDate: () => Promise<Date>
 }
 
 export type Claim = GoodDollarError | ClaimOk

@@ -392,9 +392,7 @@ export default function GoodDollarView() {
 
   const okClaims = Object.values(claims).filter(isClaimOk)
   const nextClaimDate =
-    okClaims.length > 0
-      ? okClaims[0].getNextClaimDate
-      : () => Promise.resolve(new Date())
+    okClaims.length > 0 ? okClaims[0].nextClaimDate : undefined
 
   const hasClaims = eligibleClaimsWithGasInfo.length > 0
   return (
@@ -416,7 +414,7 @@ export default function GoodDollarView() {
             eligibleClaimsWithGasInfo.filter((claim) => claim.sufficientGas)
               .length === 0
           }
-          getNextClaimDate={nextClaimDate}
+          nextClaimDate={nextClaimDate}
           onClaim={onClaim}
         />
       </div>

@@ -32,6 +32,7 @@ export const useClaim = ({
   const [gasLimit, setGasLimit] = useState<bigint>()
   const [stats, setStats] = useState<ClaimStats>()
   const [error, setError] = useState<Error>()
+  const [nextClaimDate, setNextClaimDate] = useState<Date>()
 
   const updateHasClaimed = useCallback(
     async (address: string) => {
@@ -55,17 +56,33 @@ export const useClaim = ({
     return res
   }, [chainId, signer, updateHasClaimed])
 
-  const getNextClaimDate = useCallback(
-    async () => getNextClaim(chainId),
-    [chainId],
-  )
+  const updateNextClaim = useCallback(() => {
+    getNextClaim(chainId).then(setNextClaimDate).catch(setError)
+  }, [])
+
+  // Fetch next claim date and sets a timeout 1second after next cycle starts
+  useEffect(() => {
+    if (!nextClaimDate) {
+      configureContracts(claimConfig.contracts)
+      updateNextClaim()
+    } else {
+      const now = Date.now()
+      if (nextClaimDate.getTime() > now) {
+        const timer = setTimeout(
+          updateNextClaim,
+          nextClaimDate.getTime() + 1000 - now,
+        )
+        return () => clearTimeout(timer)
+      }
+    }
+  }, [nextClaimDate, updateNextClaim])
 
   // Fetch amount, stats and check whether user has claimed
+  // Uses nextClaimDate as dependency to retrigger after a new cycle has started
   useEffect(() => {
-    if (!signer) {
+    if (!signer || !nextClaimDate) {
       return
     }
-    configureContracts(claimConfig.contracts)
     Promise.all([
       dailyUbi(chainId).then(setAmount),
       getClaimStats(chainId).then(setStats),
@@ -76,7 +93,7 @@ export const useClaim = ({
     ])
       .then(() => setError(undefined))
       .catch(setError)
-  }, [signer, chainId, claimConfig, updateHasClaimed])
+  }, [signer, chainId, claimConfig, nextClaimDate, updateHasClaimed])
 
   return useMemo(() => {
     if (error) {
@@ -85,7 +102,7 @@ export const useClaim = ({
         error,
       }
     }
-    if (stats && gasLimit) {
+    if (stats && gasLimit && nextClaimDate) {
       return {
         isError: false,
         chainId,
@@ -93,8 +110,8 @@ export const useClaim = ({
         hasClaimed,
         stats,
         gasLimit,
+        nextClaimDate,
         claim,
-        getNextClaimDate,
       }
     }
     return undefined
@@ -105,7 +122,7 @@ export const useClaim = ({
     hasClaimed,
     stats,
     gasLimit,
+    nextClaimDate,
     claim,
-    getNextClaimDate,
   ])
 }

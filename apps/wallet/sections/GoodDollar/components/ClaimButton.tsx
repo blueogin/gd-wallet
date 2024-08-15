@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react"
+import { useCallback } from "react"
 
 import { useTranslation } from "translations"
 
@@ -7,47 +7,18 @@ import Countdown from "./Countdown"
 type ClaimButtonProps = {
   hasClaims: boolean
   claimsOutOfGas: boolean
-  getNextClaimDate: () => Promise<Date>
+  nextClaimDate?: Date
   onClaim: () => void
 }
 
 export const ClaimButton = ({
   hasClaims,
   claimsOutOfGas,
-  getNextClaimDate,
+  nextClaimDate,
   onClaim,
 }: ClaimButtonProps) => {
   const { translations } = useTranslation()
   const goodDollarTranslations = translations.gooddollar
-  const [nextClaim, setNextClaim] = useState<Date>()
-
-  useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>
-
-    getNextClaimDate().then((currentDate) => {
-      const fetchNextAndUpdate = async () => {
-        const nextDate = await getNextClaimDate()
-        if (nextDate.getTime() !== currentDate.getTime()) {
-          setNextClaim(nextDate)
-          return
-        }
-        timeout = setTimeout(fetchNextAndUpdate, 1000)
-      }
-
-      setNextClaim(currentDate)
-
-      const msUntilNextClaim = currentDate.getTime() - Date.now()
-      if (msUntilNextClaim > 0) {
-        timeout = setTimeout(fetchNextAndUpdate, msUntilNextClaim + 1000)
-      }
-    })
-
-    return () => {
-      if (timeout) {
-        clearTimeout(timeout)
-      }
-    }
-  }, [getNextClaimDate])
 
   const handleClaim = useCallback(() => {
     if (hasClaims) {
@@ -65,11 +36,9 @@ export const ClaimButton = ({
       {goodDollarTranslations.claim}
     </span>
   ) : (
-    nextClaim && (
-      <div className="text-gradient-color font-[Menlo]">
-        <Countdown nextClaim={nextClaim} />
-      </div>
-    )
+    <div className="text-gradient-color font-[Menlo]">
+      <Countdown nextClaim={nextClaimDate ?? new Date()} />
+    </div>
   )
 
   return (
