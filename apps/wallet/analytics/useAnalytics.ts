@@ -13,6 +13,7 @@ const gaId = config.googleAnalyticsConfig.id
 amplitudeApiKey &&
   init(amplitudeApiKey, undefined, {
     identityStorage: "none",
+    logLevel: 0,
     defaultTracking: {
       sessions: true,
     },
