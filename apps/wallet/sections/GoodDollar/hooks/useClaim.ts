@@ -1,3 +1,4 @@
+import { useIntervalEffect } from "@react-hookz/web"
 import { useCallback, useEffect, useMemo, useState } from "react"
 
 import {
@@ -32,7 +33,8 @@ export const useClaim = ({
   const [gasLimit, setGasLimit] = useState<bigint>()
   const [stats, setStats] = useState<ClaimStats>()
   const [error, setError] = useState<Error>()
-  const [nextClaimDate, setNextClaimDate] = useState<Date>()
+  const [nextClaimDateMs, setNextClaimDateMs] = useState<number>()
+  const [isBeginningOfNewCycle, setIsBeginningOfNewCycle] = useState(false)
 
   const updateHasClaimed = useCallback(
     async (address: string) => {
@@ -56,44 +58,58 @@ export const useClaim = ({
     return res
   }, [chainId, signer, updateHasClaimed])
 
-  const updateNextClaim = useCallback(() => {
-    getNextClaim(chainId).then(setNextClaimDate).catch(setError)
-  }, [])
-
-  // Fetch next claim date and sets a timeout 1second after next cycle starts
+  // configure contracts and update next claim date
   useEffect(() => {
-    if (!nextClaimDate) {
-      configureContracts(claimConfig.contracts)
-      updateNextClaim()
-    } else {
-      const now = Date.now()
-      if (nextClaimDate.getTime() > now) {
-        const timer = setTimeout(
-          updateNextClaim,
-          nextClaimDate.getTime() + 1000 - now,
-        )
-        return () => clearTimeout(timer)
-      }
-    }
-  }, [nextClaimDate, updateNextClaim])
+    configureContracts(claimConfig.contracts)
+    getNextClaim(chainId)
+      .then((date) => setNextClaimDateMs(date.getTime()))
+      .catch(setError)
+  }, [])
 
   // Fetch amount, stats and check whether user has claimed
   // Uses nextClaimDate as dependency to retrigger after a new cycle has started
   useEffect(() => {
-    if (!signer || !nextClaimDate) {
+    if (!signer || !nextClaimDateMs) {
       return
     }
+
     Promise.all([
       dailyUbi(chainId).then(setAmount),
       getClaimStats(chainId).then(setStats),
       getTx(chainId, signer.address, getUBIContract, "claim").then(
         ({ gasLimit }) => setGasLimit(gasLimit),
       ),
-      updateHasClaimed(signer.address),
+      // If we're in a new cycle, before the contract reflects it, we reset hasClaimed
+      isBeginningOfNewCycle
+        ? setHasClaimed(false)
+        : updateHasClaimed(signer.address),
     ])
       .then(() => setError(undefined))
       .catch(setError)
-  }, [signer, chainId, claimConfig, nextClaimDate, updateHasClaimed])
+  }, [
+    signer,
+    chainId,
+    claimConfig,
+    nextClaimDateMs,
+    isBeginningOfNewCycle,
+    updateHasClaimed,
+  ])
+
+  // Every second check if next claim date has passed
+  useIntervalEffect(() => {
+    const now = Date.now()
+
+    if (nextClaimDateMs && now > nextClaimDateMs) {
+      getNextClaim(chainId)
+        .then((date) => {
+          const newNextClaimDateMs = date.getTime()
+          setNextClaimDateMs(newNextClaimDateMs)
+          // If newNextClaimDate did not update in the new cycle, then set isBeginningOfNewCycle to true
+          setIsBeginningOfNewCycle(newNextClaimDateMs <= nextClaimDateMs)
+        })
+        .catch(setError)
+    }
+  }, 1000)
 
   return useMemo(() => {
     if (error) {
@@ -102,7 +118,7 @@ export const useClaim = ({
         error,
       }
     }
-    if (stats && gasLimit && nextClaimDate) {
+    if (stats && gasLimit && nextClaimDateMs) {
       return {
         isError: false,
         chainId,
@@ -110,7 +126,7 @@ export const useClaim = ({
         hasClaimed,
         stats,
         gasLimit,
-        nextClaimDate,
+        nextClaimDate: new Date(nextClaimDateMs),
         claim,
       }
     }
@@ -122,7 +138,7 @@ export const useClaim = ({
     hasClaimed,
     stats,
     gasLimit,
-    nextClaimDate,
+    nextClaimDateMs,
     claim,
   ])
 }
