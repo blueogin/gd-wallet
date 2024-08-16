@@ -15,7 +15,7 @@ const nextConfigWithSentry = withSentryConfig(nextConfig, {
 
   org: "gooddollar",
   project: "goodwalletv2",
-  authToken: process.env.SENTRY_AUTH_TOKEN,
+  authToken: process.env.VERCEL_SENTRY_AUTH_TOKEN,
 
   // Only print logs for uploading source maps in CI
   silent: !process.env.CI,
