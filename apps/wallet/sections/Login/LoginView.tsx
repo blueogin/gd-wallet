@@ -1,6 +1,8 @@
 "use client"
 
+import { useLocalStorageValue } from "@react-hookz/web"
 import Link from "next/link"
+import { useEffect } from "react"
 import { MdClose } from "react-icons/md"
 
 import { useTranslation } from "translations"
@@ -13,14 +15,32 @@ import {
   PwdlessLoginButton,
 } from "./components/LoginButton"
 import { config } from "@/config"
+import { openDialog } from "@/ui/dialog/dialogStore"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function LoginView() {
   const { locale, translations } = useTranslation()
+  const showWelcomeDialog = useLocalStorageValue<boolean>("ShowWelcomeDialog", {
+    defaultValue: true,
+  })
   const loginTranslations = translations.login
   const { etoro, google, facebook, pwless, testLogin } =
     config.enabledLoginOptions
+
+  useEffect(() => {
+    const showDialog = async () => {
+      const dialogStatus = await openDialog({
+        title: loginTranslations.dialog.title,
+        bodyText: loginTranslations.dialog.body,
+        acceptBtnText: loginTranslations.dialog.acceptBtnText,
+      })
+      if (dialogStatus === "accepted") {
+        showWelcomeDialog.set(false)
+      }
+    }
+    showWelcomeDialog.value && showDialog()
+  }, [showWelcomeDialog])
 
   return (
     <div className="h-dvh overflow-y-hidden">

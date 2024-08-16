@@ -13,6 +13,11 @@ const da: TypedTranslations = {
       midText: "og",
       privacy: "Privatlivspolitik",
     },
+    dialog: {
+      title: "Velkommen til New GoodWallet",
+      body: "Hvis du bruger en tidligere version af GoodWallet, skal du sørge for at logge ind med den samme godkendelsesudbyder og legitimationsoplysninger for at hente din eksisterende konto.",
+      acceptBtnText: "OK",
+    },
   },
   home: {
     send: "Send",

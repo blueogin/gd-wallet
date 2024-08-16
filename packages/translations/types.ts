@@ -10,6 +10,11 @@ export type LoginTranslations = {
     midText: string
     privacy: string
   }
+  dialog: {
+    title: string
+    body: string
+    acceptBtnText: string
+  }
 }
 
 export type HomeTranslations = {
