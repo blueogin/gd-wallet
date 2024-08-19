@@ -65,6 +65,7 @@ export const getTorusSession = async (
   }
   return getPrivateKeySession(
     result.finalKeyData.privKey,
+    "torus",
     userInfo.typeOfLogin,
     userInfo.name,
     userInfo.profileImage,

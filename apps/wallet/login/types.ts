@@ -18,6 +18,7 @@ export type SupportedChainTypes = keyof ISigner
 
 export type ISignerSession = {
   signer: ISigner
+  sessionOrigin: string
   authProvider?: string
   userName?: string
   profileImage?: string

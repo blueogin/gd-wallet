@@ -17,7 +17,13 @@ export const usePKeyLogin = (
   profileImage?: string,
 ) =>
   useLogin(async () =>
-    getPrivateKeySession(masterSeed, "master_seed", userName, profileImage),
+    getPrivateKeySession(
+      masterSeed,
+      "direct",
+      "master_seed",
+      userName,
+      profileImage,
+    ),
   )
 
 export const useTriggerTorusLogin = (

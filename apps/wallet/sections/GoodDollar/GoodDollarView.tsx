@@ -387,7 +387,17 @@ export default function GoodDollarView() {
   // If not whitelisted on Fuse, then trigger whitelist flow
   const primaryWl = whitelists[PRIMARY_CHAIN]
   if (isWhitelistOk(primaryWl) && !primaryWl.isWhitelisted) {
-    return <RequireWhitelist onWhitelist={() => primaryWl.whitelist()} />
+    return (
+      <RequireWhitelist
+        onWhitelist={() =>
+          primaryWl.whitelist().then(() =>
+            captureEvent({
+              type: AnalyticsEventTypes.GoodDollarWhiteListTriggered,
+            }),
+          )
+        }
+      />
+    )
   }
 
   const okClaims = Object.values(claims).filter(isClaimOk)

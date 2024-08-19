@@ -25,6 +25,7 @@ const fromJSON = async (
       if (masterSeed) {
         return await getPrivateKeySession(
           masterSeed,
+          "localStorage",
           authProvider ?? "NA",
           userName,
           profileImage,

@@ -9,7 +9,7 @@ export enum AnalyticsEventTypes {
   PrivacyPolicyTabSelected = "PrivacyPolicy_Tab_Selected",
   GoodDollarClaimSucceeded = "GoodDollar_Claim_Succeeded",
   GoodDollarClaimFailed = "GoodDollar_Claim_Failed",
-  GoodDollarWhiteListed = "GoodDollar_WhiteListed",
+  GoodDollarWhiteListTriggered = "GoodDollar_WhiteList_Triggered",
   GoodDollarWhitelistSynced = "GoodDollar_Whitelist_Synced",
   GoodDollarOneTimeRewardClaimSucceeded = "GoodDollar_One_Time_Reward_Claim_Succeeded",
   GoodDollarOneTimeRewardClaimFailed = "GoodDollar_One_Time_Reward_Claim_Failed",
@@ -28,6 +28,7 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.LoggedIn
       authProvider: string
+      sessionOrigin: string
       isDeltaMobile: boolean
     }
   | {
@@ -64,7 +65,7 @@ export type AnalyticsEvent =
       chainId: number
     }
   | {
-      type: AnalyticsEventTypes.GoodDollarWhiteListed
+      type: AnalyticsEventTypes.GoodDollarWhiteListTriggered
     }
   | {
       type: AnalyticsEventTypes.GoodDollarWhitelistSynced

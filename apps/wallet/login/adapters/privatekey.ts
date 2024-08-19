@@ -15,6 +15,7 @@ export const getPrivateKey = (
 
 export const getPrivateKeySession = async (
   masterSeed: string,
+  sessionOrigin: string,
   authProvider: string,
   userName?: string,
   profileImage?: string,
@@ -49,6 +50,7 @@ export const getPrivateKeySession = async (
 
   return {
     type: "PRIVATE_KEY",
+    sessionOrigin,
     authProvider,
     userName,
     profileImage,

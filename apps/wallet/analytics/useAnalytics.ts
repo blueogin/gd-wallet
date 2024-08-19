@@ -14,8 +14,12 @@ amplitudeApiKey &&
   init(amplitudeApiKey, undefined, {
     identityStorage: "none",
     logLevel: 0,
-    defaultTracking: {
+    autocapture: {
+      attribution: false,
       sessions: true,
+      pageViews: {
+        trackHistoryChanges: "pathOnly",
+      },
     },
   })
 

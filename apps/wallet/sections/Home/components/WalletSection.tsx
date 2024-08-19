@@ -32,7 +32,8 @@ export default function WalletSection({
 }) {
   const { locale, translations } = useTranslation()
   const homeTranslations = translations.home
-  const { signer, authProvider, userName, profileImage } = useSessionContext()
+  const { signer, sessionOrigin, authProvider, userName, profileImage } =
+    useSessionContext()
   const { balances } = useTokenBalances(config, signer?.EVM.address)
 
   const { title, subtitle, onBack } = useBottomSheetSnapshot()
@@ -49,6 +50,7 @@ export default function WalletSection({
       identifyUser(evmAddress)
       captureEvent({
         type: AnalyticsEventTypes.LoggedIn,
+        sessionOrigin: sessionOrigin ?? "NA",
         authProvider: authProvider ?? "None",
         isDeltaMobile: isDeltaMobile(),
       })
