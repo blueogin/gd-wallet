@@ -7414,7 +7414,7 @@ __metadata:
     eslint: "npm:^8.56.0"
     eslint-config-next: "npm:^14.2.5"
     eslint-config-prettier: "npm:^9.1.0"
-    eslint-config-turbo: "npm:^2.0.12"
+    eslint-config-turbo: "npm:^2.0.14"
     eslint-plugin-react: "npm:^7.35.0"
     eslint-plugin-valtio: "npm:^0.6.4"
   languageName: unknown
@@ -7454,14 +7454,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-config-turbo@npm:^2.0.12":
-  version: 2.0.12
-  resolution: "eslint-config-turbo@npm:2.0.12"
+"eslint-config-turbo@npm:^2.0.14":
+  version: 2.0.14
+  resolution: "eslint-config-turbo@npm:2.0.14"
   dependencies:
-    eslint-plugin-turbo: "npm:2.0.12"
+    eslint-plugin-turbo: "npm:2.0.14"
   peerDependencies:
     eslint: ">6.6.0"
-  checksum: 10c0/4a3499d511cc31a47cd6ab341f69172de9cde04d1d671f505622fe4522279785443e5005a65cb23d6a49652c4c85708778fca878721441852cae6277000c5725
+  checksum: 10c0/f32edc9f7466d19c870f5584b52e6ef3f4cf1990fbcdbaaccb9b213012ff3a62a6560350f5b5889601a8a53bc9c0b05529c028e931e96774cb77cd6a4dfaaec1
   languageName: node
   linkType: hard
 
@@ -7624,14 +7624,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-turbo@npm:2.0.12":
-  version: 2.0.12
-  resolution: "eslint-plugin-turbo@npm:2.0.12"
+"eslint-plugin-turbo@npm:2.0.14":
+  version: 2.0.14
+  resolution: "eslint-plugin-turbo@npm:2.0.14"
   dependencies:
     dotenv: "npm:16.0.3"
   peerDependencies:
     eslint: ">6.6.0"
-  checksum: 10c0/b8a79f667f14fe30185450599b5d8091f9742411fc2c390241ae6f90cbceb1826b6e7e8017147a2765160a1f80670894ebc2665de20148e125ce6b384dd6fc3a
+  checksum: 10c0/abb42c3f57ab4ceb7c92dcf272440aa44dac24bffa5a821aaeebe1a467d106f8bd832fc51a0d05683980cfbfcfc36c2b81b9f285cbeaedf39948f2eff60f66ad
   languageName: node
   linkType: hard
 
@@ -9100,7 +9100,7 @@ __metadata:
     husky: "npm:^9.1.4"
     lint-staged: "npm:^15.2.8"
     prettier: "npm:^3.3.3"
-    turbo: "npm:^2.0.12"
+    turbo: "npm:^2.0.14"
   languageName: unknown
   linkType: soft
 
@@ -15509,58 +15509,58 @@ __metadata:
   languageName: node
   linkType: hard
 
-"turbo-darwin-64@npm:2.0.12":
-  version: 2.0.12
-  resolution: "turbo-darwin-64@npm:2.0.12"
+"turbo-darwin-64@npm:2.0.14":
+  version: 2.0.14
+  resolution: "turbo-darwin-64@npm:2.0.14"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"turbo-darwin-arm64@npm:2.0.12":
-  version: 2.0.12
-  resolution: "turbo-darwin-arm64@npm:2.0.12"
+"turbo-darwin-arm64@npm:2.0.14":
+  version: 2.0.14
+  resolution: "turbo-darwin-arm64@npm:2.0.14"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"turbo-linux-64@npm:2.0.12":
-  version: 2.0.12
-  resolution: "turbo-linux-64@npm:2.0.12"
+"turbo-linux-64@npm:2.0.14":
+  version: 2.0.14
+  resolution: "turbo-linux-64@npm:2.0.14"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
 
-"turbo-linux-arm64@npm:2.0.12":
-  version: 2.0.12
-  resolution: "turbo-linux-arm64@npm:2.0.12"
+"turbo-linux-arm64@npm:2.0.14":
+  version: 2.0.14
+  resolution: "turbo-linux-arm64@npm:2.0.14"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
 
-"turbo-windows-64@npm:2.0.12":
-  version: 2.0.12
-  resolution: "turbo-windows-64@npm:2.0.12"
+"turbo-windows-64@npm:2.0.14":
+  version: 2.0.14
+  resolution: "turbo-windows-64@npm:2.0.14"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"turbo-windows-arm64@npm:2.0.12":
-  version: 2.0.12
-  resolution: "turbo-windows-arm64@npm:2.0.12"
+"turbo-windows-arm64@npm:2.0.14":
+  version: 2.0.14
+  resolution: "turbo-windows-arm64@npm:2.0.14"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"turbo@npm:^2.0.12":
-  version: 2.0.12
-  resolution: "turbo@npm:2.0.12"
+"turbo@npm:^2.0.14":
+  version: 2.0.14
+  resolution: "turbo@npm:2.0.14"
   dependencies:
-    turbo-darwin-64: "npm:2.0.12"
-    turbo-darwin-arm64: "npm:2.0.12"
-    turbo-linux-64: "npm:2.0.12"
-    turbo-linux-arm64: "npm:2.0.12"
-    turbo-windows-64: "npm:2.0.12"
-    turbo-windows-arm64: "npm:2.0.12"
+    turbo-darwin-64: "npm:2.0.14"
+    turbo-darwin-arm64: "npm:2.0.14"
+    turbo-linux-64: "npm:2.0.14"
+    turbo-linux-arm64: "npm:2.0.14"
+    turbo-windows-64: "npm:2.0.14"
+    turbo-windows-arm64: "npm:2.0.14"
   dependenciesMeta:
     turbo-darwin-64:
       optional: true
@@ -15576,7 +15576,7 @@ __metadata:
       optional: true
   bin:
     turbo: bin/turbo
-  checksum: 10c0/2a6d90897cc2f49e745e389d044278d56a3579cfafaacb9a1ec41a5c4ed41d5f2560254d732a146c3e39ff18c3a79a46ae3153fab4ad85d9fbf59eb0fa0c0719
+  checksum: 10c0/0db61fa0e331b776ff734e15a0dbcf74063d2644cd84b53b48a917903deda0671d2594eb98b4848075c1376e6fae1cfdef670165b461bd27bcd8e78fd1a821a3
   languageName: node
   linkType: hard
 
