@@ -1,5 +1,4 @@
 import { track } from "@amplitude/analytics-browser"
-import { sendGAEvent } from "@next/third-parties/google"
 
 import { AnalyticsEventTypes } from "@/analytics/types"
 
@@ -21,5 +20,4 @@ window.addEventListener("beforeinstallprompt", (event) => {
 
 window.addEventListener("appinstalled", () => {
   track(AnalyticsEventTypes.AppInstalled)
-  sendGAEvent("event", AnalyticsEventTypes.AppInstalled)
 })

@@ -1,10 +1,8 @@
-import { GoogleAnalytics } from "@next/third-parties/google"
 import { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 
 import "./global.css"
 import { PreloadResources } from "./preload-resources.tsx"
-import { config } from "@/config"
 import { Dialog } from "@/ui/dialog/Dialog.tsx"
 import { contentSizes, textColors } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
@@ -38,7 +36,6 @@ export const metadata: Metadata = {
     ],
   },
 }
-const gaId = config.googleAnalyticsConfig.id
 
 export default function RootLayout({
   children,
@@ -47,7 +44,6 @@ export default function RootLayout({
 }) {
   return (
     <html translate="no" className={inter.variable}>
-      {gaId && <GoogleAnalytics gaId={gaId} />}
       <body
         style={{
           maxWidth: contentSizes["--max-content-width"],

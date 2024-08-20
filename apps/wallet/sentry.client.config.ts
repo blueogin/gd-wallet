@@ -9,7 +9,7 @@ Sentry.init({
   ...config.sentryConfig,
   ignoreErrors: ["Amplitude", "ipfs"],
   denyUrls: ["https://api2.amplitude.com/2/httpapi"],
-  // You can remove this option if you're not planning to use the Sentry Session Replay feature:
+
   integrations: [
     // Catches fetch errors
     Sentry.httpClientIntegration({
@@ -18,10 +18,11 @@ Sentry.init({
         [500, 599],
       ],
     }),
+    // Additional Replay configuration goes in here, for example:
     Sentry.replayIntegration({
-      // Additional Replay configuration goes in here, for example:
       maskAllText: false,
       blockAllMedia: true,
     }),
   ],
+  sendDefaultPii: false,
 })

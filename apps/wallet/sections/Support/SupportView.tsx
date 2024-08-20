@@ -24,7 +24,7 @@ export default function SupportView() {
   const supportTranslations = translations.support
   setBottomSheetProps({ title: supportTranslations.title })
 
-  const { userName } = useSessionContext()
+  const { signer } = useSessionContext()
   const { createNotification } = useNotifications()
 
   const gotoHome = useRouteTransition(`/${locale}`)
@@ -33,13 +33,13 @@ export default function SupportView() {
   const [feedback, setFeedback] = useState("")
 
   const submitUserFeedback = useCallback(() => {
-    if (!userName) return
+    if (!signer) return
     if (!isValidEmail(email) || !isValidFeedback(feedback)) return
 
     const eventId = Sentry.captureMessage("User Feedback")
     const userFeedback = {
       event_id: eventId,
-      name: userName,
+      name: signer.EVM.address,
       email: email,
       message: feedback,
     }
@@ -52,7 +52,7 @@ export default function SupportView() {
     })
     gotoHome()
   }, [
-    userName,
+    signer,
     email,
     feedback,
     createNotification,
@@ -85,7 +85,7 @@ export default function SupportView() {
       />
       <div className="mt-auto mb-5">
         <PrimaryButton
-          loading={!userName}
+          loading={!signer}
           disabled={!isValidEmail(email) || !isValidFeedback(feedback)}
           onClick={submitUserFeedback}
         >

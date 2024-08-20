@@ -163,10 +163,6 @@ const ipfs: IPFSConfig = {
   ipfsGateways: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_IPFS_GATEWAYS,
 }
 
-const googleAnalyticsConfig = {
-  id: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID,
-}
-
 const amplitudeConfig = {
   apiKey: process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY,
 }
@@ -184,7 +180,6 @@ export const config = Object.freeze({
   newsStream,
   sentryConfig,
   ipfs,
-  googleAnalyticsConfig,
   amplitudeConfig,
 })
 
