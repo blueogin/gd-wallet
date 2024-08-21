@@ -1,5 +1,6 @@
 "use client"
 
+import { useLocalStorageValue } from "@react-hookz/web"
 import * as Sentry from "@sentry/nextjs"
 import Link from "next/link"
 import { useSelectedLayoutSegment } from "next/navigation"
@@ -40,6 +41,12 @@ export default function WalletSection({
   const isBottomSheetOpen = useSelectedLayoutSegment() === "(bottomsheet)"
   const { identifyUser, captureEvent } = useAnalytics()
   const onCloseBottomSheet = useRouteTransition(`/${locale}`)
+  const nextClaimUtcMillis = useLocalStorageValue<number, number, true>(
+    "nextClaimUtcMillis",
+    {
+      defaultValue: 0,
+    },
+  )
 
   useEffect(() => {
     if (signer) {
@@ -125,6 +132,7 @@ export default function WalletSection({
               <RoundButton
                 buttonType={RoundButtonType.GoodDollar}
                 text={homeTranslations.claim}
+                pulsate={Date.now() > nextClaimUtcMillis.value}
               />
             </Link>
           </div>

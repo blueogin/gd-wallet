@@ -12,6 +12,7 @@ export type RoundButtonProps = {
   onClick?: () => void
   buttonType: RoundButtonType
   text?: string
+  pulsate?: boolean
 }
 
 export const enum RoundButtonType {
@@ -52,12 +53,15 @@ export const RoundButton = ({
   buttonType,
   onClick,
   text,
+  pulsate = false,
 }: RoundButtonProps) => {
   const style = buttonStyles[buttonType]
 
   return (
     <div className={"flex flex-col items-center gap-2"}>
-      <div className="rounded-full bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px">
+      <div
+        className={`rounded-full bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px ${pulsate && "animate-pulse"}`}
+      >
         <div
           className="flex p-4 rounded-full justify-center bg-black"
           onClick={onClick}

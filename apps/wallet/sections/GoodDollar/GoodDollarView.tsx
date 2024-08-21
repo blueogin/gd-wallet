@@ -1,6 +1,7 @@
 "use client"
 
 import { Player } from "@lottiefiles/react-lottie-player"
+import { useLocalStorageValue } from "@react-hookz/web"
 import { ethers, formatUnits } from "ethers"
 import { map, max, sum, uniqBy } from "lodash"
 import { useEffect, useMemo, useState } from "react"
@@ -63,6 +64,7 @@ type EligibleClaim = {
   gasLimit: bigint
   claim: () => Promise<BroadcastResult>
   type: "daily" | "oneTime"
+  nextClaimDate?: Date
 }
 
 export type EligibleClaimWithGas = EligibleClaim & {
@@ -125,6 +127,8 @@ export default function GoodDollarView() {
   const goodDollarTranslations = translations.gooddollar
   const { captureEvent } = useAnalytics()
   setBottomSheetProps({ title: goodDollarTranslations.title })
+  const { set: setNextClaimUtcMillis } =
+    useLocalStorageValue<number>("nextClaimUtcMillis")
 
   const { signer, userName } = useSessionContext()
   const oneTimeReward = useOneTimeReward({
@@ -330,6 +334,10 @@ export default function GoodDollarView() {
                 chainId,
                 amount,
               })
+              setNextClaimUtcMillis(
+                claim.nextClaimDate?.getTime() ??
+                  Date.now() + 1000 * 60 * 60 * 24,
+              )
             } else {
               const { title, bodyText, acceptBtnText } =
                 goodDollarTranslations.welcomeRewardDialog
