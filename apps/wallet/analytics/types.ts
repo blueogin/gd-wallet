@@ -13,6 +13,8 @@ export enum AnalyticsEventTypes {
   GoodDollarWhitelistSynced = "GoodDollar_Whitelist_Synced",
   GoodDollarOneTimeRewardClaimSucceeded = "GoodDollar_One_Time_Reward_Claim_Succeeded",
   GoodDollarOneTimeRewardClaimFailed = "GoodDollar_One_Time_Reward_Claim_Failed",
+  GoodDollarFaucetSucceeded = "GoodDollar_Faucet_Succeeded",
+  GoodDollarFaucetFailed = "GoodDollar_Faucet_Failed",
   SendSucceeded = "Send_Succeeded",
   SendFailed = "Send_Failed",
   ReceiveQRCodeScanned = "Receive_QRCode_Scanned",
@@ -115,4 +117,12 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.AppInstalled
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarFaucetSucceeded
+      chainId: number
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarFaucetFailed
+      chainId: number
     }

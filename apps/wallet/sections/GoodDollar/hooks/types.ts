@@ -28,7 +28,7 @@ export function isClaimOk(claim: Claim): claim is ClaimOk {
 
 export type Faucet = {
   chainId: ChainId
-  callFaucet: () => Promise<boolean>
+  callFaucet: () => Promise<"skipped" | "topped" | "error">
 }
 
 export type WhitelistOk = {

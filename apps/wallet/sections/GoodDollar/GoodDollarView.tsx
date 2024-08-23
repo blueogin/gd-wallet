@@ -224,19 +224,28 @@ export default function GoodDollarView() {
       return
     }
 
-    const faucetCalls = GOODDOLLAR_NETS.map((chainId) => ({
+    GOODDOLLAR_NETS.map((chainId) => ({
       wl: whitelists[chainId],
       f: faucets[chainId],
     }))
       .filter(({ wl }) => isWhitelistOk(wl) && wl.isWhitelisted)
-      .map(({ f }) => f.callFaucet())
-
-    //If any faucet call is successful, then update balances to not trigger insufficientGas warning
-    Promise.allSettled(faucetCalls).then((result) => {
-      if (result.some((r) => r.status === "fulfilled" && r.value)) {
-        mutateBalances()
-      }
-    })
+      .map(({ f }) =>
+        f.callFaucet().then((result) => {
+          if (result === "topped") {
+            //If any faucet call is successful, then update balances to not trigger insufficientGas warning
+            mutateBalances()
+            captureEvent({
+              type: AnalyticsEventTypes.GoodDollarFaucetSucceeded,
+              chainId: f.chainId,
+            })
+          } else if (result === "error") {
+            captureEvent({
+              type: AnalyticsEventTypes.GoodDollarFaucetFailed,
+              chainId: f.chainId,
+            })
+          }
+        }),
+      )
   }, [whitelists, faucets])
 
   // Check and call whitelist sync on page load

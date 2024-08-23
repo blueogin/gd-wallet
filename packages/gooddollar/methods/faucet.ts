@@ -1,23 +1,15 @@
 import type { BigNumberish } from "ethers/utils"
-import { throttle } from "lodash"
 
 import { FUSE, getProvider } from "ethers-utils"
 
 import { getConnectedFaucetContract } from "../contracts"
 import { g$Api, postJson } from "../utils"
 
-const throttledTopWallet = throttle(
-  (chainId: number, account: string) =>
-    postJson("/verify/topWallet", { chainId, account }, g$Api()),
-  60000,
-  { leading: true },
-)
-
 export const getGasFee = (chainId: number): bigint =>
-  BigInt(chainId === FUSE ? 10e9 : 5e9)
+  BigInt(chainId === FUSE ? 11e9 : 5e9)
 
 export const getMinGasAmount = (chainId: number): bigint =>
-  BigInt(chainId === FUSE ? "150000" : "250000")
+  BigInt(chainId === FUSE ? "250000" : "450000")
 
 export const canTop = async (
   chainId: number,
@@ -36,15 +28,23 @@ export const getToppingAmount = async (
   return contract.getToppingAmount()
 }
 
+const lastToppedMap = new Map<number, number>()
+
 export const topWallet = async (
   chainId: number,
   address: string,
-): Promise<boolean> => {
+): Promise<"skipped" | "topped" | "error"> => {
   try {
-    const whitelisted = await canTop(chainId, address)
+    //Throttle call to once per 10min
+    const lastTopped = lastToppedMap.get(chainId) ?? 0
+    const now = Date.now()
+    if (now < lastTopped + 1000 * 60 * 10) {
+      return "skipped"
+    }
 
+    const whitelisted = await canTop(chainId, address)
     if (!whitelisted) {
-      return false
+      return "skipped"
     }
 
     const provider = await getProvider(chainId)
@@ -61,16 +61,21 @@ export const topWallet = async (
     }
 
     if (!balance || balance > threshold) {
-      return false
+      return "skipped"
     }
 
-    const result = await throttledTopWallet(chainId, address)
+    lastToppedMap.set(chainId, now)
+    const result = await postJson(
+      "/verify/topWallet",
+      { chainId, account: address },
+      g$Api(),
+    )
     if (Number(result.ok) > 0) {
-      return true
+      return "topped"
     }
     console.error(`Failed to top wallet ${chainId} ${address}`, result)
   } catch (e) {
     console.error(`Failed to top wallet ${chainId} ${address}`, e)
   }
-  return false
+  return "error"
 }
