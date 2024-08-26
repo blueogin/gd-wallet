@@ -16,7 +16,7 @@
     "@sentry/nextjs": "^8.26.0",
     "@toruslabs/customauth": "^20.1.1",
     "@yudiel/react-qr-scanner": "^1.2.10",
-    "@zxing/library": "^0.21.2",
+    "@zxing/library": "^0.21.3",
     "ethers": "^6.13.2",
     "ethers-utils": "workspace:^",
     "gooddollar": "workspace:^",
