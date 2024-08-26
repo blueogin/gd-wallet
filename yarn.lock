@@ -3146,9 +3146,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/customauth@npm:^20.0.3":
-  version: 20.0.3
-  resolution: "@toruslabs/customauth@npm:20.0.3"
+"@toruslabs/customauth@npm:^20.1.1":
+  version: 20.1.1
+  resolution: "@toruslabs/customauth@npm:20.1.1"
   dependencies:
     "@chaitanyapotti/register-service-worker": "npm:^1.7.4"
     "@toruslabs/broadcast-channel": "npm:^11.0.0"
@@ -3170,7 +3170,7 @@ __metadata:
   peerDependenciesMeta:
     "@sentry/types":
       optional: true
-  checksum: 10c0/314b3bb31db8db11146a4c5924abc7e10774b11042f1f0cb9c17427cc9c94b6131537f49d6e9ac92f409ac6c54c990fa6fc532f67e0dd8eec1ea8a4f3e0ae2a6
+  checksum: 10c0/2c328a0c0134ede6ffa060dcda5ecc9acb30dc20307a22ed77300910ed6da383ecc9379239a77b762cf11d8bc880556982f8600ff249c9784e74896b3feee5f8
   languageName: node
   linkType: hard
 
@@ -16169,7 +16169,7 @@ __metadata:
     "@next/bundle-analyzer": "npm:^14.2.5"
     "@react-hookz/web": "npm:^24.0.4"
     "@sentry/nextjs": "npm:^8.26.0"
-    "@toruslabs/customauth": "npm:^20.0.3"
+    "@toruslabs/customauth": "npm:^20.1.1"
     "@types/hdkey": "npm:^2.0.1"
     "@types/lodash": "npm:^4.17.7"
     "@types/node": "npm:^20.14.11"
