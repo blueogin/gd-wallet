@@ -1,4 +1,3 @@
-import localStorage from "react-secure-storage"
 import { proxy, ref } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
@@ -9,10 +8,14 @@ const SIGNER_SESSION_KEY = "SIGNER_SESSION"
 
 export const getSessionFromLocalStorage =
   async (): Promise<ISignerSession | null> => {
-    const sessionJSON = localStorage.getItem(SIGNER_SESSION_KEY)
-    if (!sessionJSON || typeof sessionJSON !== "object") {
+    if (typeof localStorage === "undefined") {
       return null
     }
+    const session = localStorage.getItem(SIGNER_SESSION_KEY)
+    if (!session) {
+      return null
+    }
+    const sessionJSON = JSON.parse(session)
     return await fromJSON(sessionJSON)
   }
 
@@ -56,10 +59,12 @@ export const logout = () => {
 
 getSessionFromLocalStorage().then(setSession)
 
-subscribeKey(sessionState, "session", (session) => {
-  if (session) {
-    localStorage.setItem(SIGNER_SESSION_KEY, session)
-  } else {
-    localStorage.removeItem(SIGNER_SESSION_KEY)
-  }
-})
+if (typeof localStorage !== "undefined") {
+  subscribeKey(sessionState, "session", (session) => {
+    if (session) {
+      localStorage.setItem(SIGNER_SESSION_KEY, JSON.stringify(session))
+    } else {
+      localStorage.removeItem(SIGNER_SESSION_KEY)
+    }
+  })
+}
