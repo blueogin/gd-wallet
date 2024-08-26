@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@amplitude/analytics-browser": "^2.11.0",
+    "@amplitude/analytics-browser": "^2.11.1",
     "@hcaptcha/react-hcaptcha": "^1.11.0",
     "@lottiefiles/react-lottie-player": "^3.5.4",
     "@react-hookz/web": "^24.0.4",

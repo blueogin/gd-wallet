@@ -19,18 +19,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-browser@npm:^2.11.0":
-  version: 2.11.0
-  resolution: "@amplitude/analytics-browser@npm:2.11.0"
+"@amplitude/analytics-browser@npm:^2.11.1":
+  version: 2.11.1
+  resolution: "@amplitude/analytics-browser@npm:2.11.1"
   dependencies:
     "@amplitude/analytics-client-common": "npm:^2.3.1"
     "@amplitude/analytics-core": "npm:^2.5.0"
-    "@amplitude/analytics-remote-config": "npm:^0.3.5"
+    "@amplitude/analytics-remote-config": "npm:^0.4.0"
     "@amplitude/analytics-types": "npm:^2.8.0"
     "@amplitude/plugin-autocapture-browser": "npm:^1.0.0"
-    "@amplitude/plugin-page-view-tracking-browser": "npm:^2.2.19"
+    "@amplitude/plugin-page-view-tracking-browser": "npm:^2.2.20"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/50e30426208a14fa981669abfd2701a2bd5502ca5e6da00a3796fa444ed7425c772a67152f380d644f182df930fd40bb563a71148e2775697a701a3a511bb23b
+  checksum: 10c0/bcf7a19b2c463e705f6d74c005f0913001e06b1ff381db7123e39bd6cd36cc03d5cce3bfb192833c741496e8ee4a320083ff6372f337de99f483c04b1420e9a1
   languageName: node
   linkType: hard
 
@@ -85,16 +85,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-remote-config@npm:^0.3.5":
-  version: 0.3.5
-  resolution: "@amplitude/analytics-remote-config@npm:0.3.5"
+"@amplitude/analytics-remote-config@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@amplitude/analytics-remote-config@npm:0.4.0"
   dependencies:
     "@amplitude/analytics-client-common": "npm:>=1 <3"
     "@amplitude/analytics-core": "npm:>=1 <3"
     "@amplitude/analytics-types": "npm:>=1 <3"
-    idb: "npm:^8.0.0"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/67dbbc31db5c86555b1cd41cd6661715f7bb227a35982d6a71805525b8c8510289053cd71ceaad1f1ac5ee7ab47d93c9c568e6dd3f6dc1e5784d34e890454779
+  checksum: 10c0/bed425425e3e1b3acb0673d5df149b9f18adb120a451faad8d961d605c5cfcf733a0f6e5eee77e79198b81eed84f995796be64af34fe0df48b7920cda4b274d0
   languageName: node
   linkType: hard
 
@@ -124,14 +123,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/plugin-page-view-tracking-browser@npm:^2.2.19":
-  version: 2.2.19
-  resolution: "@amplitude/plugin-page-view-tracking-browser@npm:2.2.19"
+"@amplitude/plugin-page-view-tracking-browser@npm:^2.2.20":
+  version: 2.2.20
+  resolution: "@amplitude/plugin-page-view-tracking-browser@npm:2.2.20"
   dependencies:
     "@amplitude/analytics-client-common": "npm:^2.3.1"
     "@amplitude/analytics-types": "npm:^2.8.0"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/c2e8e700e8bca9a8d818dc117c2b218016c49aaaf4ad9cb11dea09c8699fc98c78f87ea80e2c58023a59f11d7920a3c06263046cbc81db2717751b108d3e03aa
+  checksum: 10c0/79474eaa89a9995022771340eae3b9ffb714f8b399212a3267b1c5e7a91d38cfa1d24398362b01a63807e352867113b445f2197ba19b2a20a4cbe185c4929d69
   languageName: node
   linkType: hard
 
@@ -9663,13 +9662,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"idb@npm:^8.0.0":
-  version: 8.0.0
-  resolution: "idb@npm:8.0.0"
-  checksum: 10c0/d27547e03939d3d269cea38c3d4528569621ec134c717ebfc1ff816dce18e4f77372dba1d930384a9949ac56dc600e3790f98f1812a4164004e71fec302ee491
-  languageName: node
-  linkType: hard
-
 "idna-uts46-hx@npm:^2.3.1":
   version: 2.3.1
   resolution: "idna-uts46-hx@npm:2.3.1"
@@ -16163,7 +16155,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "wallet@workspace:apps/wallet"
   dependencies:
-    "@amplitude/analytics-browser": "npm:^2.11.0"
+    "@amplitude/analytics-browser": "npm:^2.11.1"
     "@hcaptcha/react-hcaptcha": "npm:^1.11.0"
     "@lottiefiles/react-lottie-player": "npm:^3.5.4"
     "@next/bundle-analyzer": "npm:^14.2.5"
