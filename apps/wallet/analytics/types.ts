@@ -24,6 +24,7 @@ export enum AnalyticsEventTypes {
   PrivateKeyCopied = "PrivateKey_Copied",
   PublicKeyCopied = "PublicKey_Copied",
   AppInstalled = "App_Installed",
+  BalanceSnapshot = "Balance_Snapshot",
 }
 
 export type AnalyticsEvent =
@@ -125,4 +126,8 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.GoodDollarFaucetFailed
       chainId: number
+    }
+  | {
+      type: AnalyticsEventTypes.BalanceSnapshot
+      usdValue: number
     }
