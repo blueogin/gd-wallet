@@ -3,6 +3,18 @@
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ["gooddollar", "ethers-utils"],
+  headers: async () => [
+    {
+      //Allow browsers to cache content from public folder for one week, to cut down on the number of edge requests
+      source: "/:all*(.png|.jpg|.jpeg|.gif|.svg|.ico|.webp)",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=604800, must-revalidate",
+        },
+      ],
+    },
+  ],
 }
 
 // Injected content via Sentry wizard below
