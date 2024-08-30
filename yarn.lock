@@ -6795,13 +6795,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dexie@npm:^4.0.8":
-  version: 4.0.8
-  resolution: "dexie@npm:4.0.8"
-  checksum: 10c0/d35a817d986c334a2de5f1a0d5ef373b3d9464de7b520f9af50c00ea2f974386632a3f949add83ba1fce9e929908d96db19726377f641f4768c137a554969a2d
-  languageName: node
-  linkType: hard
-
 "didyoumean@npm:^1.2.2":
   version: 1.2.2
   resolution: "didyoumean@npm:1.2.2"
@@ -9868,20 +9861,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ipfs-utils@workspace:^, ipfs-utils@workspace:packages/ipfs-utils":
-  version: 0.0.0-use.local
-  resolution: "ipfs-utils@workspace:packages/ipfs-utils"
-  dependencies:
-    "@types/lodash": "npm:^4.17.7"
-    dexie: "npm:^4.0.8"
-    eslint: "npm:^8.56.0"
-    lodash: "npm:^4.17.21"
-    multiformats: "npm:13.2.2"
-    tsconfig: "workspace:^"
-    typescript: "npm:^5.5.4"
-  languageName: unknown
-  linkType: soft
-
 "is-arguments@npm:^1.0.4, is-arguments@npm:^1.1.1":
   version: 1.1.1
   resolution: "is-arguments@npm:1.1.1"
@@ -11797,13 +11776,6 @@ __metadata:
     buffer: "npm:^5.6.0"
     varint: "npm:^5.0.0"
   checksum: 10c0/b64516ec9cbea770748aa502fe3f69e1199c220954766bf271ed2fcbcc8916d844bd82f590285490486bf533ea437a9ac402a8dcd18124954c536e6568d948cf
-  languageName: node
-  linkType: hard
-
-"multiformats@npm:13.2.2":
-  version: 13.2.2
-  resolution: "multiformats@npm:13.2.2"
-  checksum: 10c0/d2925d3a68c8ff14cc88af5073261dc49798fc26108c8a3d481c7479a9b3ddc0131139b5d1b7dfc220ea3fe40c8d9b4ce91c4a7143d8c88e9f47f4cfd8dd21bb
   languageName: node
   linkType: hard
 
@@ -16151,7 +16123,6 @@ __metadata:
     ethers-utils: "workspace:^"
     gooddollar: "workspace:^"
     hdkey: "npm:^2.1.0"
-    ipfs-utils: "workspace:^"
     itertools: "npm:^2.3.2"
     lodash: "npm:^4.17.21"
     luxon: "npm:^3.5.0"

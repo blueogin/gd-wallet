@@ -9,7 +9,6 @@ import {
 import { RpcUrls } from "ethers-utils"
 import { setCustomRpcUrls, setGasFeeOverrides } from "ethers-utils/config"
 import { ClaimConfig } from "gooddollar"
-import { IPFSConfig } from "ipfs-utils"
 
 import type { TorusConfig } from "@/login/torus"
 
@@ -159,10 +158,6 @@ const newsStream: NewsStreamConfig = {
   apiKey: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_API_KEY ?? "",
 }
 
-const ipfs: IPFSConfig = {
-  ipfsGateways: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_IPFS_GATEWAYS,
-}
-
 const amplitudeConfig = {
   apiKey: process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY,
 }
@@ -179,7 +174,6 @@ export const config = Object.freeze({
   g$claim,
   newsStream,
   sentryConfig,
-  ipfs,
   amplitudeConfig,
 })
 

@@ -1,6 +1,6 @@
 import React from "react"
 
-import { NewsItem } from "./NewsItem"
+import { NewsItemWithLink } from "./NewsItemWithLink"
 import { readNewsListFetcher } from "./readNewsListFetcher"
 
 export async function News() {
@@ -9,6 +9,6 @@ export async function News() {
   if (!newsList) return null
 
   return newsList.map((newsItem) => (
-    <NewsItem key={newsItem.content.data.link} newsItem={newsItem} />
+    <NewsItemWithLink key={newsItem.content.data.link} newsItem={newsItem} />
   ))
 }

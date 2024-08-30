@@ -3,6 +3,17 @@
 const nextConfig = {
   reactStrictMode: true,
   transpilePackages: ["gooddollar", "ethers-utils"],
+  images: {
+    minimumCacheTTL: 31536000,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "ipfs.io",
+        port: "",
+        pathname: "/ipfs/*",
+      },
+    ],
+  },
   headers: async () => [
     {
       //Allow browsers to cache content from public folder for one week, to cut down on the number of edge requests
