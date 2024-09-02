@@ -13287,12 +13287,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qrcode.react@npm:^3.1.0":
-  version: 3.1.0
-  resolution: "qrcode.react@npm:3.1.0"
+"qrcode.react@npm:^4.0.1":
+  version: 4.0.1
+  resolution: "qrcode.react@npm:4.0.1"
   peerDependencies:
     react: ^16.8.0 || ^17.0.0 || ^18.0.0
-  checksum: 10c0/af183e99ecaad90f7ef14bd027510ae7866935693c53ccf81b172438abbbf7f29c283c5dc7c2141b420d2413960b8f8dca8d9949646475afe669ed638e8fb722
+  checksum: 10c0/b4c1b8874f88dd1f42573c6c9d753d3ee3e8cd4ee799962e530ae51e7fad0b020a8bd3f016a6ab4f69e2151aadf019405b16e46c11f532c2b51fc4b8159fcc73
   languageName: node
   linkType: hard
 
@@ -16128,7 +16128,7 @@ __metadata:
     luxon: "npm:^3.5.0"
     next: "npm:^14.2.7"
     postcss: "npm:^8.4.44"
-    qrcode.react: "npm:^3.1.0"
+    qrcode.react: "npm:^4.0.1"
     react: "npm:^18.3.1"
     react-children-utilities: "npm:^2.10.0"
     react-dom: "npm:^18.3.1"
