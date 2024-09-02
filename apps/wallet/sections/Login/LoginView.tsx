@@ -86,6 +86,7 @@ export default function LoginView() {
           <h6 className="text-center max-w-[300px]">
             {loginTranslations.legalText.preText}{" "}
             <Link
+              prefetch={false}
               href={{ pathname: `/${locale}/legal`, query: { tab: "terms" } }}
               scroll={false}
               className="text-white underline bold"
@@ -94,6 +95,7 @@ export default function LoginView() {
             </Link>{" "}
             {loginTranslations.legalText.midText}{" "}
             <Link
+              prefetch={false}
               href={{ pathname: `/${locale}/legal`, query: { tab: "privacy" } }}
               scroll={false}
               className="text-white underline"
