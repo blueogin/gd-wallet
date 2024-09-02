@@ -13,7 +13,7 @@
     "@hcaptcha/react-hcaptcha": "^1.11.0",
     "@lottiefiles/react-lottie-player": "^3.5.4",
     "@react-hookz/web": "^24.0.4",
-    "@sentry/nextjs": "^8.26.0",
+    "@sentry/nextjs": "^8.27.0",
     "@toruslabs/customauth": "^20.1.1",
     "@yudiel/react-qr-scanner": "^1.2.10",
     "@zxing/library": "^0.21.3",
