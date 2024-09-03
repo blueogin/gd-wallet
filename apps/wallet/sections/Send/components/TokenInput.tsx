@@ -235,7 +235,6 @@ export function TokenInput({
   const onFilter = (chainId: number) => setSelectedChainId(chainId)
   const onClose = () => setIsOpen(false)
   const onOpen = () => setIsOpen(true)
-  const onSwap = () => console.info("swap")
 
   const hasInputValue = inputValue !== undefined && !isStrEmpty(inputValue)
   const decimals = selectedToken?.decimals ?? 18
@@ -305,7 +304,7 @@ export function TokenInput({
             <input
               disabled={true}
               className={
-                `bg-transparent border-none focus:outline-none font-semibold caret-blue-1 text-center` +
+                `h-10 bg-transparent border-none focus:outline-none font-semibold caret-blue-1 text-center` +
                 (hasInputValue ? " text-gradient-color" : " text-gray-3") +
                 (inputValue !== undefined &&
                 isExceedingSelectedTokenLimits(inputValue)
@@ -324,20 +323,10 @@ export function TokenInput({
               })}
               placeholder="0"
             />
-
-            <div className="">
-              {/* swap button */}
-              <TokenButton onClick={onSwap}>
-                <div className="flex justify-center items-center gap-1">
-                  {formatUSDValue(inputValueInUSD ?? "0")}{" "}
-                  <Image src={Swap} alt="swap" priority={true} />
-                </div>
-              </TokenButton>
-            </div>
+            {formatUSDValue(inputValueInUSD ?? "0")}{" "}
           </div>
 
           {/* available balance */}
-
           <div className="flex justify-center">
             {selectedTokenError ? (
               <span className="text-goodwallet-error">
