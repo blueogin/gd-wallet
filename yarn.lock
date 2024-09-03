@@ -16105,7 +16105,6 @@ __metadata:
     hdkey: "npm:^2.1.0"
     itertools: "npm:^2.3.2"
     lodash: "npm:^4.17.21"
-    luxon: "npm:^3.5.0"
     next: "npm:^14.2.7"
     postcss: "npm:^8.4.44"
     qrcode.react: "npm:^4.0.1"

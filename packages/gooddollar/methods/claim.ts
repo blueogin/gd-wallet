@@ -1,7 +1,6 @@
 import { Contract } from "ethers"
 import type { BigNumberish } from "ethers/utils"
 import { max, memoize } from "lodash"
-import { DateTime } from "luxon"
 
 import {
   BroadcastRequest,
@@ -144,6 +143,7 @@ export const getClaimStats = async (chainId: number): Promise<ClaimStats> => {
   }
 }
 
+const DAY_IN_MS = 1000 * 60 * 60 * 24
 export const getNextClaim = async (chainId: number) => {
   const contract = await getConnectedUBIContract(chainId)
 
@@ -152,13 +152,10 @@ export const getNextClaim = async (chainId: number) => {
     contract.currentDay(),
   ]).then((results) => results.map(Number))
 
-  const [period, now] = [DateTime.fromSeconds(periodStart), DateTime.now()].map(
-    (ts) => ts.setZone("utc"),
-  )
-
-  const startRef = period < now ? period.plus({ days: currentDay + 1 }) : period
-
-  return startRef.toJSDate()
+  const periodMs = periodStart * 1000
+  const ts =
+    periodMs < Date.now() ? periodMs + (currentDay + 1) * DAY_IN_MS : periodMs
+  return new Date(ts)
 }
 
 export const isOneTimeRewardActive = async (chainId: number) => {
