@@ -148,18 +148,16 @@ export const ActivityHistory = () => {
         </div>
       </div>
 
-      {isLoading && (
+      {isLoading ? (
         <div style={{ marginTop: "20%" }}>
           <LoadingSpinner />
         </div>
-      )}
-
-      {multiChainLedger?.length === 0 && !isLoading ? (
+      ) : multiChainLedger?.length > 0 ? (
+        <ActivityList />
+      ) : (
         <div className="text-white text-center">
           {translations.home.noActivity}
         </div>
-      ) : (
-        <ActivityList />
       )}
 
       <BottomSlider
