@@ -20,7 +20,6 @@ import { BottomSheet } from "@/components/Snippet/BottomSheet/BottomSheet"
 import { useBottomSheetSnapshot } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { config } from "@/config"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
-import { useScrollObserver } from "@/hooks/useScrollObserver"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
@@ -89,16 +88,10 @@ export default function WalletSection({
   useEffectScrollToTop(dashboardRootDiv, isBottomSheetOpen)
 
   const menuScrollRef = useRef(null)
-  const { hasScrolledPast } = useScrollObserver(menuScrollRef)
 
   return (
     <div>
-      <Menu
-        hasScrolledPast={hasScrolledPast}
-        balanceUSD={balances?.aggregatedUsdValue}
-        balanceETH={balances?.aggregatedEthValue}
-      />
-
+      <Menu />
       <Backdrop enable={isBottomSheetOpen} />
       <div
         ref={dashboardRootDiv}
