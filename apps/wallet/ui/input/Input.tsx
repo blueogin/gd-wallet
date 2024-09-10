@@ -1,9 +1,9 @@
-import { fontSizes, textColors } from "../global-styles"
+import { colors, fontSizes } from "../global-styles"
 import styles from "./Input.module.css"
 
 export default function Input(
   props: {
-    color?: keyof typeof textColors
+    color?: keyof typeof colors
     fontSize?: keyof typeof fontSizes
   } & JSX.IntrinsicElements["input"],
 ) {
@@ -14,7 +14,7 @@ export default function Input(
       {...props}
       style={{
         ...props.style,
-        color: textColors[props.color ?? "--color-white"],
+        color: colors[props.color ?? "--color-white"],
         fontSize: fontSizes[props.fontSize ?? "--font-size-14"],
       }}
     />

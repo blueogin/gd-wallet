@@ -1,12 +1,11 @@
 "use client"
 
-import { Result } from "@zxing/library"
+import { IDetectedBarcode, Scanner } from "@yudiel/react-qr-scanner"
 import { useRouter } from "next/navigation"
 import React, { useEffect, useState } from "react"
 
 import { useTranslation } from "translations"
 
-import { QRCodeReader } from "./components/QRCodeReader"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
@@ -25,8 +24,8 @@ export default function QrView() {
     return ethQRLink.replace("ethereum:", appSendLink)
   }
 
-  const onScan = (result: Result) => {
-    const data = result.getText()
+  const onScan = (detectedCodes: IDetectedBarcode[]) => {
+    const data = detectedCodes[0].rawValue
     if (data) {
       const sendURI = genSendURI(data)
       captureEvent({ type: AnalyticsEventTypes.ReceiveQRCodeScanned, data })
@@ -34,7 +33,7 @@ export default function QrView() {
     }
   }
 
-  const onError = (err: Error) => {
+  const onError = (err: unknown) => {
     console.error(err)
   }
 
@@ -68,7 +67,7 @@ export default function QrView() {
 
   return (
     <div className="flex flex-col p-4 h-full">
-      <QRCodeReader onScan={onScan} onError={onError} />
+      <Scanner onScan={onScan} onError={onError} />
     </div>
   )
 }

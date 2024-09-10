@@ -4,7 +4,7 @@ import { Inter } from "next/font/google"
 import "./global.css"
 import { PreloadResources } from "./preload-resources.tsx"
 import { Dialog } from "@/ui/dialog/Dialog.tsx"
-import { contentSizes, textColors } from "@/ui/global-styles.ts"
+import { colors, contentSizes } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
 
 const inter = Inter({
@@ -48,7 +48,7 @@ export default function RootLayout({
         style={{
           maxWidth: contentSizes["--max-content-width"],
           margin: "0 auto",
-          ...textColors,
+          ...colors,
         }}
       >
         <div className="blue-theme">{children}</div>

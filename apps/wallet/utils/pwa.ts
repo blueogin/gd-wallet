@@ -1,6 +1,5 @@
-import { track } from "@amplitude/analytics-browser"
-
 import { AnalyticsEventTypes } from "@/analytics/types"
+import { captureEvent } from "@/analytics/useAnalytics"
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: Array<string>
@@ -19,5 +18,5 @@ window.addEventListener("beforeinstallprompt", (event) => {
 })
 
 window.addEventListener("appinstalled", () => {
-  track(AnalyticsEventTypes.AppInstalled)
+  captureEvent({ type: AnalyticsEventTypes.AppInstalled })
 })

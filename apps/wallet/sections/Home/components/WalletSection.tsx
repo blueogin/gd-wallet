@@ -5,6 +5,7 @@ import * as Sentry from "@sentry/nextjs"
 import Link from "next/link"
 import { useSelectedLayoutSegment } from "next/navigation"
 import { RefObject, useEffect, useRef } from "react"
+import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
 
@@ -22,6 +23,10 @@ import { config } from "@/config"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import {
+  INITIALIZE_WALLET_CONNECT_KEY,
+  walletConnectState,
+} from "@/sections/WalletConnect/store/walletConnectStore"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
@@ -35,6 +40,7 @@ export default function WalletSection({
   const { signer, sessionOrigin, authProvider, userName, profileImage } =
     useSessionContext()
   const { balances } = useTokenBalances(config, signer?.EVM.address)
+  const { sessions, initializeWalletConnect } = useSnapshot(walletConnectState)
 
   const { title, subtitle, onBack } = useBottomSheetSnapshot()
   const isBottomSheetOpen = useSelectedLayoutSegment() === "(bottomsheet)"
@@ -60,6 +66,10 @@ export default function WalletSection({
         authProvider: authProvider ?? "None",
         isDeltaMobile: isDeltaMobile(),
       })
+
+      if (sessionStorage.getItem(INITIALIZE_WALLET_CONNECT_KEY) === "true") {
+        initializeWalletConnect(signer.EVM)
+      }
 
       Sentry.setUser({ id: evmAddress, username })
 
@@ -120,19 +130,18 @@ export default function WalletSection({
                 text={homeTranslations.receive}
               />
             </Link>
-            {config.env !== "production" ? (
-              <Link href={`/${locale}/swap`} scroll={false}>
-                <RoundButton
-                  buttonType={RoundButtonType.Swap}
-                  text={homeTranslations.swap}
-                />
-              </Link>
-            ) : null}
             <Link href={`/${locale}/gooddollar`} scroll={false}>
               <RoundButton
                 buttonType={RoundButtonType.GoodDollar}
                 text={homeTranslations.claim}
                 pulsate={Date.now() > nextClaimUtcMillis.value}
+              />
+            </Link>
+            <Link href={`/${locale}/walletconnect`} scroll={false}>
+              <RoundButton
+                buttonType={RoundButtonType.WalletConnect}
+                text={homeTranslations.walletConnect}
+                fill={sessions.length > 0}
               />
             </Link>
           </div>

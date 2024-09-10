@@ -1,7 +1,9 @@
 .wrapper {
   line-height: normal;
   display: flex;
-  align-items: flex-end;
+  /* align-items: flex-end; */
+  align-items: center;
   gap: 8px;
+  -webkit-user-select: none;
   user-select: none;
 }

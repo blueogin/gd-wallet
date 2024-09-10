@@ -24,6 +24,7 @@ const en: TypedTranslations = {
     receive: "Receive",
     swap: "Swap",
     claim: "Claim",
+    walletConnect: "WalletConnect",
     deposit: "Deposit",
     crypto: "Crypto",
     news: "News",
@@ -174,6 +175,16 @@ const en: TypedTranslations = {
     cameraAccessDeniedTitle: "Camera access denied!",
     cameraAccessDeniedBody:
       "Please allow this app to access your camera to scan QR codes. Then reload this page.",
+  },
+  walletConnect: {
+    scanQrCode: "Scan QR Code",
+    wcUriName: "WalletConnect URI",
+    wcUriPlaceholder: "Enter WalletConnect URI",
+    connectBtnText: "Connect",
+    disconnectBtnText: "Disconnect",
+    readyToConnectStatus: "Ready to connect",
+    connectedStatus: "Connected",
+    errorTitle: "Error",
   },
 }
 export default en

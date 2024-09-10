@@ -5,9 +5,9 @@ import { useEffect } from "react"
 import { FaRegCircleXmark } from "react-icons/fa6"
 import { useSnapshot } from "valtio"
 
-import Text from "../text/Text"
 import { dialogStore, updateStatus } from "./dialogStore"
 import styles from "./styles.module.css"
+import Typography from "@/ui/typography/Typography"
 
 export const Dialog = () => {
   const dialogSnap = useSnapshot(dialogStore)
@@ -48,7 +48,7 @@ export const Dialog = () => {
               width={64}
               height={64}
             />
-            <Text fontSize="--font-size-12">{dialogSnap.imgCaption}</Text>
+            <Typography style="12-400">{dialogSnap.imgCaption}</Typography>
           </div>
         )}
         <p className={styles.dialogBodyText}>{dialogSnap?.bodyText}</p>

@@ -24,6 +24,11 @@ export enum AnalyticsEventTypes {
   PrivateKeyCopied = "PrivateKey_Copied",
   PublicKeyCopied = "PublicKey_Copied",
   AppInstalled = "App_Installed",
+  WalletConnectSessionProposal = "WalletConnect_Session_Proposal",
+  WalletConnectAuthRequest = "WalletConnect_Auth_Request",
+  WalletConnectSessionRequest = "WalletConnect_Session_Request",
+  WalletConnectSessionAuthenticate = "WalletConnect_Session_Authenticate",
+  WalletConnectSessionDeleted = "WalletConnect_Session_Deleted",
   BalanceSnapshot = "Balance_Snapshot",
 }
 
@@ -130,4 +135,28 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.BalanceSnapshot
       usdValue: number
+    }
+  | {
+      type: AnalyticsEventTypes.WalletConnectSessionProposal
+      origin: string
+      chainIds: string[]
+      methods: string[]
+      response: "accepted" | "rejected" | "error"
+    }
+  | {
+      type: AnalyticsEventTypes.WalletConnectAuthRequest
+      response: "accepted" | "rejected"
+    }
+  | {
+      type: AnalyticsEventTypes.WalletConnectSessionRequest
+      method: string
+      chainId: string
+      response: "accepted" | "rejected" | "error"
+    }
+  | {
+      type: AnalyticsEventTypes.WalletConnectSessionAuthenticate
+      response: "accepted" | "rejected"
+    }
+  | {
+      type: AnalyticsEventTypes.WalletConnectSessionDeleted
     }

@@ -1,14 +1,14 @@
 import { ReactNode } from "react"
 
 import styles from "./Button.module.css"
-import { fontSizes, textColors } from "@/ui/global-styles"
+import { colors, fontSizes } from "@/ui/global-styles"
 
 export default function Button(
   props: {
     children: ReactNode
     fontSize?: keyof typeof fontSizes
-    backgroundColor?: keyof typeof textColors
-    color?: keyof typeof textColors
+    bgColors?: keyof typeof colors
+    color?: keyof typeof colors
   } & JSX.IntrinsicElements["button"],
 ) {
   return (
@@ -18,8 +18,8 @@ export default function Button(
       style={{
         ...props.style,
         fontSize: fontSizes[props.fontSize ?? "--font-size-14"],
-        color: textColors[props.color ?? "--color-white"],
-        backgroundColor: textColors[props.backgroundColor ?? "--color-blue"],
+        color: colors[props.color ?? "--color-white"],
+        backgroundColor: colors[props.bgColors ?? "--color-blue"],
       }}
     >
       {props.children}

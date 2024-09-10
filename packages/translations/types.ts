@@ -22,6 +22,7 @@ export type HomeTranslations = {
   receive: string
   swap: string
   claim: string
+  walletConnect: string
   deposit: string
   crypto: string
   news: string
@@ -172,6 +173,17 @@ export type QrReaderTranslations = {
   cameraAccessDeniedBody: string
 }
 
+export type WalletConnectTranslations = {
+  scanQrCode: string
+  wcUriName: string
+  wcUriPlaceholder: string
+  connectBtnText: string
+  disconnectBtnText: string
+  readyToConnectStatus: string
+  connectedStatus: string
+  errorTitle: string
+}
+
 export type TypedTranslations = {
   login: LoginTranslations
   home: HomeTranslations
@@ -186,4 +198,5 @@ export type TypedTranslations = {
   welcomeReward: WelcomeRewardTranslations
   installApp: InstallAppTranslations
   qrReader: QrReaderTranslations
+  walletConnect: WalletConnectTranslations
 }

@@ -24,6 +24,7 @@ const da: TypedTranslations = {
     receive: "Modtag",
     swap: "Byt",
     claim: "Gør krav på",
+    walletConnect: "WalletConnect",
     deposit: "Indbetal",
     crypto: "Krypto",
     news: "Nyheder",
@@ -178,6 +179,16 @@ const da: TypedTranslations = {
     cameraAccessDeniedTitle: "Adgang til kamera nægtet!",
     cameraAccessDeniedBody:
       "Venligst tillad denne app at få adgang til dit kamera, så du kan scanne QR-koder. Derefter skal du genindlæse denne side.",
+  },
+  walletConnect: {
+    scanQrCode: "Scan QR-kode",
+    wcUriName: "WalletConnect URI",
+    wcUriPlaceholder: "Indsæt WalletConnect URI her",
+    connectBtnText: "Forbind",
+    disconnectBtnText: "Frakobl",
+    readyToConnectStatus: "Klar til at forbinde",
+    connectedStatus: "Forbundet",
+    errorTitle: "Fejl",
   },
 }
 export default da

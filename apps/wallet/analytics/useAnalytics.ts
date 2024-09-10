@@ -1,7 +1,6 @@
 "use client"
 
 import { init, reset, setUserId, track } from "@amplitude/analytics-browser"
-import { useCallback } from "react"
 
 import type { AnalyticsEvent } from "./types"
 import { config } from "@/config"
@@ -21,19 +20,19 @@ amplitudeApiKey &&
     },
   })
 
+export const identifyUser = (id: string) => {
+  amplitudeApiKey && setUserId(id)
+}
+
+export const captureEvent = (event: AnalyticsEvent) => {
+  const { type, ...rest } = event
+  amplitudeApiKey && track(type, { ...rest })
+}
+
+export const logout = () => {
+  amplitudeApiKey && reset()
+}
+
 export function useAnalytics() {
-  const identifyUser = useCallback((id: string) => {
-    amplitudeApiKey && setUserId(id)
-  }, [])
-
-  const captureEvent = useCallback((event: AnalyticsEvent) => {
-    const { type, ...rest } = event
-    amplitudeApiKey && track(type, { ...rest })
-  }, [])
-
-  const logout = useCallback(() => {
-    amplitudeApiKey && reset()
-  }, [])
-
   return { identifyUser, captureEvent, logout }
 }

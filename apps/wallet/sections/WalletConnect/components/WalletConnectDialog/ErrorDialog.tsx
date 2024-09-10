@@ -1,0 +1,25 @@
+import { MdError } from "react-icons/md"
+
+import { useTranslation } from "translations"
+
+import styles from "./WalletConnectDialog.module.css"
+import Typography from "@/ui/typography/Typography"
+
+export type Props = {
+  errorText: string
+}
+
+export const ErrorDialog = ({ errorText }: Props) => {
+  const { translations } = useTranslation()
+  return (
+    <>
+      <div className="flex items-center gap-2">
+        <MdError size={32} color="red" />
+        <Typography style="24-600" color="--color-red" align="center">
+          {translations.walletConnect.errorTitle}
+        </Typography>
+      </div>
+      <pre className={styles.sessionRequestDetailsData}>{errorText}</pre>
+    </>
+  )
+}

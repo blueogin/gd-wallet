@@ -4,7 +4,10 @@ type Address = {
   address: string
 }
 
-export type EVMSigner = Pick<Signer, "signTransaction" | "signMessage"> &
+export type EVMSigner = Pick<
+  Signer,
+  "signTransaction" | "signMessage" | "signTypedData"
+> &
   Address
 export type DogeSigner = Address
 

@@ -1,11 +1,11 @@
-import { backgroundColors } from "../global-styles"
+import { colors } from "../global-styles"
 import styles from "./Box.module.css"
 
 export default function Box(
   props: {
     isSelected?: boolean
     isDisabled?: boolean
-    backgroundColor?: keyof typeof backgroundColors
+    backgroundColor?: keyof typeof colors
   } & JSX.IntrinsicElements["div"],
 ) {
   return (
@@ -17,7 +17,7 @@ export default function Box(
       ].join(" ")}
       {...props}
       style={{
-        background: backgroundColors[props.backgroundColor ?? "--color-black"],
+        backgroundColor: colors[props.backgroundColor ?? "--color-black"],
       }}
     >
       {props.children}
