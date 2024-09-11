@@ -6,6 +6,7 @@ import { getChainName } from "ethers-utils"
 import { walletConnectState } from "../../store/walletConnectStore"
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import styles from "./WalletConnectDialog.module.css"
+import { getIcon } from "./utils"
 import { useSessionContext } from "@/login"
 import Typography from "@/ui/typography/Typography"
 
@@ -22,6 +23,8 @@ export const SessionRequestDialog = ({ sessionRequest }: Props) => {
     sessions.find((session) => session.topic === sessionRequest?.topic)?.peer
       .metadata || {}
 
+  const icon = getIcon(url, icons)
+
   const getMessage = (
     sessionRequest: SignClientTypes.EventArguments["session_request"],
   ) => {
@@ -35,7 +38,7 @@ export const SessionRequestDialog = ({ sessionRequest }: Props) => {
   return (
     <div className={styles.sessionProposalContent}>
       <SessionsHeader
-        icon={icons?.[0]}
+        icon={icon}
         name={name}
         url={url}
         status={sessionRequest.params.request.method}

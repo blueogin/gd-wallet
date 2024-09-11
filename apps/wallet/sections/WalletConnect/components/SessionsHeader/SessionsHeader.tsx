@@ -1,4 +1,4 @@
-import Image from "next/image"
+import Image, { StaticImageData } from "next/image"
 import { BsGlobe } from "react-icons/bs"
 import { IoIosCheckmarkCircle } from "react-icons/io"
 
@@ -8,7 +8,7 @@ import style from "./SessionsHeader.module.css"
 import Typography from "@/ui/typography/Typography"
 
 export const SessionsHeader = (props: {
-  icon?: string
+  icon: string | StaticImageData
   name?: string
   url?: string
   status?: string
@@ -19,7 +19,7 @@ export const SessionsHeader = (props: {
     <div className={style.sessionHeaderContainer}>
       <Image
         loader={({ src }) => src ?? ""}
-        src={props.icon ?? ""}
+        src={props.icon}
         alt="icon"
         width={64}
         height={64}

@@ -6,6 +6,7 @@ import { useTranslation } from "translations"
 
 import { walletConnectState } from "../../store/walletConnectStore"
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
+import { getIcon } from "../WalletConnectDialog/utils"
 import style from "./SessionsStatus.module.css"
 import Typography from "@/ui/typography/Typography"
 
@@ -42,7 +43,7 @@ export const SessionsStatus = () => {
       {sessions.map(({ peer, topic }) => (
         <li key={topic} className={style.listElement}>
           <SessionsHeader
-            icon={peer.metadata.icons[0]}
+            icon={getIcon(peer.metadata.url, peer.metadata.icons)}
             name={peer.metadata.name}
             url={peer.metadata.url}
           />

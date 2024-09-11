@@ -6,6 +6,7 @@ import { useTranslation } from "translations"
 
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import styles from "./WalletConnectDialog.module.css"
+import { getIcon } from "./utils"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { config } from "@/config"
 import { useSessionContext } from "@/login"
@@ -19,10 +20,10 @@ export type Props = {
 
 export const SessionProposalDialog = ({ sessionProposal }: Props) => {
   const { translations } = useTranslation()
-  const { icons, url, name } = sessionProposal.params.proposer.metadata || {}
-  const [icon] = icons || []
-  const { signer } = useSessionContext()
+  const { icons, url, name } = sessionProposal.params.proposer.metadata
+  const icon = getIcon(url, icons)
 
+  const { signer } = useSessionContext()
   const trimmedEvmAddress =
     signer?.EVM.address?.slice(0, 6) + "..." + signer?.EVM.address?.slice(-4)
 

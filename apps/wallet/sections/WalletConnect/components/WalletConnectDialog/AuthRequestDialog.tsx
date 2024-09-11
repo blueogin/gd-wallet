@@ -2,7 +2,7 @@ import { Web3WalletTypes } from "@walletconnect/web3wallet"
 
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import styles from "./WalletConnectDialog.module.css"
-import { Questionmark } from "@/components/Icons"
+import { getIcon } from "./utils"
 import Typography from "@/ui/typography/Typography"
 
 export type Props = {
@@ -10,12 +10,12 @@ export type Props = {
 }
 
 export const AuthRequestDialog = ({ authRequest }: Props) => {
-  const { icons, name, url } = authRequest.params.requester.metadata || {}
-
+  const { icons, name, url } = authRequest.params.requester.metadata
+  const icon = getIcon(url, icons)
   return (
     <div className={styles.sessionProposalContent}>
       <SessionsHeader
-        icon={icons?.[0] ?? Questionmark}
+        icon={icon}
         name={name}
         url={url}
         status={"auth_request"}
