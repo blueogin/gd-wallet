@@ -1,4 +1,5 @@
 import { type SignClientTypes } from "@walletconnect/types"
+import { useMemo } from "react"
 import { useSnapshot } from "valtio"
 
 import { getChainName } from "ethers-utils"
@@ -7,7 +8,6 @@ import { walletConnectState } from "../../store/walletConnectStore"
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import styles from "./WalletConnectDialog.module.css"
 import { getIcon } from "./utils"
-import { useSessionContext } from "@/login"
 import Typography from "@/ui/typography/Typography"
 
 export type Props = {
@@ -17,23 +17,33 @@ export type Props = {
 export const SessionRequestDialog = ({ sessionRequest }: Props) => {
   const { chainId } = sessionRequest.params
   const { sessions } = useSnapshot(walletConnectState)
-  const evmAddress = useSessionContext().signer?.EVM.address
 
   const { icons, name, url } =
     sessions.find((session) => session.topic === sessionRequest?.topic)?.peer
       .metadata || {}
 
   const icon = getIcon(url, icons)
-
-  const getMessage = (
-    sessionRequest: SignClientTypes.EventArguments["session_request"],
-  ) => {
-    const data = sessionRequest.params.request.params as string[]
-    const method = sessionRequest.params.request.method
-    let message = data.find((item) => item !== evmAddress) ?? ""
-    if (method.includes("signTypedData")) message = JSON.parse(message).message
-    return message
-  }
+  const formattedMessage = useMemo(() => {
+    const data = sessionRequest.params.request.params
+    let formattedData = data
+    if (data instanceof Array) {
+      formattedData = data.map((item: any) => {
+        if (
+          typeof item === "string" &&
+          item.startsWith("{") &&
+          item.endsWith("}")
+        ) {
+          try {
+            return JSON.parse(item)
+          } catch (error) {
+            console.warn("Error parsing JSON", error)
+          }
+        }
+        return item
+      })
+    }
+    return JSON.stringify(formattedData, null, 2)
+  }, [sessionRequest])
 
   return (
     <div className={styles.sessionProposalContent}>
@@ -54,7 +64,7 @@ export const SessionRequestDialog = ({ sessionRequest }: Props) => {
       <div className={styles.sessionRequestDetailsRow}>
         <Typography style="16-600">Data Params</Typography>
         <pre className={styles.sessionRequestDetailsData}>
-          {JSON.stringify(getMessage(sessionRequest), null, 2)}
+          {formattedMessage}
         </pre>
       </div>
     </div>
