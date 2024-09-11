@@ -9,11 +9,11 @@ import { AbstractSigner } from "ethers"
 import { getProvider } from "ethers-utils"
 
 import { EIP155_SIGNING_METHODS } from "../data/EIP155Data"
+import { openWalletConnectDialog } from "../store/walletConnectDialogStore"
 import {
   getSignParamsMessage,
   getSignTypedDataParamsData,
 } from "../utils/HelperUtils"
-import { createNotification } from "@/ui/notifications/notificationStore"
 
 type RequestEventArgs = Omit<
   SignClientTypes.EventArguments["session_request"],
@@ -36,10 +36,13 @@ export async function approveEIP155Request(
         return formatJsonRpcResult(id, signedMessage)
       } catch (error: any) {
         console.error(error)
-        createNotification({
-          message: error.message,
-          status: "error",
-          autoClose: true,
+        openWalletConnectDialog({
+          type: "error",
+          errorText:
+            error instanceof Error
+              ? error.message
+              : `${request.method} failed!`,
+          acceptBtnText: "Ok",
         })
         return formatJsonRpcError(id, error.message)
       }
@@ -60,10 +63,13 @@ export async function approveEIP155Request(
         return formatJsonRpcResult(id, signedData)
       } catch (error: any) {
         console.error(error)
-        createNotification({
-          message: error.message,
-          status: "error",
-          autoClose: true,
+        openWalletConnectDialog({
+          type: "error",
+          errorText:
+            error instanceof Error
+              ? error.message
+              : `${request.method} failed!`,
+          acceptBtnText: "Ok",
         })
         return formatJsonRpcError(id, error.message)
       }
@@ -79,10 +85,13 @@ export async function approveEIP155Request(
         return formatJsonRpcResult(id, receipt)
       } catch (error: any) {
         console.error(error)
-        createNotification({
-          message: error.message,
-          status: "error",
-          autoClose: true,
+        openWalletConnectDialog({
+          type: "error",
+          errorText:
+            error instanceof Error
+              ? error.message
+              : `${request.method} failed!`,
+          acceptBtnText: "Ok",
         })
         return formatJsonRpcError(id, error.message)
       }
@@ -94,10 +103,10 @@ export async function approveEIP155Request(
         return formatJsonRpcResult(id, signature)
       } catch (error: any) {
         console.error(error)
-        createNotification({
-          message: error.message,
-          status: "error",
-          autoClose: true,
+        await openWalletConnectDialog({
+          type: "error",
+          errorText: error instanceof Error ? error.message : error,
+          acceptBtnText: "Ok",
         })
         return formatJsonRpcError(id, error.message)
       }
