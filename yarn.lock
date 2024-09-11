@@ -16949,10 +16949,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"type-fest@npm:^4.25.0":
-  version: 4.25.0
-  resolution: "type-fest@npm:4.25.0"
-  checksum: 10c0/1187b30d74e72f4b0b44a3493d2c1c2a9dc46423961c8250bd1535e976c4b8afc3916f6b4b90d7f56ed5b2f36d1645b05c318b4915fe4909a8a66890bda1d68d
+"type-fest@npm:^4.26.1":
+  version: 4.26.1
+  resolution: "type-fest@npm:4.26.1"
+  checksum: 10c0/d2719ff8d380befe8a3c61068f37f28d6fa2849fd140c5d2f0f143099e371da6856aad7c97e56b83329d45bfe504afe9fd936a7cff600cc0d46aa9ffb008d6c6
   languageName: node
   linkType: hard
 
@@ -17606,7 +17606,7 @@ __metadata:
     tailwindcss: "npm:^3.4.10"
     translations: "workspace:^"
     tsconfig: "workspace:^"
-    type-fest: "npm:^4.25.0"
+    type-fest: "npm:^4.26.1"
     typescript: "npm:^5.6.2"
     valtio: "npm:^2.0.0"
     zod: "npm:^3.23.8"
