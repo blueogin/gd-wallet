@@ -135,7 +135,7 @@ export default function WalletSection({
               <RoundButton
                 buttonType={RoundButtonType.GoodDollar}
                 text={homeTranslations.claim}
-                pulsate={Date.now() > nextClaimUtcMillis.value}
+                fill={Date.now() > nextClaimUtcMillis.value}
               />
             </Link>
             <Link href={`/${locale}/walletconnect`} scroll={false}>

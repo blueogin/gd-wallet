@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import React, { ComponentProps } from "react"
-import { FiLink2 } from "react-icons/fi"
+import { FiLink2, FiPlusCircle } from "react-icons/fi"
 
 import { Swap as SwapIcon } from "../../Icons"
 import ReceiveIcon from "./arrow-down-alt.svg"
@@ -15,7 +15,6 @@ export type RoundButtonProps = {
   buttonType: RoundButtonType
   text?: string
   fill?: boolean
-  pulsate?: boolean
 }
 
 export const enum RoundButtonType {
@@ -63,14 +62,13 @@ export const RoundButton = ({
   onClick,
   text,
   fill = false,
-  pulsate = false,
 }: RoundButtonProps) => {
   const style = buttonStyles[buttonType]
 
   return (
     <div className={"flex flex-col items-center gap-2 max-w-[60px]"}>
       <div
-        className={`rounded-full bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px ${pulsate && "animate-pulse"}`}
+        className={`rounded-full bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px`}
       >
         <div
           className={`flex p-4 rounded-full justify-center bg-black relative cursor-pointer`}
@@ -92,6 +90,18 @@ export const RoundButton = ({
 
           {fill && buttonType === RoundButtonType.WalletConnect ? (
             <FiLink2
+              className="absolute bottom-0 right-0 text-white bg-[#1884FF] rounded"
+              stroke="white"
+              strokeWidth={3}
+              size={20}
+              style={{
+                borderRadius: "50%",
+                padding: "3px",
+              }}
+            />
+          ) : null}
+          {fill && buttonType === RoundButtonType.GoodDollar ? (
+            <FiPlusCircle
               className="absolute bottom-0 right-0 text-white bg-[#1884FF] rounded"
               stroke="white"
               strokeWidth={3}
