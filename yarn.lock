@@ -4045,20 +4045,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/dom-webcodecs@npm:^0.1.11":
-  version: 0.1.11
-  resolution: "@types/dom-webcodecs@npm:0.1.11"
-  checksum: 10c0/1cc8296f5da5b82fa5e27fe270222d3988b5d6f665c71041b14aaacce1c753ad688bbd3763ac881ea1d797ecd4ba51d89c40501a42f645d03924f5b5ee4ee2af
-  languageName: node
-  linkType: hard
-
-"@types/emscripten@npm:^1.39.13":
-  version: 1.39.13
-  resolution: "@types/emscripten@npm:1.39.13"
-  checksum: 10c0/99c314418b6fbe113c4c81dc89501bdf723020d1de262a36a4e45236b268dcec3deab104e3a7d3569e6d7c5c942de30c9c6d77b93170c1bcaa85620c7ee4c2ba
-  languageName: node
-  linkType: hard
-
 "@types/estree@npm:*, @types/estree@npm:^1.0.0":
   version: 1.0.5
   resolution: "@types/estree@npm:1.0.5"
@@ -4167,6 +4153,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/node@npm:^20.3.2":
+  version: 20.16.5
+  resolution: "@types/node@npm:20.16.5"
+  dependencies:
+    undici-types: "npm:~6.19.2"
+  checksum: 10c0/6af7994129815010bcbc4cf8221865559c8116ff43e74a6549525c2108267596fc2d18aff5d5ecfe089fb60a119f975631343e2c65c52bfa0955ed9dc56733d6
+  languageName: node
+  linkType: hard
+
 "@types/pbkdf2@npm:^3.0.0":
   version: 3.1.2
   resolution: "@types/pbkdf2@npm:3.1.2"
@@ -4214,7 +4209,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-dom@npm:^18.3.0":
+"@types/react-dom@npm:^18.0.5, @types/react-dom@npm:^18.3.0":
   version: 18.3.0
   resolution: "@types/react-dom@npm:18.3.0"
   dependencies:
@@ -4233,7 +4228,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^18.3.5":
+"@types/react@npm:^18.0.12, @types/react@npm:^18.3.5":
   version: 18.3.5
   resolution: "@types/react@npm:18.3.5"
   dependencies:
@@ -4851,19 +4846,6 @@ __metadata:
   version: 1.1.0
   resolution: "@yarnpkg/lockfile@npm:1.1.0"
   checksum: 10c0/0bfa50a3d756623d1f3409bc23f225a1d069424dbc77c6fd2f14fb377390cd57ec703dc70286e081c564be9051ead9ba85d81d66a3e68eeb6eb506d4e0c0fbda
-  languageName: node
-  linkType: hard
-
-"@yudiel/react-qr-scanner@npm:^2.0.8":
-  version: 2.0.8
-  resolution: "@yudiel/react-qr-scanner@npm:2.0.8"
-  dependencies:
-    barcode-detector: "npm:^2.2.7"
-    webrtc-adapter: "npm:9.0.1"
-  peerDependencies:
-    react: ^17 || ^18
-    react-dom: ^17 || ^18
-  checksum: 10c0/e1d111d96120269a857489af76aee675d544030b13f7f8af02cda17aba4c1bb7198323a849972a23d9d2e7113997a47f5be8187091ab36798a92e6a6cad47a9a
   languageName: node
   linkType: hard
 
@@ -5684,16 +5666,6 @@ __metadata:
   version: 1.0.2
   resolution: "balanced-match@npm:1.0.2"
   checksum: 10c0/9308baf0a7e4838a82bbfd11e01b1cb0f0cf2893bc1676c27c2a8c0e70cbae1c59120c3268517a8ae7fb6376b4639ef81ca22582611dbee4ed28df945134aaee
-  languageName: node
-  linkType: hard
-
-"barcode-detector@npm:^2.2.7":
-  version: 2.2.8
-  resolution: "barcode-detector@npm:2.2.8"
-  dependencies:
-    "@types/dom-webcodecs": "npm:^0.1.11"
-    zxing-wasm: "npm:1.2.12"
-  checksum: 10c0/b0461c6d54cb0f7be2957ef411940bf261fa2a768b8df88cf24bdaa3d651f401fb8ce45bcb29e5be768e45fde0055fbffc1bc62063912ac23784c7930f4ac05f
   languageName: node
   linkType: hard
 
@@ -11663,6 +11635,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"jsqr@npm:^1.4.0":
+  version: 1.4.0
+  resolution: "jsqr@npm:1.4.0"
+  checksum: 10c0/69fbfe4c866a04c97b377901a166544a583bfc76b838c275efa9af058d64e5612267079b1e96ea7b6434385803571b1c6a97a43c85f4373e8afa4f4034fc916c
+  languageName: node
+  linkType: hard
+
 "jsx-ast-utils@npm:^2.4.1 || ^3.0.0, jsx-ast-utils@npm:^3.3.5":
   version: 3.3.5
   resolution: "jsx-ast-utils@npm:3.3.5"
@@ -14665,7 +14644,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dom@npm:^18.3.1":
+"react-dom@npm:^18.1.0, react-dom@npm:^18.3.1":
   version: 18.3.1
   resolution: "react-dom@npm:18.3.1"
   dependencies:
@@ -14705,7 +14684,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react@npm:^18.3.1":
+"react-qrcode-reader@npm:^2.3.14":
+  version: 2.3.14
+  resolution: "react-qrcode-reader@npm:2.3.14"
+  dependencies:
+    "@types/node": "npm:^20.3.2"
+    "@types/react": "npm:^18.0.12"
+    "@types/react-dom": "npm:^18.0.5"
+    jsqr: "npm:^1.4.0"
+    react: "npm:^18.1.0"
+    react-dom: "npm:^18.1.0"
+    react-webcam: "npm:^7.0.1"
+    typescript: "npm:^5.4.5"
+  checksum: 10c0/8fcb5dfeabadf299828cce099b8142c7cf5f755787946a2ea91b0d7dae424dab95a805c8fc50ade2c3f4aeeb850af0bcb876ccdfb44ee028bb740a8f8190a0c3
+  languageName: node
+  linkType: hard
+
+"react-webcam@npm:^7.0.1":
+  version: 7.2.0
+  resolution: "react-webcam@npm:7.2.0"
+  peerDependencies:
+    react: ">=16.2.0"
+    react-dom: ">=16.2.0"
+  checksum: 10c0/d639a9e4cd545f66a5ecbfdc6c38344f6ae40e6609ba5fb26db730b48723158dedeeecdecba94e4d117517f4db0be828169db270c329b9b71d847e54aba6f7f0
+  languageName: node
+  linkType: hard
+
+"react@npm:^18.1.0, react@npm:^18.3.1":
   version: 18.3.1
   resolution: "react@npm:18.3.1"
   dependencies:
@@ -15276,13 +15281,6 @@ __metadata:
   dependencies:
     pbkdf2: "npm:^3.0.3"
   checksum: 10c0/41c0348a8f85e210c802b8f24b2b8b98e1911144d5834394d5eb1562582115f0dfea51badd381630a68bc60a5b393f91e022dee70bb12a79642bf8bde8d2f6e1
-  languageName: node
-  linkType: hard
-
-"sdp@npm:^3.2.0":
-  version: 3.2.0
-  resolution: "sdp@npm:3.2.0"
-  checksum: 10c0/fa0146132b4c9185f276b80e09f52259b103e609565ac40c560250dbe7fc47723d30530c0db9cac6217c83153944a71af81fa70dc0367f195aabcf110f8185fd
   languageName: node
   linkType: hard
 
@@ -17041,7 +17039,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:^5.6.2":
+"typescript@npm:^5.4.5, typescript@npm:^5.6.2":
   version: 5.6.2
   resolution: "typescript@npm:5.6.2"
   bin:
@@ -17051,7 +17049,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A^5.6.2#optional!builtin<compat/typescript>":
+"typescript@patch:typescript@npm%3A^5.4.5#optional!builtin<compat/typescript>, typescript@patch:typescript@npm%3A^5.6.2#optional!builtin<compat/typescript>":
   version: 5.6.2
   resolution: "typescript@patch:typescript@npm%3A5.6.2#optional!builtin<compat/typescript>::version=5.6.2&hash=74658d"
   bin:
@@ -17140,6 +17138,13 @@ __metadata:
   version: 5.26.5
   resolution: "undici-types@npm:5.26.5"
   checksum: 10c0/bb673d7876c2d411b6eb6c560e0c571eef4a01c1c19925175d16e3a30c4c428181fb8d7ae802a261f283e4166a0ac435e2f505743aa9e45d893f9a3df017b501
+  languageName: node
+  linkType: hard
+
+"undici-types@npm:~6.19.2":
+  version: 6.19.8
+  resolution: "undici-types@npm:6.19.8"
+  checksum: 10c0/078afa5990fba110f6824823ace86073b4638f1d5112ee26e790155f481f2a868cc3e0615505b6f4282bdf74a3d8caad715fd809e870c2bb0704e3ea6082f344
   languageName: node
   linkType: hard
 
@@ -17584,7 +17589,6 @@ __metadata:
     "@types/react-dom": "npm:^18.3.0"
     "@walletconnect/utils": "npm:^2.16.1"
     "@walletconnect/web3wallet": "npm:^1.15.1"
-    "@yudiel/react-qr-scanner": "npm:^2.0.8"
     autoprefixer: "npm:^10.4.20"
     eslint-config-custom: "workspace:^"
     ethers: "npm:^6.13.2"
@@ -17602,6 +17606,7 @@ __metadata:
     react-dom: "npm:^18.3.1"
     react-icons: "npm:^5.3.0"
     react-jazzicon: "npm:^1.0.4"
+    react-qrcode-reader: "npm:^2.3.14"
     swr: "npm:^2.2.5"
     tailwindcss: "npm:^3.4.10"
     translations: "workspace:^"
@@ -18261,15 +18266,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webrtc-adapter@npm:9.0.1":
-  version: 9.0.1
-  resolution: "webrtc-adapter@npm:9.0.1"
-  dependencies:
-    sdp: "npm:^3.2.0"
-  checksum: 10c0/09286adf351b3aff6eadf7942de7f153072a946fd815450e23505e39181c332d0552f4d27a99c5d7258efa3bd70a12949fe043fd8dc6acc03507b4448d7a597e
-  languageName: node
-  linkType: hard
-
 "websocket@npm:^1.0.32":
   version: 1.0.34
   resolution: "websocket@npm:1.0.34"
@@ -18786,14 +18782,5 @@ __metadata:
   version: 3.23.8
   resolution: "zod@npm:3.23.8"
   checksum: 10c0/8f14c87d6b1b53c944c25ce7a28616896319d95bc46a9660fe441adc0ed0a81253b02b5abdaeffedbeb23bdd25a0bf1c29d2c12dd919aef6447652dd295e3e69
-  languageName: node
-  linkType: hard
-
-"zxing-wasm@npm:1.2.12":
-  version: 1.2.12
-  resolution: "zxing-wasm@npm:1.2.12"
-  dependencies:
-    "@types/emscripten": "npm:^1.39.13"
-  checksum: 10c0/08ae67fe915ba428e0fa3ec5e86ed28748e250bb4fb909a686e17ae89305e39bfe6d851ac93175098c9219fd4198037de4019a7c75912e15e98038754fcbbd89
   languageName: node
   linkType: hard

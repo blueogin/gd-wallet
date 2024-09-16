@@ -1,6 +1,5 @@
 "use client"
 
-import { IDetectedBarcode, Scanner } from "@yudiel/react-qr-scanner"
 import { useRouter } from "next/navigation"
 import React, { useEffect, useState } from "react"
 
@@ -8,41 +7,31 @@ import { useTranslation } from "translations"
 
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import QrScanner from "@/components/QrScanner/QrScanner"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
-import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 
 export default function QrView() {
-  const { locale, translations } = useTranslation()
+  setBottomSheetProps({ title: "QR Code Scanner" })
+
+  const { locale } = useTranslation()
   const router = useRouter()
   const { captureEvent } = useAnalytics()
-  setBottomSheetProps({ title: "QR Code Scanner" })
   const [URI, setURI] = useState<string | null>(null)
-  const [isCameraAllowed, setIsCameraAllowed] = useState<boolean | undefined>()
 
   function genSendURI(ethQRLink: string) {
     const appSendLink = `/${locale}/send?to=`
     return ethQRLink.replace("ethereum:", appSendLink)
   }
 
-  const onScan = (detectedCodes: IDetectedBarcode[]) => {
-    const data = detectedCodes[0].rawValue
-    if (data) {
-      const sendURI = genSendURI(data)
-      captureEvent({ type: AnalyticsEventTypes.ReceiveQRCodeScanned, data })
-      setURI(sendURI)
-    }
+  const onScan = (result: string) => {
+    const sendURI = genSendURI(result)
+    captureEvent({
+      type: AnalyticsEventTypes.ReceiveQRCodeScanned,
+      data: result,
+    })
+    setURI(sendURI)
   }
 
-  const onError = (err: unknown) => {
-    console.error(err)
-  }
-
-  useEffect(() => {
-    navigator.mediaDevices
-      .getUserMedia({ video: true })
-      .then(() => setIsCameraAllowed(true))
-      .catch(() => setIsCameraAllowed(false))
-  }, [])
   // This is set to clear QR BottomSheet before
   // re-opening send Bottomsheet
   useEffect(() => {
@@ -52,22 +41,9 @@ export default function QrView() {
     }
   }, [URI, router])
 
-  if (isCameraAllowed === undefined) {
-    return <LoadingSpinner />
-  }
-
-  if (isCameraAllowed === false) {
-    return (
-      <div className="flex flex-col p-4 my-8 h-full gap-y-5 text-center">
-        <h3>{translations.qrReader.cameraAccessDeniedTitle}</h3>
-        <p>{translations.qrReader.cameraAccessDeniedBody}</p>
-      </div>
-    )
-  }
-
   return (
-    <div className="flex flex-col p-4 h-full">
-      <Scanner onScan={onScan} onError={onError} />
+    <div className="flex flex-col items-center justify-center h-full">
+      <QrScanner onScan={onScan} openCamera={true} />
     </div>
   )
 }

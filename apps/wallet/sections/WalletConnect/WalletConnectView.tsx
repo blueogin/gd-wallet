@@ -1,9 +1,7 @@
 "use client"
 
 import { parseUri } from "@walletconnect/utils"
-import { Scanner } from "@yudiel/react-qr-scanner"
 import { ChangeEvent, useCallback, useEffect, useMemo, useState } from "react"
-import { MdOutlineQrCodeScanner } from "react-icons/md"
 import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
@@ -13,11 +11,11 @@ import { SessionsStatus } from "./components/SessionsStatus/SessionsStatus"
 import { walletConnectState } from "./store/walletConnectStore"
 import { PrimaryButton } from "@/components/Form/Button/Button"
 import { Input } from "@/components/Form/Input/Input"
+import QrScanner from "@/components/QrScanner/QrScanner"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import { useNotifications } from "@/ui/notifications/useNotifications"
-import Typography from "@/ui/typography/Typography"
 
 export default function WalletConnectView() {
   setBottomSheetProps({ title: "WalletConnect" })
@@ -25,17 +23,6 @@ export default function WalletConnectView() {
   const [wcUri, setUri] = useState("")
   const { createNotification } = useNotifications()
   const [isLoading, setIsLoading] = useState(false)
-  const [isCameraOpen, setCameraOpen] = useState(false)
-  const [isCameraAllowed, setIsCameraAllowed] = useState<boolean | undefined>()
-
-  useEffect(() => {
-    if (isCameraOpen) {
-      navigator.mediaDevices
-        .getUserMedia({ video: true })
-        .then(() => setIsCameraAllowed(true))
-        .catch(() => setIsCameraAllowed(false))
-    }
-  }, [isCameraOpen])
 
   const {
     initializeWalletConnect,
@@ -124,62 +111,10 @@ export default function WalletConnectView() {
     return <LoadingSpinner />
   }
 
-  const QrScanner = () => {
-    if (isCameraAllowed === false) {
-      return (
-        <>
-          <Typography style="20-600" color="--color-red" align="center">
-            {translations.qrReader.cameraAccessDeniedTitle}
-          </Typography>
-          <Typography style="14-400" align="center">
-            {translations.qrReader.cameraAccessDeniedBody}
-          </Typography>
-        </>
-      )
-    }
-
-    if (!isCameraOpen) {
-      return (
-        <div
-          onClick={() => setCameraOpen(true)}
-          className={style.openCammeraButton}
-        >
-          <MdOutlineQrCodeScanner size={32} />
-          <Typography style="16-600">
-            {translations.walletConnect.scanQrCode}
-          </Typography>
-        </div>
-      )
-    }
-
-    if (isCameraOpen && isCameraAllowed === true) {
-      return (
-        <Scanner
-          onScan={(barcodes) => {
-            setUri(barcodes[0].rawValue)
-            setCameraOpen(false)
-          }}
-          onError={() => {
-            createNotification({
-              message: "Error getting camera feed",
-              status: "error",
-              autoClose: true,
-            })
-            setCameraOpen(false)
-          }}
-        />
-      )
-    }
-
-    if (isCameraAllowed === undefined) {
-      return <LoadingSpinner />
-    }
-  }
-
   return (
     <div className={style.walletConnectView}>
       <div className={style.walletConnectQrScanner}>
-        <QrScanner />
+        <QrScanner onScan={setUri} />
       </div>
 
       <Input
