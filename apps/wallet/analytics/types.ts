@@ -38,6 +38,7 @@ export type AnalyticsEvent =
       authProvider: string
       sessionOrigin: string
       isDeltaMobile: boolean
+      isPasskeyEnabled: boolean
     }
   | {
       type: AnalyticsEventTypes.LoggedOut

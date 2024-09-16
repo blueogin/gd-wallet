@@ -27,7 +27,7 @@ import {
   INITIALIZE_WALLET_CONNECT_KEY,
   walletConnectState,
 } from "@/sections/WalletConnect/store/walletConnectStore"
-import { isDeltaMobile } from "@/utils/getClientEnvironment"
+import { isDeltaMobile, isPasskeyEnabled } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function WalletSection({
@@ -65,6 +65,7 @@ export default function WalletSection({
         sessionOrigin: sessionOrigin ?? "NA",
         authProvider: authProvider ?? "None",
         isDeltaMobile: isDeltaMobile(),
+        isPasskeyEnabled: isPasskeyEnabled(),
       })
 
       if (sessionStorage.getItem(INITIALIZE_WALLET_CONNECT_KEY) === "true") {
