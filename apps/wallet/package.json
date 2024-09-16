@@ -23,7 +23,7 @@
     "hdkey": "^2.1.0",
     "itertools": "^2.3.2",
     "lodash": "^4.17.21",
-    "next": "^14.2.9",
+    "next": "^14.2.11",
     "pino-pretty": "^11.2.2",
     "qrcode.react": "^4.0.1",
     "react": "^18.3.1",
@@ -38,7 +38,7 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^14.2.9",
+    "@next/bundle-analyzer": "^14.2.11",
     "@types/hdkey": "^2.0.1",
     "@types/lodash": "^4.17.7",
     "@types/node": "^20.14.11",
