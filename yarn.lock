@@ -672,7 +672,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@eslint-community/regexpp@npm:^4.10.0, @eslint-community/regexpp@npm:^4.6.1":
+"@eslint-community/regexpp@npm:^4.10.0":
   version: 4.10.0
   resolution: "@eslint-community/regexpp@npm:4.10.0"
   checksum: 10c0/c5f60ef1f1ea7649fa7af0e80a5a79f64b55a8a8fa5086de4727eb4c86c652aedee407a9c143b8995d2c0b2d75c1222bec9ba5d73dbfc1f314550554f0979ef4
@@ -683,6 +683,13 @@ __metadata:
   version: 4.11.0
   resolution: "@eslint-community/regexpp@npm:4.11.0"
   checksum: 10c0/0f6328869b2741e2794da4ad80beac55cba7de2d3b44f796a60955b0586212ec75e6b0253291fd4aad2100ad471d1480d8895f2b54f1605439ba4c875e05e523
+  languageName: node
+  linkType: hard
+
+"@eslint-community/regexpp@npm:^4.6.1":
+  version: 4.11.1
+  resolution: "@eslint-community/regexpp@npm:4.11.1"
+  checksum: 10c0/fbcc1cb65ef5ed5b92faa8dc542e035269065e7ebcc0b39c81a4fe98ad35cfff20b3c8df048641de15a7757e07d69f85e2579c1a5055f993413ba18c055654f8
   languageName: node
   linkType: hard
 
@@ -4105,13 +4112,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/luxon@npm:^3.4.2":
-  version: 3.4.2
-  resolution: "@types/luxon@npm:3.4.2"
-  checksum: 10c0/d835467de3daf7e17ba78b50bb5a14efd94272439ca067990d71332a54b311544459c69623eddd243b511b28d70194c9591a9ee8cf9c038962c965f991affd7e
-  languageName: node
-  linkType: hard
-
 "@types/mysql@npm:2.15.26":
   version: 2.15.26
   resolution: "@types/mysql@npm:2.15.26"
@@ -4340,6 +4340,24 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/11ce36c68212fdbf98fc6fd32ba0977d46b645fd669a3f4fdb8be2036225f86ad005b31a66f97097e90517c44c92cf9cc5fb1d6e9647ee2fa125c4af21cdb477
+  languageName: node
+  linkType: hard
+
+"@typescript-eslint/parser@npm:^8.5.0":
+  version: 8.5.0
+  resolution: "@typescript-eslint/parser@npm:8.5.0"
+  dependencies:
+    "@typescript-eslint/scope-manager": "npm:8.5.0"
+    "@typescript-eslint/types": "npm:8.5.0"
+    "@typescript-eslint/typescript-estree": "npm:8.5.0"
+    "@typescript-eslint/visitor-keys": "npm:8.5.0"
+    debug: "npm:^4.3.4"
+  peerDependencies:
+    eslint: ^8.57.0 || ^9.0.0
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/509fdd605b86c7d025928f20e1035712c2fc268c34b1af84248ed0b53d699034f19caf98e085c5c758d3025e29939dd12eea427c72cae9e5ea79274364851f0a
   languageName: node
   linkType: hard
 
@@ -4988,7 +5006,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"acorn@npm:^8.0.4, acorn@npm:^8.8.1, acorn@npm:^8.8.2, acorn@npm:^8.9.0":
+"acorn@npm:^8.0.4, acorn@npm:^8.8.1, acorn@npm:^8.8.2":
   version: 8.11.3
   resolution: "acorn@npm:8.11.3"
   bin:
@@ -4997,7 +5015,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"acorn@npm:^8.11.3":
+"acorn@npm:^8.11.3, acorn@npm:^8.9.0":
   version: 8.12.1
   resolution: "acorn@npm:8.12.1"
   bin:
@@ -7759,13 +7777,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dotenv@npm:16.0.3":
-  version: 16.0.3
-  resolution: "dotenv@npm:16.0.3"
-  checksum: 10c0/109457ac5f9e930ca8066ea33887b6f839ab24d647a7a8b49ddcd1f32662e2c35591c5e5b9819063e430148a664d0927f0cbe60cf9575d89bc524f47ff7e78f0
-  languageName: node
-  linkType: hard
-
 "dotenv@npm:^16.3.1":
   version: 16.4.5
   resolution: "dotenv@npm:16.4.5"
@@ -8277,20 +8288,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-config-custom@workspace:^, eslint-config-custom@workspace:packages/eslint-config-custom":
-  version: 0.0.0-use.local
-  resolution: "eslint-config-custom@workspace:packages/eslint-config-custom"
-  dependencies:
-    "@typescript-eslint/eslint-plugin": "npm:^8.5.0"
-    eslint: "npm:^8.56.0"
-    eslint-config-next: "npm:^14.2.11"
-    eslint-config-prettier: "npm:^9.1.0"
-    eslint-config-turbo: "npm:^2.1.2"
-    eslint-plugin-react: "npm:^7.36.1"
-    eslint-plugin-valtio: "npm:^0.6.4"
-  languageName: unknown
-  linkType: soft
-
 "eslint-config-next@npm:^14.2.11":
   version: 14.2.11
   resolution: "eslint-config-next@npm:14.2.11"
@@ -8323,17 +8320,6 @@ __metadata:
   bin:
     eslint-config-prettier: bin/cli.js
   checksum: 10c0/6d332694b36bc9ac6fdb18d3ca2f6ac42afa2ad61f0493e89226950a7091e38981b66bac2b47ba39d15b73fff2cd32c78b850a9cf9eed9ca9a96bfb2f3a2f10d
-  languageName: node
-  linkType: hard
-
-"eslint-config-turbo@npm:^2.1.2":
-  version: 2.1.2
-  resolution: "eslint-config-turbo@npm:2.1.2"
-  dependencies:
-    eslint-plugin-turbo: "npm:2.1.2"
-  peerDependencies:
-    eslint: ">6.6.0"
-  checksum: 10c0/50844824d3b6fe007788b778e25cf918e93cbd397eb6dfa8aa4441249da15c8b0055c3340c4da311509d6f5bfce1beb5c73f53e62691baeaa878bc2af6eef1d9
   languageName: node
   linkType: hard
 
@@ -8496,17 +8482,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-turbo@npm:2.1.2":
-  version: 2.1.2
-  resolution: "eslint-plugin-turbo@npm:2.1.2"
-  dependencies:
-    dotenv: "npm:16.0.3"
-  peerDependencies:
-    eslint: ">6.6.0"
-  checksum: 10c0/20436c067a22fa6fa255e9b94f57e1f0e5845acaf8fd5b920870ce816692ed9f7bde0e1f0d51455ba033a121d4e9682570d41b573c0047cfb29272b8dde6aac2
-  languageName: node
-  linkType: hard
-
 "eslint-plugin-valtio@npm:^0.6.4":
   version: 0.6.4
   resolution: "eslint-plugin-valtio@npm:0.6.4"
@@ -8603,11 +8578,11 @@ __metadata:
   linkType: hard
 
 "esquery@npm:^1.4.2":
-  version: 1.5.0
-  resolution: "esquery@npm:1.5.0"
+  version: 1.6.0
+  resolution: "esquery@npm:1.6.0"
   dependencies:
     estraverse: "npm:^5.1.0"
-  checksum: 10c0/a084bd049d954cc88ac69df30534043fb2aee5555b56246493f42f27d1e168f00d9e5d4192e46f10290d312dc30dc7d58994d61a609c579c1219d636996f9213
+  checksum: 10c0/cb9065ec605f9da7a76ca6dadb0619dfb611e37a81e318732977d90fab50a256b95fee2d925fba7c2f3f0523aa16f91587246693bc09bc34d5a59575fe6e93d2
   languageName: node
   linkType: hard
 
@@ -8917,19 +8892,6 @@ __metadata:
   checksum: 10c0/471a4e804c928490236d00a7b88a54362e454155fde1eeea5a4f11e921994e2dc8ba752f29588eaf412410300f3ebb0b3b87d7c1ae5d81dadf487ad93a3c40eb
   languageName: node
   linkType: hard
-
-"ethers-utils@npm:*, ethers-utils@workspace:^, ethers-utils@workspace:packages/ethers-utils":
-  version: 0.0.0-use.local
-  resolution: "ethers-utils@workspace:packages/ethers-utils"
-  dependencies:
-    "@types/lodash": "npm:^4.17.7"
-    eslint: "npm:^8.56.0"
-    ethers: "npm:^6.13.2"
-    lodash: "npm:^4.17.21"
-    tsconfig: "workspace:^"
-    typescript: "npm:^5.6.2"
-  languageName: unknown
-  linkType: soft
 
 "ethers@npm:^4.0.32":
   version: 4.0.49
@@ -9980,34 +9942,57 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gooddollar@workspace:^, gooddollar@workspace:packages/gooddollar":
-  version: 0.0.0-use.local
-  resolution: "gooddollar@workspace:packages/gooddollar"
-  dependencies:
-    "@gooddollar/goodprotocol": "npm:^2.0.24"
-    "@types/lodash": "npm:^4.17.7"
-    "@types/luxon": "npm:^3.4.2"
-    eslint: "npm:^8.56.0"
-    ethers: "npm:^6.13.2"
-    ethers-utils: "npm:*"
-    lodash: "npm:^4.17.21"
-    luxon: "npm:^3.5.0"
-    tsconfig: "npm:*"
-    typescript: "npm:^5.6.2"
-  languageName: unknown
-  linkType: soft
-
 "goodwallet-v2@workspace:.":
   version: 0.0.0-use.local
   resolution: "goodwallet-v2@workspace:."
   dependencies:
+    "@amplitude/analytics-browser": "npm:^2.11.3"
+    "@gooddollar/goodprotocol": "npm:^2.0.24"
+    "@hcaptcha/react-hcaptcha": "npm:^1.11.0"
+    "@lottiefiles/react-lottie-player": "npm:^3.5.4"
+    "@next/bundle-analyzer": "npm:^14.2.11"
+    "@react-hookz/web": "npm:^24.0.4"
+    "@sentry/nextjs": "npm:^8.30.0"
+    "@toruslabs/customauth": "npm:^20.2.2"
     "@trivago/prettier-plugin-sort-imports": "npm:^4.3.0"
+    "@types/hdkey": "npm:^2.0.1"
+    "@types/lodash": "npm:^4.17.7"
+    "@types/node": "npm:^20.14.11"
+    "@types/react": "npm:^18.3.5"
+    "@types/react-dom": "npm:^18.3.0"
+    "@typescript-eslint/eslint-plugin": "npm:^8.5.0"
+    "@typescript-eslint/parser": "npm:^8.5.0"
+    "@walletconnect/utils": "npm:^2.16.1"
+    "@walletconnect/web3wallet": "npm:^1.15.1"
+    autoprefixer: "npm:^10.4.20"
     eslint: "npm:^8.56.0"
-    eslint-config-custom: "workspace:^"
+    eslint-config-next: "npm:^14.2.11"
+    eslint-config-prettier: "npm:^9.1.0"
+    eslint-plugin-react: "npm:^7.36.1"
+    eslint-plugin-valtio: "npm:^0.6.4"
+    ethers: "npm:^6.13.2"
+    hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.6"
+    itertools: "npm:^2.3.2"
     lint-staged: "npm:^15.2.10"
+    lodash: "npm:^4.17.21"
+    next: "npm:^14.2.11"
+    pino-pretty: "npm:^11.2.2"
+    postcss: "npm:^8.4.47"
     prettier: "npm:^3.3.3"
-    turbo: "npm:^2.1.2"
+    qrcode.react: "npm:^4.0.1"
+    react: "npm:^18.3.1"
+    react-children-utilities: "npm:^2.10.0"
+    react-dom: "npm:^18.3.1"
+    react-icons: "npm:^5.3.0"
+    react-jazzicon: "npm:^1.0.4"
+    react-qrcode-reader: "npm:^2.3.14"
+    swr: "npm:^2.2.5"
+    tailwindcss: "npm:^3.4.11"
+    type-fest: "npm:^4.26.1"
+    typescript: "npm:^5.5.2"
+    valtio: "npm:^2.0.0"
+    zod: "npm:^3.23.8"
   languageName: unknown
   linkType: soft
 
@@ -12135,13 +12120,6 @@ __metadata:
   version: 2.2.1
   resolution: "ltgt@npm:2.2.1"
   checksum: 10c0/60fdad732c3aa6acf37e927a5ef58c0d1776192321d55faa1f8775c134c27fbf20ef8ec542fb7f7f33033f79c2a2df75cac39b43e274b32e9d95400154cd41f3
-  languageName: node
-  linkType: hard
-
-"luxon@npm:^3.5.0":
-  version: 3.5.0
-  resolution: "luxon@npm:3.5.0"
-  checksum: 10c0/335789bba95077db831ef99894edadeb23023b3eb2137a1b56acd0d290082b691cf793143d69e30bc069ec95f0b49f36419f48e951c68014f19ffe12045e3494
   languageName: node
   linkType: hard
 
@@ -16654,16 +16632,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"translations@workspace:^, translations@workspace:packages/translations":
-  version: 0.0.0-use.local
-  resolution: "translations@workspace:packages/translations"
-  dependencies:
-    eslint: "npm:^8.56.0"
-    next: "npm:^14.2.11"
-    typescript: "npm:^5.6.2"
-  languageName: unknown
-  linkType: soft
-
 "truffle-flattener@npm:^1.4.4":
   version: 1.6.0
   resolution: "truffle-flattener@npm:1.6.0"
@@ -16745,12 +16713,6 @@ __metadata:
   checksum: 10c0/5b4f301a2b7a3766a986baf8fc0e177eb80bdba6e396792ff92dc23b5bca8bb279fc96517dcaaef63a3b49bebc6c4c833653ec58155780bc906bdbcf7dda0ef5
   languageName: node
   linkType: hard
-
-"tsconfig@npm:*, tsconfig@workspace:^, tsconfig@workspace:packages/tsconfig":
-  version: 0.0.0-use.local
-  resolution: "tsconfig@workspace:packages/tsconfig"
-  languageName: unknown
-  linkType: soft
 
 "tsconfig@npm:^5.0.3":
   version: 5.0.3
@@ -16836,77 +16798,6 @@ __metadata:
   version: 0.0.6
   resolution: "tunnel@npm:0.0.6"
   checksum: 10c0/e27e7e896f2426c1c747325b5f54efebc1a004647d853fad892b46d64e37591ccd0b97439470795e5262b5c0748d22beb4489a04a0a448029636670bfd801b75
-  languageName: node
-  linkType: hard
-
-"turbo-darwin-64@npm:2.1.2":
-  version: 2.1.2
-  resolution: "turbo-darwin-64@npm:2.1.2"
-  conditions: os=darwin & cpu=x64
-  languageName: node
-  linkType: hard
-
-"turbo-darwin-arm64@npm:2.1.2":
-  version: 2.1.2
-  resolution: "turbo-darwin-arm64@npm:2.1.2"
-  conditions: os=darwin & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"turbo-linux-64@npm:2.1.2":
-  version: 2.1.2
-  resolution: "turbo-linux-64@npm:2.1.2"
-  conditions: os=linux & cpu=x64
-  languageName: node
-  linkType: hard
-
-"turbo-linux-arm64@npm:2.1.2":
-  version: 2.1.2
-  resolution: "turbo-linux-arm64@npm:2.1.2"
-  conditions: os=linux & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"turbo-windows-64@npm:2.1.2":
-  version: 2.1.2
-  resolution: "turbo-windows-64@npm:2.1.2"
-  conditions: os=win32 & cpu=x64
-  languageName: node
-  linkType: hard
-
-"turbo-windows-arm64@npm:2.1.2":
-  version: 2.1.2
-  resolution: "turbo-windows-arm64@npm:2.1.2"
-  conditions: os=win32 & cpu=arm64
-  languageName: node
-  linkType: hard
-
-"turbo@npm:^2.1.2":
-  version: 2.1.2
-  resolution: "turbo@npm:2.1.2"
-  dependencies:
-    turbo-darwin-64: "npm:2.1.2"
-    turbo-darwin-arm64: "npm:2.1.2"
-    turbo-linux-64: "npm:2.1.2"
-    turbo-linux-arm64: "npm:2.1.2"
-    turbo-windows-64: "npm:2.1.2"
-    turbo-windows-arm64: "npm:2.1.2"
-  dependenciesMeta:
-    turbo-darwin-64:
-      optional: true
-    turbo-darwin-arm64:
-      optional: true
-    turbo-linux-64:
-      optional: true
-    turbo-linux-arm64:
-      optional: true
-    turbo-windows-64:
-      optional: true
-    turbo-windows-arm64:
-      optional: true
-  bin:
-    turbo: bin/turbo
-  checksum: 10c0/826b1a43d9d22a4fe2263cd52ee9e4f04356cf7ae939e50e237b2ad726cc2080b1c2284d39aeee3ae9930063af0f641a98edb42ee101930910f17eb1906c7a4b
   languageName: node
   linkType: hard
 
@@ -17053,7 +16944,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:^5.4.5, typescript@npm:^5.6.2":
+"typescript@npm:^5.4.5, typescript@npm:^5.5.2":
   version: 5.6.2
   resolution: "typescript@npm:5.6.2"
   bin:
@@ -17063,7 +16954,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A^5.4.5#optional!builtin<compat/typescript>, typescript@patch:typescript@npm%3A^5.6.2#optional!builtin<compat/typescript>":
+"typescript@patch:typescript@npm%3A^5.4.5#optional!builtin<compat/typescript>, typescript@patch:typescript@npm%3A^5.5.2#optional!builtin<compat/typescript>":
   version: 5.6.2
   resolution: "typescript@patch:typescript@npm%3A5.6.2#optional!builtin<compat/typescript>::version=5.6.2&hash=74658d"
   bin:
@@ -17584,53 +17475,6 @@ __metadata:
   checksum: 10c0/0cc1af6e0d880deb58bc974921320c187f9e0a94f25570fca6b1bd64e798ce454ab87dfd797551b1b0cc1849307421aae0193cedf5f06bdb5680476780ee344b
   languageName: node
   linkType: hard
-
-"wallet@workspace:apps/wallet":
-  version: 0.0.0-use.local
-  resolution: "wallet@workspace:apps/wallet"
-  dependencies:
-    "@amplitude/analytics-browser": "npm:^2.11.3"
-    "@hcaptcha/react-hcaptcha": "npm:^1.11.0"
-    "@lottiefiles/react-lottie-player": "npm:^3.5.4"
-    "@next/bundle-analyzer": "npm:^14.2.11"
-    "@react-hookz/web": "npm:^24.0.4"
-    "@sentry/nextjs": "npm:^8.30.0"
-    "@toruslabs/customauth": "npm:^20.2.2"
-    "@types/hdkey": "npm:^2.0.1"
-    "@types/lodash": "npm:^4.17.7"
-    "@types/node": "npm:^20.14.11"
-    "@types/react": "npm:^18.3.5"
-    "@types/react-dom": "npm:^18.3.0"
-    "@walletconnect/utils": "npm:^2.16.1"
-    "@walletconnect/web3wallet": "npm:^1.15.1"
-    autoprefixer: "npm:^10.4.20"
-    eslint-config-custom: "workspace:^"
-    ethers: "npm:^6.13.2"
-    ethers-utils: "workspace:^"
-    gooddollar: "workspace:^"
-    hdkey: "npm:^2.1.0"
-    itertools: "npm:^2.3.2"
-    lodash: "npm:^4.17.21"
-    next: "npm:^14.2.11"
-    pino-pretty: "npm:^11.2.2"
-    postcss: "npm:^8.4.47"
-    qrcode.react: "npm:^4.0.1"
-    react: "npm:^18.3.1"
-    react-children-utilities: "npm:^2.10.0"
-    react-dom: "npm:^18.3.1"
-    react-icons: "npm:^5.3.0"
-    react-jazzicon: "npm:^1.0.4"
-    react-qrcode-reader: "npm:^2.3.14"
-    swr: "npm:^2.2.5"
-    tailwindcss: "npm:^3.4.11"
-    translations: "workspace:^"
-    tsconfig: "workspace:^"
-    type-fest: "npm:^4.26.1"
-    typescript: "npm:^5.6.2"
-    valtio: "npm:^2.0.0"
-    zod: "npm:^3.23.8"
-  languageName: unknown
-  linkType: soft
 
 "web3-bzz@npm:1.10.0":
   version: 1.10.0

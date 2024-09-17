@@ -3,11 +3,7 @@
 // prettier.config.js or .prettierrc.js
 // https://prettier.io/docs/en/options.html
 
-const fs = require("node:fs")
-const packages = fs
-  .readdirSync("packages", { withFileTypes: true })
-  .filter((f) => f.isDirectory())
-  .map((f) => f.name)
+const packages = ["translations", "gooddollar", "ethers-utils"]
 
 module.exports = {
   // "printWidth": 120,

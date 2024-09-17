@@ -1,6 +1,6 @@
 import ReactDOM from "react-dom"
 
-import { config } from "../config"
+import { config } from "@/config"
 import { getPricesCacheParams } from "@/hooks/useTokenBalances/fetchers/prices"
 
 export function PreloadResources() {
