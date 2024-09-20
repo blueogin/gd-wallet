@@ -1,10 +1,4 @@
-import {
-  CELO,
-  CELO_ADDRESS,
-  TESTNETS,
-  ZERO_ADDRESS,
-  isNativeToken,
-} from "ethers-utils"
+import { CELO, CELO_ADDRESS, TESTNETS, ZERO_ADDRESS } from "ethers-utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { Config } from "../config"

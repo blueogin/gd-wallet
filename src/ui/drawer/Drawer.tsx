@@ -13,7 +13,7 @@ export default function Drawer(props: {
   const handleOnClose = async () => {
     setIsClosing(true)
     await new Promise((resolve) => setTimeout(resolve, 300))
-    props.onClose && props.onClose()
+    props.onClose?.()
     setIsClosing(false)
   }
 

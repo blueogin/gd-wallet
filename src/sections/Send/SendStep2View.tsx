@@ -54,7 +54,9 @@ export default function SendStep2View() {
   const onTokenIdentifierChange = useCallback(
     (t: TokenIdentifier) => {
       setTokenId(t)
-      !selectedToken?.isEqual(t) && setAmount(undefined)
+      if (!selectedToken?.isEqual(t)) {
+        setAmount(undefined)
+      }
     },
     [selectedToken],
   )

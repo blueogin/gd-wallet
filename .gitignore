@@ -45,3 +45,7 @@ yarn-error.log*
 # webstorm
 .idea/
 .prettierrc
+
+# Nix
+.direnv/
+.devenv/

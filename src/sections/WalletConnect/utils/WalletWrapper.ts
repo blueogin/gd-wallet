@@ -41,7 +41,7 @@ export class WalletWrapper extends AbstractSigner {
   signTypedData(
     domain: TypedDataDomain,
     types: Record<string, TypedDataField[]>,
-    value: Record<string, any>,
+    value: Record<string, unknown>,
   ): Promise<string> {
     return this.#signer.signTypedData(domain, types, value)
   }

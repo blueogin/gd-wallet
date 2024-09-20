@@ -28,6 +28,7 @@ export function useLedger(address: string | undefined, chainIds: number[]) {
 
         for (const tx of newData) {
           if (Object.values(propagatingListSnap).length === 0) break
+          // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
           delete propagatingListStore[tx.hash + tx.chainId]
         }
       },

@@ -13,8 +13,10 @@ import Typography from "@/ui/typography/Typography"
 export const SessionsStatus = () => {
   const { translations } = useTranslation()
 
-  const { refreshSessions, walletConnectInstance, sessions } =
-    useSnapshot(walletConnectState)
+  const snap = useSnapshot(walletConnectState)
+  const sessions = snap.sessions
+  const walletConnectInstance = snap.walletConnectInstance
+  const refreshSessions = snap.refreshSessions
 
   const [isLoading, setIsLoading] = useState(false)
 
@@ -36,7 +38,7 @@ export const SessionsStatus = () => {
       refreshSessions()
       setIsLoading(false)
     }
-  }, [sessions])
+  }, [walletConnectInstance, sessions, refreshSessions])
 
   return (
     <ul className={style.listContainer}>

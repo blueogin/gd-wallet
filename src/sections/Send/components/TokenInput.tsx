@@ -11,7 +11,7 @@ import React, {
 import { getChainName, isAmountSafe, parseAmount } from "ethers-utils"
 import { useTranslation } from "translations"
 
-import { ArrowDown, Delete, Questionmark, Swap } from "@/components/Icons"
+import { ArrowDown, Delete, Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
 import {

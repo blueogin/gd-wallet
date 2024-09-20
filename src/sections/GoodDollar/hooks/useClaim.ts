@@ -64,7 +64,7 @@ export const useClaim = ({
     getNextClaim(chainId)
       .then((date) => setNextClaimDateMs(date.getTime()))
       .catch(setError)
-  }, [])
+  }, [chainId, claimConfig.contracts])
 
   // Fetch amount, stats and check whether user has claimed
   // Uses nextClaimDate as dependency to retrigger after a new cycle has started

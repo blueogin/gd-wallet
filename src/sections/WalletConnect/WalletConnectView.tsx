@@ -24,14 +24,13 @@ export default function WalletConnectView() {
   const { createNotification } = useNotifications()
   const [isLoading, setIsLoading] = useState(false)
 
-  const {
-    initializeWalletConnect,
-    refreshSessions,
-    walletConnectInstance,
-    sessions,
-  } = useSnapshot(walletConnectState)
+  const snap = useSnapshot(walletConnectState)
+  const sessions = snap.sessions
+  const walletConnectInstance = snap.walletConnectInstance
+  const initializeWalletConnect = snap.initializeWalletConnect
+  const refreshSessions = snap.refreshSessions
 
-  const { session } = useSnapshot(sessionState)
+  const session = useSnapshot(sessionState).session
 
   const onUriChange = ({ target }: ChangeEvent<HTMLInputElement>) =>
     setUri(target.value)
@@ -40,7 +39,7 @@ export default function WalletConnectView() {
     if (session) {
       initializeWalletConnect(session.signer.EVM)
     }
-  }, [session])
+  }, [session, initializeWalletConnect])
 
   const uriValid = useMemo(() => {
     const parsedUri = parseUri(wcUri)
@@ -101,7 +100,13 @@ export default function WalletConnectView() {
       setIsLoading(false)
       setUri("")
     }
-  }, [wcUri, walletConnectInstance])
+  }, [
+    wcUri,
+    walletConnectInstance,
+    uriValid,
+    createNotification,
+    refreshSessions,
+  ])
 
   if (sessions.length > 0) {
     return <SessionsStatus />

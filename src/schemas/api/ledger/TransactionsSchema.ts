@@ -7,22 +7,6 @@ export enum TransactionType {
   FuseInternal,
 }
 
-const TatumTrxResponseSchema = z
-  .array(
-    z.object({
-      hash: z.string(),
-      address: z.string(),
-      counterAddress: z.string(),
-      transactionType: z.string(),
-      transactionSubtype: z.string(),
-      amount: z.string(),
-      timestamp: z.number(),
-    }),
-  )
-  .nullable()
-
-type TatumTransactionsResponse = z.output<typeof TatumTrxResponseSchema>
-
 const castToNum = z.preprocess((val) => Number(val), z.number())
 
 const fuseBaseItemSchema = z.object({

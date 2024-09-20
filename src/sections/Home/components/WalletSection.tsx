@@ -86,14 +86,23 @@ export default function WalletSection({
         },
       })
     }
-  }, [signer, userName, profileImage, authProvider, identifyUser, captureEvent])
+  }, [
+    signer,
+    userName,
+    profileImage,
+    authProvider,
+    sessionOrigin,
+    identifyUser,
+    captureEvent,
+    initializeWalletConnect,
+  ])
 
   useEffect(() => {
     if (signer && balances) {
       const usdValue = Number(balances.aggregatedUsdValue)
       captureEvent({ type: AnalyticsEventTypes.BalanceSnapshot, usdValue })
     }
-  }, [signer, balances])
+  }, [signer, balances, captureEvent])
 
   const dashboardRootDiv = useRef<HTMLDivElement>(null)
   useEffectScrollToTop(dashboardRootDiv, isBottomSheetOpen)

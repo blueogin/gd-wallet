@@ -29,6 +29,7 @@ export const removeNotification = async (args: Pick<Notification, "id">) => {
     notificationStore[args.id].closing = true
   // Wait for the exit animation to finish
   await new Promise((resolve) => setTimeout(resolve, 500))
+  // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
   delete notificationStore[args.id]
 }
 

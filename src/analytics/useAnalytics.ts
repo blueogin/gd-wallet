@@ -7,7 +7,7 @@ import { config } from "@/config"
 
 const amplitudeApiKey = config.amplitudeConfig.apiKey
 
-amplitudeApiKey &&
+if (amplitudeApiKey) {
   init(amplitudeApiKey, undefined, {
     identityStorage: "none",
     logLevel: 0,
@@ -19,18 +19,25 @@ amplitudeApiKey &&
       },
     },
   })
+}
 
 export const identifyUser = (id: string) => {
-  amplitudeApiKey && setUserId(id)
+  if (amplitudeApiKey) {
+    setUserId(id)
+  }
 }
 
 export const captureEvent = (event: AnalyticsEvent) => {
   const { type, ...rest } = event
-  amplitudeApiKey && track(type, { ...rest })
+  if (amplitudeApiKey) {
+    track(type, { ...rest })
+  }
 }
 
 export const logout = () => {
-  amplitudeApiKey && reset()
+  if (amplitudeApiKey) {
+    reset()
+  }
 }
 
 export function useAnalytics() {

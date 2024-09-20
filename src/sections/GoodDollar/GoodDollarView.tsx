@@ -1,7 +1,7 @@
 "use client"
 
 import { Player } from "@lottiefiles/react-lottie-player"
-import { useLocalStorageValue } from "@react-hookz/web"
+import { useLocalStorageValue, useTimeoutEffect } from "@react-hookz/web"
 import { ethers, formatUnits } from "ethers"
 import { map, max, sum, uniqBy } from "lodash"
 import { useEffect, useMemo, useState } from "react"
@@ -46,7 +46,6 @@ import { config } from "@/config"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
-import { useTimeout } from "@/hooks/useTimeout"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import { openDialog } from "@/ui/dialog/dialogStore"
@@ -246,7 +245,7 @@ export default function GoodDollarView() {
           }
         }),
       )
-  }, [whitelists, faucets])
+  }, [whitelists, faucets, captureEvent, mutateBalances])
 
   // Check and call whitelist sync on page load
   useEffect(() => {
@@ -261,11 +260,12 @@ export default function GoodDollarView() {
     const primaryWl = whitelists[PRIMARY_CHAIN]
     if (isWhitelistOk(primaryWl) && primaryWl.isWhitelisted && nonWhitelisted) {
       syncWhitelist(evmAddress).then((wasSynced) => {
-        wasSynced &&
+        if (wasSynced) {
           captureEvent({
             type: AnalyticsEventTypes.GoodDollarWhitelistSynced,
             address: evmAddress,
           })
+        }
       })
     }
   }, [evmAddress, whitelists, captureEvent])
@@ -387,7 +387,7 @@ export default function GoodDollarView() {
   }
 
   // Show animation for 5 seconds on page open
-  useTimeout(() => setShowComponent(true), 5000)
+  useTimeoutEffect(() => setShowComponent(true), 5000)
   if (!showComponent) {
     return (
       <div style={{ height: "100%", overflow: "hidden" }}>

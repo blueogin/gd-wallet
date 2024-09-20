@@ -55,7 +55,7 @@ export const setupListeners = (
           id: proposal.id,
           namespaces: approvedNamespaces,
         })
-      } catch (error: any) {
+      } catch (error) {
         openWalletConnectDialog({
           type: "error",
           errorText:
@@ -248,18 +248,18 @@ export const setupListeners = (
     })
   }
 
-  const onPing = async (
-    requestEvent: SignClientTypes.EventArguments["session_ping"],
-  ) => {}
+  const onPing = async () =>
+    //requestEvent: SignClientTypes.EventArguments["session_ping"],
+    {}
 
-  const onDelete = async (
-    requestEvent: SignClientTypes.EventArguments["session_delete"],
-  ) => {
-    refreshSessions()
-    captureEvent({
-      type: AnalyticsEventTypes.WalletConnectSessionDeleted,
-    })
-  }
+  const onDelete = async () =>
+    //requestEvent: SignClientTypes.EventArguments["session_delete"],
+    {
+      refreshSessions()
+      captureEvent({
+        type: AnalyticsEventTypes.WalletConnectSessionDeleted,
+      })
+    }
 
   walletConnectInstance.on("session_proposal", onSessionProposal)
   walletConnectInstance.on("auth_request", onAuthRequest)

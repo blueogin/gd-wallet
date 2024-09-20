@@ -34,17 +34,16 @@ export async function approveEIP155Request(
         const message = getSignParamsMessage(request.params)
         const signedMessage = await wallet.signMessage(message)
         return formatJsonRpcResult(id, signedMessage)
-      } catch (error: any) {
+      } catch (error) {
         console.error(error)
+        const message =
+          error instanceof Error ? error.message : `${request.method} failed!`
         openWalletConnectDialog({
           type: "error",
-          errorText:
-            error instanceof Error
-              ? error.message
-              : `${request.method} failed!`,
+          errorText: message,
           acceptBtnText: "Ok",
         })
-        return formatJsonRpcError(id, error.message)
+        return formatJsonRpcError(id, message)
       }
 
     case EIP155_SIGNING_METHODS.ETH_SIGN_TYPED_DATA:
@@ -61,17 +60,16 @@ export async function approveEIP155Request(
         delete types.EIP712Domain
         const signedData = await wallet.signTypedData(domain, types, data)
         return formatJsonRpcResult(id, signedData)
-      } catch (error: any) {
+      } catch (error) {
         console.error(error)
+        const message =
+          error instanceof Error ? error.message : `${request.method} failed!`
         openWalletConnectDialog({
           type: "error",
-          errorText:
-            error instanceof Error
-              ? error.message
-              : `${request.method} failed!`,
+          errorText: message,
           acceptBtnText: "Ok",
         })
-        return formatJsonRpcError(id, error.message)
+        return formatJsonRpcError(id, message)
       }
 
     case EIP155_SIGNING_METHODS.ETH_SEND_TRANSACTION:
@@ -83,17 +81,17 @@ export async function approveEIP155Request(
         const hash = await connectedWallet.sendTransaction(sendTransaction)
         const receipt = typeof hash === "string" ? hash : hash?.hash // TODO improve interface
         return formatJsonRpcResult(id, receipt)
-      } catch (error: any) {
+      } catch (error) {
         console.error(error)
+        const message =
+          error instanceof Error ? error.message : `${request.method} failed!`
+
         openWalletConnectDialog({
           type: "error",
-          errorText:
-            error instanceof Error
-              ? error.message
-              : `${request.method} failed!`,
+          errorText: message,
           acceptBtnText: "Ok",
         })
-        return formatJsonRpcError(id, error.message)
+        return formatJsonRpcError(id, message)
       }
 
     case EIP155_SIGNING_METHODS.ETH_SIGN_TRANSACTION:
@@ -101,14 +99,17 @@ export async function approveEIP155Request(
         const signTransaction = request.params[0]
         const signature = await wallet.signTransaction(signTransaction)
         return formatJsonRpcResult(id, signature)
-      } catch (error: any) {
+      } catch (error) {
         console.error(error)
+        const message =
+          error instanceof Error ? error.message : `${request.method} failed!`
+
         await openWalletConnectDialog({
           type: "error",
-          errorText: error instanceof Error ? error.message : error,
+          errorText: message,
           acceptBtnText: "Ok",
         })
-        return formatJsonRpcError(id, error.message)
+        return formatJsonRpcError(id, message)
       }
     default:
       throw new Error(getSdkError("INVALID_METHOD").message)

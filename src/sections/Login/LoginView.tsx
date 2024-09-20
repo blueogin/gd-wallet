@@ -39,8 +39,10 @@ export default function LoginView() {
         showWelcomeDialog.set(false)
       }
     }
-    showWelcomeDialog.value && showDialog()
-  }, [showWelcomeDialog])
+    if (showWelcomeDialog.value) {
+      showDialog()
+    }
+  }, [loginTranslations, showWelcomeDialog])
 
   return (
     <div className="h-dvh overflow-y-hidden">

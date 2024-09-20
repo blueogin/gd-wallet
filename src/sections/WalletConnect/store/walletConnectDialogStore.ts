@@ -60,7 +60,9 @@ export const openWalletConnectDialog = async (args: WalletConnectDialog) => {
 
   await new Promise((resolve) => {
     subscribe(walletConnectDialogStore, () => {
-      walletConnectDialogStore.status !== "pending" && resolve(null)
+      if (walletConnectDialogStore.status !== "pending") {
+        resolve(null)
+      }
     })
   })
 

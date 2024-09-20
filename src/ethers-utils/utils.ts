@@ -91,7 +91,7 @@ export const isAmountSafe = (
   try {
     parseAmount(amount, decimals)
     return true
-  } catch (e) {
+  } catch {
     return false
   }
 }
@@ -142,7 +142,8 @@ export async function getAddressENSName(address: string) {
     const provider = await getProvider(ETHEREUM)
     const ensName = await provider.lookupAddress(address)
     return ensName ?? ""
-  } catch (error) {
+  } catch (e) {
+    console.warn(`Failed to get ENS name for address ${address}`, e)
     return ""
   }
 }
@@ -152,7 +153,8 @@ export const getENSAddress = async (ens: string) => {
     const provider = await getProvider(ETHEREUM)
     const address = await provider.resolveName(ens)
     return address ?? ""
-  } catch (error) {
+  } catch (e) {
+    console.warn(`Failed to get address for ENS ${ens}`, e)
     return ""
   }
 }

@@ -27,7 +27,9 @@ export const openDialog = async (args: Omit<Dialog, "status" | "exiting">) => {
 
   await new Promise((resolve) => {
     subscribe(dialogStore, () => {
-      dialogStore.status !== "pending" && resolve(dialogStore)
+      if (dialogStore.status !== "pending") {
+        resolve(dialogStore)
+      }
     })
   })
 

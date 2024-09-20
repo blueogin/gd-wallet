@@ -28,7 +28,7 @@ const safelyParsedString = (str: string) => {
   return str
 }
 
-const stringify = (data: any) => JSON.stringify(data, null, 2)
+const stringify = (data: unknown) => JSON.stringify(data, null, 2)
 
 export const SessionRequestDialog = ({ sessionRequest }: Props) => {
   const { chainId } = sessionRequest.params
@@ -54,7 +54,7 @@ export const SessionRequestDialog = ({ sessionRequest }: Props) => {
           return stringify({ domain, message })
         default:
           return stringify(
-            data.map((item: any) => {
+            data.map((item: unknown) => {
               if (
                 typeof item === "string" &&
                 item.startsWith("{") &&
