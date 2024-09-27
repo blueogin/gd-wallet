@@ -15,7 +15,7 @@ const en: TypedTranslations = {
     },
     dialog: {
       title: "Welcome to the New GoodWallet",
-      body: "If you're using a previous version of GoodWallet, please make sure to login using the same authentication provider and credentials to retreive your existing account.",
+      body: "If you're using a previous version of GoodWallet, please make sure to login using the same authentication provider, marked in blue, and credentials to retreive your existing account.",
       acceptBtnText: "Accept",
     },
   },

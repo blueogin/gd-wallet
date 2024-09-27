@@ -2,7 +2,7 @@
 
 import { useLocalStorageValue } from "@react-hookz/web"
 import Link from "next/link"
-import { useEffect } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { MdClose } from "react-icons/md"
 
 import { useTranslation } from "translations"
@@ -14,6 +14,8 @@ import {
   PrivateKeyLoginButton,
   PwdlessLoginButton,
 } from "./components/LoginButton"
+import { useDefaultLoginMethod } from "./useDefaultLoginMethod"
+import { PrimaryButton } from "@/components/Form/Button/Button"
 import { config } from "@/config"
 import { openDialog } from "@/ui/dialog/dialogStore"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
@@ -21,12 +23,12 @@ import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function LoginView() {
   const { locale, translations } = useTranslation()
+  const [showOthers, setShowOthers] = useState(false)
+  const { defaultLoginMethod } = useDefaultLoginMethod()
   const showWelcomeDialog = useLocalStorageValue<boolean>("ShowWelcomeDialog", {
     defaultValue: true,
   })
   const loginTranslations = translations.login
-  const { etoro, google, facebook, pwless, testLogin } =
-    config.enabledLoginOptions
 
   useEffect(() => {
     const showDialog = async () => {
@@ -43,6 +45,57 @@ export default function LoginView() {
       showDialog()
     }
   }, [loginTranslations, showWelcomeDialog])
+
+  const btns = useMemo(() => {
+    const { google, facebook, pwless, testLogin } = config.enabledLoginOptions
+
+    const isFacebookDefault = defaultLoginMethod.value === "facebook"
+    const isGoogleDefault = defaultLoginMethod.value === "google"
+    const isPwlessDefault = defaultLoginMethod.value === "pwless"
+    const isTestLoginDefault = defaultLoginMethod.value === "testlogin"
+
+    const getStyle = (isDefault: boolean) => ({
+      backgroundImage: isDefault
+        ? "linear-gradient(to left, rgb(26, 133, 255), rgb(105, 51, 255))"
+        : "none",
+    })
+
+    return [
+      {
+        method: "facebook",
+        element: <FacebookLoginButton style={getStyle(isFacebookDefault)} />,
+        isDefault: isFacebookDefault,
+        isEnabled: facebook,
+      },
+      {
+        method: "google",
+        element: <GoogleLoginButton style={getStyle(isGoogleDefault)} />,
+        isDefault: isGoogleDefault,
+        isEnabled: google,
+      },
+      {
+        method: "pwless",
+        element: <PwdlessLoginButton style={getStyle(isPwlessDefault)} />,
+        isDefault: isPwlessDefault,
+        isEnabled: pwless,
+      },
+      {
+        method: "testLogin",
+        element: (
+          <PrivateKeyLoginButton
+            style={getStyle(isTestLoginDefault)}
+            lang={locale}
+            masterSeed={testLogin.masterSeed}
+            userName={testLogin.userName}
+            profileImage={testLogin.profileImage}
+          />
+        ),
+        isDefault: isTestLoginDefault,
+        isEnabled:
+          testLogin.enabled && testLogin.masterSeed && testLogin.userName,
+      },
+    ]
+  }, [defaultLoginMethod.value, locale])
 
   return (
     <div className="h-dvh overflow-y-hidden">
@@ -67,20 +120,24 @@ export default function LoginView() {
             <h2 className="mb-6 text-center font-semibold">
               {loginTranslations.signinText}
             </h2>
-            {etoro && <EtoroLogin />}
-            {google && <GoogleLoginButton />}
-            {facebook && <FacebookLoginButton />}
-            {pwless && <PwdlessLoginButton />}
-            {testLogin.enabled &&
-              testLogin.masterSeed &&
-              testLogin.userName && (
-                <PrivateKeyLoginButton
-                  lang={locale}
-                  masterSeed={testLogin.masterSeed}
-                  userName={testLogin.userName}
-                  profileImage={testLogin.profileImage}
-                />
-              )}
+
+            {config.enabledLoginOptions.etoro && <EtoroLogin />}
+            {/* Default method */}
+            {btns.find((btn) => btn.isEnabled && btn.isDefault)?.element}
+
+            {showOthers &&
+              btns
+                .filter((btn) => !btn.isDefault && btn.isEnabled)
+                .map((btn) => <div key={btn.method}>{btn.element}</div>)}
+
+            {/* Show others */}
+            {!showOthers && (
+              <div className="animate-bounce" style={{ animationDelay: "5s" }}>
+                <PrimaryButton onClick={() => setShowOthers(true)}>
+                  Other sign in options &#9660;
+                </PrimaryButton>
+              </div>
+            )}
           </div>
         </div>
 

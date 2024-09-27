@@ -1,0 +1,37 @@
+"use client"
+
+import { useLocalStorageValue, useMountEffect } from "@react-hookz/web"
+
+import { config } from "@/config"
+
+const acceptableLoginMethods = Object.keys(config.enabledLoginOptions).map(
+  (key) => key.toLowerCase(),
+)
+export const useDefaultLoginMethod = () => {
+  const defaultLoginMethod = useLocalStorageValue<string>(
+    "defaultLoginMethod",
+    // in-memory default, ignored after first successful login
+    { defaultValue: "google" },
+  )
+
+  useMountEffect(() => {
+    const searchParams = new URLSearchParams(window.location.search)
+    const loginMethod = searchParams.get("login") ?? undefined
+    setDefaultLoginMethod(loginMethod)
+  })
+
+  const setDefaultLoginMethod = (newValue?: string) => {
+    let transformedValue = newValue?.toLowerCase()
+    if (transformedValue === "pwdless") {
+      transformedValue = "pwless"
+    }
+    if (transformedValue === "master_seed") {
+      transformedValue = "testlogin"
+    }
+    if (transformedValue && acceptableLoginMethods.includes(transformedValue)) {
+      defaultLoginMethod.set(transformedValue)
+    }
+  }
+
+  return { defaultLoginMethod, setDefaultLoginMethod }
+}

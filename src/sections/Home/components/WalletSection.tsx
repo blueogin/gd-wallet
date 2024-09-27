@@ -23,6 +23,7 @@ import { config } from "@/config"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { useDefaultLoginMethod } from "@/sections/Login/useDefaultLoginMethod"
 import {
   INITIALIZE_WALLET_CONNECT_KEY,
   walletConnectState,
@@ -39,6 +40,13 @@ export default function WalletSection({
   const homeTranslations = translations.home
   const { signer, sessionOrigin, authProvider, userName, profileImage } =
     useSessionContext()
+
+  const { setDefaultLoginMethod } = useDefaultLoginMethod()
+  useEffect(
+    () => setDefaultLoginMethod(authProvider),
+    [authProvider, setDefaultLoginMethod],
+  )
+
   const { balances } = useTokenBalances(config, signer?.EVM.address)
   const { sessions, initializeWalletConnect } = useSnapshot(walletConnectState)
 
