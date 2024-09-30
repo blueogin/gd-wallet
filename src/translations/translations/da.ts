@@ -162,6 +162,18 @@ const da: TypedTranslations = {
   },
   swap: {
     title: "Byt",
+    selectBoxFromHeader: "Fra",
+    selectBoxFromPlaceholder: "Vælg en oprindelig token",
+    selectBoxToHeader: "Til",
+    selectBoxToPlaceholder: "Vælg en destinations token",
+    drawerBalanceTag: "Balance",
+    drawerPriceTag: "Pris",
+    amountInputBoxHeader: "Du betaler",
+    amountInputBoxPlaceholder: "Vælg venligst en oprindelig token",
+    routesNoRoutesTag: "Ingen ruter tilgængelige",
+    routesReviewBtn: "Gennemse",
+    routesSearchingTag: "Søger efter ruter",
+    routesSelectRouteTag: "Vælg en rute",
   },
   installApp: {
     automatic: {

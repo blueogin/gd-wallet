@@ -11,6 +11,7 @@ import { useTranslation } from "translations"
 
 import { Menu } from "./Menu"
 import { ProfileCard } from "./ProfileCard"
+import styles from "./WalletSection.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import {
@@ -135,7 +136,7 @@ export default function WalletSection({
             aggregatedUsdValue={balances?.aggregatedUsdValue}
             aggregatedEthValue={balances?.aggregatedEthValue}
           />
-          <div className="flex gap-3 justify-around flex-wrap pb-3">
+          <div className={styles.buttonsContainer}>
             <Link href={`/${locale}/send`} scroll={false}>
               <RoundButton
                 buttonType={RoundButtonType.Send}
@@ -148,6 +149,14 @@ export default function WalletSection({
                 text={homeTranslations.receive}
               />
             </Link>
+            {config.env !== "production" ? (
+              <Link href={`/${locale}/swap`} scroll={false}>
+                <RoundButton
+                  buttonType={RoundButtonType.Swap}
+                  text={homeTranslations.swap}
+                />
+              </Link>
+            ) : null}
             <Link href={`/${locale}/gooddollar`} scroll={false}>
               <RoundButton
                 buttonType={RoundButtonType.GoodDollar}

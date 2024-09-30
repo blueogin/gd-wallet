@@ -17,6 +17,8 @@ export default function Typography(props: {
     | "24-600"
   color?: keyof typeof colors
   align?: "left" | "center" | "right"
+  truncate?: boolean
+  noWrap?: boolean
 }) {
   const Element = props.el ?? "span"
   const [size, weight] = props.style?.split("-") ?? ["14", "400"]
@@ -25,13 +27,22 @@ export default function Typography(props: {
   const fontWeight = weight ?? "400"
   const color = colors[props.color ?? "--color-white"]
   const textAlign = props.align ?? "left"
+  const whiteSpace = props.noWrap ? "nowrap" : ""
 
-  return (
+  const text = (
     <Element
-      className={[styles.wrapper].join(" ")}
-      style={{ color, fontSize, fontWeight, textAlign }}
+      className={[styles.text, props.truncate ? styles.truncate : ""].join(" ")}
+      style={{ color, fontSize, fontWeight, textAlign, whiteSpace }}
     >
       {props.children}
     </Element>
   )
+
+  const truncate = (
+    <div className={styles.table}>
+      <div className={styles.cell}>{text}</div>
+    </div>
+  )
+
+  return props.truncate ? truncate : text
 }

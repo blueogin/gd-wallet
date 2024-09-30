@@ -1,5 +1,5 @@
-import { config } from "@/config"
+import SwapView from "@/sections/Swap/SwapView"
 
 export default function Page() {
-  return config.env !== "production" ? <div> Swap View Test</div> : null
+  return <SwapView />
 }

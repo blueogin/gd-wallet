@@ -1,0 +1,117 @@
+"use client"
+
+import Image from "next/image"
+import React, { useMemo } from "react"
+import { useSnapshot } from "valtio"
+
+import { CELO, CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
+
+import { swapState, updateSwapAmount } from "../../swapStore"
+import styles from "./AmountInputBox.module.css"
+import { Questionmark } from "@/components/Icons"
+import { formatUSDValue, formatValue } from "@/components/Utils/format"
+import { config } from "@/config"
+import { useTokenBalances } from "@/hooks/useTokenBalances"
+import { useSessionContext } from "@/login"
+import { useTranslation } from "@/translations"
+import Typography from "@/ui/typography/Typography"
+
+export default function AmountInputBox() {
+  const { translations } = useTranslation()
+  const swapSnap = useSnapshot(swapState)
+  const origin = swapSnap.origin
+  const fromAmount = swapSnap.fromAmount
+
+  const evmAddress = useSessionContext().signer?.EVM.address
+  const { balances } = useTokenBalances(config, evmAddress)
+
+  const maxAmount = useMemo(() => {
+    if (!balances || !origin) {
+      return 0
+    }
+    const chain = balances.byChain.get(origin.chainId)
+    const amount = chain?.get(origin.address)?.amount
+    // celo case
+    if (
+      origin.chainId === CELO &&
+      origin.address.toLocaleLowerCase() === CELO_ADDRESS.toLocaleLowerCase()
+    ) {
+      return chain?.get(ZERO_ADDRESS)?.amount
+    }
+    return Number(amount || 0)
+  }, [balances, origin])
+
+  const totalValue = useMemo(
+    () => (origin && fromAmount ? Number(origin.priceUSD) * fromAmount : 0),
+    [origin, fromAmount],
+  )
+
+  return (
+    <div className={styles.wrapper}>
+      <Typography style="14-400">
+        {translations.swap.amountInputBoxHeader}
+      </Typography>
+
+      {origin?.symbol ? (
+        <div className={styles.symbolContainer}>
+          <Image
+            className="rounded-full"
+            src={origin.logoURI ?? Questionmark}
+            loader={({ src }) => src}
+            unoptimized
+            alt={origin.symbol}
+            width={32}
+            height={0}
+          />
+          <div className={styles.symbolBox}>
+            <input
+              title="Input field"
+              className={styles.input}
+              type="number"
+              pattern={"d*"}
+              min={0}
+              max={maxAmount}
+              value={fromAmount || 0}
+              onChange={(e) => {
+                if (e.currentTarget.valueAsNumber > Number(maxAmount)) return
+                updateSwapAmount(e.currentTarget.valueAsNumber)
+              }}
+            />
+
+            <Typography style="14-400" color="--color-grey" truncate={true}>
+              {formatUSDValue(totalValue)}
+            </Typography>
+          </div>
+
+          <div className={styles.maxBtnBox}>
+            <button
+              type="button"
+              className={styles.maxBtn}
+              onClick={() => {
+                if (!maxAmount) return
+                updateSwapAmount(Number(maxAmount))
+              }}
+            >
+              <Typography style="12-600" color="--color-blue">
+                MAX
+              </Typography>
+            </button>
+
+            <Typography style="14-400" color="--color-grey" noWrap={true}>
+              {maxAmount
+                ? formatValue(maxAmount, {
+                    symbol: origin.symbol,
+                    precision: 4,
+                  })
+                : null}
+            </Typography>
+          </div>
+        </div>
+      ) : (
+        <Typography style="14-400">
+          {translations.swap.amountInputBoxPlaceholder}
+        </Typography>
+      )}
+    </div>
+  )
+}

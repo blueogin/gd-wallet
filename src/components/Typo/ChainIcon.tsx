@@ -7,7 +7,7 @@ import FuseIcon from "../Icons/networks/fuse.jpeg"
 import PolygonIcon from "../Icons/networks/polygon.png"
 import QuestionMarkIcon from "../Icons/questionmark.png"
 
-const getChainIcon = (chainId: number) => {
+export const getChainIcon = (chainId: number) => {
   switch (chainId) {
     case 0:
       return AllIcon

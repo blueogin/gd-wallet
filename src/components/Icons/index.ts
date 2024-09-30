@@ -19,6 +19,7 @@ import Person from "./person.svg"
 import Questionmark from "./questionmark.png"
 import Settings from "./settings.svg"
 import Support from "./support.svg"
+import SwapGradient from "./swap-gradient.svg"
 import Swap from "./swap.svg"
 import Trash from "./trash.svg"
 
@@ -44,6 +45,7 @@ export {
   Settings,
   Support,
   Swap,
+  SwapGradient,
   Trash,
   Legal,
 }

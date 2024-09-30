@@ -85,6 +85,18 @@ export type ReceiveTranslations = {
 
 export type SwapTranslations = {
   title: string
+  selectBoxFromHeader: string
+  selectBoxToHeader: string
+  selectBoxFromPlaceholder: string
+  selectBoxToPlaceholder: string
+  amountInputBoxHeader: string
+  amountInputBoxPlaceholder: string
+  drawerPriceTag: string
+  drawerBalanceTag: string
+  routesReviewBtn: string
+  routesSearchingTag: string
+  routesNoRoutesTag: string
+  routesSelectRouteTag: string
 }
 
 export type InstallAppTranslations = {

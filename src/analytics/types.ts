@@ -30,6 +30,8 @@ export enum AnalyticsEventTypes {
   WalletConnectSessionAuthenticate = "WalletConnect_Session_Authenticate",
   WalletConnectSessionDeleted = "WalletConnect_Session_Deleted",
   BalanceSnapshot = "Balance_Snapshot",
+  SwapSucceeded = "Swap_Succeeded",
+  SwapFailed = "Swap_Failed",
 }
 
 export type AnalyticsEvent =
@@ -160,4 +162,20 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.WalletConnectSessionDeleted
+    }
+  | {
+      type: AnalyticsEventTypes.SwapSucceeded
+      fromChainId: number
+      toChainId: number
+      fromTokenSymbol: string
+      toTokenSymbol: string
+      amount: string
+    }
+  | {
+      type: AnalyticsEventTypes.SwapFailed
+      fromChainId: number
+      toChainId: number
+      fromTokenSymbol: string
+      toTokenSymbol: string
+      amount: string
     }

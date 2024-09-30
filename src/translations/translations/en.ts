@@ -158,6 +158,18 @@ const en: TypedTranslations = {
   },
   swap: {
     title: "Swap",
+    selectBoxFromHeader: "From",
+    selectBoxFromPlaceholder: "Select an origin token",
+    selectBoxToHeader: "To",
+    selectBoxToPlaceholder: "Select a destination token",
+    drawerBalanceTag: "Balance",
+    drawerPriceTag: "Price",
+    amountInputBoxHeader: "You pay",
+    amountInputBoxPlaceholder: "Please select an origin token",
+    routesNoRoutesTag: "No routes available",
+    routesReviewBtn: "Review",
+    routesSearchingTag: "Searching for routes",
+    routesSelectRouteTag: "Select a route",
   },
   installApp: {
     automatic: {
