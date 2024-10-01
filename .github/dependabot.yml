@@ -23,7 +23,7 @@ updates:
       typescript-deps:
         patterns:
           - "typescript"
-          - "@typescript-eslint/eslint-plugin"
+          - "@typescript-eslint/*"
       react-deps:
         patterns:
           - "react"
