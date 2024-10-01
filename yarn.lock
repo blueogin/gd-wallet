@@ -2735,9 +2735,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-x64-gnu@npm:^4.19.1":
-  version: 4.20.0
-  resolution: "@rollup/rollup-linux-x64-gnu@npm:4.20.0"
+"@rollup/rollup-linux-x64-gnu@npm:^4.22.4":
+  version: 4.23.0
+  resolution: "@rollup/rollup-linux-x64-gnu@npm:4.23.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
@@ -3677,9 +3677,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/customauth@npm:^20.2.2":
-  version: 20.2.2
-  resolution: "@toruslabs/customauth@npm:20.2.2"
+"@toruslabs/customauth@npm:^20.2.3":
+  version: 20.2.3
+  resolution: "@toruslabs/customauth@npm:20.2.3"
   dependencies:
     "@chaitanyapotti/register-service-worker": "npm:^1.7.4"
     "@toruslabs/broadcast-channel": "npm:^11.0.0"
@@ -3688,20 +3688,20 @@ __metadata:
     "@toruslabs/fetch-node-details": "npm:^14.0.1"
     "@toruslabs/http-helpers": "npm:^7.0.0"
     "@toruslabs/metadata-helpers": "npm:^6.0.0"
-    "@toruslabs/session-manager": "npm:^2.0.0"
-    "@toruslabs/torus.js": "npm:^15.0.3"
+    "@toruslabs/session-manager": "npm:^3.1.0"
+    "@toruslabs/torus.js": "npm:^15.0.4"
     base64url: "npm:^3.0.1"
     bowser: "npm:^2.11.0"
     deepmerge: "npm:^4.3.1"
     eventemitter3: "npm:^5.0.1"
-    loglevel: "npm:^1.9.1"
+    loglevel: "npm:^1.9.2"
   peerDependencies:
     "@babel/runtime": ^7.x
     "@sentry/types": ^8.x
   peerDependenciesMeta:
     "@sentry/types":
       optional: true
-  checksum: 10c0/769707b1647db7f191c15cf0af4b2a77cfe36f8ff0fa8c60adf2f14cfdf5fb5624214d6a1ff5ed6567066e31d91d8c6b5a4f301c6064732cc099bae51e513659
+  checksum: 10c0/32e7b30dc0fbd98719adff9fc213d09186a5e3f54694f443276f0e6520e87d98dfd6cdec1d067933919beecbe304d1fdd8b485a89467e87d062f0bc12bd81c0b
   languageName: node
   linkType: hard
 
@@ -3770,24 +3770,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/session-manager@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "@toruslabs/session-manager@npm:2.0.0"
+"@toruslabs/session-manager@npm:^3.1.0":
+  version: 3.1.0
+  resolution: "@toruslabs/session-manager@npm:3.1.0"
   dependencies:
-    "@rollup/rollup-linux-x64-gnu": "npm:^4.19.1"
+    "@rollup/rollup-linux-x64-gnu": "npm:^4.22.4"
     "@toruslabs/eccrypto": "npm:^5.0.4"
     "@toruslabs/http-helpers": "npm:^7.0.0"
     "@toruslabs/metadata-helpers": "npm:^6.0.0"
   dependenciesMeta:
     "@rollup/rollup-linux-x64-gnu":
       optional: true
-  checksum: 10c0/6fdff97d7fa45432167e814c55b77d304b8be2ce4c09a9be0ddb9971dafd1639e05863094e939e7ce8e7b8e96412ae7fc21741992aac23bc30b7bfbb02b3de27
+  checksum: 10c0/e5264c5ff44dc53d59d2346d0af5f725f1b93414a0ceef5a6c5c38ce56165cdf447ac76507dda66710017cb6b8df3bae031caed7535d2eeed1d8bb9702f43c9f
   languageName: node
   linkType: hard
 
-"@toruslabs/torus.js@npm:^15.0.3":
-  version: 15.0.4
-  resolution: "@toruslabs/torus.js@npm:15.0.4"
+"@toruslabs/torus.js@npm:^15.0.4":
+  version: 15.0.5
+  resolution: "@toruslabs/torus.js@npm:15.0.5"
   dependencies:
     "@toruslabs/bs58": "npm:^1.0.0"
     "@toruslabs/constants": "npm:^14.0.0"
@@ -3800,7 +3800,7 @@ __metadata:
     loglevel: "npm:^1.9.1"
   peerDependencies:
     "@babel/runtime": 7.x
-  checksum: 10c0/8889a33fdd92e9c5be79bba20bc4a7fbd31ee6c575efc44e3b15b02162c48adf1cc277242120ee2e9253ea6eae9c9588fedeb174675da281d8e48ce664b32572
+  checksum: 10c0/ed72a6b4483de37a9f88e5726069119025a270f036e2a05975177dee9bf309bde0bc80423529a67dd8e31b07aef23cf1b608e9fe8f9a415e1e1eed95744cfe90
   languageName: node
   linkType: hard
 
@@ -10227,7 +10227,7 @@ __metadata:
     "@next/bundle-analyzer": "npm:^14.2.13"
     "@react-hookz/web": "npm:^24.0.4"
     "@sentry/nextjs": "npm:^8.32.0"
-    "@toruslabs/customauth": "npm:^20.2.2"
+    "@toruslabs/customauth": "npm:^20.2.3"
     "@trivago/prettier-plugin-sort-imports": "npm:^4.3.0"
     "@types/hdkey": "npm:^2.0.1"
     "@types/lodash": "npm:^4.17.7"
@@ -12324,6 +12324,13 @@ __metadata:
   version: 1.9.1
   resolution: "loglevel@npm:1.9.1"
   checksum: 10c0/152f0501cea367cf998c844a38b19f0b5af555756ad7d8650214a1f8c6a5b045e31b8cf5dae27d28339a061624ce3f618aadb333aed386cac041d6ddc5101a39
+  languageName: node
+  linkType: hard
+
+"loglevel@npm:^1.9.2":
+  version: 1.9.2
+  resolution: "loglevel@npm:1.9.2"
+  checksum: 10c0/1e317fa4648fe0b4a4cffef6de037340592cee8547b07d4ce97a487abe9153e704b98451100c799b032c72bb89c9366d71c9fb8192ada8703269263ae77acdc7
   languageName: node
   linkType: hard
 
