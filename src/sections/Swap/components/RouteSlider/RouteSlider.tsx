@@ -1,12 +1,13 @@
 "use client"
 
-import { Route, executeRoute } from "@lifi/sdk"
-import { formatUnits } from "ethers"
+import { Route, executeRoute, getRoutes } from "@lifi/sdk"
+import { formatUnits, parseUnits } from "ethers"
 import { useCallback, useState } from "react"
+import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
 import { deepClone } from "valtio/utils"
 
-import { routesState } from "../../swapStore"
+import { swapState } from "../../swapStore"
 import { RouteBox } from "../RouteBox/RouteBox"
 import { ConfirmSwapDialog } from "../SwapDialog/ConfirmSwapDialog"
 import { openSwapDialog } from "../SwapDialog/swapDialogStore"
@@ -16,6 +17,7 @@ import { useAnalytics } from "@/analytics/useAnalytics"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
+import { sessionState } from "@/login/context/SessionContext/storage"
 import { useTranslation } from "@/translations/hooks/useTranslation"
 import {
   createNotification,
@@ -25,12 +27,42 @@ import Typography from "@/ui/typography/Typography"
 
 export default function RouteSlider() {
   const { captureEvent } = useAnalytics()
-  const { routes, isLoading } = useSnapshot(routesState)
   const [selectedRoute, setSelectedRoute] = useState<Route>()
+
+  const swapSnap = useSnapshot(swapState)
+  const origin = swapSnap.origin
+  const target = swapSnap.target
+  const fromAmount = swapSnap.fromAmount
 
   const { locale, translations } = useTranslation()
   const gotoHome = useRouteTransition(`/${locale}`)
+  const { session } = useSnapshot(sessionState)
 
+  const { data, isValidating } = useSWRImmutable(
+    origin &&
+      target &&
+      session &&
+      fromAmount > 0 && [origin, target, session, fromAmount, "lifi/routes"],
+    ([origin, target, session, fromAmount]) => {
+      const parsedFromAmount = parseUnits(
+        fromAmount.toString(),
+        origin.decimals,
+      )
+      return getRoutes({
+        fromAmount: parsedFromAmount.toString(),
+        fromChainId: origin.chainId,
+        fromTokenAddress: origin.address,
+        toChainId: target.chainId,
+        toTokenAddress: target.address,
+        fromAddress: session.signer.EVM.address,
+      })
+    },
+    {
+      refreshInterval: 30000,
+    },
+  )
+
+  const routes = data?.routes
   const handleReview = useCallback(async () => {
     if (!selectedRoute) return
 
@@ -125,7 +157,7 @@ export default function RouteSlider() {
       {routes === undefined ? null : (
         <div className={styles.routeSliderHeader}>
           <Typography style="14-600" align="left">
-            {isLoading
+            {isValidating
               ? translations.swap.routesSearchingTag
               : routes.length > 0
                 ? translations.swap.routesSelectRouteTag
@@ -134,14 +166,14 @@ export default function RouteSlider() {
         </div>
       )}
 
-      {isLoading ? <LoadingSpinner /> : null}
+      {isValidating ? <LoadingSpinner /> : null}
 
       {routes && routes.length > 0 ? (
         <div className={styles.routeSlider}>
           {routes.map((route) => (
             <RouteBox
               key={route.id}
-              route={route as Route}
+              route={route}
               routeSelected={selectedRoute?.id === route.id}
               setSelectedRoute={setSelectedRoute}
             />

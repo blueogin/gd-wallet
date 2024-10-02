@@ -1,7 +1,8 @@
 "use client"
 
+import { useDebouncedEffect } from "@react-hookz/web"
 import Image from "next/image"
-import React, { useMemo } from "react"
+import React, { useEffect, useMemo, useState } from "react"
 import { useSnapshot } from "valtio"
 
 import { CELO, CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
@@ -18,12 +19,19 @@ import Typography from "@/ui/typography/Typography"
 
 export default function AmountInputBox() {
   const { translations } = useTranslation()
+
   const swapSnap = useSnapshot(swapState)
   const origin = swapSnap.origin
   const fromAmount = swapSnap.fromAmount
+  const [uiAmount, setUiAmount] = useState(fromAmount)
 
   const evmAddress = useSessionContext().signer?.EVM.address
   const { balances } = useTokenBalances(config, evmAddress)
+
+  useDebouncedEffect(() => updateSwapAmount(uiAmount), [uiAmount], 500)
+
+  //If fromAmount is set from the outside, we need to set the ui-amount accordingly
+  useEffect(() => setUiAmount(fromAmount), [fromAmount])
 
   const maxAmount = useMemo(() => {
     if (!balances || !origin) {
@@ -42,8 +50,8 @@ export default function AmountInputBox() {
   }, [balances, origin])
 
   const totalValue = useMemo(
-    () => (origin && fromAmount ? Number(origin.priceUSD) * fromAmount : 0),
-    [origin, fromAmount],
+    () => (origin && uiAmount ? Number(origin.priceUSD) * uiAmount : 0),
+    [origin, uiAmount],
   )
 
   return (
@@ -71,10 +79,10 @@ export default function AmountInputBox() {
               pattern={"d*"}
               min={0}
               max={maxAmount}
-              value={fromAmount || 0}
+              value={uiAmount}
               onChange={(e) => {
                 if (e.currentTarget.valueAsNumber > Number(maxAmount)) return
-                updateSwapAmount(e.currentTarget.valueAsNumber)
+                setUiAmount(e.currentTarget.valueAsNumber)
               }}
             />
 
@@ -89,7 +97,7 @@ export default function AmountInputBox() {
               className={styles.maxBtn}
               onClick={() => {
                 if (!maxAmount) return
-                updateSwapAmount(Number(maxAmount))
+                setUiAmount(Number(maxAmount))
               }}
             >
               <Typography style="12-600" color="--color-blue">
