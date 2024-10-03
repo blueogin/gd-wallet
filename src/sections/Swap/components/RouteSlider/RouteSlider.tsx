@@ -36,7 +36,8 @@ export default function RouteSlider() {
 
   const { locale, translations } = useTranslation()
   const gotoHome = useRouteTransition(`/${locale}`)
-  const { session } = useSnapshot(sessionState)
+  const sessionSnap = useSnapshot(sessionState)
+  const session = sessionSnap.session
 
   const { data, isValidating } = useSWRImmutable(
     origin &&
