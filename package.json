@@ -20,7 +20,7 @@
     "@toruslabs/customauth": "^20.3.0",
     "@walletconnect/utils": "^2.17.1",
     "@walletconnect/web3wallet": "^1.16.1",
-    "ethers": "^6.13.3",
+    "ethers": "^6.13.4",
     "hdkey": "^2.1.0",
     "itertools": "^2.3.2",
     "lodash": "^4.17.21",
