@@ -3677,9 +3677,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/customauth@npm:^20.2.3":
-  version: 20.2.3
-  resolution: "@toruslabs/customauth@npm:20.2.3"
+"@toruslabs/customauth@npm:^20.3.0":
+  version: 20.3.0
+  resolution: "@toruslabs/customauth@npm:20.3.0"
   dependencies:
     "@chaitanyapotti/register-service-worker": "npm:^1.7.4"
     "@toruslabs/broadcast-channel": "npm:^11.0.0"
@@ -3689,7 +3689,7 @@ __metadata:
     "@toruslabs/http-helpers": "npm:^7.0.0"
     "@toruslabs/metadata-helpers": "npm:^6.0.0"
     "@toruslabs/session-manager": "npm:^3.1.0"
-    "@toruslabs/torus.js": "npm:^15.0.4"
+    "@toruslabs/torus.js": "npm:^15.1.0"
     base64url: "npm:^3.0.1"
     bowser: "npm:^2.11.0"
     deepmerge: "npm:^4.3.1"
@@ -3701,7 +3701,7 @@ __metadata:
   peerDependenciesMeta:
     "@sentry/types":
       optional: true
-  checksum: 10c0/32e7b30dc0fbd98719adff9fc213d09186a5e3f54694f443276f0e6520e87d98dfd6cdec1d067933919beecbe304d1fdd8b485a89467e87d062f0bc12bd81c0b
+  checksum: 10c0/8fb510934cf9f71ebc841723a06487256a50cb31e5f30dac5aee5375d9586f51f2a5857b45c6b067dab0b5180ff384324a619440f2321239abad74e2d0cae789
   languageName: node
   linkType: hard
 
@@ -3785,9 +3785,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/torus.js@npm:^15.0.4":
-  version: 15.0.5
-  resolution: "@toruslabs/torus.js@npm:15.0.5"
+"@toruslabs/torus.js@npm:^15.1.0":
+  version: 15.1.0
+  resolution: "@toruslabs/torus.js@npm:15.1.0"
   dependencies:
     "@toruslabs/bs58": "npm:^1.0.0"
     "@toruslabs/constants": "npm:^14.0.0"
@@ -3800,7 +3800,7 @@ __metadata:
     loglevel: "npm:^1.9.1"
   peerDependencies:
     "@babel/runtime": 7.x
-  checksum: 10c0/ed72a6b4483de37a9f88e5726069119025a270f036e2a05975177dee9bf309bde0bc80423529a67dd8e31b07aef23cf1b608e9fe8f9a415e1e1eed95744cfe90
+  checksum: 10c0/5593a5e370bb6eeb65fe97cb500028e54bc1dc83cb80ae6783d05d0cb58f224a28007e3e7f3269d8d89618c8d4b70832a7c99f0be44250e23fc4ebfe892ac380
   languageName: node
   linkType: hard
 
@@ -10227,7 +10227,7 @@ __metadata:
     "@next/bundle-analyzer": "npm:^14.2.13"
     "@react-hookz/web": "npm:^24.0.4"
     "@sentry/nextjs": "npm:^8.32.0"
-    "@toruslabs/customauth": "npm:^20.2.3"
+    "@toruslabs/customauth": "npm:^20.3.0"
     "@trivago/prettier-plugin-sort-imports": "npm:^4.3.0"
     "@types/hdkey": "npm:^2.0.1"
     "@types/lodash": "npm:^4.17.9"
