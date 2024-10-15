@@ -97,6 +97,24 @@ export type SwapTranslations = {
   routesSearchingTag: string
   routesNoRoutesTag: string
   routesSelectRouteTag: string
+  swapDialog: {
+    title: string
+    acceptBtnText: string
+    rejectBtnText: string
+  }
+  swapNotification: {
+    swapInitiated: (
+      amount: string,
+      fromSymbol: string,
+      toSymbol: string,
+    ) => string
+    swapSucceeded: (
+      amount: string,
+      fromSymbol: string,
+      toSymbol: string,
+    ) => string
+    swapFailed: (amount: string, fromSymbol: string, toSymbol: string) => string
+  }
 }
 
 export type InstallAppTranslations = {

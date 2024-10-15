@@ -26,7 +26,7 @@ export default function AmountInputBox() {
   const [uiAmount, setUiAmount] = useState(fromAmount)
 
   const evmAddress = useSessionContext().signer?.EVM.address
-  const { balances } = useTokenBalances(config, evmAddress)
+  const { balances, prices } = useTokenBalances(config, evmAddress)
 
   useDebouncedEffect(() => updateSwapAmount(uiAmount), [uiAmount], 500)
 
@@ -50,8 +50,11 @@ export default function AmountInputBox() {
   }, [balances, origin])
 
   const totalValue = useMemo(
-    () => (origin && uiAmount ? Number(origin.priceUSD) * uiAmount : 0),
-    [origin, uiAmount],
+    () =>
+      origin && prices && uiAmount
+        ? Number(prices.getBy(origin)) * uiAmount
+        : 0,
+    [origin, uiAmount, prices],
   )
 
   return (

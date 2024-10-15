@@ -174,6 +174,19 @@ const da: TypedTranslations = {
     routesReviewBtn: "Gennemse",
     routesSearchingTag: "Søger efter ruter",
     routesSelectRouteTag: "Vælg en rute",
+    swapDialog: {
+      title: "Gennemse din transaktion",
+      acceptBtnText: "Byt",
+      rejectBtnText: "Annuller",
+    },
+    swapNotification: {
+      swapInitiated: (amount: string, fromSymbol: string, toSymbol: string) =>
+        `Veksler ${amount} ${fromSymbol} til ${toSymbol}`,
+      swapSucceeded: (amount: string, fromSymbol: string, toSymbol: string) =>
+        `Vekslede ${amount} ${fromSymbol} til ${toSymbol}`,
+      swapFailed: (amount: string, fromSymbol: string, toSymbol: string) =>
+        `Fejlede at veksle ${amount} ${fromSymbol} til ${toSymbol}`,
+    },
   },
   installApp: {
     automatic: {

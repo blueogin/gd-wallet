@@ -1,5 +1,10 @@
-import { Token } from "@lifi/sdk"
 import { proxy } from "valtio"
+import { subscribeKey } from "valtio/utils"
+
+import { sessionState } from "@/login/context/SessionContext/storage"
+import { TokenIdentifier, TokenInfo } from "@/tokens/types"
+
+export type Token = TokenIdentifier & TokenInfo
 
 type SwapState = {
   origin: Token | undefined
@@ -25,3 +30,11 @@ export const updateTargetToken = (to: Token | undefined) => {
 export const updateSwapAmount = (amount: number) => {
   swapState.fromAmount = amount
 }
+
+export const clearStore = () => {
+  swapState.origin = undefined
+  swapState.target = undefined
+  swapState.fromAmount = 0
+}
+
+subscribeKey(sessionState, "session", clearStore)

@@ -7,7 +7,7 @@ import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
 import { deepClone } from "valtio/utils"
 
-import { swapState } from "../../swapStore"
+import { clearStore, swapState } from "../../swapStore"
 import { RouteBox } from "../RouteBox/RouteBox"
 import { ConfirmSwapDialog } from "../SwapDialog/ConfirmSwapDialog"
 import { openSwapDialog } from "../SwapDialog/swapDialogStore"
@@ -16,6 +16,7 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
+import { CELO, CELO_ADDRESS, ZERO_ADDRESS } from "@/ethers-utils"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import { useTranslation } from "@/translations/hooks/useTranslation"
@@ -24,6 +25,14 @@ import {
   updateNotification,
 } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
+
+//lifi doesn't allow the zero address for addressing CELO
+const convertAddress = (chainId: number, tokenAddress: string) => {
+  if (chainId === CELO && tokenAddress === ZERO_ADDRESS) {
+    return CELO_ADDRESS
+  }
+  return tokenAddress
+}
 
 export default function RouteSlider() {
   const { captureEvent } = useAnalytics()
@@ -52,9 +61,9 @@ export default function RouteSlider() {
       return getRoutes({
         fromAmount: parsedFromAmount.toString(),
         fromChainId: origin.chainId,
-        fromTokenAddress: origin.address,
+        fromTokenAddress: convertAddress(origin.chainId, origin.address),
         toChainId: target.chainId,
-        toTokenAddress: target.address,
+        toTokenAddress: convertAddress(target.chainId, target.address),
         fromAddress: session.signer.EVM.address,
       })
     },
@@ -67,10 +76,11 @@ export default function RouteSlider() {
   const handleReview = useCallback(async () => {
     if (!selectedRoute) return
 
+    const { title, acceptBtnText, rejectBtnText } = translations.swap.swapDialog
     const dialogStatus = await openSwapDialog({
-      title: "Review your transaction",
-      acceptBtnText: "Swap",
-      rejectBtnText: "Cancel",
+      title,
+      acceptBtnText,
+      rejectBtnText,
       route: selectedRoute,
     })
 
@@ -79,78 +89,78 @@ export default function RouteSlider() {
       selectedRoute.fromToken.decimals,
     )
 
-    if (dialogStatus === "accepted") {
-      const notifId = createNotification({
-        status: "pending",
-        message: `Swapping ${formattedAmount} ${selectedRoute.fromToken.symbol} to ${selectedRoute.toToken.symbol}`,
-        autoClose: false,
-      })
-      //Clone the selected route to make structuredClone work by LIFI SDK
-      executeRoute(deepClone(selectedRoute), {
-        updateRouteHook(route) {
-          const anyStepsFailed = route.steps.find(
-            (step) => step.execution?.status === "FAILED",
-          )
-          const allStepsSucceeded = route.steps.every(
-            (step) => step.execution?.status === "DONE",
-          )
-
-          if (allStepsSucceeded) {
-            updateNotification({
-              id: notifId,
-              autoClose: true,
-              message: `Swapped ${formattedAmount} ${selectedRoute.fromToken.symbol} to ${selectedRoute.toToken.symbol}`,
-              status: "success",
-            })
-            captureEvent({
-              type: AnalyticsEventTypes.SwapSucceeded,
-              fromChainId: selectedRoute.fromChainId,
-              toChainId: selectedRoute.toChainId,
-              fromTokenSymbol: selectedRoute.fromToken.symbol,
-              toTokenSymbol: selectedRoute.toToken.symbol,
-              amount: formattedAmount,
-            })
-          } else if (anyStepsFailed) {
-            updateNotification({
-              id: notifId,
-              autoClose: true,
-              message: `Failed to swap ${formattedAmount} ${selectedRoute.fromToken.symbol} to ${selectedRoute.toToken.symbol}`,
-              status: "error",
-            })
-            captureEvent({
-              type: AnalyticsEventTypes.SwapFailed,
-              fromChainId: selectedRoute.fromChainId,
-              toChainId: selectedRoute.toChainId,
-              fromTokenSymbol: selectedRoute.fromToken.symbol,
-              toTokenSymbol: selectedRoute.toToken.symbol,
-              amount: formattedAmount,
-            })
-          }
-        },
-        // executeInBackground: true,
-      })
-        .then(() => {
-          gotoHome()
-        })
-        .catch((error) => {
-          const errorMessage =
-            error instanceof Error ? error.message : "An unknown error occurred"
-          console.error("Failed to execute route", error)
-          updateNotification({
-            id: notifId,
-            autoClose: true,
-            message: `Failed to swap ${formattedAmount} ${selectedRoute.fromToken.symbol} to ${selectedRoute.toToken.symbol}`,
-            status: "error",
-          })
-          openSwapDialog({
-            title: "Error",
-            acceptBtnText: "Ok",
-            rejectBtnText: "Cancel",
-            message: errorMessage,
-          })
-        })
+    if (dialogStatus !== "accepted") {
+      return
     }
-  }, [selectedRoute, gotoHome, captureEvent])
+
+    clearStore()
+
+    const { swapInitiated, swapSucceeded, swapFailed } =
+      translations.swap.swapNotification
+
+    const notifId = createNotification({
+      status: "pending",
+      message: swapInitiated(
+        formattedAmount,
+        selectedRoute.fromToken.symbol,
+        selectedRoute.toToken.symbol,
+      ),
+      autoClose: false,
+    })
+
+    try {
+      //Clone the selected route to make structuredClone work by LIFI SDK
+      const routeExtendedPromise = executeRoute(deepClone(selectedRoute))
+      gotoHome()
+
+      const routeExtended = await routeExtendedPromise
+      const allStepsSucceeded = routeExtended.steps.every(
+        (step) => step.execution?.status === "DONE",
+      )
+      if (allStepsSucceeded) {
+        updateNotification({
+          id: notifId,
+          autoClose: true,
+          message: swapSucceeded(
+            formattedAmount,
+            selectedRoute.fromToken.symbol,
+            selectedRoute.toToken.symbol,
+          ),
+          status: "success",
+        })
+        captureEvent({
+          type: AnalyticsEventTypes.SwapSucceeded,
+          fromChainId: selectedRoute.fromChainId,
+          toChainId: selectedRoute.toChainId,
+          fromTokenSymbol: selectedRoute.fromToken.symbol,
+          toTokenSymbol: selectedRoute.toToken.symbol,
+          amount: formattedAmount,
+        })
+      } else {
+        throw new Error("Not all steps succeeded!")
+      }
+    } catch (error) {
+      console.error("Error while executing route", selectedRoute.id, error)
+      updateNotification({
+        id: notifId,
+        autoClose: true,
+        message: swapFailed(
+          formattedAmount,
+          selectedRoute.fromToken.symbol,
+          selectedRoute.toToken.symbol,
+        ),
+        status: "error",
+      })
+      captureEvent({
+        type: AnalyticsEventTypes.SwapFailed,
+        fromChainId: selectedRoute.fromChainId,
+        toChainId: selectedRoute.toChainId,
+        fromTokenSymbol: selectedRoute.fromToken.symbol,
+        toTokenSymbol: selectedRoute.toToken.symbol,
+        amount: formattedAmount,
+      })
+    }
+  }, [selectedRoute, translations, gotoHome, captureEvent])
 
   return (
     <>

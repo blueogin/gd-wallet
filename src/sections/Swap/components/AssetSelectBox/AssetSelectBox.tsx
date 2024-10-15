@@ -1,21 +1,14 @@
 "use client"
 
-import { Token, getChains, getTokens } from "@lifi/sdk"
-import { useAsync, useMountEffect } from "@react-hookz/web"
 import Image from "next/image"
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import { TbHandClick } from "react-icons/tb"
 import { useSnapshot } from "valtio"
-
-import { isSameAddress } from "ethers-utils"
-import { CELO, CELO_ADDRESS, MAINNETS } from "ethers-utils/constants"
 
 import { TokensDrawer } from "../TokensDrawer/TokensDrawer"
 import styles from "./AssetSelectBox.module.css"
 import { Questionmark, SwapGradient } from "@/components/Icons"
-import { config } from "@/config"
-import { useTokenBalances } from "@/hooks/useTokenBalances"
-import { useSessionContext } from "@/login"
+import { getChainName } from "@/ethers-utils"
 import {
   swapState,
   updateOriginToken,
@@ -27,27 +20,7 @@ import Typography from "@/ui/typography/Typography"
 export default function AssetSelectBox() {
   const { translations } = useTranslation()
   const swapSnap = useSnapshot(swapState)
-
-  const [getTokensResp, getTokensFetch] = useAsync(getTokens)
-  useMountEffect(getTokensFetch.execute)
-
-  const supportedLifiTokens = useMemo(() => {
-    return MAINNETS.flatMap(
-      (chainId) => getTokensResp.result?.tokens?.[chainId] ?? [],
-    )
-  }, [getTokensResp.result])
-
-  const [getChainsResp, getChainsFetch] = useAsync(getChains)
-  useMountEffect(getChainsFetch.execute)
-  const lifiChains = getChainsResp.result ?? []
-
-  const evmAddress = useSessionContext().signer?.EVM.address
-  const { balances } = useTokenBalances(config, evmAddress)
   const [openDrawer, setOpenDrawer] = useState<"origin" | "target">()
-
-  const tokensWithBalance = (t: Token) =>
-    balances?.byChain.get(t.chainId)?.has(t.address) ||
-    (t.chainId === CELO && isSameAddress(t.address, CELO_ADDRESS))
 
   return (
     <div className={styles.wrapper}>
@@ -73,7 +46,7 @@ export default function AssetSelectBox() {
               style={{ borderRadius: 50 }}
               src={swapSnap.origin.logoURI || Questionmark}
               loader={({ src }) => src}
-              alt={swapSnap.origin?.symbol}
+              alt={swapSnap.origin.symbol}
               width={32}
               height={32}
             />
@@ -81,17 +54,13 @@ export default function AssetSelectBox() {
             <TbHandClick size={32} />
           )}
 
-          {swapSnap.origin?.chainId ? (
+          {swapSnap.origin ? (
             <div className={styles.symbolBox}>
               <Typography style="16-600" truncate={true}>
                 {swapSnap.origin?.symbol}
               </Typography>
               <Typography style="12-400" color="--color-grey" truncate={true}>
-                on{" "}
-                {
-                  lifiChains.find((c) => c.id === swapSnap.origin?.chainId)
-                    ?.name
-                }
+                on {getChainName(swapSnap.origin.chainId)}
               </Typography>
             </div>
           ) : (
@@ -143,17 +112,13 @@ export default function AssetSelectBox() {
             <TbHandClick size={32} />
           )}
 
-          {swapSnap.target?.chainId ? (
+          {swapSnap.target ? (
             <div className={styles.symbolBox}>
               <Typography style="16-600" truncate={true}>
                 {swapSnap.target.symbol}
               </Typography>
               <Typography style="12-400" color="--color-grey" truncate={true}>
-                on{" "}
-                {
-                  lifiChains.find((c) => c.id === swapSnap.target?.chainId)
-                    ?.name
-                }
+                on {getChainName(swapSnap.target.chainId)}
               </Typography>
             </div>
           ) : (
@@ -168,13 +133,12 @@ export default function AssetSelectBox() {
       </div>
 
       <TokensDrawer
+        filter="onlyTokensWithBalance"
         isOpen={openDrawer === "origin" || false}
-        lifiChains={lifiChains}
         openDrawer="origin"
         onClose={() => {
           setOpenDrawer(undefined)
         }}
-        tokens={supportedLifiTokens.filter(tokensWithBalance)}
         onSelect={(token) => {
           updateOriginToken(token)
           setOpenDrawer(undefined)
@@ -182,13 +146,12 @@ export default function AssetSelectBox() {
       />
 
       <TokensDrawer
+        filter="allTokens"
         isOpen={openDrawer === "target" || false}
-        lifiChains={lifiChains}
         openDrawer="target"
         onClose={() => {
           setOpenDrawer(undefined)
         }}
-        tokens={supportedLifiTokens}
         onSelect={(token) => {
           updateTargetToken(token)
           setOpenDrawer(undefined)

@@ -1,6 +1,5 @@
 "use client"
 
-import { Token, getChains } from "@lifi/sdk"
 import Image from "next/image"
 import React, { useMemo, useState } from "react"
 import { IoMdCheckmark } from "react-icons/io"
@@ -10,81 +9,88 @@ import { swapState } from "../../swapStore"
 import styles from "./TokensDrawer.module.css"
 import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
+import { getChainIcon } from "@/components/Typo/ChainIcon"
 import { formatUSDValue, formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
-import { CELO, CELO_ADDRESS, ZERO_ADDRESS } from "@/ethers-utils/constants"
+import { getChainName } from "@/ethers-utils/constants"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { TokenIdentifier, TokenInfo } from "@/tokens/types"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
 
+//TODO create UI for search
+const search: string | undefined = undefined
+
 export const TokensDrawer = (props: {
-  tokens: Token[]
   isOpen: boolean
+  filter: "onlyTokensWithBalance" | "allTokens"
   onClose: () => void
-  onSelect: (token: Token) => void
+  onSelect: (token: TokenIdentifier & TokenInfo) => void
   openDrawer?: "origin" | "target"
-  lifiChains?: Awaited<ReturnType<typeof getChains>>
 }) => {
   const { translations } = useTranslation()
   const swapSnap = useSnapshot(swapState)
   const evmAddress = useSessionContext().signer?.EVM.address
-  const { balances } = useTokenBalances(config, evmAddress)
+  const { tokens, prices, balances } = useTokenBalances(config, evmAddress)
 
   const availableChains = useMemo(() => {
-    if (!props.lifiChains || !props.tokens) return []
-    return props.lifiChains.filter((chain) =>
-      props.tokens?.some((token) => token.chainId === chain.id),
-    )
-  }, [props.lifiChains, props.tokens])
+    switch (props.filter) {
+      case "onlyTokensWithBalance":
+        return Array.from(balances?.byChain.keys() ?? [])
+      default:
+        return Array.from(tokens?.keys() ?? [])
+    }
+  }, [tokens, balances, props.filter])
+  const [selectedChainId, setSelectedChainId] = useState<number>(
+    availableChains[0],
+  )
 
-  const [selectedChainId, setSelectedChainId] = useState(availableChains[0]?.id)
+  const consideredTokens = useMemo(() => {
+    const tokensForChain = tokens?.get(selectedChainId)
+    if (props.filter === "onlyTokensWithBalance") {
+      return tokensForChain
+        ?.values()
+        .filter((token) => balances?.byChain.getBy(token) !== undefined)
+    }
+    return tokensForChain?.values()
+  }, [tokens, balances, selectedChainId, props.filter])
 
   const availableTokens = useMemo(() => {
-    return props.tokens
-      .filter((token) => token.chainId === selectedChainId)
-      .slice(0, 200)
-  }, [selectedChainId, props.tokens])
-
-  const getTokenBalance = (token: Token) => {
-    if (!balances) return 0
-    const chain = balances.byChain.get(token.chainId)
-    if (!chain) return 0
-    const amount = chain.get(token.address)?.amount
-    // celo case
-    if (
-      token.chainId === CELO &&
-      token.address.toLowerCase() === CELO_ADDRESS.toLowerCase()
-    ) {
-      return Number(chain?.get(ZERO_ADDRESS)?.amount)
+    if (!consideredTokens) return []
+    let tokens = consideredTokens
+    if (search) {
+      tokens = tokens.filter((token) =>
+        token.symbol.toLowerCase().includes(search),
+      )
     }
-    return Number(amount || 0)
-  }
+    return Array.from(tokens.take(100))
+  }, [consideredTokens])
 
   return (
     <BottomSlider isOpen={props.isOpen} setIsOpen={props.onClose}>
       <div className={styles.chainList}>
         {/* chains */}
-        {availableChains.map((chain) => (
+        {availableChains.map((chainId) => (
           <div
-            key={chain.id}
+            key={chainId}
             className={[
               styles.chainBox,
-              selectedChainId === chain.id && styles.selected,
+              selectedChainId === chainId && styles.selected,
             ].join(" ")}
-            onClick={() => setSelectedChainId(chain.id)}
+            onClick={() => setSelectedChainId(chainId)}
           >
             <Image
-              src={chain.logoURI || Questionmark}
+              src={getChainIcon(chainId)}
               loader={({ src }) => src}
               unoptimized
               style={{ borderRadius: 50 }}
-              alt={chain.name}
+              alt={getChainName(chainId)}
               width={32}
               height={32}
             />
             <Typography style="12-400" color="--color-grey" align="left">
-              {chain.name}
+              {getChainName(chainId)}
             </Typography>
           </div>
         ))}
@@ -116,15 +122,20 @@ export const TokensDrawer = (props: {
               <div className={styles.tokenValues}>
                 <Typography style="12-400" color="--color-grey">
                   {translations.swap.drawerPriceTag}:{" "}
-                  {token?.priceUSD ? formatUSDValue(token?.priceUSD) : ""}
-                  {getTokenBalance(token) ? (
+                  {prices?.getBy(token)
+                    ? formatUSDValue(prices?.getBy(token) ?? "")
+                    : "NA"}
+                  {balances?.byChain.getBy(token) ? (
                     <>
                       {" "}
                       · {translations.swap.drawerBalanceTag}:{" "}
-                      {formatValue(getTokenBalance(token), {
-                        symbol: token.symbol,
-                        precision: 4,
-                      })}
+                      {formatValue(
+                        balances?.byChain.getBy(token)?.amount ?? 0,
+                        {
+                          symbol: token.symbol,
+                          precision: 4,
+                        },
+                      )}
                     </>
                   ) : null}
                 </Typography>

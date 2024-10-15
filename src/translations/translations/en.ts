@@ -170,6 +170,19 @@ const en: TypedTranslations = {
     routesReviewBtn: "Review",
     routesSearchingTag: "Searching for routes",
     routesSelectRouteTag: "Select a route",
+    swapDialog: {
+      title: "Review your transaction",
+      acceptBtnText: "Swap",
+      rejectBtnText: "Cancel",
+    },
+    swapNotification: {
+      swapInitiated: (amount: string, fromSymbol: string, toSymbol: string) =>
+        `Swapping ${amount} ${fromSymbol} to ${toSymbol}`,
+      swapSucceeded: (amount: string, fromSymbol: string, toSymbol: string) =>
+        `Swapped ${amount} ${fromSymbol} to ${toSymbol}`,
+      swapFailed: (amount: string, fromSymbol: string, toSymbol: string) =>
+        `Failed to swap ${amount} ${fromSymbol} to ${toSymbol}`,
+    },
   },
   installApp: {
     automatic: {
