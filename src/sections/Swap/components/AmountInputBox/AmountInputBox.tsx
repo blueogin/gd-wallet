@@ -5,8 +5,6 @@ import Image from "next/image"
 import React, { useEffect, useMemo, useState } from "react"
 import { useSnapshot } from "valtio"
 
-import { CELO, CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
-
 import { swapState, updateSwapAmount } from "../../swapStore"
 import styles from "./AmountInputBox.module.css"
 import { Questionmark } from "@/components/Icons"
@@ -39,13 +37,6 @@ export default function AmountInputBox() {
     }
     const chain = balances.byChain.get(origin.chainId)
     const amount = chain?.get(origin.address)?.amount
-    // celo case
-    if (
-      origin.chainId === CELO &&
-      origin.address.toLocaleLowerCase() === CELO_ADDRESS.toLocaleLowerCase()
-    ) {
-      return chain?.get(ZERO_ADDRESS)?.amount
-    }
     return Number(amount || 0)
   }, [balances, origin])
 

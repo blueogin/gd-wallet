@@ -26,6 +26,7 @@ const initializeLifi = async (account: Account) => {
     transport: http(config.rpcUrls[mainnet.id]),
   })
   createConfig({
+    apiUrl: config.lifiConfig.apiUrl,
     integrator: "goodwallet",
     providers: [
       EVM({

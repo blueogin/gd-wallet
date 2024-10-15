@@ -16,8 +16,10 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
+import { config } from "@/config"
 import { CELO, CELO_ADDRESS, ZERO_ADDRESS } from "@/ethers-utils"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
+import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import { useTranslation } from "@/translations/hooks/useTranslation"
 import {
@@ -34,6 +36,8 @@ const convertAddress = (chainId: number, tokenAddress: string) => {
   return tokenAddress
 }
 
+const supportedLifiTokens = config.lifiConfig.chainIds as ReadonlyArray<number>
+
 export default function RouteSlider() {
   const { captureEvent } = useAnalytics()
   const [selectedRoute, setSelectedRoute] = useState<Route>()
@@ -47,6 +51,10 @@ export default function RouteSlider() {
   const gotoHome = useRouteTransition(`/${locale}`)
   const sessionSnap = useSnapshot(sessionState)
   const session = sessionSnap.session
+  const { mutateBalances } = useTokenBalances(
+    config,
+    session?.signer.EVM.address,
+  )
 
   const { data, isValidating } = useSWRImmutable(
     origin &&
@@ -58,6 +66,19 @@ export default function RouteSlider() {
         fromAmount.toString(),
         origin.decimals,
       )
+      if (
+        !supportedLifiTokens.includes(origin.chainId) ||
+        !supportedLifiTokens.includes(target.chainId) ||
+        origin === target
+      ) {
+        return Promise.resolve({
+          routes: [],
+          unavailableRoutes: {
+            filteredOut: [],
+            failed: [],
+          },
+        })
+      }
       return getRoutes({
         fromAmount: parsedFromAmount.toString(),
         fromChainId: origin.chainId,
@@ -136,6 +157,7 @@ export default function RouteSlider() {
           toTokenSymbol: selectedRoute.toToken.symbol,
           amount: formattedAmount,
         })
+        mutateBalances()
       } else {
         throw new Error("Not all steps succeeded!")
       }
@@ -160,7 +182,7 @@ export default function RouteSlider() {
         amount: formattedAmount,
       })
     }
-  }, [selectedRoute, translations, gotoHome, captureEvent])
+  }, [selectedRoute, translations, gotoHome, captureEvent, mutateBalances])
 
   return (
     <>
