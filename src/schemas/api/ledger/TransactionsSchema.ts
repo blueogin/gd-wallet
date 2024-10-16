@@ -79,8 +79,6 @@ const scanInternalItemSchema = scanBaseSchema
 const scanErc20ItemSchema = scanBaseSchema
   .extend({
     tokenDecimal: castToNum,
-    tokenName: z.string(),
-    tokenSymbol: z.string(),
     contractAddress: z.string(),
     gasPrice: z.string(),
   })

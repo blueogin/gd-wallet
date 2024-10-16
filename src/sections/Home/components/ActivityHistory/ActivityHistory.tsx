@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useCallback, useState } from "react"
 
-import { ALL, MAINNETS } from "ethers-utils"
+import { ALL, CELO, CELO_ADDRESS, MAINNETS, ZERO_ADDRESS } from "ethers-utils"
 import { useTranslation } from "translations"
 
 import { ActivityHistoryItem } from "./ActivityHistoryItem"
@@ -71,6 +71,18 @@ export const ActivityHistory = () => {
     txList: Tx[],
   ): ActivityHistoryItem[] =>
     txList
+      .map((tx) => {
+        if (
+          tx.chainId === CELO &&
+          tx.tokenAddress.toLowerCase() === CELO_ADDRESS.toLowerCase()
+        ) {
+          return {
+            ...tx,
+            tokenAddress: ZERO_ADDRESS,
+          }
+        }
+        return tx
+      })
       .filter(
         (tx) =>
           tokens?.getBy({
@@ -78,31 +90,34 @@ export const ActivityHistory = () => {
             address: tx.tokenAddress,
           }) !== undefined,
       )
-      .map((tx) => ({
-        chainId: tx.chainId,
-        logoURI: tokens?.getBy({
+      .map((tx) => {
+        const token = tokens?.getBy({
           chainId: tx.chainId,
           address: tx.tokenAddress,
-        })?.logoURI,
-        symbol: tx.tokenSymbol,
-        amount: tx.amount,
-        direction: tx.txDirection,
-        timeStamp: new Date(tx.timestamp * 1000),
-        label: tx.method,
-        name: tx.tokenName,
-        from: tx.from,
-        to: tx.to,
-        gas: tx.gas,
-        txHash: tx.hash,
-        nativeToken: tokens?.getNativeBy({ chainId: tx.chainId }),
-        priceNative: prices?.getNativeBy({ chainId: tx.chainId }),
-        priceToken: prices?.getBy({
+        })
+        return {
           chainId: tx.chainId,
-          address: tx.tokenAddress,
-        }),
-        incoming: tx.txDirection === TxDirection.INCOMING,
-        showChainName: selectedChain.chainId === 0,
-      }))
+          logoURI: token?.logoURI,
+          symbol: token?.symbol ?? "",
+          amount: tx.amount,
+          direction: tx.txDirection,
+          timeStamp: new Date(tx.timestamp * 1000),
+          label: tx.method,
+          name: token?.name ?? "",
+          from: tx.from,
+          to: tx.to,
+          gas: tx.gas,
+          txHash: tx.hash,
+          nativeToken: tokens?.getNativeBy({ chainId: tx.chainId }),
+          priceNative: prices?.getNativeBy({ chainId: tx.chainId }),
+          priceToken: prices?.getBy({
+            chainId: tx.chainId,
+            address: tx.tokenAddress,
+          }),
+          incoming: tx.txDirection === TxDirection.INCOMING,
+          showChainName: selectedChain.chainId === 0,
+        }
+      })
 
   const filteredTxList = multiChainLedger
     ? mapTxListToActivityHistoryItemList(multiChainLedger)

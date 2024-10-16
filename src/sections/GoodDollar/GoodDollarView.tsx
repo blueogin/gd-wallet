@@ -329,8 +329,6 @@ export default function GoodDollarView() {
               from: txResponse.to ?? "0x0",
               to: txResponse.from ?? "0x0",
               tokenAddress: getG$ContractAddress(chainId, "GoodDollar"),
-              tokenName: "GoodDollar",
-              tokenSymbol: "G$",
               amount: amount.toString(),
               timestamp: new Date().getTime() / 1000,
               txDirection: TxDirection.INCOMING,

@@ -11,8 +11,6 @@ export type Tx = {
   from: string
   to: string
   gas?: string
-  tokenName: string
-  tokenSymbol: string
   tokenAddress: string
   method: string
   txDirection: TxDirection

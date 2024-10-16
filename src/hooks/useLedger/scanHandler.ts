@@ -62,10 +62,6 @@ const transformTxList = async (
           t.type === TransactionType.ERC20
             ? t.tokenDecimal
             : nativeToken.decimals
-        const tokenSymbol =
-          t.type === TransactionType.ERC20 ? t.tokenSymbol : nativeToken.symbol
-        const tokenName =
-          t.type === TransactionType.ERC20 ? t.tokenName : nativeToken.name
 
         const tokenAddress =
           t.type === TransactionType.ERC20 ? t.contractAddress : ZERO_ADDRESS
@@ -84,13 +80,11 @@ const transformTxList = async (
             t.type === TransactionType.FuseInternal
               ? t.transactionHash
               : t.hash,
-          tokenSymbol: tokenSymbol,
           timestamp: t.timeStamp,
           chainId,
           amount,
           method,
           txDirection,
-          tokenName,
           tokenAddress,
           from: t.from,
           to: t.to,

@@ -408,8 +408,6 @@ export const useSubmitTransaction = () => {
           from: signer.EVM.address,
           to: txResponse.to ?? "0x0",
           tokenAddress: address,
-          tokenName: selectedToken.name,
-          tokenSymbol: symbol,
           amount: amount,
           timestamp: new Date().getTime() / 1000,
           txDirection: TxDirection.OUTGOING,

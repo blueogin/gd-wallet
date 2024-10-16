@@ -7,6 +7,7 @@ import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
 import { deepClone } from "valtio/utils"
 
+import { getPropagatingTxs } from "../../lifiUtils"
 import { clearStore, swapState } from "../../swapStore"
 import { RouteBox } from "../RouteBox/RouteBox"
 import { ConfirmSwapDialog } from "../SwapDialog/ConfirmSwapDialog"
@@ -18,6 +19,7 @@ import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { config } from "@/config"
 import { CELO, CELO_ADDRESS, ZERO_ADDRESS } from "@/ethers-utils"
+import { addPropagatingTx } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { sessionState } from "@/login/context/SessionContext/storage"
@@ -138,7 +140,13 @@ export default function RouteSlider() {
       const allStepsSucceeded = routeExtended.steps.every(
         (step) => step.execution?.status === "DONE",
       )
+
       if (allStepsSucceeded) {
+        const propagatingTxs = getPropagatingTxs(routeExtended)
+        for (const tx of propagatingTxs) {
+          addPropagatingTx(tx)
+        }
+
         updateNotification({
           id: notifId,
           autoClose: true,
