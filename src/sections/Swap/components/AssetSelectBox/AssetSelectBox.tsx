@@ -7,7 +7,7 @@ import { useSnapshot } from "valtio"
 
 import { TokensDrawer } from "../TokensDrawer/TokensDrawer"
 import styles from "./AssetSelectBox.module.css"
-import { Questionmark, SwapGradient } from "@/components/Icons"
+import { Questionmark, Swap } from "@/components/Icons"
 import { getChainName } from "@/ethers-utils"
 import {
   swapState,
@@ -75,12 +75,7 @@ export default function AssetSelectBox() {
       </div>
 
       {/*Swap icon */}
-      <Image
-        src={SwapGradient}
-        alt="Swap"
-        unoptimized
-        className={styles.swapIcon}
-      />
+      <Image src={Swap} alt="Swap" unoptimized className={styles.swapIcon} />
 
       <div
         className={styles.symbolSelectBox}

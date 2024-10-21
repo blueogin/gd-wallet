@@ -22,7 +22,7 @@ const en: TypedTranslations = {
   home: {
     send: "Send",
     receive: "Receive",
-    swap: "Swap",
+    swap: "Exchange",
     claim: "Claim",
     walletConnect: "WalletConnect",
     deposit: "Deposit",
@@ -157,7 +157,7 @@ const en: TypedTranslations = {
     continueButton: "Continue",
   },
   swap: {
-    title: "Swap",
+    title: "Exchange",
     selectBoxFromHeader: "From",
     selectBoxFromPlaceholder: "Select an origin token",
     selectBoxToHeader: "To",
@@ -172,14 +172,14 @@ const en: TypedTranslations = {
     routesSelectRouteTag: "Select a route",
     swapDialog: {
       title: "Review your transaction",
-      acceptBtnText: "Swap",
+      acceptBtnText: "Exchange",
       rejectBtnText: "Cancel",
     },
     swapNotification: {
       swapInitiated: (amount: string, fromSymbol: string, toSymbol: string) =>
-        `Swapping ${amount} ${fromSymbol} to ${toSymbol}`,
+        `Exchanging ${amount} ${fromSymbol} to ${toSymbol}`,
       swapSucceeded: (amount: string, fromSymbol: string, toSymbol: string) =>
-        `Swapped ${amount} ${fromSymbol} to ${toSymbol}`,
+        `Exchanged ${amount} ${fromSymbol} to ${toSymbol}`,
       swapFailed: (amount: string, fromSymbol: string, toSymbol: string) =>
         `Failed to swap ${amount} ${fromSymbol} to ${toSymbol}`,
     },

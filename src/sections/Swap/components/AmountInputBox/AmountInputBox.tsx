@@ -3,6 +3,7 @@
 import { useDebouncedEffect } from "@react-hookz/web"
 import Image from "next/image"
 import React, { useEffect, useMemo, useState } from "react"
+import { IoMdCloseCircle } from "react-icons/io"
 import { useSnapshot } from "valtio"
 
 import { swapState, updateSwapAmount } from "../../swapStore"
@@ -72,10 +73,10 @@ export default function AmountInputBox() {
               type="number"
               pattern={"d*"}
               min={0}
-              max={maxAmount}
+              // max={maxAmount}
               value={uiAmount}
               onChange={(e) => {
-                if (e.currentTarget.valueAsNumber > Number(maxAmount)) return
+                if (e.currentTarget.valueAsNumber > maxAmount) return
                 setUiAmount(e.currentTarget.valueAsNumber)
               }}
             />
@@ -86,18 +87,34 @@ export default function AmountInputBox() {
           </div>
 
           <div className={styles.maxBtnBox}>
-            <button
-              type="button"
-              className={styles.maxBtn}
-              onClick={() => {
-                if (!maxAmount) return
-                setUiAmount(Number(maxAmount))
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: "8px",
               }}
             >
-              <Typography style="12-600" color="--color-blue">
-                MAX
-              </Typography>
-            </button>
+              {uiAmount ? (
+                <IoMdCloseCircle
+                  size={20}
+                  color="grey"
+                  onClick={() => setUiAmount(0)}
+                />
+              ) : null}
+              <button
+                type="button"
+                className={styles.maxBtn}
+                onClick={() => {
+                  if (!maxAmount) return
+                  setUiAmount(Number(maxAmount.toFixed(origin.decimals)))
+                }}
+              >
+                <Typography style="12-600" color="--color-blue">
+                  MAX
+                </Typography>
+              </button>
+            </div>
 
             <Typography style="14-400" color="--color-grey" noWrap={true}>
               {maxAmount

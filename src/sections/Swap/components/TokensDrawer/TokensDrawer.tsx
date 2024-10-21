@@ -2,7 +2,8 @@
 
 import Image from "next/image"
 import React, { useMemo, useState } from "react"
-import { IoMdCheckmark } from "react-icons/io"
+import { IoMdCheckmark, IoMdCloseCircle } from "react-icons/io"
+import { MdSearch } from "react-icons/md"
 import { useSnapshot } from "valtio"
 
 import { swapState } from "../../swapStore"
@@ -19,9 +20,6 @@ import { TokenIdentifier, TokenInfo } from "@/tokens/types"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
 
-//TODO create UI for search
-const search: string | undefined = undefined
-
 export const TokensDrawer = (props: {
   isOpen: boolean
   filter: "onlyTokensWithBalance" | "allTokens"
@@ -33,6 +31,8 @@ export const TokensDrawer = (props: {
   const swapSnap = useSnapshot(swapState)
   const evmAddress = useSessionContext().signer?.EVM.address
   const { tokens, prices, balances } = useTokenBalances(config, evmAddress)
+
+  const [search, setSearch] = useState<string>("")
 
   const availableChains = useMemo(() => {
     switch (props.filter) {
@@ -52,20 +52,25 @@ export const TokensDrawer = (props: {
       return tokensForChain
         ?.values()
         .filter((token) => balances?.byChain.getBy(token) !== undefined)
+        .toArray()
     }
-    return tokensForChain?.values()
+    return tokensForChain?.values().toArray()
   }, [tokens, balances, selectedChainId, props.filter])
 
-  const availableTokens = useMemo(() => {
+  const trimmedSearch = useMemo(() => search.trim(), [search])
+
+  const searchTokens = useMemo(() => {
     if (!consideredTokens) return []
-    let tokens = consideredTokens
-    if (search) {
-      tokens = tokens.filter((token) =>
-        token.symbol.toLowerCase().includes(search),
+    let filteredTokens = consideredTokens
+    if (trimmedSearch) {
+      filteredTokens = consideredTokens.filter(
+        (token) =>
+          token.symbol.toLowerCase().includes(trimmedSearch.toLowerCase()) ||
+          token.name.toLowerCase().includes(trimmedSearch.toLowerCase()),
       )
     }
-    return Array.from(tokens.take(100))
-  }, [consideredTokens])
+    return filteredTokens.slice(0, 100)
+  }, [consideredTokens, trimmedSearch])
 
   return (
     <BottomSlider isOpen={props.isOpen} setIsOpen={props.onClose}>
@@ -96,9 +101,28 @@ export const TokensDrawer = (props: {
         ))}
       </div>
 
+      <div className={styles.searchBox}>
+        <MdSearch size={18} className={styles.searchIcon} />
+        <input
+          title="Search field"
+          className={styles.searchInput}
+          type="text"
+          placeholder={"Search token"}
+          value={search}
+          onChange={(e) => setSearch(e.currentTarget.value)}
+        />
+        {search ? (
+          <IoMdCloseCircle
+            className={styles.clearIcon}
+            size={20}
+            onClick={() => setSearch("")}
+          />
+        ) : null}
+      </div>
+
       {/* tokens */}
       <div className={styles.tokenList}>
-        {availableTokens.map((token) => (
+        {searchTokens.map((token) => (
           <div
             onClick={() => props.onSelect(token)}
             key={token.address}
