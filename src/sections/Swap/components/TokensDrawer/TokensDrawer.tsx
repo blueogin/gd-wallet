@@ -47,20 +47,20 @@ export const TokensDrawer = (props: {
   )
 
   const consideredTokens = useMemo(() => {
-    const tokensForChain = tokens?.get(selectedChainId)
+    const tokensForChain = Array.from(
+      tokens?.get(selectedChainId)?.values() ?? [],
+    )
     if (props.filter === "onlyTokensWithBalance") {
-      return tokensForChain
-        ?.values()
-        .filter((token) => balances?.byChain.getBy(token) !== undefined)
-        .toArray()
+      return tokensForChain.filter(
+        (token) => balances?.byChain.getBy(token) !== undefined,
+      )
     }
-    return tokensForChain?.values().toArray()
+    return tokensForChain
   }, [tokens, balances, selectedChainId, props.filter])
 
   const trimmedSearch = useMemo(() => search.trim(), [search])
 
   const searchTokens = useMemo(() => {
-    if (!consideredTokens) return []
     let filteredTokens = consideredTokens
     if (trimmedSearch) {
       filteredTokens = consideredTokens.filter(
