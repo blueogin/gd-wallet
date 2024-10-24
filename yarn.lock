@@ -10384,7 +10384,7 @@ __metadata:
     tailwindcss: "npm:^3.4.13"
     type-fest: "npm:^4.26.1"
     typescript: "npm:^5.6.3"
-    valtio: "npm:^2.0.0"
+    valtio: "npm:^2.1.0"
     zod: "npm:^3.23.8"
   languageName: unknown
   linkType: soft
@@ -17919,9 +17919,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"valtio@npm:^2.0.0":
-  version: 2.0.0
-  resolution: "valtio@npm:2.0.0"
+"valtio@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "valtio@npm:2.1.0"
   dependencies:
     proxy-compare: "npm:^3.0.0"
   peerDependencies:
@@ -17932,7 +17932,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/735fe91d547b87f45a1710c3292612d6d7b89b40113b468a5a3503c17b8093620afc14337499490f1ca28aceae2ed019d888c1e43483ac48b888d59d5f18aa98
+  checksum: 10c0/ddff33db5f0094605bbcaf98b23752c6ef168591b69a5cc85859cc5b21935f12a9390cd831ef010eadab4fb8e24bef72be97fe6e200afbff9a4678c437f360bb
   languageName: node
   linkType: hard
 

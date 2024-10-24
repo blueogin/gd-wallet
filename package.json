@@ -34,7 +34,7 @@
     "react-jazzicon": "^1.0.4",
     "react-qrcode-reader": "^2.3.14",
     "swr": "^2.2.5",
-    "valtio": "^2.0.0",
+    "valtio": "^2.1.0",
     "zod": "^3.23.8"
   },
   "devDependencies": {
