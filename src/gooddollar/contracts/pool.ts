@@ -3,6 +3,7 @@
 import Faucet from "@gooddollar/goodprotocol/artifacts/abis/Faucet.min.json"
 import GoodDollar from "@gooddollar/goodprotocol/artifacts/abis/GoodDollar.min.json"
 import Identity from "@gooddollar/goodprotocol/artifacts/abis/IdentityV2.min.json"
+import Invites from "@gooddollar/goodprotocol/artifacts/abis/InvitesV2.min.json"
 import UBIScheme from "@gooddollar/goodprotocol/artifacts/abis/UBIScheme.min.json"
 import ContractsAddress from "@gooddollar/goodprotocol/releases/deployment.json"
 import type { InterfaceAbi } from "ethers/abi"
@@ -20,6 +21,7 @@ const abis: Record<string, { abi: InterfaceAbi }> = {
   Faucet,
   GoodDollar,
   OneTimeReward,
+  Invites,
 }
 
 //TODO OneTimeReward not yet added to deployment.json

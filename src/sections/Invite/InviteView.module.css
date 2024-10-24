@@ -1,0 +1,85 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  padding: 24px;
+
+  /* hide scroll bar */
+  scrollbar-width: none;
+}
+
+.pageContainer::-webkit-scrollbar {
+  display: none;
+}
+
+.headerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.sliderContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+}
+
+.gradientStepBtn {
+  border-radius: 50%;
+  background-color: black;
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background-image: linear-gradient(90deg, #6933ff 0%, #1a85ff 100%);
+}
+
+.inviteSection {
+  border-radius: 16px;
+  border: 1px solid #424242;
+  display: flex;
+  padding: 24px;
+  gap: 16px;
+  flex-direction: column;
+  width: 100%;
+}
+
+.btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 8px;
+  height: 35px;
+  width: fit-content;
+  background: rgba(24, 132, 255, 0.3);
+  border-radius: 100px;
+}
+
+.btn:disabled {
+  background: #4d4d4d;
+  color: black;
+}
+
+.input {
+  background-color: transparent;
+  outline: none;
+  border: none;
+  color: white;
+}
+
+.input::placeholder {
+  color: #b0b0b0;
+  font-size: 14px;
+  font-weight: 400;
+  color: #4d4d4d;
+}

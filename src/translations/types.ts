@@ -167,8 +167,8 @@ export type SupportTranslations = {
 
 export type InviteTranslations = {
   title: string
-  reward: string
-  inviteeReward: string
+  reward: (amount: string) => string
+  inviteeReward: (amount: string) => string
   how: string
   invite: string
   inviteCode: string

@@ -7,6 +7,7 @@ import { MdContentCopy, MdOutlineWarningAmber } from "react-icons/md"
 
 import { useTranslation } from "translations"
 
+import useLocalStoredInvCode from "../Invite/useLocalStoredInvCode"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ThreeDotsButton, ToolbarButton } from "@/components/Form/Button/Button"
@@ -28,7 +29,7 @@ export default function OptionsView() {
   const { createNotification } = useNotifications()
   const optionsTranslations = translations.options
   setBottomSheetProps({ title: optionsTranslations.title })
-
+  const { clearLocalStoredInvCode } = useLocalStoredInvCode()
   const { signer, logout: _logout } = useSessionContext()
   const { captureEvent, logout: logoutAnalytics } = useAnalytics()
 
@@ -83,16 +84,24 @@ export default function OptionsView() {
   const gotoRoot = useRouteTransition(`/${locale}`)
 
   const logout = useCallback(async () => {
+    clearLocalStoredInvCode()
+
     if (!_logout) {
       throw new Error("logout function is not defined")
     }
     await Sentry.close()
-    await _logout()
+    _logout()
     captureEvent({ type: AnalyticsEventTypes.LoggedOut })
     logoutAnalytics()
     postMessageToReactNative({ type: "LOGOUT" })
     gotoRoot()
-  }, [gotoRoot, _logout, captureEvent, logoutAnalytics])
+  }, [
+    clearLocalStoredInvCode,
+    _logout,
+    captureEvent,
+    logoutAnalytics,
+    gotoRoot,
+  ])
 
   //We read it directly from localStorage, to not expose a getPrivateKey function in the SessionContext
   const getEvmPrivateKey = useCallback(async () => {

@@ -126,8 +126,10 @@ const en: TypedTranslations = {
   },
   invite: {
     title: "Invite Friends",
-    reward: "Get a 100 G$ reward every time a friend joins!",
-    inviteeReward: "(Your invitee will also receive 50 G$ reward)",
+    reward: (amount: string) =>
+      `Get a ${amount} reward every time a friend joins!`,
+    inviteeReward: (amount: string) =>
+      `(Your invitee will also receive ${amount} reward)`,
     how: "How it works",
     invite: "Your personal invite link",
     inviteCode: "Use invite code",

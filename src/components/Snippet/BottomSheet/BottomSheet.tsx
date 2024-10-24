@@ -66,7 +66,12 @@ export const BottomSheet: FC<BottomSheetProps> = ({
           </div>
 
           {/* body */}
-          <div className="flex-1 overflow-y-auto">{children}</div>
+          <div
+            style={{ scrollbarWidth: "none" }}
+            className="flex-1 overflow-y-auto scrollbar-hide"
+          >
+            {children}
+          </div>
         </div>
       </div>
     </div>

@@ -127,9 +127,10 @@ const da: TypedTranslations = {
   },
   invite: {
     title: "Inviter Venner",
-    reward: "Få en belønning på 100 G$ hver gang en ven tilmelder sig!",
-    inviteeReward:
-      "(Den ven du inviterer vil også modtage en belønning på 50 G$)",
+    reward: (amount: string) =>
+      `Få en belønning på ${amount} hver gang en ven tilmelder sig!`,
+    inviteeReward: (amount: string) =>
+      `(Den ven du inviterer vil også modtage en belønning på ${amount})`,
     how: "Hvordan det fungerer",
     invite: "Dit personlige invitationslink",
     inviteCode: "Benyt invitationskode",

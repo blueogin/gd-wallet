@@ -21,7 +21,9 @@ export type InfoButtonProps = Omit<IconButtonProps, "children" | "icon">
 
 export type ToolbarButtonProps = Omit<IconButtonProps, "className" | "hint">
 
-export type CopyButtonProps = Pick<IconButtonProps, "onClick" | "disabled">
+export type CopyButtonProps = Pick<IconButtonProps, "onClick" | "disabled"> & {
+  size?: number
+}
 
 export type PrimaryButtonProps = ComponentPropsWithoutRef<"button"> & {
   btnClassName?: string
@@ -116,29 +118,6 @@ export const SecondaryButton: FC<SecondaryButtonProps> = ({
   )
 }
 
-export const TextButton: FC<SecondaryButtonProps> = ({
-  disabled,
-  onClick,
-  children,
-}) => {
-  const buttonDisabled = disabled
-  const buttonClass = disabled
-    ? "bg-gray-5 text-black"
-    : "bg-[#1784ff] text-white"
-
-  return (
-    <div className="flex">
-      <button
-        disabled={buttonDisabled}
-        className={`items-center self-stretch justify-center px-4 py-2 rounded-full font-semibold ${buttonClass}`}
-        onClick={onClick}
-      >
-        {children}
-      </button>
-    </div>
-  )
-}
-
 export const IconButton: FC<IconButtonProps> = ({
   width,
   height,
@@ -189,15 +168,19 @@ export const ToolbarButton: FC<ToolbarButtonProps> = ({
   </div>
 )
 
-export const CopyButton: FC<CopyButtonProps> = ({ onClick, disabled }) => (
+export const CopyButton: FC<CopyButtonProps> = ({
+  onClick,
+  disabled,
+  size,
+}) => (
   <IconButton
     className={`rounded-full p-2 ${disabled ? "bg-blue-1" : "bg-gray-8"}`}
     onClick={onClick}
     disabled={disabled}
     icon={disabled ? CheckIcon : CopyIcon}
     hint="Copy"
-    height={24}
-    width={24}
+    height={size ?? 24}
+    width={size ?? 24}
   />
 )
 
