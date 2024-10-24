@@ -2,7 +2,7 @@
 
 import { Route, executeRoute, getRoutes } from "@lifi/sdk"
 import { formatUnits, parseUnits } from "ethers"
-import { useCallback, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
 import { deepClone } from "valtio/utils"
@@ -61,14 +61,14 @@ export default function RouteSlider() {
   const { data, isValidating } = useSWRImmutable(
     origin &&
       target &&
-      session &&
-      fromAmount > 0 && [origin, target, session, fromAmount, "lifi/routes"],
+      session && [origin, target, session, fromAmount, "lifi/routes"],
     ([origin, target, session, fromAmount]) => {
       const parsedFromAmount = parseUnits(
         fromAmount.toString(),
         origin.decimals,
       )
       if (
+        fromAmount <= 0 ||
         !supportedLifiTokens.includes(origin.chainId) ||
         !supportedLifiTokens.includes(target.chainId) ||
         origin === target
@@ -91,11 +91,29 @@ export default function RouteSlider() {
       })
     },
     {
-      refreshInterval: 30000,
+      refreshInterval: 120000,
+      refreshWhenHidden: false,
+      keepPreviousData: false,
     },
   )
-
   const routes = data?.routes
+  useEffect(() => {
+    if (isValidating) {
+      return
+    }
+
+    // Check if the previously selected route is in the new routes
+    const foundExistingRoute = routes?.find(
+      (route) => route.id === selectedRoute?.id,
+    )
+    if (foundExistingRoute) {
+      return
+    }
+
+    // Set the first route as the default selected
+    setSelectedRoute(routes?.[0])
+  }, [isValidating, routes, selectedRoute])
+
   const handleReview = useCallback(async () => {
     if (!selectedRoute) return
 
@@ -222,7 +240,10 @@ export default function RouteSlider() {
         </div>
       ) : null}
 
-      <SecondaryButton disabled={!selectedRoute?.id} onClick={handleReview}>
+      <SecondaryButton
+        disabled={isValidating || !selectedRoute?.id}
+        onClick={handleReview}
+      >
         {translations.swap.routesReviewBtn}
       </SecondaryButton>
     </>
