@@ -25,7 +25,7 @@
     "itertools": "^2.3.2",
     "lodash": "^4.17.21",
     "next": "^14.2.15",
-    "pino-pretty": "^11.2.2",
+    "pino-pretty": "^11.3.0",
     "qrcode.react": "^4.0.1",
     "react": "^18.3.1",
     "react-children-utilities": "^2.10.0",
