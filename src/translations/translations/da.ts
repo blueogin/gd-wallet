@@ -189,6 +189,18 @@ const da: TypedTranslations = {
       swapFailed: (amount: string, fromSymbol: string, toSymbol: string) =>
         `Fejlede at veksle ${amount} ${fromSymbol} til ${toSymbol}`,
     },
+    errors: {
+      originEqualsTarget: "Til og fra tokens er de samme",
+      invalidAmount: "Ugyldigt beløb",
+      originChainNotSupported: "fra-chain ikke understøttet",
+      targetChainNotSupported: "til-chain ikke understøttet",
+      insufficientBalanceForGas: (
+        chainName: string,
+        requiredGas: string,
+        symbol: string,
+      ) =>
+        `Utilstrækkelig ${chainName} balance for gas. Påkrævet: ${requiredGas} ${symbol}`,
+    },
   },
   installApp: {
     automatic: {

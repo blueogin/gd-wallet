@@ -1,6 +1,6 @@
 "use client"
 
-import { Route, executeRoute, getRoutes } from "@lifi/sdk"
+import { Route, executeRoute, getGasRecommendation, getRoutes } from "@lifi/sdk"
 import { formatUnits, parseUnits } from "ethers"
 import { useCallback, useEffect, useState } from "react"
 import useSWRImmutable from "swr/immutable"
@@ -18,7 +18,7 @@ import { useAnalytics } from "@/analytics/useAnalytics"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { config } from "@/config"
-import { CELO, CELO_ADDRESS, ZERO_ADDRESS } from "@/ethers-utils"
+import { CELO, CELO_ADDRESS, ZERO_ADDRESS, getChainName } from "@/ethers-utils"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -53,36 +53,89 @@ export default function RouteSlider() {
   const gotoHome = useRouteTransition(`/${locale}`)
   const sessionSnap = useSnapshot(sessionState)
   const session = sessionSnap.session
-  const { mutateBalances } = useTokenBalances(
+  const { mutateBalances, balances, tokens } = useTokenBalances(
     config,
     session?.signer.EVM.address,
   )
 
-  const { data, isValidating } = useSWRImmutable(
+  const { data, isValidating, error } = useSWRImmutable(
     origin &&
       target &&
       session && [origin, target, session, fromAmount, "lifi/routes"],
-    ([origin, target, session, fromAmount]) => {
-      const parsedFromAmount = parseUnits(
+    async ([origin, target, session, fromAmount]) => {
+      if (origin === target) {
+        throw new Error(translations.swap.errors.originEqualsTarget)
+      }
+      if (fromAmount <= 0) {
+        throw new Error(translations.swap.errors.invalidAmount)
+      }
+      if (!supportedLifiTokens.includes(origin.chainId)) {
+        throw new Error(translations.swap.errors.originChainNotSupported)
+      }
+      if (!supportedLifiTokens.includes(target.chainId)) {
+        throw new Error(translations.swap.errors.targetChainNotSupported)
+      }
+
+      const gasRecommendation = await getGasRecommendation({
+        chainId: origin.chainId,
+        fromChain: origin.chainId,
+        fromToken: convertAddress(origin.chainId, origin.address),
+      })
+      let adjustedFromAmount = parseUnits(
         fromAmount.toString(),
         origin.decimals,
       )
-      if (
-        fromAmount <= 0 ||
-        !supportedLifiTokens.includes(origin.chainId) ||
-        !supportedLifiTokens.includes(target.chainId) ||
-        origin === target
-      ) {
-        return Promise.resolve({
-          routes: [],
-          unavailableRoutes: {
-            filteredOut: [],
-            failed: [],
-          },
-        })
+      if (gasRecommendation.recommended) {
+        const requiredForGas = BigInt(gasRecommendation.recommended.amount)
+        const formattedGas = formatUnits(
+          requiredForGas,
+          gasRecommendation.recommended.token.decimals,
+        )
+        const nativeToken = tokens?.getNativeBy({ chainId: origin.chainId })
+        if (!nativeToken) {
+          throw new Error("Native token not found")
+        }
+        if (origin.address === ZERO_ADDRESS) {
+          adjustedFromAmount -= requiredForGas
+          if (adjustedFromAmount <= 0) {
+            throw new Error(
+              translations.swap.errors.insufficientBalanceForGas(
+                getChainName(origin.chainId),
+                formattedGas,
+                nativeToken.symbol,
+              ),
+            )
+          }
+        } else {
+          const nativeBalance = balances?.byChain.getNativeBy({
+            chainId: origin.chainId,
+          })?.amount
+          if (!nativeBalance) {
+            throw new Error(
+              translations.swap.errors.insufficientBalanceForGas(
+                getChainName(origin.chainId),
+                formattedGas,
+                nativeToken.symbol,
+              ),
+            )
+          }
+          const nativeBalanceWei = parseUnits(
+            nativeBalance,
+            nativeToken?.decimals,
+          )
+          if (nativeBalanceWei < requiredForGas) {
+            throw new Error(
+              translations.swap.errors.insufficientBalanceForGas(
+                getChainName(origin.chainId),
+                formattedGas,
+                nativeToken.symbol,
+              ),
+            )
+          }
+        }
       }
       return getRoutes({
-        fromAmount: parsedFromAmount.toString(),
+        fromAmount: adjustedFromAmount.toString(),
         fromChainId: origin.chainId,
         fromTokenAddress: convertAddress(origin.chainId, origin.address),
         toChainId: target.chainId,
@@ -225,6 +278,11 @@ export default function RouteSlider() {
         </div>
       )}
 
+      {error instanceof Error ? (
+        <Typography style="14-600" align="center" color="--color-red">
+          {error.message}
+        </Typography>
+      ) : null}
       {isValidating ? <LoadingSpinner /> : null}
 
       {routes && routes.length > 0 ? (

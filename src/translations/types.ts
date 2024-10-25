@@ -116,6 +116,17 @@ export type SwapTranslations = {
     ) => string
     swapFailed: (amount: string, fromSymbol: string, toSymbol: string) => string
   }
+  errors: {
+    originEqualsTarget: string
+    invalidAmount: string
+    originChainNotSupported: string
+    targetChainNotSupported: string
+    insufficientBalanceForGas: (
+      chainName: string,
+      requiredGas: string,
+      symbol: string,
+    ) => string
+  }
 }
 
 export type InstallAppTranslations = {

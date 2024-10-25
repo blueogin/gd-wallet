@@ -186,6 +186,18 @@ const en: TypedTranslations = {
       swapFailed: (amount: string, fromSymbol: string, toSymbol: string) =>
         `Failed to swap ${amount} ${fromSymbol} to ${toSymbol}`,
     },
+    errors: {
+      originEqualsTarget: "Origin and target tokens are the same",
+      invalidAmount: "Invalid amount",
+      originChainNotSupported: "Origin chain not supported",
+      targetChainNotSupported: "Target chain not supported",
+      insufficientBalanceForGas: (
+        chainName: string,
+        requiredGas: string,
+        symbol: string,
+      ) =>
+        `Insufficient ${chainName} balance for gas. Required: ${requiredGas} ${symbol}`,
+    },
   },
   installApp: {
     automatic: {
