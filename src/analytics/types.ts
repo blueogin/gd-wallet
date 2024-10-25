@@ -32,6 +32,7 @@ export enum AnalyticsEventTypes {
   BalanceSnapshot = "Balance_Snapshot",
   SwapSucceeded = "Swap_Succeeded",
   SwapFailed = "Swap_Failed",
+  GotoOldGoodWallet = "Goto_Old_GoodWallet",
 }
 
 export type AnalyticsEvent =
@@ -178,4 +179,7 @@ export type AnalyticsEvent =
       fromTokenSymbol: string
       toTokenSymbol: string
       amount: string
+    }
+  | {
+      type: AnalyticsEventTypes.GotoOldGoodWallet
     }

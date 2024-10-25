@@ -83,6 +83,7 @@ const da: TypedTranslations = {
       "Du er ved at eksportere din private nøgle, som giver fuld adgang til din wallet og alle dine aktiver. Du er ansvarlig for at holde den sikker.",
     legal: "Juridisk",
     welcomeReward: "Velkomstbelønning",
+    gotoGW1: "Gammel GoodWallet",
   },
   receive: {
     title: "Modtag",

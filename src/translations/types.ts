@@ -71,6 +71,7 @@ export type OptionsTranslations = {
   copyPrivate: string
   copiedPublicKey: string
   copiedPrivateKey: string
+  gotoGW1: string
   inviteFriends: string
   confirmation: string
   privateKeyExportDisclaimer: string

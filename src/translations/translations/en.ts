@@ -82,6 +82,7 @@ const en: TypedTranslations = {
       "You are about to export your private key which grants full access to your wallet and any held assets. You are responsible for keeping this secure.",
     legal: "Legal",
     welcomeReward: "Welcome Reward",
+    gotoGW1: "Legacy GoodWallet",
   },
   receive: {
     title: "Receive",

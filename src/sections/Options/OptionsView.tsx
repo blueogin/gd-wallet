@@ -11,7 +11,7 @@ import useLocalStoredInvCode from "../Invite/useLocalStoredInvCode"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ThreeDotsButton, ToolbarButton } from "@/components/Form/Button/Button"
-import { Invite, Legal, Logout, Support } from "@/components/Icons"
+import { Invite, Legacy, Legal, Logout, Support } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { truncateString } from "@/components/Utils/format"
@@ -139,6 +139,15 @@ export default function OptionsView() {
           </ToolbarButton>
           <ToolbarButton icon={Legal} onClick={gotoLegal}>
             {optionsTranslations.legal}
+          </ToolbarButton>
+          <ToolbarButton
+            icon={Legacy}
+            onClick={() => {
+              captureEvent({ type: AnalyticsEventTypes.GotoOldGoodWallet })
+              window.location.href = "https://wallet.gooddollar.org?isV1=true"
+            }}
+          >
+            {optionsTranslations.gotoGW1}
           </ToolbarButton>
           <ToolbarButton icon={Logout} onClick={logout}>
             {optionsTranslations.logout}
