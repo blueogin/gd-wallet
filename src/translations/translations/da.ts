@@ -182,24 +182,20 @@ const da: TypedTranslations = {
       rejectBtnText: "Annuller",
     },
     swapNotification: {
-      swapInitiated: (amount: string, fromSymbol: string, toSymbol: string) =>
-        `Veksler ${amount} ${fromSymbol} til ${toSymbol}`,
-      swapSucceeded: (amount: string, fromSymbol: string, toSymbol: string) =>
-        `Vekslede ${amount} ${fromSymbol} til ${toSymbol}`,
-      swapFailed: (amount: string, fromSymbol: string, toSymbol: string) =>
-        `Fejlede at veksle ${amount} ${fromSymbol} til ${toSymbol}`,
+      swapInitiated: (formattedFromAmount: string, toSymbol: string) =>
+        `Veksler ${formattedFromAmount} til ${toSymbol}`,
+      swapSucceeded: (formattedFromAmount: string, toSymbol: string) =>
+        `Vekslede ${formattedFromAmount} til ${toSymbol}`,
+      swapFailed: (formattedFromAmount: string, toSymbol: string) =>
+        `Fejlede at veksle ${formattedFromAmount} til ${toSymbol}`,
     },
     errors: {
       originEqualsTarget: "Til og fra tokens er de samme",
       invalidAmount: "Ugyldigt beløb",
       originChainNotSupported: "fra-chain ikke understøttet",
       targetChainNotSupported: "til-chain ikke understøttet",
-      insufficientBalanceForGas: (
-        chainName: string,
-        requiredGas: string,
-        symbol: string,
-      ) =>
-        `Utilstrækkelig ${chainName} balance for gas. Påkrævet: ${requiredGas} ${symbol}`,
+      insufficientBalanceForGas: (chainName: string, requiredGas: string) =>
+        `Utilstrækkelig ${chainName} balance for gas. Påkrævet: ${requiredGas}`,
     },
   },
   installApp: {

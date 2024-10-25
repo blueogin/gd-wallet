@@ -179,24 +179,20 @@ const en: TypedTranslations = {
       rejectBtnText: "Cancel",
     },
     swapNotification: {
-      swapInitiated: (amount: string, fromSymbol: string, toSymbol: string) =>
-        `Exchanging ${amount} ${fromSymbol} to ${toSymbol}`,
-      swapSucceeded: (amount: string, fromSymbol: string, toSymbol: string) =>
-        `Exchanged ${amount} ${fromSymbol} to ${toSymbol}`,
-      swapFailed: (amount: string, fromSymbol: string, toSymbol: string) =>
-        `Failed to swap ${amount} ${fromSymbol} to ${toSymbol}`,
+      swapInitiated: (formattedFromAmount: string, toSymbol: string) =>
+        `Exchanging ${formattedFromAmount} to ${toSymbol}`,
+      swapSucceeded: (formattedFromAmount: string, toSymbol: string) =>
+        `Exchanged ${formattedFromAmount} to ${toSymbol}`,
+      swapFailed: (formattedFromAmount: string, toSymbol: string) =>
+        `Failed to swap ${formattedFromAmount} to ${toSymbol}`,
     },
     errors: {
       originEqualsTarget: "Origin and target tokens are the same",
       invalidAmount: "Invalid amount",
       originChainNotSupported: "Origin chain not supported",
       targetChainNotSupported: "Target chain not supported",
-      insufficientBalanceForGas: (
-        chainName: string,
-        requiredGas: string,
-        symbol: string,
-      ) =>
-        `Insufficient ${chainName} balance for gas. Required: ${requiredGas} ${symbol}`,
+      insufficientBalanceForGas: (chainName: string, requiredGas: string) =>
+        `Insufficient ${chainName} balance for gas. Required: ${requiredGas}`,
     },
   },
   installApp: {

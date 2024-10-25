@@ -104,17 +104,9 @@ export type SwapTranslations = {
     rejectBtnText: string
   }
   swapNotification: {
-    swapInitiated: (
-      amount: string,
-      fromSymbol: string,
-      toSymbol: string,
-    ) => string
-    swapSucceeded: (
-      amount: string,
-      fromSymbol: string,
-      toSymbol: string,
-    ) => string
-    swapFailed: (amount: string, fromSymbol: string, toSymbol: string) => string
+    swapInitiated: (formattedFromAmount: string, toSymbol: string) => string
+    swapSucceeded: (formattedFromAmount: string, toSymbol: string) => string
+    swapFailed: (formattedFromAmount: string, toSymbol: string) => string
   }
   errors: {
     originEqualsTarget: string
@@ -124,7 +116,6 @@ export type SwapTranslations = {
     insufficientBalanceForGas: (
       chainName: string,
       requiredGas: string,
-      symbol: string,
     ) => string
   }
 }

@@ -17,6 +17,7 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
+import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { CELO, CELO_ADDRESS, ZERO_ADDRESS, getChainName } from "@/ethers-utils"
 import { addPropagatingTx } from "@/hooks/useLedger"
@@ -66,7 +67,7 @@ export default function RouteSlider() {
       if (origin === target) {
         throw new Error(translations.swap.errors.originEqualsTarget)
       }
-      if (fromAmount <= 0) {
+      if (isNaN(fromAmount) || fromAmount <= 0) {
         throw new Error(translations.swap.errors.invalidAmount)
       }
       if (!supportedLifiTokens.includes(origin.chainId)) {
@@ -86,15 +87,23 @@ export default function RouteSlider() {
         origin.decimals,
       )
       if (gasRecommendation.recommended) {
-        const requiredForGas = BigInt(gasRecommendation.recommended.amount)
-        const formattedGas = formatUnits(
-          requiredForGas,
-          gasRecommendation.recommended.token.decimals,
-        )
         const nativeToken = tokens?.getNativeBy({ chainId: origin.chainId })
         if (!nativeToken) {
           throw new Error("Native token not found")
         }
+        const requiredForGas = BigInt(gasRecommendation.recommended.amount)
+        const formattedGas = formatValue(
+          formatUnits(
+            requiredForGas,
+            gasRecommendation.recommended.token.decimals,
+          ),
+          {
+            precision: 5,
+            useLargeNumberFormat: true,
+            symbol: nativeToken.symbol,
+          },
+        )
+
         if (origin.address === ZERO_ADDRESS) {
           adjustedFromAmount -= requiredForGas
           if (adjustedFromAmount <= 0) {
@@ -102,7 +111,6 @@ export default function RouteSlider() {
               translations.swap.errors.insufficientBalanceForGas(
                 getChainName(origin.chainId),
                 formattedGas,
-                nativeToken.symbol,
               ),
             )
           }
@@ -115,7 +123,6 @@ export default function RouteSlider() {
               translations.swap.errors.insufficientBalanceForGas(
                 getChainName(origin.chainId),
                 formattedGas,
-                nativeToken.symbol,
               ),
             )
           }
@@ -128,7 +135,6 @@ export default function RouteSlider() {
               translations.swap.errors.insufficientBalanceForGas(
                 getChainName(origin.chainId),
                 formattedGas,
-                nativeToken.symbol,
               ),
             )
           }
@@ -178,9 +184,13 @@ export default function RouteSlider() {
       route: selectedRoute,
     })
 
-    const formattedAmount = formatUnits(
-      selectedRoute.fromAmount,
-      selectedRoute.fromToken.decimals,
+    const formattedAmount = formatValue(
+      formatUnits(selectedRoute.fromAmount, selectedRoute.fromToken.decimals),
+      {
+        precision: 5,
+        useLargeNumberFormat: true,
+        symbol: selectedRoute.fromToken.symbol,
+      },
     )
 
     if (dialogStatus !== "accepted") {
@@ -194,11 +204,7 @@ export default function RouteSlider() {
 
     const notifId = createNotification({
       status: "pending",
-      message: swapInitiated(
-        formattedAmount,
-        selectedRoute.fromToken.symbol,
-        selectedRoute.toToken.symbol,
-      ),
+      message: swapInitiated(formattedAmount, selectedRoute.toToken.symbol),
       autoClose: false,
     })
 
@@ -221,11 +227,7 @@ export default function RouteSlider() {
         updateNotification({
           id: notifId,
           autoClose: true,
-          message: swapSucceeded(
-            formattedAmount,
-            selectedRoute.fromToken.symbol,
-            selectedRoute.toToken.symbol,
-          ),
+          message: swapSucceeded(formattedAmount, selectedRoute.toToken.symbol),
           status: "success",
         })
         captureEvent({
@@ -245,11 +247,7 @@ export default function RouteSlider() {
       updateNotification({
         id: notifId,
         autoClose: true,
-        message: swapFailed(
-          formattedAmount,
-          selectedRoute.fromToken.symbol,
-          selectedRoute.toToken.symbol,
-        ),
+        message: swapFailed(formattedAmount, selectedRoute.toToken.symbol),
         status: "error",
       })
       captureEvent({
