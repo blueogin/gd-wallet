@@ -17,7 +17,7 @@
     "@lottiefiles/react-lottie-player": "^3.5.4",
     "@react-hookz/web": "^24.0.4",
     "@sentry/nextjs": "^8.36.0",
-    "@toruslabs/customauth": "^20.3.0",
+    "@toruslabs/customauth": "^20.3.1",
     "@walletconnect/utils": "^2.17.1",
     "@walletconnect/web3wallet": "^1.16.1",
     "ethers": "^6.13.4",

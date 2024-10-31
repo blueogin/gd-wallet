@@ -3752,9 +3752,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/customauth@npm:^20.3.0":
-  version: 20.3.0
-  resolution: "@toruslabs/customauth@npm:20.3.0"
+"@toruslabs/customauth@npm:^20.3.1":
+  version: 20.3.1
+  resolution: "@toruslabs/customauth@npm:20.3.1"
   dependencies:
     "@chaitanyapotti/register-service-worker": "npm:^1.7.4"
     "@toruslabs/broadcast-channel": "npm:^11.0.0"
@@ -3764,11 +3764,11 @@ __metadata:
     "@toruslabs/http-helpers": "npm:^7.0.0"
     "@toruslabs/metadata-helpers": "npm:^6.0.0"
     "@toruslabs/session-manager": "npm:^3.1.0"
-    "@toruslabs/torus.js": "npm:^15.1.0"
+    "@toruslabs/torus.js": "npm:^15.1.1"
     base64url: "npm:^3.0.1"
     bowser: "npm:^2.11.0"
     deepmerge: "npm:^4.3.1"
-    eventemitter3: "npm:^5.0.1"
+    events: "npm:^3.3.0"
     loglevel: "npm:^1.9.2"
   peerDependencies:
     "@babel/runtime": ^7.x
@@ -3776,7 +3776,7 @@ __metadata:
   peerDependenciesMeta:
     "@sentry/types":
       optional: true
-  checksum: 10c0/8fb510934cf9f71ebc841723a06487256a50cb31e5f30dac5aee5375d9586f51f2a5857b45c6b067dab0b5180ff384324a619440f2321239abad74e2d0cae789
+  checksum: 10c0/df69535b03b81d1e6dabed0a86cefdc6c75ca4e393a4e6b51d107a55e18e174765f419511a818531001461e277302c5afea4deaf95484b717b6c6e1241f04647
   languageName: node
   linkType: hard
 
@@ -3860,22 +3860,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/torus.js@npm:^15.1.0":
-  version: 15.1.0
-  resolution: "@toruslabs/torus.js@npm:15.1.0"
+"@toruslabs/torus.js@npm:^15.1.1":
+  version: 15.1.1
+  resolution: "@toruslabs/torus.js@npm:15.1.1"
   dependencies:
     "@toruslabs/bs58": "npm:^1.0.0"
     "@toruslabs/constants": "npm:^14.0.0"
     "@toruslabs/eccrypto": "npm:^5.0.4"
     "@toruslabs/http-helpers": "npm:^7.0.0"
     bn.js: "npm:^5.2.1"
-    elliptic: "npm:^6.5.6"
+    elliptic: "npm:^6.5.7"
     ethereum-cryptography: "npm:^2.2.1"
     json-stable-stringify: "npm:^1.1.1"
-    loglevel: "npm:^1.9.1"
+    loglevel: "npm:^1.9.2"
   peerDependencies:
     "@babel/runtime": 7.x
-  checksum: 10c0/5593a5e370bb6eeb65fe97cb500028e54bc1dc83cb80ae6783d05d0cb58f224a28007e3e7f3269d8d89618c8d4b70832a7c99f0be44250e23fc4ebfe892ac380
+  checksum: 10c0/e12d3d9bfa7b37a17c6333bf8f43f47dcbeecc04edb33d7adb936908024b5a0ed32cf565382cc5356c166da746c0b70c8682ac3d2d9fa692dfcc2e9df5879dbd
   languageName: node
   linkType: hard
 
@@ -8312,21 +8312,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"elliptic@npm:^6.5.6":
-  version: 6.5.6
-  resolution: "elliptic@npm:6.5.6"
-  dependencies:
-    bn.js: "npm:^4.11.9"
-    brorand: "npm:^1.1.0"
-    hash.js: "npm:^1.0.0"
-    hmac-drbg: "npm:^1.0.1"
-    inherits: "npm:^2.0.4"
-    minimalistic-assert: "npm:^1.0.1"
-    minimalistic-crypto-utils: "npm:^1.0.1"
-  checksum: 10c0/635ccd2b3c76a8506071804fc1f7b34db62f8b1b570032f593417f2a84853211d891003ec952730a310577ac30898bc338c91c10d53d4b9e13339896b05420a1
-  languageName: node
-  linkType: hard
-
 "emittery@npm:0.10.0":
   version: 0.10.0
   resolution: "emittery@npm:0.10.0"
@@ -10376,7 +10361,7 @@ __metadata:
     "@next/bundle-analyzer": "npm:^14.2.15"
     "@react-hookz/web": "npm:^24.0.4"
     "@sentry/nextjs": "npm:^8.36.0"
-    "@toruslabs/customauth": "npm:^20.3.0"
+    "@toruslabs/customauth": "npm:^20.3.1"
     "@trivago/prettier-plugin-sort-imports": "npm:^4.3.0"
     "@types/hdkey": "npm:^2.0.1"
     "@types/lodash": "npm:^4.17.12"
