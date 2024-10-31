@@ -11,7 +11,7 @@ import styles from "./TokensDrawer.module.css"
 import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { getChainIcon } from "@/components/Typo/ChainIcon"
-import { formatUSDValue, formatValue } from "@/components/Utils/format"
+import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { getChainName } from "@/ethers-utils/constants"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -153,12 +153,9 @@ export const TokensDrawer = (props: {
                     <>
                       {" "}
                       · {translations.swap.drawerBalanceTag}:{" "}
-                      {formatValue(
+                      {formatTokenValue(
                         balances?.byChain.getBy(token)?.amount ?? 0,
-                        {
-                          symbol: token.symbol,
-                          precision: 4,
-                        },
+                        token.symbol,
                       )}
                     </>
                   ) : null}

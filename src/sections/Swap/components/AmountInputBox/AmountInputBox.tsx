@@ -9,7 +9,7 @@ import { useSnapshot } from "valtio"
 import { swapState, updateSwapAmount } from "../../swapStore"
 import styles from "./AmountInputBox.module.css"
 import { Questionmark } from "@/components/Icons"
-import { formatUSDValue, formatValue } from "@/components/Utils/format"
+import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
@@ -117,12 +117,7 @@ export default function AmountInputBox() {
             </div>
 
             <Typography style="14-400" color="--color-grey" noWrap={true}>
-              {maxAmount
-                ? formatValue(maxAmount, {
-                    symbol: origin.symbol,
-                    precision: 4,
-                  })
-                : null}
+              {maxAmount ? formatTokenValue(maxAmount, origin.symbol) : null}
             </Typography>
           </div>
         </div>

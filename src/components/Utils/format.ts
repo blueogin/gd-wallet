@@ -70,7 +70,12 @@ export const formatUSDValue = (usdValue: string | number): string => {
 export const formatTokenValue = (
   tokenValue: string | number,
   symbol?: string,
-): string => formatValue(tokenValue, { symbol, precision: tokenValuePrecision })
+): string =>
+  formatValue(tokenValue, {
+    symbol,
+    precision: tokenValuePrecision,
+    useLargeNumberFormat: true,
+  })
 
 export const formatTokenWithUSDValue = (
   tokenValue: string | number,
