@@ -222,5 +222,29 @@ const en: TypedTranslations = {
     connectedStatus: "Connected",
     errorTitle: "Error",
   },
+  onboarding: {
+    slides: [
+      {
+        title: "Welcome to your new & improved GoodWallet!",
+        description:
+          "GoodWallet is your gateway to the world of cryptocurrencies. You can easily check out thousands of them and send and receive crypto with a few clicks.",
+      },
+      {
+        title: "One-click GoodDollar claims",
+        description:
+          "Claim button on the home screen to claim from all chains with one click!",
+      },
+      {
+        title: "Exchange crypto across currencies and networks",
+        description:
+          'Use the "Exchange" button on the home screen to easily swap and bridge currencies within or across networks!',
+      },
+      {
+        title: "And if you're an existing GoodWallet user...",
+        description:
+          "If you've used a previous version of GoodWallet, please make sure to login using the same authentication provider & credentials to retrieve your existing account.",
+      },
+    ],
+  },
 }
 export default en

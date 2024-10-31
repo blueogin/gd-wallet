@@ -217,6 +217,15 @@ export type WalletConnectTranslations = {
   errorTitle: string
 }
 
+// onboarding translations with multiple slides each slide has a title and a description
+
+export type OnboardingTranslations = {
+  slides: {
+    title: string
+    description: string
+  }[]
+}
+
 export type TypedTranslations = {
   login: LoginTranslations
   home: HomeTranslations
@@ -232,4 +241,5 @@ export type TypedTranslations = {
   installApp: InstallAppTranslations
   qrReader: QrReaderTranslations
   walletConnect: WalletConnectTranslations
+  onboarding: OnboardingTranslations
 }

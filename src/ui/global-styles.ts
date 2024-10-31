@@ -14,17 +14,3 @@ export const colors = {
 export const contentSizes = {
   "--max-content-width": "768px",
 }
-
-export const fontSizes = {
-  "--font-size-10": "10px",
-  "--font-size-12": "12px",
-  "--font-size-14": "14px",
-  "--font-size-16": "16px",
-  "--font-size-20": "20px",
-  "--font-size-32": "32px",
-}
-
-export const fontWeights = {
-  "--font-weight-400": "400",
-  "--font-weight-600": "600",
-}

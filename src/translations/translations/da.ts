@@ -225,5 +225,29 @@ const da: TypedTranslations = {
     connectedStatus: "Forbundet",
     errorTitle: "Fejl",
   },
+  onboarding: {
+    slides: [
+      {
+        title: "Velkommen til din nye og forbedrede GoodWallet!",
+        description:
+          "GoodWallet er din gateway til verden af kryptovalutaer. Du kan nemt tjekke tusindvis af dem og sende og modtage krypto med et par klik.",
+      },
+      {
+        title: "Et-klik GoodDollar krav",
+        description:
+          "Krav knappen på startskærmen for at kræve fra alle kæder med et enkelt klik!",
+      },
+      {
+        title: "Byt krypto over valutaer og netværk",
+        description:
+          'Brug "Byt" knappen på startskærmen for at bytte og bro valutaer inden for eller på tværs af netværk!',
+      },
+      {
+        title: "Og hvis du er en eksisterende GoodWallet bruger...",
+        description:
+          "Hvis du har brugt en tidligere version af GoodWallet, skal du sørge for at logge ind med den samme godkendelsesudbyder og legitimationsoplysninger for at hente din eksisterende konto.",
+      },
+    ],
+  },
 }
 export default da

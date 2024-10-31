@@ -2,7 +2,7 @@
 
 import { useLocalStorageValue } from "@react-hookz/web"
 import Link from "next/link"
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import { MdClose } from "react-icons/md"
 
 import { useTranslation } from "translations"
@@ -14,10 +14,10 @@ import {
   PrivateKeyLoginButton,
   PwdlessLoginButton,
 } from "./components/LoginButton"
+import { Onboarding } from "./components/Onboarding"
 import { useDefaultLoginMethod } from "./useDefaultLoginMethod"
 import { PrimaryButton } from "@/components/Form/Button/Button"
 import { config } from "@/config"
-import { openDialog } from "@/ui/dialog/dialogStore"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
@@ -29,22 +29,6 @@ export default function LoginView() {
     defaultValue: true,
   })
   const loginTranslations = translations.login
-
-  useEffect(() => {
-    const showDialog = async () => {
-      const dialogStatus = await openDialog({
-        title: loginTranslations.dialog.title,
-        bodyText: loginTranslations.dialog.body,
-        acceptBtnText: loginTranslations.dialog.acceptBtnText,
-      })
-      if (dialogStatus === "accepted") {
-        showWelcomeDialog.set(false)
-      }
-    }
-    if (showWelcomeDialog.value) {
-      showDialog()
-    }
-  }, [loginTranslations, showWelcomeDialog])
 
   const btns = useMemo(() => {
     const { google, facebook, pwless, testLogin } = config.enabledLoginOptions
@@ -96,6 +80,15 @@ export default function LoginView() {
       },
     ]
   }, [defaultLoginMethod.value, locale])
+
+  if (showWelcomeDialog.value)
+    return (
+      <Onboarding
+        close={() => {
+          showWelcomeDialog.set(false)
+        }}
+      />
+    )
 
   return (
     <div className="h-dvh overflow-y-hidden">
