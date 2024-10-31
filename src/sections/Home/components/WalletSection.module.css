@@ -42,3 +42,25 @@
   justify-content: center;
   scroll-snap-align: center;
 }
+
+.copyAddressBtn {
+  cursor: pointer;
+  background: rgba(24, 132, 255, 0.3);
+  color: rgba(24, 132, 255, 1);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* disabled */
+.copyAddressBtn:disabled {
+  background: rgba(9, 46, 87, 0.3);
+  color: rgb(27, 68, 115);
+  cursor: not-allowed;
+}

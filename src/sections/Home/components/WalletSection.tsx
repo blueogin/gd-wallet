@@ -134,7 +134,6 @@ export default function WalletSection({
             userName={userName}
             profileImage={profileImage}
             aggregatedUsdValue={balances?.aggregatedUsdValue}
-            aggregatedEthValue={balances?.aggregatedEthValue}
           />
           <div className={styles.buttonsContainer}>
             <Link href={`/${locale}/send`} scroll={false}>

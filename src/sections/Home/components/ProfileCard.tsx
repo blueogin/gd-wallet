@@ -1,7 +1,17 @@
-import Image from "next/image"
+"use client"
 
+import Image from "next/image"
+import { MdContentCopy } from "react-icons/md"
+
+import styles from "./WalletSection.module.css"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { useAnalytics } from "@/analytics/useAnalytics"
 import { Questionmark } from "@/components/Icons"
-import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
+import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
+import { formatUSDValue } from "@/components/Utils/format"
+import { useSessionContext } from "@/login"
+import { useTranslation } from "@/translations"
+import { createNotification } from "@/ui/notifications/notificationStore"
 
 type ProfileCardProps = {
   userName?: string
@@ -15,17 +25,32 @@ export const ProfileCard = ({
   userName,
   profileImage,
   aggregatedUsdValue,
-  aggregatedEthValue,
 }: ProfileCardProps) => {
-  const ethFormatted =
-    aggregatedEthValue !== undefined
-      ? formatTokenValue(aggregatedEthValue)
-      : undefined
+  const { translations } = useTranslation()
+  const { signer } = useSessionContext()
+  const { captureEvent } = useAnalytics()
+  const [copiedFrom, onClipboardCopyFrom] = useClipboardCopy(
+    signer?.EVM.address,
+  )
+
+  const optionsTranslations = translations.options
   const usdFormatted =
     aggregatedUsdValue !== undefined
       ? formatUSDValue(aggregatedUsdValue)
       : undefined
   const isLoadingValue = aggregatedUsdValue === undefined
+
+  const handleCopyPublicKey = async () => {
+    onClipboardCopyFrom()
+
+    captureEvent({ type: AnalyticsEventTypes.PublicKeyCopied })
+
+    createNotification({
+      message: optionsTranslations.copiedPublicKey,
+      status: "success",
+      autoClose: true,
+    })
+  }
 
   return (
     <div
@@ -72,12 +97,19 @@ export const ProfileCard = ({
           <div className={"flex gap-3 justify-between items-end"}>
             <div className={isLoadingValue ? "opacity-10" : ""}>
               <div className="text-4xl text-gradient-color">
-                <span className="font-semibold">{ethFormatted ?? "N/A"}</span>{" "}
-                <span className="text-xl">ETH</span>
+                <span className="font-semibold">{usdFormatted ?? "N/A"}</span>{" "}
               </div>
-              <h4>{usdFormatted ?? "N/A"}</h4>
             </div>
           </div>
+
+          <button
+            title="Copy public key"
+            className={styles.copyAddressBtn}
+            onClick={handleCopyPublicKey}
+            disabled={copiedFrom}
+          >
+            <MdContentCopy size={20} />
+          </button>
         </div>
       </div>
     </div>

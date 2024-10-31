@@ -1,7 +1,6 @@
 import { FixedNumber } from "ethers"
 import { flatmap, sorted } from "itertools"
 
-import { ETHEREUM } from "ethers-utils/constants"
 import { parseAmount } from "ethers-utils/utils"
 
 import { isEqual, toByChain } from "../utils"
@@ -14,7 +13,6 @@ export type Balances = {
   readonly byChain: BalancesByChain
   readonly byUsdValue: TokenBalance[]
   readonly aggregatedUsdValue: string
-  readonly aggregatedEthValue: string
 }
 
 /**
@@ -66,19 +64,5 @@ export function getBalances(
   const aggregatedUsdValue: Balances["aggregatedUsdValue"] =
     aggUsdValueFixedNumber.toString()
 
-  // Aggregated ETH value
-  const ethPriceUSD = prices?.get(ETHEREUM)?.native
-  let aggEthValueFixedNumber = FixedNumber.fromValue(0)
-  if (ethPriceUSD !== undefined) {
-    const ethPriceUSDFixedNumber = parseAmount(ethPriceUSD)
-    if (ethPriceUSDFixedNumber.value !== BigInt(0)) {
-      aggEthValueFixedNumber = aggUsdValueFixedNumber.div(
-        ethPriceUSDFixedNumber,
-      )
-    }
-  }
-  const aggregatedEthValue: Balances["aggregatedEthValue"] =
-    aggEthValueFixedNumber.toString()
-
-  return { byChain, byUsdValue, aggregatedUsdValue, aggregatedEthValue }
+  return { byChain, byUsdValue, aggregatedUsdValue }
 }
