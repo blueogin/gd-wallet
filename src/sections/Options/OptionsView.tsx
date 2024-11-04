@@ -1,41 +1,46 @@
 "use client"
 
-import * as Sentry from "@sentry/nextjs"
-import React, { useState } from "react"
-import { useCallback } from "react"
+import Image from "next/image"
+import { useCallback, useState } from "react"
+import { BsThreeDots } from "react-icons/bs"
+import { FaCaretDown } from "react-icons/fa6"
 import { MdContentCopy, MdOutlineWarningAmber } from "react-icons/md"
 
 import { useTranslation } from "translations"
 
-import useLocalStoredInvCode from "../Invite/useLocalStoredInvCode"
+import styles from "./OptionsView.module.css"
+import accountsIcon from "./accounts-icon.svg"
+import OptionsMenu from "./components/OptionsMenu"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { ThreeDotsButton, ToolbarButton } from "@/components/Form/Button/Button"
-import { Invite, Legacy, Legal, Logout, Support } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { truncateString } from "@/components/Utils/format"
+import VersionTag from "@/components/VersionTag/VersionTag"
 import { config } from "@/config"
-import { useRouteTransition } from "@/hooks/useRouteTransition"
-import { useSessionContext } from "@/login"
+import { SupportedChainTypes, useSessionContext } from "@/login"
 import { getPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
 import { openDialog } from "@/ui/dialog/dialogStore"
 import { useNotifications } from "@/ui/notifications/useNotifications"
-import { postMessageToReactNative } from "@/utils/messageReactNative"
+import Typography from "@/ui/typography/Typography"
 
 export default function OptionsView() {
-  const { locale, translations } = useTranslation()
+  const { translations } = useTranslation()
   const { createNotification } = useNotifications()
   const optionsTranslations = translations.options
   setBottomSheetProps({ title: optionsTranslations.title })
-  const { clearLocalStoredInvCode } = useLocalStoredInvCode()
-  const { signer, logout: _logout } = useSessionContext()
-  const { captureEvent, logout: logoutAnalytics } = useAnalytics()
-
-  const [isEVMAddressOpen, setIsEVMAddressOpen] = useState(false)
+  const { signer, type } = useSessionContext()
+  const { captureEvent } = useAnalytics()
+  const [expanded, setExpanded] = useState(false)
+  const [selectedChainType, setSelectedChainType] =
+    useState<SupportedChainTypes>()
 
   const handleCopyPrivateKey = async () => {
+    if (!selectedChainType) return
+    const session = await getSessionFromLocalStorage()
+    if (!session || session.type !== "PRIVATE_KEY") return
+
     const status = await openDialog({
       title: optionsTranslations.confirmation,
       bodyText: optionsTranslations.privateKeyExportDisclaimer,
@@ -44,139 +49,127 @@ export default function OptionsView() {
     })
 
     if (status === "accepted") {
+      const privateKey = getPrivateKey(selectedChainType, session?.masterSeed)
+      navigator.clipboard.writeText(privateKey ?? "")
+      captureEvent({ type: AnalyticsEventTypes.PrivateKeyCopied })
+      setSelectedChainType(undefined)
       createNotification({
         message: optionsTranslations.copiedPrivateKey,
         status: "success",
         autoClose: true,
       })
-
-      getEvmPrivateKey()
-        .then((v) => navigator.clipboard.writeText(v ?? ""))
-        .then(() =>
-          captureEvent({
-            type: AnalyticsEventTypes.PrivateKeyCopied,
-          }),
-        )
-        .finally(() => setIsEVMAddressOpen(false))
     }
   }
 
-  const handleCopyPublicKey = async () => {
-    navigator.clipboard
-      .writeText(signer?.EVM.address ?? "")
-      .then(() =>
-        captureEvent({
-          type: AnalyticsEventTypes.PublicKeyCopied,
-        }),
-      )
-      .finally(() => setIsEVMAddressOpen(false))
+  const handleCopyPublicKey = useCallback(() => {
+    if (!selectedChainType) return
+    const key = signer?.[selectedChainType]?.address
 
+    if (!key) return
+    navigator.clipboard.writeText(key)
+    captureEvent({ type: AnalyticsEventTypes.PublicKeyCopied })
+    setSelectedChainType(undefined)
     createNotification({
       message: optionsTranslations.copiedPublicKey,
       status: "success",
       autoClose: true,
     })
-  }
-
-  const gotoSupport = useRouteTransition(`/${locale}/support`)
-  const gotoInvite = useRouteTransition(`/${locale}/invite`)
-  const gotoLegal = useRouteTransition(`/${locale}/legal`)
-  const gotoRoot = useRouteTransition(`/${locale}`)
-
-  const logout = useCallback(async () => {
-    clearLocalStoredInvCode()
-
-    if (!_logout) {
-      throw new Error("logout function is not defined")
-    }
-    await Sentry.close()
-    _logout()
-    captureEvent({ type: AnalyticsEventTypes.LoggedOut })
-    logoutAnalytics()
-    postMessageToReactNative({ type: "LOGOUT" })
-    gotoRoot()
   }, [
-    clearLocalStoredInvCode,
-    _logout,
     captureEvent,
-    logoutAnalytics,
-    gotoRoot,
+    createNotification,
+    optionsTranslations.copiedPublicKey,
+    selectedChainType,
+    signer,
   ])
 
-  //We read it directly from localStorage, to not expose a getPrivateKey function in the SessionContext
-  const getEvmPrivateKey = useCallback(async () => {
-    const session = await getSessionFromLocalStorage()
-    if (session && session.type === "PRIVATE_KEY") {
-      return getPrivateKey("EVM", session.masterSeed)
-    }
-  }, [])
+  const accountsLines = signer
+    ? Object.keys(signer)
+        .map((key) => {
+          if (key !== "EVM" && config.env === "production") return null
+          const account = signer[key as SupportedChainTypes]
+          if (!account) return null
+          return (
+            <div key={account.address} className={styles.dropdownLine}>
+              <div className={styles.dropdownAddrContainer}>
+                <Typography style="16-600" color="--color-blue">
+                  {key} Address
+                </Typography>
+                <Typography style="12-400" color="--color-light-grey">
+                  {truncateString(account.address)}
+                </Typography>
+              </div>
+
+              <button
+                title="Options"
+                className={styles.dropdownButton}
+                onClick={() => {
+                  setSelectedChainType(key as SupportedChainTypes)
+                }}
+              >
+                <BsThreeDots />
+              </button>
+            </div>
+          )
+        })
+        .filter(Boolean)
+    : []
+
+  const headerLine = (
+    <div className={styles.dropdownLine}>
+      <div style={{ display: "flex", gap: 20 }}>
+        <Image src={accountsIcon} alt={"addresses"} />
+        <Typography style="16-600">
+          Addresses ({accountsLines.length})
+        </Typography>
+      </div>
+
+      <button
+        title="Options"
+        className={styles.dropdownButton}
+        onClick={() => setExpanded((prev) => !prev)}
+      >
+        <FaCaretDown style={{ transform: expanded ? "rotate(180deg)" : "" }} />
+      </button>
+    </div>
+  )
 
   return (
-    <div className="flex flex-col p-4 h-full">
-      <div className="flex flex-col items-start self-stretch gap-6 pt-8 px-4 h-full">
-        <div className="flex flex-col items-start self-stretch gap-5">
-          <div className="flex flex-row border border-gray-2 rounded-2xl items-center self-stretch p-4 mb-4">
-            <div className="flex flex-col">
-              <div className="leading-normal text-gradient-color">
-                {optionsTranslations.evmAddress}
-              </div>
-              <div className="text-gray-5">
-                {truncateString(signer?.EVM.address)}
-              </div>
-            </div>
-            <div className="ml-auto">
-              <ThreeDotsButton onClick={() => setIsEVMAddressOpen(true)} />
-            </div>
-          </div>
-          {config.env !== "production" && (
-            <ToolbarButton icon={Invite} onClick={gotoInvite}>
-              {optionsTranslations.inviteFriends}
-            </ToolbarButton>
-          )}
-
-          <ToolbarButton icon={Support} onClick={gotoSupport}>
-            {optionsTranslations.support}
-          </ToolbarButton>
-          <ToolbarButton icon={Legal} onClick={gotoLegal}>
-            {optionsTranslations.legal}
-          </ToolbarButton>
-          <ToolbarButton
-            icon={Legacy}
-            onClick={() => {
-              captureEvent({ type: AnalyticsEventTypes.GotoOldGoodWallet })
-              window.location.href = "https://wallet.gooddollar.org?isV1=true"
-            }}
-          >
-            {optionsTranslations.gotoGW1}
-          </ToolbarButton>
-          <ToolbarButton icon={Logout} onClick={logout}>
-            {optionsTranslations.logout}
-          </ToolbarButton>
-
-          <BottomSlider
-            isOpen={isEVMAddressOpen}
-            setIsOpen={setIsEVMAddressOpen}
-          >
-            <div className="divide-y divide-gray-2 px-1">
-              <div
-                className="flex justify-start gap-x-6 py-3"
-                onClick={handleCopyPublicKey}
-              >
-                <MdContentCopy size={24} />
-                <p>{optionsTranslations.copyPublic}</p>
-              </div>
-
-              <div
-                className="flex justify-start gap-x-6 py-3"
-                onClick={handleCopyPrivateKey}
-              >
-                <MdOutlineWarningAmber size={24} />
-                <p>{optionsTranslations.copyPrivate}</p>
-              </div>
-            </div>
-          </BottomSlider>
+    <div className={styles.viewContainer}>
+      <div className={styles.gradientBorder}>
+        <div className={styles.addrDropdown}>
+          {accountsLines.length > 1 ? headerLine : accountsLines}
+          {expanded && accountsLines}
         </div>
       </div>
+
+      <OptionsMenu />
+
+      <BottomSlider
+        isOpen={!!selectedChainType}
+        setIsOpen={() => setSelectedChainType(undefined)}
+      >
+        <div className="divide-y divide-gray-2 px-1">
+          <div
+            className="flex justify-start gap-x-6 py-3"
+            onClick={handleCopyPublicKey}
+          >
+            <MdContentCopy size={24} />
+            <p>{optionsTranslations.copyPublic}</p>
+          </div>
+
+          {type === "PRIVATE_KEY" ? (
+            <div
+              className="flex justify-start gap-x-6 py-3"
+              onClick={handleCopyPrivateKey}
+            >
+              <MdOutlineWarningAmber size={24} />
+              <p>{optionsTranslations.copyPrivate}</p>
+            </div>
+          ) : null}
+        </div>
+      </BottomSlider>
+
+      <VersionTag />
     </div>
   )
 }
