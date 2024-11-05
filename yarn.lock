@@ -608,21 +608,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@bigmi/core@npm:^0.0.2":
-  version: 0.0.2
-  resolution: "@bigmi/core@npm:0.0.2"
+"@bigmi/core@npm:^0.0.4":
+  version: 0.0.4
+  resolution: "@bigmi/core@npm:0.0.4"
   dependencies:
-    "@noble/curves": "npm:^1.6.0"
     "@noble/hashes": "npm:^1.5.0"
     bech32: "npm:^2.0.0"
     bitcoinjs-lib: "npm:^7.0.0-rc.0"
     bs58: "npm:^6.0.0"
-    viem: "npm:^2.21.25"
+    viem: "npm:^2.21.35"
   peerDependencies:
     bitcoinjs-lib: ^7.0.0-rc.0
     bs58: ^6.0.0
     viem: ^2.21.0
-  checksum: 10c0/51f86a64595f5c1f351d93ff4a9571991fdbf17cc0607acd431655dd55b5a90e8e115f9175aa4fa2bd1def44c3ea43d7f72f42ee52a5d8780f8b500ff3717f23
+  checksum: 10c0/5d669d9ebc5d3b2f088e6563267c6c5521fbea89812fd0770536dd03050ba2419ee8f8fe2a0d0c967e1eecb494fc49955c0de8337354daffe23ce7b5c5c5e716
   languageName: node
   linkType: hard
 
@@ -1396,12 +1395,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lifi/sdk@npm:^3.3.1":
-  version: 3.3.1
-  resolution: "@lifi/sdk@npm:3.3.1"
+"@lifi/sdk@npm:^3.4.1":
+  version: 3.4.1
+  resolution: "@lifi/sdk@npm:3.4.1"
   dependencies:
-    "@bigmi/core": "npm:^0.0.2"
-    "@lifi/types": "npm:^16.0.0"
+    "@bigmi/core": "npm:^0.0.4"
+    "@lifi/types": "npm:^16.1.1"
     "@noble/curves": "npm:^1.6.0"
     "@noble/hashes": "npm:^1.5.0"
     "@solana/wallet-adapter-base": "npm:^0.9.23"
@@ -1409,19 +1408,19 @@ __metadata:
     bech32: "npm:^2.0.0"
     bitcoinjs-lib: "npm:^7.0.0-rc.0"
     bs58: "npm:^6.0.0"
-    viem: "npm:^2.21.33"
+    viem: "npm:^2.21.37"
   peerDependencies:
     "@solana/wallet-adapter-base": ^0.9.0
     "@solana/web3.js": ^1.93.0
     viem: ^2.16.0
-  checksum: 10c0/90d603166cec43737267d2414065033963daeb033da4c46abb160c0d80f6ccbaeecd55436e4d544735f1b5d351088c097317eec0cf067a3eb3f94596f604d6e2
+  checksum: 10c0/c3aee2dbaa2cd27eebcb992612d3cc9b09323b3a8715fc7781a7dc83d14b695dcefd47131d4773f52f0e3c9393d10a2e9c34249a3702e7c17accb9620db3e82e
   languageName: node
   linkType: hard
 
-"@lifi/types@npm:^16.0.0":
-  version: 16.0.0
-  resolution: "@lifi/types@npm:16.0.0"
-  checksum: 10c0/22136621098cc09b44bc472f43d69c005ed35147d9db5377fac3fbcc82757682453dff750b345bd57a2dd5f6b181cce244d35529fc5ce93ffa146b109dec2d7c
+"@lifi/types@npm:^16.1.1":
+  version: 16.1.2
+  resolution: "@lifi/types@npm:16.1.2"
+  checksum: 10c0/fda53fd8b9344ac75cae1ff28af57dd3652e8d54a7ead14f08f59bd24c458f8545fef80bb61f08b6e9fad9da13c65f19ab4e4617493f363b4f40f9472d015a6c
   languageName: node
   linkType: hard
 
@@ -10378,7 +10377,7 @@ __metadata:
     "@amplitude/analytics-browser": "npm:^2.11.8"
     "@gooddollar/goodprotocol": "npm:^2.0.24"
     "@hcaptcha/react-hcaptcha": "npm:^1.11.0"
-    "@lifi/sdk": "npm:^3.3.1"
+    "@lifi/sdk": "npm:^3.4.1"
     "@lottiefiles/react-lottie-player": "npm:^3.5.4"
     "@next/bundle-analyzer": "npm:^14.2.15"
     "@react-hookz/web": "npm:^24.0.4"
@@ -18019,9 +18018,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"viem@npm:^2.21.25, viem@npm:^2.21.33":
-  version: 2.21.34
-  resolution: "viem@npm:2.21.34"
+"viem@npm:^2.21.35, viem@npm:^2.21.37":
+  version: 2.21.40
+  resolution: "viem@npm:2.21.40"
   dependencies:
     "@adraffy/ens-normalize": "npm:1.11.0"
     "@noble/curves": "npm:1.6.0"
@@ -18037,7 +18036,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/e3fa53e00360b81ce947eff3dfd00e2185cf1b855fcdd0ee0a85203c3f7c0d632c850ecca503e08d45d8595a4762eb72f3e5f9e6109aa777b39e38c36dd14b12
+  checksum: 10c0/5a4afdcce60a2ca89c167458215305a23c29b4be03054f9aa13f95b40c34c1223ffcc49e741c76a47df95f31bad8c525a0a86572aa92776e5a9d6b665663a0b9
   languageName: node
   linkType: hard
 
