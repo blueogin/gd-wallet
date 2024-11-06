@@ -40,6 +40,19 @@ export const ledgerConfig: {
       txlistinternal: "",
     },
   },
+  [137]: {
+    url: "https://api.polygonscan.com",
+    nativeToken: {
+      name: "Polygon",
+      decimals: 18,
+      symbol: "POL",
+    },
+    keys: {
+      tokentx: process.env.LEDGER_POLYGON_KEY1,
+      txlist: process.env.LEDGER_POLYGON_KEY2,
+      txlistinternal: process.env.LEDGER_POLYGON_KEY3,
+    },
+  },
   [17000]: {
     url: "https://api-holesky.etherscan.io/",
     nativeToken: {

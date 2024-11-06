@@ -4,6 +4,7 @@ import {
   FUSE,
   GasFeeOverrides,
   HOLESKY,
+  POLYGON,
   SEPOLIA,
 } from "ethers-utils"
 import { RpcUrls } from "ethers-utils"
@@ -71,12 +72,12 @@ const lifiConfig = {
   apiUrl: includeTestnetTokens
     ? "https://staging.li.quest/v1"
     : "https://li.quest/v1",
-  chainIds: [ETHEREUM, FUSE, CELO],
+  chainIds: [ETHEREUM, FUSE, CELO, POLYGON],
 }
 
 const alchemyConfig = {
   // This is the chainIds that use Alchemy as RPC
-  chainIds: [ETHEREUM],
+  chainIds: [ETHEREUM, POLYGON],
 }
 
 const rpcUrls: RpcUrls = {
@@ -85,6 +86,7 @@ const rpcUrls: RpcUrls = {
   [String(CELO)]: process.env.NEXT_PUBLIC_CELO_RPC_URL as string,
   [String(HOLESKY)]: process.env.NEXT_PUBLIC_HOLESKY_RPC_URL as string,
   [String(SEPOLIA)]: process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL as string,
+  [String(POLYGON)]: process.env.NEXT_PUBLIC_POLYGON_RPC_URL as string,
 }
 
 const gasFeeOverrides: GasFeeOverrides = {

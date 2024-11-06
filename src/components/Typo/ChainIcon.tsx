@@ -4,7 +4,7 @@ import AllIcon from "../Icons/networks/all.svg"
 import CeloIcon from "../Icons/networks/celo.png"
 import EthIcon from "../Icons/networks/eth.svg"
 import FuseIcon from "../Icons/networks/fuse.jpeg"
-import PolygonIcon from "../Icons/networks/polygon.png"
+import PolygonIcon from "../Icons/networks/polygon.svg"
 import QuestionMarkIcon from "../Icons/questionmark.png"
 
 export const getChainIcon = (chainId: number) => {
@@ -15,12 +15,12 @@ export const getChainIcon = (chainId: number) => {
       return EthIcon
     case 122:
       return FuseIcon
+    case 137:
+      return PolygonIcon
     case 17000: // Holesky
       return EthIcon
     case 42220:
       return CeloIcon
-    case 80001:
-      return PolygonIcon
     case 11155111: // Sepolia
       return EthIcon
     default:

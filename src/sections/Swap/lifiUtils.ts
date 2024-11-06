@@ -4,8 +4,6 @@ import { formatUnits } from "ethers"
 import { Tx, TxDirection } from "@/hooks/useLedger/types"
 
 export const getPropagatingTxs = (routeExtended: RouteExtended): Tx[] => {
-  console.log("routeExtended", routeExtended)
-
   const propagatingTxs: Tx[] = []
   for (const step of routeExtended.steps) {
     const { action, estimate, execution } = step
