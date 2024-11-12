@@ -29,7 +29,6 @@ export enum AnalyticsEventTypes {
   WalletConnectSessionRequest = "WalletConnect_Session_Request",
   WalletConnectSessionAuthenticate = "WalletConnect_Session_Authenticate",
   WalletConnectSessionDeleted = "WalletConnect_Session_Deleted",
-  BalanceSnapshot = "Balance_Snapshot",
   SwapSucceeded = "Swap_Succeeded",
   SwapFailed = "Swap_Failed",
   GotoOldGoodWallet = "Goto_Old_GoodWallet",
@@ -135,10 +134,6 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.GoodDollarFaucetFailed
       chainId: number
-    }
-  | {
-      type: AnalyticsEventTypes.BalanceSnapshot
-      usdValue: number
     }
   | {
       type: AnalyticsEventTypes.WalletConnectSessionProposal
