@@ -1,0 +1,17 @@
+.btn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 16px;
+  gap: 8px;
+  height: 35px;
+  width: fit-content;
+  background: rgba(24, 132, 255, 0.3);
+  border-radius: 100px;
+}
+
+.btn:disabled {
+  background: #4d4d4d;
+  color: black;
+}

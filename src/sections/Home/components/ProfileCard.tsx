@@ -1,14 +1,12 @@
 "use client"
 
 import Image from "next/image"
-import { MdContentCopy } from "react-icons/md"
 
-import styles from "./WalletSection.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { Questionmark } from "@/components/Icons"
-import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import { formatUSDValue } from "@/components/Utils/format"
+import CopyButton from "@/components/copy-button/CopyButton"
 import { useSessionContext } from "@/login"
 import { useTranslation } from "@/translations"
 import { createNotification } from "@/ui/notifications/notificationStore"
@@ -29,9 +27,6 @@ export const ProfileCard = ({
   const { translations } = useTranslation()
   const { signer } = useSessionContext()
   const { captureEvent } = useAnalytics()
-  const [copiedFrom, onClipboardCopyFrom] = useClipboardCopy(
-    signer?.EVM.address,
-  )
 
   const optionsTranslations = translations.options
   const usdFormatted =
@@ -41,8 +36,6 @@ export const ProfileCard = ({
   const isLoadingValue = aggregatedUsdValue === undefined
 
   const handleCopyPublicKey = async () => {
-    onClipboardCopyFrom()
-
     captureEvent({ type: AnalyticsEventTypes.PublicKeyCopied })
 
     createNotification({
@@ -102,14 +95,12 @@ export const ProfileCard = ({
             </div>
           </div>
 
-          <button
-            title="Copy public key"
-            className={styles.copyAddressBtn}
-            onClick={handleCopyPublicKey}
-            disabled={copiedFrom}
-          >
-            <MdContentCopy size={20} />
-          </button>
+          <div className=" absolute top-5 right-5 justify-center">
+            <CopyButton
+              text={signer?.EVM.address}
+              onClick={handleCopyPublicKey}
+            />
+          </div>
         </div>
       </div>
     </div>

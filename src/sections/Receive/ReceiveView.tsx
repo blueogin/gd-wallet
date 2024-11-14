@@ -4,11 +4,11 @@ import React from "react"
 
 import { useTranslation } from "translations"
 
+import ShareButton from "../../components/share-button/ShareButton"
 import { QRCodeWithLogo } from "./components/QRCodeWithLogo"
-import { CopyButton } from "@/components/Form/Button/Button"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
-import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import { truncateString } from "@/components/Utils/format"
+import CopyButton from "@/components/copy-button/CopyButton"
 import { useSessionContext } from "@/login"
 
 export default function ReceiveView() {
@@ -18,7 +18,6 @@ export default function ReceiveView() {
 
   const { signer } = useSessionContext()
   const evmAddress = signer?.EVM.address
-  const [copied, handleCopy] = useClipboardCopy(evmAddress)
   const sendRequest = evmAddress && `ethereum:${evmAddress}`
 
   return (
@@ -39,8 +38,11 @@ export default function ReceiveView() {
 
       <div className="border-gray-3 border rounded-2xl p-4 w-full">
         <div className="flex gap-4 justify-between items-center">
-          {evmAddress && truncateString(evmAddress, 14)}
-          <CopyButton onClick={handleCopy} disabled={copied} />
+          {evmAddress && truncateString(evmAddress, 8)}
+          <div style={{ display: "flex", gap: 8 }}>
+            <ShareButton text={evmAddress} />
+            <CopyButton text={evmAddress} />
+          </div>
         </div>
       </div>
     </div>

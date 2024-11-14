@@ -1,12 +1,12 @@
 "use client"
 
 import React from "react"
-import { IoCopyOutline } from "react-icons/io5"
 
 import { useTranslation } from "translations"
 
 import styles from "../InviteView.module.css"
-import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
+import CopyButton from "@/components/copy-button/CopyButton"
+import ShareButton from "@/components/share-button/ShareButton"
 import { getUser } from "@/gooddollar/methods/invite"
 import { convertHexToUtf8 } from "@/sections/WalletConnect/utils/HelperUtils"
 import Typography from "@/ui/typography/Typography"
@@ -19,9 +19,8 @@ export default function ShareLinkBox(props: {
   const { translations } = useTranslation()
   const inviteTranslations = translations.invite
 
-  const invCodeUtf8 = convertHexToUtf8(inviteCode || "0x")
+  const invCodeUtf8 = convertHexToUtf8(inviteCode || "0x").replace(/\0+$/, "")
   const myInvLink = `http://${window.location.host}?inviteCode=${invCodeUtf8}`
-  const [copied, handleCopy] = useClipboardCopy(myInvLink)
 
   return (
     <div className={styles.inviteSection}>
@@ -32,33 +31,8 @@ export default function ShareLinkBox(props: {
       </Typography>
 
       <div style={{ display: "flex", gap: 8, height: 35 }}>
-        <button
-          className={styles.btn}
-          onClick={() => {
-            navigator.share({ url: myInvLink })
-          }}
-        >
-          <Typography style="14-400" color="--color-blue">
-            Share
-          </Typography>
-        </button>
-
-        <IoCopyOutline
-          onClick={handleCopy}
-          size={138}
-          aria-disabled={copied}
-          style={
-            copied
-              ? {
-                  color: "grey",
-                  cursor: "not-allowed",
-                  backgroundColor: "lightgrey",
-                }
-              : undefined
-          }
-          color={"rgb(26, 133, 255)"}
-          className={styles.btn}
-        />
+        <ShareButton text={myInvLink} />
+        <CopyButton text={myInvLink} />
       </div>
     </div>
   )
