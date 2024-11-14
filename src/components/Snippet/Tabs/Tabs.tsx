@@ -7,6 +7,7 @@ import { useTranslation } from "translations"
 
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { contentSizes } from "@/ui/global-styles"
 
 type TabsProps = PropsWithChildren<{
   activeTab?: string
@@ -47,6 +48,11 @@ export const Tabs = ({ children, activeTab }: TabsProps) => {
     ({ props }) => props.tabId === activeTabId,
   )
 
+  const tabRatio = 100 / childrenArray.length
+  const indexOfSelected = childrenArray.findIndex(
+    ({ props }) => props.tabId === activeTabId,
+  )
+
   const { translations } = useTranslation()
   const legalTranslations = translations.legal
   const homeTranslations = translations.home
@@ -55,7 +61,16 @@ export const Tabs = ({ children, activeTab }: TabsProps) => {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex">
+      <div
+        style={{
+          width: "100vw",
+          maxWidth: contentSizes["--max-content-width"],
+          transform: "translateX(-24px)",
+          userSelect: "none",
+          display: "flex",
+          position: "relative",
+        }}
+      >
         {childrenArray.map((child: ReactElement) => {
           const { disabled, tabPage, tabId }: TabProps = child.props
           //TODO How can we better narrow these types?
@@ -76,19 +91,27 @@ export const Tabs = ({ children, activeTab }: TabsProps) => {
                 e.preventDefault()
               }}
             >
-              <div
-                className={`absolute bottom-0 left-0 w-full h-px ${
-                  activeTabId === tabId
-                    ? "bg-gradient-to-l from-goodwallet-gradient-from to-goodwallet-gradient-to"
-                    : ""
-                }`}
-              ></div>
               {tabPage === "home"
                 ? homeTranslations[tabId]
                 : legalTranslations[tabId]}
             </button>
           )
         })}
+        <div
+          className="absolute bottom-0 h-px"
+          style={{
+            backgroundColor: "rgba(33, 33, 33, 1)",
+            width: "100%",
+          }}
+        />
+        <div
+          className="absolute bottom-0 h-px bg-gradient-to-l from-goodwallet-gradient-from to-goodwallet-gradient-to"
+          style={{
+            left: `${tabRatio * indexOfSelected}%`,
+            width: `${tabRatio}%`,
+            transition: "left 0.3s",
+          }}
+        />
       </div>
       <div className="py-4">{activeChild}</div>
     </div>
