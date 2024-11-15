@@ -20,6 +20,8 @@ export const BottomSlider = (props: {
     }
   }, [props.isOpen])
 
+  const [dragDistance, setDragDistance] = useState(0)
+
   return (
     <div
       style={{
@@ -37,8 +39,13 @@ export const BottomSlider = (props: {
         onTouchStart={(e) => {
           setStartY(e.touches[0].clientY)
         }}
+        onTouchMove={(e) => {
+          const distance = e.touches[0].clientY - startY
+          setDragDistance(distance)
+        }}
         onTouchEnd={(e) => {
           if (e.changedTouches[0].clientY - startY > 100) props.setIsOpen(false)
+          setDragDistance(0) // Reset drag distance after touch ends
         }}
         style={{
           visibility: props.isOpen ? "visible" : "hidden",
@@ -48,11 +55,10 @@ export const BottomSlider = (props: {
           background: "linear-gradient(180deg, #1e1e1e 0%, #000000 100%)",
           borderRadius: "11px",
           padding: "16px 24px",
-          transform: props.isOpen ? "translateY(0)" : "translateY(100%)",
+          transform: props.isOpen
+            ? `translateY(${dragDistance}%)`
+            : "translateY(100%)",
           transition: "all 0.3s",
-        }}
-        onClick={(e) => {
-          e.stopPropagation()
         }}
         className="divide-y-reverse divide-gray-2 px-1 text-sm fixed bottom-0 left-0 right-0 m-auto"
         autoFocus
