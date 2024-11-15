@@ -5,6 +5,7 @@ import BNBIcon from "../Icons/networks/bnb.svg"
 import CeloIcon from "../Icons/networks/celo.png"
 import EthIcon from "../Icons/networks/eth.svg"
 import FuseIcon from "../Icons/networks/fuse.jpeg"
+import OptimismIcon from "../Icons/networks/optimism.svg"
 import PolygonIcon from "../Icons/networks/polygon.svg"
 import QuestionMarkIcon from "../Icons/questionmark.png"
 
@@ -14,6 +15,8 @@ export const getChainIcon = (chainId: number) => {
       return AllIcon
     case 1:
       return EthIcon
+    case 10:
+      return OptimismIcon
     case 56:
       return BNBIcon
     case 122:

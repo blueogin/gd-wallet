@@ -26,6 +26,19 @@ export const ledgerConfig: {
       txlistinternal: process.env.LEDGER_ETH_KEY3,
     },
   },
+  [10]: {
+    url: "https://api.optimism.etherscan.io",
+    nativeToken: {
+      name: "Optimism",
+      decimals: 18,
+      symbol: "OP",
+    },
+    keys: {
+      tokentx: process.env.LEDGER_OPTIMISM_KEY1,
+      txlist: process.env.LEDGER_OPTIMISM_KEY2,
+      txlistinternal: process.env.LEDGER_OPTIMISM_KEY3,
+    },
+  },
   [56]: {
     url: "https://api.bscscan.com",
     nativeToken: {
