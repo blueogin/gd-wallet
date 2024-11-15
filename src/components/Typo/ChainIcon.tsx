@@ -1,6 +1,7 @@
 import Image from "next/image"
 
 import AllIcon from "../Icons/networks/all.svg"
+import BNBIcon from "../Icons/networks/bnb.svg"
 import CeloIcon from "../Icons/networks/celo.png"
 import EthIcon from "../Icons/networks/eth.svg"
 import FuseIcon from "../Icons/networks/fuse.jpeg"
@@ -13,6 +14,8 @@ export const getChainIcon = (chainId: number) => {
       return AllIcon
     case 1:
       return EthIcon
+    case 56:
+      return BNBIcon
     case 122:
       return FuseIcon
     case 137:

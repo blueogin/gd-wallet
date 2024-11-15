@@ -26,6 +26,19 @@ export const ledgerConfig: {
       txlistinternal: process.env.LEDGER_ETH_KEY3,
     },
   },
+  [56]: {
+    url: "https://api.bscscan.com",
+    nativeToken: {
+      name: "Binance Coin",
+      decimals: 18,
+      symbol: "BNB",
+    },
+    keys: {
+      tokentx: process.env.LEDGER_BNB_KEY1,
+      txlist: process.env.LEDGER_BNB_KEY2,
+      txlistinternal: process.env.LEDGER_BNB_KEY3,
+    },
+  },
   [122]: {
     url: "https://explorer.fuse.io",
     nativeToken: {
