@@ -35,6 +35,9 @@ const { withSentryConfig } = require("@sentry/nextjs")
 const nextConfigWithSentry = withSentryConfig(nextConfig, {
   // For all available options, see:
   // https://github.com/getsentry/sentry-webpack-plugin#options
+  unstable_sentryWebpackPluginOptions: {
+    applicationKey: "goodwalletv2",
+  },
 
   org: "gooddollar",
   project: "goodwalletv2",
