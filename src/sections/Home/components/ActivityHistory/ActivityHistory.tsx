@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { useCallback, useState } from "react"
+import { useCallback, useMemo, useState } from "react"
 
 import { ALL, CELO, CELO_ADDRESS, MAINNETS, ZERO_ADDRESS } from "ethers-utils"
 import { useTranslation } from "translations"
@@ -119,19 +119,31 @@ export const ActivityHistory = () => {
         }
       })
 
-  const filteredTxList = multiChainLedger
-    ? mapTxListToActivityHistoryItemList(multiChainLedger)
-        .filter(
-          (e) =>
-            selectedChain.chainId === e.chainId || selectedChain.chainId === 0,
-        )
-        .splice(0, 50)
-    : []
+  const normalizedTransactions = useMemo(() => {
+    return mapTxListToActivityHistoryItemList(multiChainLedger)
+  }, [multiChainLedger])
+
+  const normalizedTransactionFilteredBySelectedChain = useMemo(() => {
+    return normalizedTransactions
+      .filter(
+        (e) =>
+          selectedChain.chainId === e.chainId || selectedChain.chainId === 0,
+      )
+      .splice(0, 50)
+  }, [normalizedTransactions, selectedChain])
+
+  const activeChains = useMemo(() => {
+    return availableChains.filter(
+      (chain) =>
+        normalizedTransactions?.some((e) => e.chainId === chain.chainId) ||
+        chain.chainId === 0,
+    )
+  }, [normalizedTransactions])
 
   const ActivityList = () => {
     return (
       <div className="bg-black">
-        {filteredTxList.map((item, index) => (
+        {normalizedTransactionFilteredBySelectedChain.map((item, index) => (
           <ActivityHistoryItem
             key={index}
             historyItem={item}
@@ -180,20 +192,14 @@ export const ActivityHistory = () => {
         setIsOpen={setIsChainSelectorOpen}
       >
         <div className="divide-y divide-gray-2 px-1">
-          {availableChains
-            .filter(
-              (chain) =>
-                multiChainLedger?.some((e) => e.chainId === chain.chainId) ||
-                chain.chainId === 0,
-            )
-            .map((chain) => (
-              <ChainSelectorSliderRow
-                key={chain.chainId}
-                chain={chain}
-                onClick={() => onSelectChain(chain)}
-                selected={chain.chainId === selectedChain.chainId}
-              />
-            ))}
+          {activeChains.map((chain) => (
+            <ChainSelectorSliderRow
+              key={chain.chainId}
+              chain={chain}
+              onClick={() => onSelectChain(chain)}
+              selected={chain.chainId === selectedChain.chainId}
+            />
+          ))}
         </div>
       </BottomSlider>
 

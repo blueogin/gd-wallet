@@ -3,7 +3,7 @@ import Image from "next/image"
 import { getChainName } from "ethers-utils"
 
 import { Questionmark } from "@/components/Icons"
-import { formatTokenValue } from "@/components/Utils/format"
+import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import { TokenInfo } from "@/tokens/types"
 
 export type ActivityHistoryItem = {
@@ -84,7 +84,7 @@ export const ActivityHistoryItem = ({
         <div className="flex flex-col">
           <span className="text-base font-semibold">{name}</span>
           <h6 className="text-[#999]">
-            {label}
+            {truncateString(label, 10)}
             {showChainName && ` (${getChainName(chainId)})`}
           </h6>
         </div>

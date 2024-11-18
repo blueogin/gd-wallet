@@ -35,7 +35,7 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
 
   return (
     <div className="divide-y divide-gray-2 px-1 text-sm">
-      <SliderRow label="Type"> {sliderItem.label}</SliderRow>
+      <SliderRow label="Type">{truncateString(sliderItem.label, 20)}</SliderRow>
       <SliderRow label="Date">
         <TwoElementStacked
           el1={sliderItem.timeStamp.toLocaleDateString()}
