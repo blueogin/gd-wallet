@@ -26,18 +26,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-browser@npm:^2.11.8":
-  version: 2.11.8
-  resolution: "@amplitude/analytics-browser@npm:2.11.8"
+"@amplitude/analytics-browser@npm:^2.11.9":
+  version: 2.11.9
+  resolution: "@amplitude/analytics-browser@npm:2.11.9"
   dependencies:
-    "@amplitude/analytics-client-common": "npm:^2.3.4"
-    "@amplitude/analytics-core": "npm:^2.5.3"
+    "@amplitude/analytics-client-common": "npm:^2.3.5"
+    "@amplitude/analytics-core": "npm:^2.5.4"
     "@amplitude/analytics-remote-config": "npm:^0.4.0"
-    "@amplitude/analytics-types": "npm:^2.8.3"
+    "@amplitude/analytics-types": "npm:^2.8.4"
     "@amplitude/plugin-autocapture-browser": "npm:^1.0.2"
-    "@amplitude/plugin-page-view-tracking-browser": "npm:^2.3.4"
+    "@amplitude/plugin-page-view-tracking-browser": "npm:^2.3.5"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/2d73ccda0cad1d755a9203cc5f3237c24c85d42f2a42c65673aa99fd2972d0be0e9898df816d7dda52a094f7a671c0545b100c3e49b39c904f7be78c8780db1d
+  checksum: 10c0/e318032768d47807ea64970bdc2c291870437dc234e8300c972aa6aaa29fe921218e62aae3ad7b9f815c1417ef490fab23c84c24bc4c47feff64f4dbc0905670
   languageName: node
   linkType: hard
 
@@ -53,15 +53,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-client-common@npm:^2.3.4":
-  version: 2.3.4
-  resolution: "@amplitude/analytics-client-common@npm:2.3.4"
+"@amplitude/analytics-client-common@npm:^2.3.5":
+  version: 2.3.5
+  resolution: "@amplitude/analytics-client-common@npm:2.3.5"
   dependencies:
     "@amplitude/analytics-connector": "npm:^1.4.8"
-    "@amplitude/analytics-core": "npm:^2.5.3"
-    "@amplitude/analytics-types": "npm:^2.8.3"
+    "@amplitude/analytics-core": "npm:^2.5.4"
+    "@amplitude/analytics-types": "npm:^2.8.4"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/b5c275382cb66f5f88f3e6cdb8c25b6b2ffc5907f78cbac0e6913c70b945df7b2ff183d151a95d26e9254c23de0a5b8961a5ad77ada8513585c6d9e54a2910a6
+  checksum: 10c0/6a2e7acdcb5b5f4e080f0679a9141f70994dfe3399e89834c60a119ec0118401f904f539553d0335770744e57f63c2b6458bfb0538e1ef72082f3229ff87e016
   languageName: node
   linkType: hard
 
@@ -82,13 +82,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-core@npm:^2.5.3":
-  version: 2.5.3
-  resolution: "@amplitude/analytics-core@npm:2.5.3"
+"@amplitude/analytics-core@npm:^2.5.4":
+  version: 2.5.4
+  resolution: "@amplitude/analytics-core@npm:2.5.4"
   dependencies:
-    "@amplitude/analytics-types": "npm:^2.8.3"
+    "@amplitude/analytics-types": "npm:^2.8.4"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/1d7d134754513554b595b67e2479cd666b980355ee0520592ff0bfa8b5941fe0b3a9146921f1c6a619fddfbfe8105e8ad7162d6ce0c349a3edcbf2dc86152430
+  checksum: 10c0/b089e4abb6d911aaca601bd9bb28ced5e684afc117071cf2637d44959451867f0b9cd09413f9da240348c8f1d6e35b434f9f7b32b3ee32e309217171d88b7f0c
   languageName: node
   linkType: hard
 
@@ -118,10 +118,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-types@npm:^2.8.3":
-  version: 2.8.3
-  resolution: "@amplitude/analytics-types@npm:2.8.3"
-  checksum: 10c0/064b1fd71b8f56e3e51bd789840a6d2da58b0cea5141d5df26064c89315582a625d4cb00abd93504b59b7d1f8b18d325d2493ac41d9ed8d2376026efd0b4ff0d
+"@amplitude/analytics-types@npm:^2.8.4":
+  version: 2.8.4
+  resolution: "@amplitude/analytics-types@npm:2.8.4"
+  checksum: 10c0/5261cdf18f6ccd9455f8642c512090aea98e17108cc153115a3d5d2406267d591d124e7ae876213ace0f8836d4d808edb8e904498c99404f1856a6c3e957d2ae
   languageName: node
   linkType: hard
 
@@ -137,14 +137,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/plugin-page-view-tracking-browser@npm:^2.3.4":
-  version: 2.3.4
-  resolution: "@amplitude/plugin-page-view-tracking-browser@npm:2.3.4"
+"@amplitude/plugin-page-view-tracking-browser@npm:^2.3.5":
+  version: 2.3.5
+  resolution: "@amplitude/plugin-page-view-tracking-browser@npm:2.3.5"
   dependencies:
-    "@amplitude/analytics-client-common": "npm:^2.3.4"
-    "@amplitude/analytics-types": "npm:^2.8.3"
+    "@amplitude/analytics-client-common": "npm:^2.3.5"
+    "@amplitude/analytics-types": "npm:^2.8.4"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/dc2db6923372d791f0d28e67ad60d03161c2d028f6754419d4daf0e127aefaff4764dfb6e4b80e021f22b9d3a7681e5d073d53ebf4697967add6b3c383ebbb3d
+  checksum: 10c0/76b812b1268226dc4c495e9ad90d1941a987aa85ab146e02a5746b9c8a38d284fb5be869312ce69f9649c001e00578c8572306c03cf17a3f6655216ca75859e2
   languageName: node
   linkType: hard
 
@@ -10396,7 +10396,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "goodwallet-v2@workspace:."
   dependencies:
-    "@amplitude/analytics-browser": "npm:^2.11.8"
+    "@amplitude/analytics-browser": "npm:^2.11.9"
     "@gooddollar/goodprotocol": "npm:^2.0.24"
     "@hcaptcha/react-hcaptcha": "npm:^1.11.0"
     "@lifi/sdk": "npm:^3.4.1"
