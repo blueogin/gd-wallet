@@ -1,4 +1,5 @@
 import {
+  BASE,
   BNB,
   CELO,
   ETHEREUM,
@@ -74,12 +75,12 @@ const lifiConfig = {
   apiUrl: includeTestnetTokens
     ? "https://staging.li.quest/v1"
     : "https://li.quest/v1",
-  chainIds: [ETHEREUM, FUSE, CELO, POLYGON, BNB, OPTIMISM],
+  chainIds: [ETHEREUM, FUSE, CELO, POLYGON, BNB, OPTIMISM, BASE],
 }
 
 const alchemyConfig = {
   // This is the chainIds that use Alchemy as RPC
-  chainIds: [ETHEREUM, POLYGON, BNB, OPTIMISM],
+  chainIds: [ETHEREUM, POLYGON, BNB, OPTIMISM, BASE],
 }
 
 const rpcUrls: RpcUrls = {
@@ -91,6 +92,7 @@ const rpcUrls: RpcUrls = {
   [String(POLYGON)]: process.env.NEXT_PUBLIC_POLYGON_RPC_URL as string,
   [String(BNB)]: process.env.NEXT_PUBLIC_BNB_RPC_URL as string,
   [String(OPTIMISM)]: process.env.NEXT_PUBLIC_OPTIMISM_RPC_URL as string,
+  [String(BASE)]: process.env.NEXT_PUBLIC_BASE_RPC_URL as string,
 }
 
 const gasFeeOverrides: GasFeeOverrides = {

@@ -79,6 +79,19 @@ export const ledgerConfig: {
       txlistinternal: process.env.LEDGER_POLYGON_KEY3,
     },
   },
+  [8453]: {
+    url: "https://basescan.org",
+    nativeToken: {
+      name: "Base",
+      decimals: 18,
+      symbol: "BASE",
+    },
+    keys: {
+      tokentx: process.env.LEDGER_BASE_KEY1,
+      txlist: process.env.LEDGER_BASE_KEY2,
+      txlistinternal: process.env.LEDGER_BASE_KEY3,
+    },
+  },
   [17000]: {
     url: "https://api-holesky.etherscan.io/",
     nativeToken: {

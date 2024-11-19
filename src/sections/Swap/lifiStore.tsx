@@ -2,7 +2,7 @@ import { EVM, createConfig } from "@lifi/sdk"
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 import { type Account, createWalletClient, http } from "viem"
-import { bsc, celo, fuse, mainnet, optimism, polygon } from "viem/chains"
+import { base, bsc, celo, fuse, mainnet, optimism, polygon } from "viem/chains"
 
 import { viemState } from "./viemStore"
 import { config } from "@/config"
@@ -19,7 +19,7 @@ const initializeLifi = async (account: Account) => {
   if (account.address === lifiState.initializedForAddress) {
     return
   }
-  const chains = [celo, mainnet, fuse, polygon, bsc, optimism]
+  const chains = [celo, mainnet, fuse, polygon, bsc, optimism, base]
   const client = createWalletClient({
     account,
     chain: mainnet,

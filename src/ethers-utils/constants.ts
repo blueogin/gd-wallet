@@ -6,8 +6,9 @@ export const SEPOLIA = 11155111 as const
 export const POLYGON = 137 as const
 export const BNB = 56 as const
 export const OPTIMISM = 10 as const
+export const BASE = 8453 as const
 
-export const MAINNETS = [ETHEREUM, FUSE, CELO, POLYGON, BNB] as number[]
+export const MAINNETS = [ETHEREUM, FUSE, CELO, POLYGON, BNB, BASE] as number[]
 export const TESTNETS = [HOLESKY, SEPOLIA] as number[]
 export const ALL = [...MAINNETS, ...TESTNETS] as number[]
 
@@ -21,6 +22,8 @@ export const getChainName = (chain: number): string => {
       return "Fuse"
     case CELO:
       return "Celo"
+    case BASE:
+      return "Base"
     case HOLESKY:
       return "Holesky"
     case SEPOLIA:
