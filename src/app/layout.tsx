@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "GoodWallet",
+  description: "Claim UBI and exchange cryptocurrencies with GoodWallet",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 24x24 32x32 48x48" },
