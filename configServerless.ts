@@ -80,7 +80,7 @@ export const ledgerConfig: {
     },
   },
   [8453]: {
-    url: "https://basescan.org",
+    url: "https://api.basescan.org",
     nativeToken: {
       name: "Base",
       decimals: 18,
