@@ -37,9 +37,9 @@ export const TokensDrawer = (props: {
   const availableChains = useMemo(() => {
     switch (props.filter) {
       case "onlyTokensWithBalance":
-        return Array.from(balances?.byChain.keys() ?? [])
+        return Array.from(balances?.byChain.keys() ?? []).sort((a, b) => a - b)
       default:
-        return Array.from(tokens?.keys() ?? [])
+        return Array.from(tokens?.keys() ?? []).sort((a, b) => a - b)
     }
   }, [tokens, balances, props.filter])
   const [selectedChainId, setSelectedChainId] = useState<number>(

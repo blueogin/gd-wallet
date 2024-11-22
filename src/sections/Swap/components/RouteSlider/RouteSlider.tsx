@@ -147,6 +147,10 @@ export default function RouteSlider() {
         toChainId: target.chainId,
         toTokenAddress: convertAddress(target.chainId, target.address),
         fromAddress: session.signer.EVM.address,
+        options: {
+          allowDestinationCall: false,
+          allowSwitchChain: false,
+        },
       })
     },
     {
