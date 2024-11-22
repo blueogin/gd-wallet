@@ -56,6 +56,10 @@ export const getTorusSession = async (
     clearLoginDetails: false,
   })
 
+  if (loginDetails.error) {
+    throw new Error(loginDetails.error)
+  }
+
   const userInfo = getUserInfo(loginDetails)
   const result = loginDetails.result as
     | TorusLoginResponse

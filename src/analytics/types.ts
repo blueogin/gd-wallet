@@ -32,6 +32,7 @@ export enum AnalyticsEventTypes {
   SwapSucceeded = "Swap_Succeeded",
   SwapFailed = "Swap_Failed",
   GotoOldGoodWallet = "Goto_Old_GoodWallet",
+  TorusLoginFailed = "Torus_Login_Failed",
 }
 
 export type AnalyticsEvent =
@@ -177,4 +178,7 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.GotoOldGoodWallet
+    }
+  | {
+      type: AnalyticsEventTypes.TorusLoginFailed
     }
