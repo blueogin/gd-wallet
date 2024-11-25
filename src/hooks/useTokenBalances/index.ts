@@ -1,5 +1,6 @@
 "use client"
 
+import { useDebouncedCallback } from "@react-hookz/web"
 import { useEffect, useMemo } from "react"
 import useSWRImmutable from "swr/immutable"
 
@@ -12,7 +13,7 @@ import type { Prices, Tokens } from "@/tokens/types"
 
 const TOKENS_REFRESH_INTERVAL_MS = 1000 * 60 * 60
 const PRICES_REFRESH_INTERVAL_MS = 1000 * 60 * 10
-const BALANCES_REFRESH_INTERVAL_MS = 1000 * 60
+const BALANCES_REFRESH_INTERVAL_MS = 1000 * 60 * 3
 
 export function useTokenBalances(
   config: Config,
@@ -24,15 +25,13 @@ export function useTokenBalances(
   prices: Prices | undefined
   balances: Balances | undefined
   error: Error | undefined
-  mutateBalances: () => Promise<unknown>
-  mutateTokens: () => Promise<unknown>
+  mutateBalances: () => void
 } {
   const {
     data: tokens,
     isLoading: isTokensLoading,
     isValidating: isTokensValidating,
     error: tokensError,
-    mutate: mutateTokens,
   } = useSWRImmutable([config, "getTokens"], getTokens, {
     refreshInterval: TOKENS_REFRESH_INTERVAL_MS,
     keepPreviousData: true,
@@ -79,6 +78,14 @@ export function useTokenBalances(
     }
   }, [error])
 
+  //Debounce mutate function to cut down on the number of requests when e.g. doing multi-claims
+  const mutateBalances = useDebouncedCallback(
+    () => mutateAmounts(),
+    [mutateAmounts],
+    3000,
+    10000,
+  )
+
   return {
     tokens,
     prices,
@@ -86,7 +93,6 @@ export function useTokenBalances(
     isLoading,
     isValidating,
     error,
-    mutateTokens,
-    mutateBalances: mutateAmounts,
+    mutateBalances,
   }
 }

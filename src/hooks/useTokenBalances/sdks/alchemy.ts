@@ -56,7 +56,9 @@ export async function getTokenBalances(
       continue
     }
 
-    balances.set(balance.contractAddress, balance.tokenBalance)
+    if (BigInt(balance.tokenBalance) > 0) {
+      balances.set(balance.contractAddress, balance.tokenBalance)
+    }
   }
 
   return balances
