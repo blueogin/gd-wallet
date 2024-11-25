@@ -191,8 +191,11 @@ const en: TypedTranslations = {
       invalidAmount: "Invalid amount",
       originChainNotSupported: "Origin chain not supported",
       targetChainNotSupported: "Target chain not supported",
-      insufficientBalanceForGas: (chainName: string, requiredGas: string) =>
-        `Insufficient ${chainName} balance for gas. Required: ${requiredGas}`,
+      insufficientBalanceForGas: {
+        title: "Insufficient balance for gas",
+        text: "You don't have enough gas to complete the transaction. You need at least:",
+        seperator: "on",
+      },
     },
   },
   installApp: {

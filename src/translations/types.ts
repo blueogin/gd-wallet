@@ -113,10 +113,11 @@ export type SwapTranslations = {
     invalidAmount: string
     originChainNotSupported: string
     targetChainNotSupported: string
-    insufficientBalanceForGas: (
-      chainName: string,
-      requiredGas: string,
-    ) => string
+    insufficientBalanceForGas: {
+      title: string
+      text: string
+      seperator: string
+    }
   }
 }
 

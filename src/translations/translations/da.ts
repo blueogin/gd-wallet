@@ -194,8 +194,11 @@ const da: TypedTranslations = {
       invalidAmount: "Ugyldigt beløb",
       originChainNotSupported: "fra-chain ikke understøttet",
       targetChainNotSupported: "til-chain ikke understøttet",
-      insufficientBalanceForGas: (chainName: string, requiredGas: string) =>
-        `Utilstrækkelig ${chainName} balance for gas. Påkrævet: ${requiredGas}`,
+      insufficientBalanceForGas: {
+        title: "Utilstrækkelig balance til Gas",
+        text: "Du har ikke nok gas til at gennemføre transaktionen. Du skal have mindst:",
+        seperator: "på",
+      },
     },
   },
   installApp: {

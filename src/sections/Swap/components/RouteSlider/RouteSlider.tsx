@@ -1,14 +1,15 @@
 "use client"
 
-import { Route, executeRoute, getGasRecommendation, getRoutes } from "@lifi/sdk"
+import { Route, executeRoute, getRoutes } from "@lifi/sdk"
 import { formatUnits, parseUnits } from "ethers"
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
 import { deepClone } from "valtio/utils"
 
 import { getPropagatingTxs } from "../../lifiUtils"
 import { clearStore, swapState } from "../../swapStore"
+import { OutOfGasWarn } from "../OutOfGasWarn/OutOfGasWarn"
 import { RouteBox } from "../RouteBox/RouteBox"
 import { ConfirmSwapDialog } from "../SwapDialog/ConfirmSwapDialog"
 import { openSwapDialog } from "../SwapDialog/swapDialogStore"
@@ -19,7 +20,7 @@ import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
-import { CELO, CELO_ADDRESS, ZERO_ADDRESS, getChainName } from "@/ethers-utils"
+import { CELO, CELO_ADDRESS, ZERO_ADDRESS, isNativeToken } from "@/ethers-utils"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -77,76 +78,15 @@ export default function RouteSlider() {
         throw new Error(translations.swap.errors.targetChainNotSupported)
       }
 
-      const gasRecommendation = await getGasRecommendation({
-        chainId: origin.chainId,
-        fromChain: origin.chainId,
-        fromToken: convertAddress(origin.chainId, origin.address),
-      })
-      let adjustedFromAmount = parseUnits(
-        fromAmount.toString(),
-        origin.decimals,
-      )
-      if (gasRecommendation.recommended) {
-        const nativeToken = tokens?.getNativeBy({ chainId: origin.chainId })
-        if (!nativeToken) {
-          throw new Error("Native token not found")
-        }
-        const requiredForGas = BigInt(gasRecommendation.recommended.amount)
-        const formattedGas = formatValue(
-          formatUnits(
-            requiredForGas,
-            gasRecommendation.recommended.token.decimals,
-          ),
-          {
-            precision: 5,
-            useLargeNumberFormat: true,
-            symbol: nativeToken.symbol,
-          },
-        )
-
-        if (origin.address === ZERO_ADDRESS) {
-          adjustedFromAmount -= requiredForGas
-          if (adjustedFromAmount <= 0) {
-            throw new Error(
-              translations.swap.errors.insufficientBalanceForGas(
-                getChainName(origin.chainId),
-                formattedGas,
-              ),
-            )
-          }
-        } else {
-          const nativeBalance = balances?.byChain.getNativeBy({
-            chainId: origin.chainId,
-          })?.amount
-          if (!nativeBalance) {
-            throw new Error(
-              translations.swap.errors.insufficientBalanceForGas(
-                getChainName(origin.chainId),
-                formattedGas,
-              ),
-            )
-          }
-          const nativeBalanceWei = parseUnits(
-            nativeBalance,
-            nativeToken?.decimals,
-          )
-          if (nativeBalanceWei < requiredForGas) {
-            throw new Error(
-              translations.swap.errors.insufficientBalanceForGas(
-                getChainName(origin.chainId),
-                formattedGas,
-              ),
-            )
-          }
-        }
-      }
+      const amountWei = parseUnits(fromAmount.toString(), origin.decimals)
       return getRoutes({
-        fromAmount: adjustedFromAmount.toString(),
+        fromAmount: amountWei.toString(),
         fromChainId: origin.chainId,
         fromTokenAddress: convertAddress(origin.chainId, origin.address),
         toChainId: target.chainId,
         toTokenAddress: convertAddress(target.chainId, target.address),
         fromAddress: session.signer.EVM.address,
+        //TODO : We need to be able to persist, monitor and control the ongoing zaps before enabling these
         options: {
           allowDestinationCall: false,
           allowSwitchChain: false,
@@ -176,6 +116,57 @@ export default function RouteSlider() {
     // Set the first route as the default selected
     setSelectedRoute(routes?.[0])
   }, [isValidating, routes, selectedRoute])
+
+  const calculateRequiredGasPerChain = (route: Route) => {
+    const requiredGasPerChainId = new Map<number, bigint>()
+    for (const step of route.steps) {
+      step.estimate.gasCosts?.forEach((gasCost) => {
+        const chainId = gasCost.token.chainId
+
+        const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
+        const newGasForChain = gasForChain + BigInt(gasCost.amount)
+        requiredGasPerChainId.set(chainId, newGasForChain)
+      })
+    }
+    return requiredGasPerChainId
+  }
+
+  const requiredGasForSelectedRoute = useMemo(() => {
+    if (!selectedRoute) {
+      return new Map<number, bigint>()
+    }
+    return calculateRequiredGasPerChain(selectedRoute)
+  }, [selectedRoute])
+
+  const hasSufficientGasForSelectedRoute = useMemo(() => {
+    if (!selectedRoute) {
+      return true
+    }
+    for (const [chainId, requiredGas] of requiredGasForSelectedRoute) {
+      const nativeBalance = balances?.byChain.getNativeBy({ chainId })
+      const nativeToken = tokens?.getNativeBy({ chainId })
+      if (nativeBalance && nativeToken) {
+        const nativeBalanceInWei = parseUnits(
+          nativeBalance.amount,
+          nativeToken.decimals,
+        )
+
+        let requiredAmountForSwap = BigInt(0)
+        if (
+          selectedRoute?.fromToken.chainId === chainId &&
+          isNativeToken(selectedRoute.fromToken.address)
+        ) {
+          requiredAmountForSwap = BigInt(selectedRoute.fromAmount)
+        }
+        if (requiredGas + requiredAmountForSwap > nativeBalanceInWei) {
+          return false
+        }
+      } else {
+        return false
+      }
+    }
+    return true
+  }, [requiredGasForSelectedRoute, tokens, balances, selectedRoute])
 
   const handleReview = useCallback(async () => {
     if (!selectedRoute) return
@@ -279,14 +270,12 @@ export default function RouteSlider() {
           </Typography>
         </div>
       )}
-
       {error instanceof Error ? (
         <Typography style="14-600" align="center" color="--color-red">
           {error.message}
         </Typography>
       ) : null}
       {isValidating ? <LoadingSpinner /> : null}
-
       {routes && routes.length > 0 ? (
         <div className={styles.routeSlider}>
           {routes.map((route) => (
@@ -299,9 +288,18 @@ export default function RouteSlider() {
           ))}
         </div>
       ) : null}
-
+      {!hasSufficientGasForSelectedRoute ? (
+        <OutOfGasWarn
+          requiredGasForSelectedRoute={requiredGasForSelectedRoute}
+        />
+      ) : null}
+       
       <SecondaryButton
-        disabled={isValidating || !selectedRoute?.id}
+        disabled={
+          isValidating ||
+          !selectedRoute?.id ||
+          !hasSufficientGasForSelectedRoute
+        }
         onClick={handleReview}
       >
         {translations.swap.routesReviewBtn}
