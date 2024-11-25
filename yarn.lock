@@ -10486,7 +10486,7 @@ __metadata:
     react-qrcode-reader: "npm:^2.3.15"
     swr: "npm:^2.2.5"
     tailwindcss: "npm:^3.4.15"
-    type-fest: "npm:^4.26.1"
+    type-fest: "npm:^4.28.0"
     typescript: "npm:^5.7.2"
     valtio: "npm:^2.1.1"
     zod: "npm:^3.23.8"
@@ -17392,10 +17392,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"type-fest@npm:^4.26.1":
-  version: 4.26.1
-  resolution: "type-fest@npm:4.26.1"
-  checksum: 10c0/d2719ff8d380befe8a3c61068f37f28d6fa2849fd140c5d2f0f143099e371da6856aad7c97e56b83329d45bfe504afe9fd936a7cff600cc0d46aa9ffb008d6c6
+"type-fest@npm:^4.28.0":
+  version: 4.28.0
+  resolution: "type-fest@npm:4.28.0"
+  checksum: 10c0/fbaf766ae002c2b97e22cd1f48f20d6ff05915f25cf04632591e9ab52ee716cf38b9554f6198625c07e3e8bdf5277c284f8889cfe1fbea6fc19374706f2c75f8
   languageName: node
   linkType: hard
 
