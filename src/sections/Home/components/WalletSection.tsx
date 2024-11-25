@@ -66,7 +66,6 @@ export default function WalletSection({
     if (signer) {
       const evmAddress = signer.EVM.address
       const dogeAddress = signer.DOGE.address
-      const username = userName ?? evmAddress
 
       identifyUser(evmAddress)
       captureEvent({
@@ -81,7 +80,7 @@ export default function WalletSection({
         initializeWalletConnect(signer.EVM)
       }
 
-      Sentry.setUser({ id: evmAddress, username })
+      Sentry.setUser({ id: evmAddress })
 
       postMessageToReactNative({
         type: "LOGIN",
@@ -90,15 +89,13 @@ export default function WalletSection({
           { type: "DOGE", address: dogeAddress },
         ],
         user: {
-          username,
-          profilePictureUrl: profileImage ?? null,
+          username: evmAddress,
+          profilePictureUrl: null,
         },
       })
     }
   }, [
     signer,
-    userName,
-    profileImage,
     authProvider,
     sessionOrigin,
     identifyUser,
