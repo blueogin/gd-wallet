@@ -27,7 +27,7 @@ export const ledgerConfig: {
     },
   },
   [10]: {
-    url: "https://api.optimism.etherscan.io",
+    url: "https://api-optimistic.etherscan.io",
     nativeToken: {
       name: "Optimism",
       decimals: 18,
@@ -80,7 +80,7 @@ export const ledgerConfig: {
     },
   },
   [8453]: {
-    url: "https://basescan.org",
+    url: "https://api.basescan.org",
     nativeToken: {
       name: "Base",
       decimals: 18,

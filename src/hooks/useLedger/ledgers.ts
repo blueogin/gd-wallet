@@ -6,7 +6,7 @@ import { createScanExplorerApi } from "./scanHandler"
 
 const createLedgerApi = (chainId: number) => {
   if (!ALL.includes(chainId)) {
-    throw new Error("Not supported")
+    throw new Error(`Chain ID ${chainId} is not supported`)
   }
   return createScanExplorerApi(chainId)
 }

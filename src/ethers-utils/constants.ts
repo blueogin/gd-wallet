@@ -8,7 +8,15 @@ export const BNB = 56 as const
 export const OPTIMISM = 10 as const
 export const BASE = 8453 as const
 
-export const MAINNETS = [ETHEREUM, FUSE, CELO, POLYGON, BNB, BASE] as number[]
+export const MAINNETS = [
+  ETHEREUM,
+  FUSE,
+  CELO,
+  POLYGON,
+  BNB,
+  BASE,
+  OPTIMISM,
+] as number[]
 export const TESTNETS = [HOLESKY, SEPOLIA] as number[]
 export const ALL = [...MAINNETS, ...TESTNETS] as number[]
 
