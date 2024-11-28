@@ -6,9 +6,14 @@ import styles from "./ShareButton.module.css"
 import Typography from "@/ui/typography/Typography"
 
 export default function ShareButton(props: { text?: string }) {
-  const isWebShareSupported = navigator.canShare()
-
   if (!props.text) return null
+
+  const isWebShareSupported =
+    typeof window !== "undefined" &&
+    window.isSecureContext &&
+    navigator.canShare &&
+    navigator.canShare({ text: props.text })
+
   if (!isWebShareSupported) return null
 
   const handleShare = async () => {
