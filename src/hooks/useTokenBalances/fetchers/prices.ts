@@ -17,11 +17,7 @@ export async function getPrices([config]: [
   const pricesLifi: Map<
     ChainId,
     Map<Address, { priceUSD?: string }>
-  > = await lifi.getTokens(
-    config.lifiConfig.chainIds,
-    config.lifiConfig.apiUrl,
-    getPricesCacheParams(),
-  )
+  > = await lifi.getTokens(config.lifiConfig.chainIds, config.lifiConfig.apiUrl)
 
   // Add fallback prices from FallbackTokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {
@@ -58,13 +54,4 @@ function toPrice(
   { priceUSD }: { priceUSD?: string },
 ): string | undefined {
   return priceUSD
-}
-
-/**
- * URL search params to append to LiFi endpoing to bypass cache for fresh prices
- */
-export function getPricesCacheParams() {
-  return {
-    rsa: Math.floor(new Date().getMinutes() / 10).toString(),
-  }
 }

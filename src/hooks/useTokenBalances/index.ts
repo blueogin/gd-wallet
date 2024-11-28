@@ -12,7 +12,6 @@ import { getTokens } from "./fetchers/tokens"
 import type { Prices, Tokens } from "@/tokens/types"
 
 const TOKENS_REFRESH_INTERVAL_MS = 1000 * 60 * 60
-const PRICES_REFRESH_INTERVAL_MS = 1000 * 60 * 10
 const BALANCES_REFRESH_INTERVAL_MS = 1000 * 60 * 3
 
 export function useTokenBalances(
@@ -58,7 +57,7 @@ export function useTokenBalances(
     isValidating: isPricesValidating,
     error: pricesError,
   } = useSWRImmutable([config, "getPrices"], getPrices, {
-    refreshInterval: PRICES_REFRESH_INTERVAL_MS,
+    refreshInterval: TOKENS_REFRESH_INTERVAL_MS,
     keepPreviousData: true,
   })
 

@@ -72,9 +72,7 @@ const includeTestnetTokens =
   process.env.NEXT_PUBLIC_INCLUDE_TESTNET_TOKENS === "true"
 
 const lifiConfig = {
-  apiUrl: includeTestnetTokens
-    ? "https://staging.li.quest/v1"
-    : "https://li.quest/v1",
+  apiUrl: "https://li.quest/v1",
   chainIds: [ETHEREUM, FUSE, CELO, POLYGON, BNB, OPTIMISM, BASE],
 }
 
