@@ -81,7 +81,7 @@ export const ProfileCard = ({
                   <div className="rounded-full w-[35px] h-[35px]" />
                 )}
               </div>
-              <div className="items-start">
+              <div className="items-start sentry-mask">
                 <h5>{userName}</h5>
               </div>
             </div>
