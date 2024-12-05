@@ -1,12 +1,9 @@
 import type { BigNumberish } from "ethers/utils"
 
-import { FUSE, getProvider } from "ethers-utils"
+import { FUSE, estimateTypeAndFees, getProvider } from "ethers-utils"
 
 import { getConnectedFaucetContract } from "../contracts"
 import { g$Api, postJson } from "../utils"
-
-export const getGasFee = (chainId: number): bigint =>
-  BigInt(chainId === FUSE ? 11e9 : 5e9)
 
 export const getMinGasAmount = (chainId: number): bigint =>
   BigInt(chainId === FUSE ? "250000" : "450000")
@@ -28,18 +25,25 @@ export const getToppingAmount = async (
   return contract.getToppingAmount()
 }
 
-const lastToppedMap = new Map<number, number>()
+const LAST_TOPPED_UTC_MS_KEY = (chainId: number) =>
+  `goodDollarFaucetLastToppedUtcMs_${chainId}`
 
 export const topWallet = async (
   chainId: number,
   address: string,
 ): Promise<"skipped" | "topped" | "error"> => {
+  if (typeof localStorage === "undefined") {
+    return "skipped"
+  }
+
   try {
-    //Throttle call to once per 10min
-    const lastTopped = lastToppedMap.get(chainId) ?? 0
-    const now = Date.now()
-    if (now < lastTopped + 1000 * 60 * 10) {
-      return "skipped"
+    //Throttle calls to once per 15min
+    const lastToppedMs = localStorage.getItem(LAST_TOPPED_UTC_MS_KEY(chainId))
+    if (lastToppedMs) {
+      const nextTop = parseInt(lastToppedMs) + 1000 * 60 * 15
+      if (Date.now() < nextTop) {
+        return "skipped"
+      }
     }
 
     const whitelisted = await canTop(chainId, address)
@@ -50,7 +54,14 @@ export const topWallet = async (
     const provider = await getProvider(chainId)
     const balance = await provider.getBalance(address)
     const toppingAmount = await getToppingAmount(chainId)
-    let threshold: bigint = getGasFee(chainId) * getMinGasAmount(chainId)
+    const broadcastOptions = await estimateTypeAndFees(chainId)
+    const minGas = getMinGasAmount(chainId)
+
+    let threshold =
+      minGas *
+      (broadcastOptions.type === 0
+        ? broadcastOptions.gasPrice
+        : broadcastOptions.maxFeePerGas)
 
     if (toppingAmount) {
       const toppingThreshold = (toppingAmount as bigint) / BigInt(2)
@@ -64,7 +75,8 @@ export const topWallet = async (
       return "skipped"
     }
 
-    lastToppedMap.set(chainId, now)
+    localStorage.setItem(LAST_TOPPED_UTC_MS_KEY(chainId), Date.now().toString())
+
     const result = await postJson(
       "/verify/topWallet",
       { chainId, account: address },
@@ -76,6 +88,7 @@ export const topWallet = async (
     console.error(`Failed to top wallet ${chainId} ${address}`, result)
   } catch (e) {
     console.error(`Failed to top wallet ${chainId} ${address}`, e)
+    localStorage.removeItem(LAST_TOPPED_UTC_MS_KEY(chainId))
   }
   return "error"
 }
