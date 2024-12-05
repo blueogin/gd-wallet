@@ -1,7 +1,7 @@
 import { FixedNumber } from "ethers"
-import { ifilter, imap } from "itertools"
+import { imap } from "itertools"
 
-import { isNativeToken } from "ethers-utils"
+import { getProvider, parseAmountBytes, parseAmountWei } from "ethers-utils"
 
 import { Config } from "../config"
 import * as alchemy from "../sdks/alchemy"
@@ -42,29 +42,47 @@ export async function getAmounts([config, tokens, address]: [
 
       //In case of (rpc) errors on one chain, don't halt operation on the others
       try {
+        let amountsForChain = new Map<string, FixedNumber>()
+
         const amountsOfChainAlchemy = amountsAlchemy.get(chainId)
-        const tokensOfChainFiltered = amountsOfChainAlchemy
-          ? new Map(
-              ifilter(
-                tokensOfChain,
-                ([address]) =>
-                  amountsOfChainAlchemy.has(address) || isNativeToken(address),
-              ),
-            )
-          : tokensOfChain
+        if (amountsOfChainAlchemy) {
+          for (const [address, amountWei] of amountsOfChainAlchemy) {
+            const token = tokensOfChain.get(address)
+            if (token) {
+              const balance = parseAmountBytes(amountWei, token.decimals)
+              amountsForChain.set(address, balance)
+            }
+          }
+          //Add native balance (not included in above call)
+          const nativeToken = tokens.getNativeBy({ chainId })
+          if (nativeToken) {
+            const provider = await getProvider(chainId)
+            const nativeBalanceWei = await provider.getBalance(address)
+            if (nativeBalanceWei > 0) {
+              const nativeToken = tokens.getNativeBy({ chainId })
+              if (nativeToken) {
+                const nativeBalance = parseAmountWei(
+                  nativeBalanceWei,
+                  nativeToken.decimals,
+                )
+                amountsForChain.set(nativeToken.address, nativeBalance)
+              }
+            }
+          }
+        } else {
+          amountsForChain = await multicall.getAmounts(
+            rpcUrl,
+            chainId,
+            tokensOfChain,
+            address,
+          )
+        }
 
-        const amountsOfChainLifi = await multicall.getAmounts(
-          rpcUrl,
-          chainId,
-          tokensOfChainFiltered,
-          address,
-        )
-
-        if (amountsOfChainLifi.size === 0) {
+        if (amountsForChain.size === 0) {
           return
         }
 
-        amounts.set(chainId, amountsOfChainLifi)
+        amounts.set(chainId, amountsForChain)
       } catch (err) {
         console.error(`error fetching token on Chain ${chainId}`, err)
       }

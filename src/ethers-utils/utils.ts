@@ -122,6 +122,18 @@ export const parseAmount = (
   }
 }
 
+export const parseAmountWei = (
+  amount: bigint,
+  decimals: number,
+  signed: boolean = false,
+) => {
+  return FixedNumber.fromValue(amount, decimals, {
+    decimals,
+    width: WIDTH,
+    signed,
+  }).toFormat({ decimals: DEFAULT_DECIMALS, width: WIDTH, signed })
+}
+
 /**
  * Throws if amount is not safe
  */
