@@ -252,6 +252,7 @@ export default function RouteSlider() {
         fromTokenSymbol: selectedRoute.fromToken.symbol,
         toTokenSymbol: selectedRoute.toToken.symbol,
         amount: formattedAmount,
+        reason: error instanceof Error ? error.message : "unknown",
       })
     }
   }, [selectedRoute, translations, gotoHome, captureEvent, mutateBalances])

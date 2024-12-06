@@ -175,6 +175,7 @@ export type AnalyticsEvent =
       fromTokenSymbol: string
       toTokenSymbol: string
       amount: string
+      reason: string
     }
   | {
       type: AnalyticsEventTypes.GotoOldGoodWallet
