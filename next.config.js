@@ -35,9 +35,6 @@ const { withSentryConfig } = require("@sentry/nextjs")
 const nextConfigWithSentry = withSentryConfig(nextConfig, {
   // For all available options, see:
   // https://github.com/getsentry/sentry-webpack-plugin#options
-  unstable_sentryWebpackPluginOptions: {
-    applicationKey: "goodwalletv2",
-  },
 
   org: "gooddollar",
   project: "goodwalletv2",
@@ -68,7 +65,7 @@ const nextConfigWithSentry = withSentryConfig(nextConfig, {
   // See the following for more information:
   // https://docs.sentry.io/product/crons/
   // https://vercel.com/docs/cron-jobs
-  automaticVercelMonitors: true,
+  automaticVercelMonitors: false,
 })
 
 module.exports =

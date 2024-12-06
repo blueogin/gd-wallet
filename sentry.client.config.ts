@@ -11,10 +11,6 @@ Sentry.init({
   denyUrls: ["https://api2.amplitude.com/2/httpapi"],
 
   integrations: [
-    Sentry.thirdPartyErrorFilterIntegration({
-      filterKeys: ["goodwalletv2"],
-      behaviour: "apply-tag-if-contains-third-party-frames",
-    }),
     // Catches fetch errors
     Sentry.httpClientIntegration({
       failedRequestStatusCodes: [
