@@ -16,78 +16,54 @@ export async function getAmounts([config, tokens, address]: [
   Tokens,
   string,
 ]): Promise<Map<ChainId, Map<Address, FixedNumber>>> {
-  const amountsAlchemy = new Map(
-    await Promise.all(
-      imap(config.alchemyConfig.chainIds, async (chainId) => {
-        const rpc = config.rpcUrls[chainId]
-        if (!rpc) {
-          throw Error(`RPC for Alchemy chainId ${chainId} does not exist`)
-        }
-
-        return [chainId, await alchemy.getTokenBalances(rpc, address)] as const
-      }),
-    ).catch((err) => {
-      console.error("error fetching token balances from Alchemy", err)
-      return undefined
-    }),
-  )
-
   const amounts = new Map<ChainId, Map<Address, FixedNumber>>()
-  await Promise.all(
-    imap(tokens.entries(), async ([chainId, tokensOfChain]) => {
-      const rpcUrl = config.rpcUrls[chainId]
-      if (!rpcUrl) {
-        throw Error(`rpcUrl for chainId ${chainId} does not exist`)
-      }
-
-      //In case of (rpc) errors on one chain, don't halt operation on the others
-      try {
-        let amountsForChain = new Map<string, FixedNumber>()
-
-        const amountsOfChainAlchemy = amountsAlchemy.get(chainId)
-        if (amountsOfChainAlchemy) {
-          for (const [address, amountWei] of amountsOfChainAlchemy) {
-            const token = tokensOfChain.get(address)
-            if (token) {
-              const balance = parseAmountBytes(amountWei, token.decimals)
-              amountsForChain.set(address, balance)
-            }
-          }
-          //Add native balance (not included in above call)
-          const nativeToken = tokens.getNativeBy({ chainId })
-          if (nativeToken) {
-            const provider = await getProvider(chainId)
-            const nativeBalanceWei = await provider.getBalance(address)
-            if (nativeBalanceWei > 0) {
-              const nativeToken = tokens.getNativeBy({ chainId })
-              if (nativeToken) {
-                const nativeBalance = parseAmountWei(
-                  nativeBalanceWei,
-                  nativeToken.decimals,
-                )
-                amountsForChain.set(nativeToken.address, nativeBalance)
-              }
-            }
-          }
-        } else {
-          amountsForChain = await multicall.getAmounts(
-            rpcUrl,
-            chainId,
-            tokensOfChain,
-            address,
+  const promises = imap(tokens.entries(), async ([chainId, tokensOfChain]) => {
+    const rpc = config.rpcUrls[chainId]
+    if (!rpc) {
+      throw Error(`RPC for chainId ${chainId} does not exist`)
+    }
+    let amountsForChain: Map<string, FixedNumber>
+    if (config.alchemyConfig.chainIds.includes(chainId)) {
+      amountsForChain = new Map<string, FixedNumber>()
+      const alchemyTokenBalancesPromise = alchemy.getTokenBalances(rpc, address)
+      const nativeToken = tokens.getNativeBy({ chainId })
+      if (nativeToken) {
+        const provider = await getProvider(chainId)
+        const nativeBalanceWei = await provider.getBalance(address)
+        if (nativeBalanceWei > 0) {
+          const nativeBalance = parseAmountWei(
+            nativeBalanceWei,
+            nativeToken.decimals,
           )
+          amountsForChain.set(nativeToken.address, nativeBalance)
         }
-
-        if (amountsForChain.size === 0) {
-          return
-        }
-
-        amounts.set(chainId, amountsForChain)
-      } catch (err) {
-        console.error(`error fetching token on Chain ${chainId}`, err)
       }
-    }),
-  )
+      const alchemyAmounts = await alchemyTokenBalancesPromise
+      for (const [address, amountWei] of alchemyAmounts) {
+        const token = tokensOfChain.get(address)
+        if (token) {
+          const balance = parseAmountBytes(amountWei, token.decimals)
+          amountsForChain.set(address, balance)
+        }
+      }
+    } else {
+      amountsForChain = await multicall.getAmounts(
+        rpc,
+        chainId,
+        tokensOfChain,
+        address,
+      )
+    }
 
+    if (amountsForChain.size === 0) {
+      return
+    }
+    amounts.set(chainId, amountsForChain)
+  })
+  const r = await Promise.allSettled(promises)
+  //Log errors, if any
+  r.filter((p) => p.status === "rejected").forEach((p) =>
+    console.error(p.reason),
+  )
   return amounts
 }
