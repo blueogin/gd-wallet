@@ -1,8 +1,8 @@
 import { Interface } from "ethers"
-import { Contract, FixedNumber, JsonRpcProvider } from "ethers"
+import { Contract, FixedNumber } from "ethers"
 import { chunked, imap, izip } from "itertools"
 
-import { isNativeToken, parseAmountBytes } from "ethers-utils"
+import { getProvider, isNativeToken, parseAmountBytes } from "ethers-utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 
@@ -10,18 +10,12 @@ type ChainId = number
 type Address = string
 
 export async function getAmounts(
-  rpcUrl: string,
   chainId: ChainId,
   tokens: ReadonlyMap<string, { readonly decimals: number }>,
   walletAddress: string,
 ): Promise<Map<Address, FixedNumber>> {
-  const contract = new Contract(
-    MULTICALL_ADDRESS,
-    MULTICALL_ABI,
-    new JsonRpcProvider(rpcUrl, chainId, {
-      staticNetwork: true,
-    }),
-  )
+  const provider = getProvider(chainId)
+  const contract = new Contract(MULTICALL_ADDRESS, MULTICALL_ABI, provider)
 
   const callData = imap(tokens.keys(), (tokenAddress) =>
     getCallData(tokenAddress, walletAddress),

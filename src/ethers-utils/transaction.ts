@@ -19,7 +19,7 @@ const getMin = (a: bigint | undefined | null, b: bigint | undefined | null) => {
 export const estimateTypeAndFees = async (
   chainId: number,
 ): Promise<BroadcastOptions> => {
-  const provider = await getProvider(chainId)
+  const provider = getProvider(chainId)
   const gasOverride = gasOverrides[chainId]
   const { gasPrice, maxFeePerGas, maxPriorityFeePerGas } = await provider
     .getFeeData()
@@ -66,7 +66,7 @@ export const estimateGasLimit = async (
   from: AddressLike,
   request: BroadcastRequest,
 ): Promise<bigint | null> => {
-  const provider = await getProvider(request.chainId)
+  const provider = getProvider(request.chainId)
   return provider.estimateGas({ from, ...request }).catch((e) => {
     console.warn(`estimateGas failed on chain ${request.chainId}`, e)
     return null

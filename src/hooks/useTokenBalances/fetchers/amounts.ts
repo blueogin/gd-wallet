@@ -28,7 +28,7 @@ export async function getAmounts([config, tokens, address]: [
       const alchemyTokenBalancesPromise = alchemy.getTokenBalances(rpc, address)
       const nativeToken = tokens.getNativeBy({ chainId })
       if (nativeToken) {
-        const provider = await getProvider(chainId)
+        const provider = getProvider(chainId)
         const nativeBalanceWei = await provider.getBalance(address)
         if (nativeBalanceWei > 0) {
           const nativeBalance = parseAmountWei(
@@ -48,7 +48,6 @@ export async function getAmounts([config, tokens, address]: [
       }
     } else {
       amountsForChain = await multicall.getAmounts(
-        rpc,
         chainId,
         tokensOfChain,
         address,

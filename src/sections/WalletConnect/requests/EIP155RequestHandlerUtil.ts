@@ -75,7 +75,7 @@ export async function approveEIP155Request(
     case EIP155_SIGNING_METHODS.ETH_SEND_TRANSACTION:
       try {
         //ChainId of format e.g. eip155:1 for Ethereum Mainnet
-        const provider = await getProvider(Number(chainId.split(":")[1]))
+        const provider = getProvider(Number(chainId.split(":")[1]))
         const sendTransaction = request.params[0]
         const connectedWallet = wallet.connect(provider)
         const hash = await connectedWallet.sendTransaction(sendTransaction)

@@ -20,7 +20,7 @@ export const getConnectedContract = async (
   address: string,
   abi: InterfaceAbi,
 ): Promise<Contract> => {
-  const runner = await getProvider(chainId)
+  const runner = getProvider(chainId)
   const contract = await getContract(address, abi)
 
   if (!contractsCache.has(runner)) {
