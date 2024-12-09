@@ -40,16 +40,16 @@
   scroll-snap-align: start;
 }
 
+@media (min-width: 768px) {
+  .slide > * {
+    max-width: 500px;
+  }
+}
+
 .image {
   width: 80%;
   max-width: 300px;
   margin-bottom: 20px;
-}
-
-.text {
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 40px;
 }
 
 .footer {
