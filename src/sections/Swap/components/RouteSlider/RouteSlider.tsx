@@ -60,7 +60,11 @@ export default function RouteSlider() {
     session?.signer.EVM.address,
   )
 
-  const { data, isValidating, error } = useSWRImmutable(
+  const {
+    data: routes,
+    isValidating,
+    error,
+  } = useSWRImmutable(
     origin &&
       target &&
       session && [origin, target, session, fromAmount, "lifi/routes"],
@@ -79,7 +83,7 @@ export default function RouteSlider() {
       }
 
       const amountWei = parseUnits(fromAmount.toString(), origin.decimals)
-      return getRoutes({
+      const { routes } = await getRoutes({
         fromAmount: amountWei.toString(),
         fromChainId: origin.chainId,
         fromTokenAddress: convertAddress(origin.chainId, origin.address),
@@ -92,6 +96,10 @@ export default function RouteSlider() {
           allowSwitchChain: false,
         },
       })
+      //LiFi sometimes returns routes with 0 gasCost (represented by the GasCostUSD field) - causing the user to believe it's possible to swap
+      return routes.filter(
+        (route) => route.gasCostUSD && parseFloat(route.gasCostUSD) > 0,
+      )
     },
     {
       refreshInterval: 120000,
@@ -99,7 +107,7 @@ export default function RouteSlider() {
       keepPreviousData: false,
     },
   )
-  const routes = data?.routes
+
   useEffect(() => {
     if (isValidating) {
       return
