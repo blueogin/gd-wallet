@@ -6,6 +6,8 @@ import { getProvider, parseAmountBytes, parseAmountWei } from "ethers-utils"
 import { Config } from "../config"
 import * as alchemy from "../sdks/alchemy"
 import * as multicall from "../sdks/multicall"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { captureEvent } from "@/analytics/useAnalytics"
 import type { Tokens } from "@/tokens/types"
 
 type ChainId = number
@@ -38,13 +40,22 @@ export async function getAmounts([config, tokens, address]: [
           amountsForChain.set(nativeToken.address, nativeBalance)
         }
       }
-      const alchemyAmounts = await alchemyTokenBalancesPromise
-      for (const [address, amountWei] of alchemyAmounts) {
-        const token = tokensOfChain.get(address)
-        if (token) {
-          const balance = parseAmountBytes(amountWei, token.decimals)
-          amountsForChain.set(address, balance)
+      try {
+        const alchemyAmounts = await alchemyTokenBalancesPromise
+        for (const [address, amountWei] of alchemyAmounts) {
+          const token = tokensOfChain.get(address)
+          if (token) {
+            const balance = parseAmountBytes(amountWei, token.decimals)
+            amountsForChain.set(address, balance)
+          }
         }
+      } catch (e) {
+        console.error(`Error getting alchemy balance for chainId ${chainId}`, e)
+        captureEvent({
+          type: AnalyticsEventTypes.TokenBalanceError,
+          chainId,
+          reason: e instanceof Error ? e.message : "Unknown",
+        })
       }
     } else {
       amountsForChain = await multicall.getAmounts(

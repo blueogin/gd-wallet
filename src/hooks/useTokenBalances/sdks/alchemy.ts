@@ -26,6 +26,7 @@ async function getTokenBalancesInternal(
       method: "alchemy_getTokenBalances",
       params: [address],
     }),
+    signal: AbortSignal.timeout(10000),
   }
 
   const resp = await fetch(rpcUrl, options)
@@ -46,7 +47,6 @@ export async function getTokenBalances(
   address: string,
 ): Promise<Map<Address, string>> {
   const balances = new NormalizedAddressMap<Address, string>()
-
   for (const balance of await getTokenBalancesInternal(rpcUrl, address)) {
     if ("error" in balance) {
       console.error(
