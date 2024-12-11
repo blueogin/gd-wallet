@@ -56,7 +56,8 @@ export function useTokenBalances(
     // isLoading: isPricesLoading,
     isValidating: isPricesValidating,
     error: pricesError,
-  } = useSWRImmutable([config, "getPrices"], getPrices, {
+    //tokens so we wait until it can be served from disk-cache
+  } = useSWRImmutable(tokens && [config, "getPrices"], getPrices, {
     refreshInterval: TOKENS_REFRESH_INTERVAL_MS,
     keepPreviousData: true,
   })
