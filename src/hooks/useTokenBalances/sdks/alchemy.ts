@@ -1,3 +1,5 @@
+import retry from "async-retry"
+
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 
 type TokenBalance = {
@@ -26,11 +28,33 @@ async function getTokenBalancesInternal(
       method: "alchemy_getTokenBalances",
       params: [address],
     }),
-    signal: AbortSignal.timeout(10000),
+    signal: AbortSignal.timeout(8000),
   }
 
-  const resp = await fetch(rpcUrl, options)
-  if (resp.status >= 400) {
+  // Create a function to fetch with retries
+  const resp = await retry(
+    async () => {
+      // Make the API request
+      const response = await fetch(rpcUrl, options)
+      if (response.status > 500) {
+        throw new Error("Server error. Retrying...")
+      }
+      if (response.status === 429) {
+        throw new Error("Rate Limit. Retrying...")
+      }
+      //don't retry other errors or if the response is ok
+      return response
+    },
+    {
+      retries: 3, // Number of retries before giving up
+      factor: 2, // Exponential factor
+      minTimeout: 500, // Minimum wait time before retrying
+      maxTimeout: 4000, // Maximum wait time before retrying
+      randomize: true, // Randomize the wait time
+    },
+  )
+
+  if (!resp.ok) {
     throw Error(`alchemy request http error code: ${resp.status}`)
   }
 

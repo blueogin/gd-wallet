@@ -4244,6 +4244,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/async-retry@npm:^1":
+  version: 1.4.9
+  resolution: "@types/async-retry@npm:1.4.9"
+  dependencies:
+    "@types/retry": "npm:*"
+  checksum: 10c0/3365db78b03bbe9382c853db385794b2549ae146f3283bf9f03c8e8c3e3b3054fc21c24f596857f657a785a018ee6cb4ab47513f86ef5781b8cfb8d73c61cd24
+  languageName: node
+  linkType: hard
+
 "@types/bn.js@npm:^4.11.3":
   version: 4.11.6
   resolution: "@types/bn.js@npm:4.11.6"
@@ -4498,6 +4507,13 @@ __metadata:
   dependencies:
     "@types/node": "npm:*"
   checksum: 10c0/a58ba341cb9e7d74f71810a88862da7b2a6fa42e2a1fc0ce40498f6ea1d44382f0640117057da779f74c47039f7166bf48fad02dc876f94e005c7afa50f5e129
+  languageName: node
+  linkType: hard
+
+"@types/retry@npm:*":
+  version: 0.12.5
+  resolution: "@types/retry@npm:0.12.5"
+  checksum: 10c0/eaaca483cc62f2f02c0b8486847ee70986ca7f97afd7363037247dbe3e98df8bd56a5b50d58b1e96768a5a1be0307010d86e9991bd458d72e8df88be471bd720
   languageName: node
   linkType: hard
 
@@ -10449,6 +10465,7 @@ __metadata:
     "@sentry/nextjs": "npm:^8.42.0"
     "@toruslabs/customauth": "npm:^20.3.1"
     "@trivago/prettier-plugin-sort-imports": "npm:^4.3.0"
+    "@types/async-retry": "npm:^1"
     "@types/hdkey": "npm:^2.0.1"
     "@types/lodash": "npm:^4.17.13"
     "@types/node": "npm:^22.10.1"
@@ -10458,6 +10475,7 @@ __metadata:
     "@typescript-eslint/parser": "npm:^8.17.0"
     "@walletconnect/utils": "npm:^2.17.2"
     "@walletconnect/web3wallet": "npm:^1.16.1"
+    async-retry: "npm:^1.3.3"
     autoprefixer: "npm:^10.4.20"
     eslint: "npm:^8.56.0"
     eslint-config-next: "npm:^14.2.15"
