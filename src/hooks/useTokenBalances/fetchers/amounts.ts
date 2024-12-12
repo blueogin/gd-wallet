@@ -3,6 +3,7 @@ import { imap } from "itertools"
 
 import { getProvider, parseAmountBytes, parseAmountWei } from "ethers-utils"
 
+import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { Config } from "../config"
 import * as alchemy from "../sdks/alchemy"
 import * as multicall from "../sdks/multicall"
@@ -17,16 +18,16 @@ export async function getAmounts([config, tokens, address]: [
   Config,
   Tokens,
   string,
-]): Promise<Map<ChainId, Map<Address, FixedNumber>>> {
-  const amounts = new Map<ChainId, Map<Address, FixedNumber>>()
+]): Promise<Map<ChainId, NormalizedAddressMap<Address, FixedNumber>>> {
+  const amounts = new Map<ChainId, NormalizedAddressMap<Address, FixedNumber>>()
   const promises = imap(tokens.entries(), async ([chainId, tokensOfChain]) => {
     const rpc = config.rpcUrls[chainId]
     if (!rpc) {
       throw Error(`RPC for chainId ${chainId} does not exist`)
     }
-    let amountsForChain: Map<string, FixedNumber>
+    let amountsForChain: NormalizedAddressMap<string, FixedNumber>
     if (config.alchemyConfig.chainIds.includes(chainId)) {
-      amountsForChain = new Map<string, FixedNumber>()
+      amountsForChain = new NormalizedAddressMap<string, FixedNumber>()
       const alchemyTokenBalancesPromise = alchemy.getTokenBalances(rpc, address)
       const nativeToken = tokens.getNativeBy({ chainId })
       if (nativeToken) {
