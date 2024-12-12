@@ -159,16 +159,6 @@ export type SendTranslations = {
   max: string
 }
 
-export type SupportTranslations = {
-  title: string
-  email: string
-  emailPlaceholder: string
-  feedback: string
-  feedbackPlaceholder: string
-  feedbackSent: string
-  submit: string
-}
-
 export type InviteTranslations = {
   title: string
   reward: (amount: string) => string
@@ -235,7 +225,6 @@ export type TypedTranslations = {
   receive: ReceiveTranslations
   swap: SwapTranslations
   send: SendTranslations
-  support: SupportTranslations
   invite: InviteTranslations
   legal: LegalTranslations
   welcomeReward: WelcomeRewardTranslations

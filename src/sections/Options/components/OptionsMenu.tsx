@@ -26,7 +26,11 @@ export default function OptionsMenu() {
   const { logout: _logout } = useSessionContext()
   const { captureEvent, logout: logoutAnalytics } = useAnalytics()
 
-  const gotoSupport = useRouteTransition(`/${locale}/support`)
+  const gotoExternal = (url: string, target?: string) => {
+    if (typeof window !== "undefined") {
+      window.open(url, target)
+    }
+  }
   const gotoInvite = useRouteTransition(`/${locale}/invite`)
   const gotoLegal = useRouteTransition(`/${locale}/legal`)
   const gotoRoot = useRouteTransition(`/${locale}`)
@@ -58,7 +62,16 @@ export default function OptionsMenu() {
           {optionsTranslations.inviteFriends}
         </ToolbarButton>
       )}
-      <ToolbarButton icon={Support} onClick={gotoSupport}>
+      <ToolbarButton
+        icon={Support}
+        onClick={() => {
+          captureEvent({ type: AnalyticsEventTypes.GotoHelp })
+          gotoExternal(
+            "https://docs.gooddollar.org/wallet-and-products/new-goodwallet",
+            "_blank",
+          )
+        }}
+      >
         {optionsTranslations.support}
       </ToolbarButton>
       <ToolbarButton icon={Legal} onClick={gotoLegal}>
@@ -68,7 +81,7 @@ export default function OptionsMenu() {
         icon={Legacy}
         onClick={() => {
           captureEvent({ type: AnalyticsEventTypes.GotoOldGoodWallet })
-          window.location.href = "https://wallet.gooddollar.org?isV1=true"
+          gotoExternal("https://wallet.gooddollar.org?isV1=true", "_blank")
         }}
       >
         {optionsTranslations.gotoGW1}
