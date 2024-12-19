@@ -132,7 +132,15 @@ export default function RouteSlider() {
         const chainId = gasCost.token.chainId
 
         const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
-        const newGasForChain = gasForChain + BigInt(gasCost.amount)
+        const newGasForChain =
+          gasForChain + BigInt(gasCost.limit) * BigInt(gasCost.price)
+        requiredGasPerChainId.set(chainId, newGasForChain)
+      })
+      step.estimate.feeCosts?.forEach((feeCost) => {
+        const chainId = feeCost.token.chainId
+
+        const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
+        const newGasForChain = gasForChain + BigInt(feeCost.amount)
         requiredGasPerChainId.set(chainId, newGasForChain)
       })
     }
