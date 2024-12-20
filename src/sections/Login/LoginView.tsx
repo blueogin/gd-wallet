@@ -134,28 +134,33 @@ export default function LoginView() {
           </div>
         </div>
 
-        <div className="inset-x-16 pt-10 flex justify-center absolute bottom-[5%] w-full m-auto left-0">
-          <h6 className="text-center max-w-[300px]">
-            {loginTranslations.legalText.preText}{" "}
-            <Link
-              prefetch={false}
-              href={{ pathname: `/${locale}/legal`, query: { tab: "terms" } }}
-              scroll={false}
-              className="text-white underline bold"
-            >
-              {loginTranslations.legalText.terms}
-            </Link>{" "}
-            {loginTranslations.legalText.midText}{" "}
-            <Link
-              prefetch={false}
-              href={{ pathname: `/${locale}/legal`, query: { tab: "privacy" } }}
-              scroll={false}
-              className="text-white underline"
-            >
-              {loginTranslations.legalText.privacy}
-            </Link>
-          </h6>
-        </div>
+        {showOthers ? null : (
+          <div className="inset-x-16 pt-10 flex justify-center absolute bottom-[5%] w-full m-auto left-0">
+            <h6 className="text-center max-w-[300px]">
+              {loginTranslations.legalText.preText}{" "}
+              <Link
+                prefetch={false}
+                href={{ pathname: `/${locale}/legal`, query: { tab: "terms" } }}
+                scroll={false}
+                className="text-white underline bold"
+              >
+                {loginTranslations.legalText.terms}
+              </Link>{" "}
+              {loginTranslations.legalText.midText}{" "}
+              <Link
+                prefetch={false}
+                href={{
+                  pathname: `/${locale}/legal`,
+                  query: { tab: "privacy" },
+                }}
+                scroll={false}
+                className="text-white underline"
+              >
+                {loginTranslations.legalText.privacy}
+              </Link>
+            </h6>
+          </div>
+        )}
       </div>
     </div>
   )

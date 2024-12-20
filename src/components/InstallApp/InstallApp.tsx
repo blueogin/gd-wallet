@@ -40,7 +40,7 @@ export default function InstallApp() {
     const dialogStatus = await openDialog({
       title,
       bodyText,
-      imgSrc: "/icon-192x192.png",
+      imgSrc: "/icons/192.png",
       imgCaption: "GoodWallet",
       acceptBtnText: "Ok",
     })

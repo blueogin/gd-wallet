@@ -14,27 +14,28 @@ const inter = Inter({
 })
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#000",
 }
 
 export const metadata: Metadata = {
   title: "GoodWallet",
   description: "Claim UBI and exchange cryptocurrencies with GoodWallet",
+  appleWebApp: {
+    title: "GoodWallet",
+    statusBarStyle: "black",
+    capable: true,
+    startupImage: "/icon/192.png",
+  },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 24x24 32x32 48x48" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon.svg", type: "image/svg" },
+      { url: "favicon.ico", type: "image/icon" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icons/96.png", sizes: "96x96", type: "image/png" },
     ],
-    apple: "/apple-icon.png",
-    other: [
-      {
-        rel: "mask-icon",
-        url: "/safari-pinned-tab.svg",
-        color: "#0c263d",
-      },
+    apple: [
+      { url: "/icons/192-padded.png", sizes: "192x192", type: "image/png" },
     ],
+    other: [],
   },
 }
 
