@@ -8965,10 +8965,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-valtio@npm:^0.6.4":
-  version: 0.6.4
-  resolution: "eslint-plugin-valtio@npm:0.6.4"
-  checksum: 10c0/e8147833bf0d0eecaf7e36add2ee5bfe4a3ce8c2a5793f06f1c7072814589b37b73cd44e3d725ce6c0e47f70f7b4965d66f6097c74c0b1298336ad1aca1259f4
+"eslint-plugin-valtio@npm:^0.8.0":
+  version: 0.8.0
+  resolution: "eslint-plugin-valtio@npm:0.8.0"
+  checksum: 10c0/9e1ab4582112a9e3f82e1425136377632fc6b29fc30b67b667b2ac10728ec2607c2017a00b62398bc1bfa3726ae36b794cf7772eb71654b53a2643053ecc11c2
   languageName: node
   linkType: hard
 
@@ -10472,7 +10472,7 @@ __metadata:
     eslint-config-next: "npm:^14.2.15"
     eslint-config-prettier: "npm:^9.1.0"
     eslint-plugin-react: "npm:^7.37.2"
-    eslint-plugin-valtio: "npm:^0.6.4"
+    eslint-plugin-valtio: "npm:^0.8.0"
     ethers: "npm:^6.13.4"
     hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.7"
@@ -10494,7 +10494,7 @@ __metadata:
     tailwindcss: "npm:^3.4.15"
     type-fest: "npm:^4.29.1"
     typescript: "npm:^5.7.2"
-    valtio: "npm:^2.1.1"
+    valtio: "npm:^2.1.2"
     zod: "npm:^3.23.8"
   languageName: unknown
   linkType: soft
@@ -18046,9 +18046,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"valtio@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "valtio@npm:2.1.1"
+"valtio@npm:^2.1.2":
+  version: 2.1.2
+  resolution: "valtio@npm:2.1.2"
   dependencies:
     proxy-compare: "npm:^3.0.0"
   peerDependencies:
@@ -18059,7 +18059,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/411ea5a970714cdb8f3a4c98d7cae8595501d8efb83bbf46a7a4a72c8d3e008322ff9818dcb3ddf2dfc2272acdf32685d613c77f7467ccd9eb5e8409d409ae4e
+  checksum: 10c0/b13fbb8c820ebfb854a6a6fa3d8becbb12b101db0ca23dff8549878e47638a8fe8ac772e8074d85eaf6f103d07469155b0fabecb3ed86aae4174201dd87e48ca
   languageName: node
   linkType: hard
 
