@@ -20,7 +20,6 @@ import { useFormSnapshot } from "./form"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { formatTokenValue } from "@/components/Utils/format"
-import { config } from "@/config"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -31,16 +30,10 @@ import { useNotifications } from "@/ui/notifications/useNotifications"
 const defaultERC20GasLimit = BigInt(100_000)
 const defaultNativeGasLimit = BigInt(21_000)
 
-const useTokenBalancesConfigured = () => {
-  const { signer } = useSessionContext()
-
-  return useTokenBalances(config, signer?.EVM.address)
-}
-
 export const useSelectedTokens = () => {
   const { tokenId } = useFormSnapshot()
   const { balances, tokens, isLoading, isValidating, error } =
-    useTokenBalancesConfigured()
+    useTokenBalances()
 
   const selectedToken = tokenId && tokens?.getBy(tokenId)
   const selectedTokenBalance = tokenId && balances?.byChain.getBy(tokenId)
@@ -344,7 +337,7 @@ export const useSubmitTransaction = () => {
   const { signer } = useSessionContext()
   const { createNotification, updateNotification } = useNotifications()
 
-  const { mutateBalances } = useTokenBalancesConfigured()
+  const { mutateBalancesForChain: mutateBalances } = useTokenBalances()
 
   const { selectedToken, selectedNativeToken } = useSelectedTokens()
   const { amount } = useFormSnapshot()
@@ -414,7 +407,7 @@ export const useSubmitTransaction = () => {
           gas,
         })
 
-        mutateBalances()
+        mutateBalances(chainId)
       })
       .catch((e) => {
         captureEvent({

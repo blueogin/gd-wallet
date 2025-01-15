@@ -15,7 +15,7 @@ type ProfileCardProps = {
   userName?: string
   profileImage?: string
   aggregatedUsdValue?: string
-  aggregatedEthValue?: string
+  isLoadingValue?: boolean
   onClickOptions?: () => void
 }
 
@@ -23,6 +23,7 @@ export const ProfileCard = ({
   userName,
   profileImage,
   aggregatedUsdValue,
+  isLoadingValue,
 }: ProfileCardProps) => {
   const { translations } = useTranslation()
   const { signer } = useSessionContext()
@@ -33,7 +34,6 @@ export const ProfileCard = ({
     aggregatedUsdValue !== undefined
       ? formatUSDValue(aggregatedUsdValue)
       : undefined
-  const isLoadingValue = aggregatedUsdValue === undefined
 
   const handleCopyPublicKey = async () => {
     captureEvent({ type: AnalyticsEventTypes.PublicKeyCopied })
@@ -88,10 +88,8 @@ export const ProfileCard = ({
           </div>
 
           <div className={"flex gap-3 justify-between items-end"}>
-            <div className={isLoadingValue ? "opacity-10" : ""}>
-              <div className="text-4xl text-gradient-color">
-                <span className="font-semibold">{usdFormatted ?? "N/A"}</span>{" "}
-              </div>
+            <div className="text-4xl text-gradient-color">
+              <span className="font-semibold">{usdFormatted ?? "N/A"}</span>{" "}
             </div>
           </div>
 

@@ -16,10 +16,8 @@ import {
 } from "./hooks/transaction"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { Fallback } from "@/components/Snippet/Fallback"
-import { config } from "@/config"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
-import { useSessionContext } from "@/login"
 import { TokenIdentifier } from "@/tokens/types"
 
 export default function SendStep2View() {
@@ -61,13 +59,11 @@ export default function SendStep2View() {
     [selectedToken],
   )
 
-  const { signer } = useSessionContext()
-  const from = signer?.EVM.address
   const {
     tokens,
     balances,
     isLoading: isTokenBalancesLoading,
-  } = useTokenBalances(config, from)
+  } = useTokenBalances()
 
   const defaultToken = useMemo(() => balances?.byUsdValue[0], [balances])
   if (!tokenId) {

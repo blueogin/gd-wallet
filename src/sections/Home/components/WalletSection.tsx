@@ -20,7 +20,6 @@ import {
 } from "@/components/Form/RoundButton/RoundButton"
 import { BottomSheet } from "@/components/Snippet/BottomSheet/BottomSheet"
 import { useBottomSheetSnapshot } from "@/components/Snippet/BottomSheet/bottomSheetStore"
-import { config } from "@/config"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
@@ -48,7 +47,7 @@ export default function WalletSection({
     [authProvider, setDefaultLoginMethod],
   )
 
-  const { balances } = useTokenBalances(config, signer?.EVM.address)
+  const { balances, isValidating } = useTokenBalances()
   const { sessions, initializeWalletConnect } = useSnapshot(walletConnectState)
 
   const { title, subtitle, onBack } = useBottomSheetSnapshot()
@@ -124,6 +123,7 @@ export default function WalletSection({
             userName={userName}
             profileImage={profileImage}
             aggregatedUsdValue={balances?.aggregatedUsdValue}
+            isLoadingValue={isValidating}
           />
           <div className={styles.buttonsContainer}>
             <Link href={`/${locale}/send`} scroll={false}>

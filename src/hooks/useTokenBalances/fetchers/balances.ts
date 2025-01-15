@@ -11,7 +11,7 @@ type Address = string
 
 export type Balances = {
   readonly byChain: BalancesByChain
-  readonly byUsdValue: TokenBalance[]
+  readonly byUsdValue: ReadonlyArray<TokenBalance>
   readonly aggregatedUsdValue: string
 }
 

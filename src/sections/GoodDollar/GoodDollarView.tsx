@@ -141,10 +141,11 @@ export default function GoodDollarView() {
   const [showComponent, setShowComponent] = useState(false)
 
   const { createNotification, updateNotification } = useNotifications()
-  const { balances, tokens, mutateBalances } = useTokenBalances(
-    config,
-    evmAddress,
-  )
+  const {
+    balances,
+    tokens,
+    mutateBalancesForChain: mutateBalances,
+  } = useTokenBalances()
 
   const { whitelists, claims, faucets } = useMultichainGoodDollar({
     claimConfig: config.g$claim,
@@ -232,7 +233,7 @@ export default function GoodDollarView() {
         f.callFaucet().then((result) => {
           if (result === "topped") {
             //If any faucet call is successful, then update balances to not trigger insufficientGas warning
-            mutateBalances()
+            mutateBalances(f.chainId)
             captureEvent({
               type: AnalyticsEventTypes.GoodDollarFaucetSucceeded,
               chainId: f.chainId,
@@ -357,7 +358,7 @@ export default function GoodDollarView() {
 
             const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
             if (tokenAddress) {
-              mutateBalances()
+              mutateBalances(chainId)
             }
           })
           .catch((e: Error) => {

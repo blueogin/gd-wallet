@@ -41,7 +41,7 @@ export const ActivityHistory = () => {
 
   const { multiChainLedger, isLoading } = useLedger(evmAddress, chainIds)
 
-  const { tokens, prices } = useTokenBalances(config, evmAddress)
+  const { tokens, prices } = useTokenBalances()
 
   const onExpandItem = useCallback(
     (item: ActivityHistoryItem) => () => {

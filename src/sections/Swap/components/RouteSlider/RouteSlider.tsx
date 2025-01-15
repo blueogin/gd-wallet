@@ -55,10 +55,11 @@ export default function RouteSlider() {
   const gotoHome = useRouteTransition(`/${locale}`)
   const sessionSnap = useSnapshot(sessionState)
   const session = sessionSnap.session
-  const { mutateBalances, balances, tokens } = useTokenBalances(
-    config,
-    session?.signer.EVM.address,
-  )
+  const {
+    mutateBalancesForChain: mutateBalances,
+    balances,
+    tokens,
+  } = useTokenBalances()
 
   const {
     data: routes,
@@ -249,7 +250,8 @@ export default function RouteSlider() {
           toTokenSymbol: selectedRoute.toToken.symbol,
           amount: formattedAmount,
         })
-        mutateBalances()
+        mutateBalances(selectedRoute.fromChainId)
+        mutateBalances(selectedRoute.toChainId)
       } else {
         throw new Error("Not all steps succeeded!")
       }

@@ -1,90 +1,57 @@
 "use client"
 
-import { useDebouncedCallback } from "@react-hookz/web"
-import { useEffect, useMemo } from "react"
-import useSWRImmutable from "swr/immutable"
+import { useSnapshot } from "valtio"
 
-import { Config } from "./config"
-import { getAmounts } from "./fetchers/amounts"
-import { type Balances, getBalances } from "./fetchers/balances"
-import { getPrices } from "./fetchers/prices"
-import { getTokens } from "./fetchers/tokens"
+import { type Balances } from "./fetchers/balances"
+import { amountsStore, refreshAmounts } from "./stores/amountsStore"
+import { balancesStore } from "./stores/balancesStore"
+import { pricesStore } from "./stores/pricesStore"
+import { tokensStore } from "./stores/tokensStore"
+import { sessionState } from "@/login/context/SessionContext/storage"
 import type { Prices, Tokens } from "@/tokens/types"
 
-const TOKENS_REFRESH_INTERVAL_MS = 1000 * 60 * 60
-const BALANCES_REFRESH_INTERVAL_MS = 1000 * 60 * 3
-
-export function useTokenBalances(
-  config: Config,
-  address: string | undefined,
-): {
+export function useTokenBalances(): {
   isLoading: boolean
   isValidating: boolean
   tokens: Tokens | undefined
   prices: Prices | undefined
   balances: Balances | undefined
   error: Error | undefined
-  mutateBalances: () => void
+  mutateBalancesForChain: (chainId: number) => void
 } {
   const {
-    data: tokens,
+    tokens,
     isLoading: isTokensLoading,
     isValidating: isTokensValidating,
     error: tokensError,
-  } = useSWRImmutable([config, "getTokens"], getTokens, {
-    refreshInterval: TOKENS_REFRESH_INTERVAL_MS,
-    keepPreviousData: true,
-  })
-
+  } = useSnapshot(tokensStore)
   const {
-    data: amounts,
-    isLoading: isAmountsLoading,
-    isValidating: isAmountsValidating,
-    error: amountsError,
-    mutate: mutateAmounts,
-  } = useSWRImmutable(
-    address && tokens && [config, tokens, address, "getAmounts"],
-    getAmounts,
-    {
-      refreshInterval: BALANCES_REFRESH_INTERVAL_MS,
-      keepPreviousData: true,
-    },
-  )
-
-  const {
-    data: prices,
-    // isLoading: isPricesLoading,
+    prices,
+    isLoading: isPricesLoading,
     isValidating: isPricesValidating,
     error: pricesError,
-    //tokens so we wait until it can be served from disk-cache
-  } = useSWRImmutable(tokens && [config, "getPrices"], getPrices, {
-    refreshInterval: TOKENS_REFRESH_INTERVAL_MS,
-    keepPreviousData: true,
-  })
+  } = useSnapshot(pricesStore)
+  const evmAddress = useSnapshot(sessionState).session?.signer.EVM.address
+  const { isValidating: isAmountsValidating, isLoading: isAmountsLoading } =
+    useSnapshot(amountsStore)
 
-  const balances = useMemo(
-    () => amounts && getBalances(amounts, prices),
-    [amounts, prices],
-  )
+  const { balances } = useSnapshot(balancesStore)
 
-  const isLoading = isTokensLoading || isAmountsLoading
+  const isLoading = isTokensLoading || isPricesLoading || isAmountsLoading
   const isValidating =
     isTokensValidating || isPricesValidating || isAmountsValidating
 
-  const error = tokensError || pricesError || amountsError
-  useEffect(() => {
-    if (error) {
-      console.error("useTokenBalances error", error)
-    }
-  }, [error])
+  const error = tokensError || pricesError
 
-  //Debounce mutate function to cut down on the number of requests when e.g. doing multi-claims
-  const mutateBalances = useDebouncedCallback(
-    () => mutateAmounts(),
-    [mutateAmounts],
-    3000,
-    10000,
-  )
+  const wrappedError =
+    error === undefined
+      ? undefined
+      : error instanceof Error
+        ? error
+        : new Error("Unknown Error : " + error)
+
+  const mutateBalancesForChain = (chainId: number) =>
+    refreshAmounts(tokens, evmAddress, chainId)
 
   return {
     tokens,
@@ -92,7 +59,7 @@ export function useTokenBalances(
     balances,
     isLoading,
     isValidating,
-    error,
-    mutateBalances,
+    error: wrappedError,
+    mutateBalancesForChain,
   }
 }

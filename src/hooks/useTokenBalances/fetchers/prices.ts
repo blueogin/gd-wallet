@@ -10,10 +10,7 @@ import type { Prices } from "@/tokens/types"
 type ChainId = number
 type Address = string
 
-export async function getPrices([config]: [
-  Config,
-  Map<ChainId, Map<Address, unknown>>,
-]): Promise<Prices> {
+export async function getPrices([config]: [Config]): Promise<Prices> {
   const pricesLifi: Map<
     ChainId,
     Map<Address, { priceUSD?: string }>

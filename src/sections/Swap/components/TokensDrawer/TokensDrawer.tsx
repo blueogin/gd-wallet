@@ -12,10 +12,8 @@ import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { getChainIcon } from "@/components/Typo/ChainIcon"
 import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
-import { config } from "@/config"
 import { getChainName } from "@/ethers-utils/constants"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
-import { useSessionContext } from "@/login"
 import { TokenIdentifier, TokenInfo } from "@/tokens/types"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
@@ -29,8 +27,7 @@ export const TokensDrawer = (props: {
 }) => {
   const { translations } = useTranslation()
   const swapSnap = useSnapshot(swapState)
-  const evmAddress = useSessionContext().signer?.EVM.address
-  const { tokens, prices, balances } = useTokenBalances(config, evmAddress)
+  const { tokens, prices, balances } = useTokenBalances()
 
   const [search, setSearch] = useState<string>("")
 

@@ -1,13 +1,10 @@
 import { useMemo } from "react"
 import { MdOutlineLocalGasStation } from "react-icons/md"
-import { useSnapshot } from "valtio"
 
 import styles from "./OutOfGasWarn.module.css"
 import { formatTokenValue } from "@/components/Utils/format"
-import { config } from "@/config"
 import { formatUnits, getChainName } from "@/ethers-utils"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
-import { sessionState } from "@/login/context/SessionContext/storage"
 import { useTranslation } from "@/translations"
 import { colors } from "@/ui/global-styles"
 import Typography from "@/ui/typography/Typography"
@@ -19,9 +16,7 @@ export const OutOfGasWarn = (props: {
 
   const { title, text, seperator } =
     translations.swap.errors.insufficientBalanceForGas
-  const sessionSnap = useSnapshot(sessionState)
-  const session = sessionSnap.session
-  const { tokens } = useTokenBalances(config, session?.signer.EVM.address)
+  const { tokens } = useTokenBalances()
 
   const requiredGasForSelectedRouteFormatted = useMemo(() => {
     const gasAmounts = []

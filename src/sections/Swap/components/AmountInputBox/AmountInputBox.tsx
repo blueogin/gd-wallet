@@ -10,9 +10,7 @@ import { swapState, updateSwapAmount } from "../../swapStore"
 import styles from "./AmountInputBox.module.css"
 import { Questionmark } from "@/components/Icons"
 import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
-import { config } from "@/config"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
-import { useSessionContext } from "@/login"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
 
@@ -24,8 +22,7 @@ export default function AmountInputBox() {
   const fromAmount = swapSnap.fromAmount
   const [uiAmount, setUiAmount] = useState(fromAmount)
 
-  const evmAddress = useSessionContext().signer?.EVM.address
-  const { balances, prices } = useTokenBalances(config, evmAddress)
+  const { balances, prices } = useTokenBalances()
 
   useDebouncedEffect(() => updateSwapAmount(uiAmount), [uiAmount], 500)
 

@@ -7,9 +7,7 @@ import { getChainName } from "ethers-utils"
 import { TokenItemView } from "./TokenItem"
 import { TokenItemViewAlt } from "./TokenItemAlt"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
-import { config } from "@/config"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
-import { useSessionContext } from "@/login"
 import { TokenIdentifier } from "@/tokens/types"
 
 export type TokenListProps = {
@@ -27,9 +25,7 @@ export const TokenList = ({
   hasDivider,
   useAlt = false,
 }: TokenListProps) => {
-  const { signer } = useSessionContext()
-
-  const { balances, tokens } = useTokenBalances(config, signer?.EVM.address)
+  const { balances, tokens } = useTokenBalances()
 
   const tokenList = useMemo(
     () =>

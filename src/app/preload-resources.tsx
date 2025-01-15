@@ -19,6 +19,5 @@ export function PreloadResources() {
   Object.values(config.rpcUrls).forEach((rpcUrl) => {
     ReactDOM.preconnect(rpcUrl)
   })
-
   return null
 }

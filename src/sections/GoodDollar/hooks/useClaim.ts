@@ -98,7 +98,6 @@ export const useClaim = ({
   // Every second check if next claim date has passed
   useIntervalEffect(() => {
     const now = Date.now()
-
     if (nextClaimDateMs && now > nextClaimDateMs) {
       getNextClaim(chainId)
         .then((date) => {
