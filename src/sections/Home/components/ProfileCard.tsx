@@ -1,10 +1,10 @@
 "use client"
 
 import Image from "next/image"
+import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { Questionmark } from "@/components/Icons"
 import { formatUSDValue } from "@/components/Utils/format"
 import CopyButton from "@/components/copy-button/CopyButton"
 import { useSessionContext } from "@/login"
@@ -61,26 +61,30 @@ export const ProfileCard = ({
         <div className={"flex flex-col gap-8"}>
           <div className="flex gap-3 justify-between">
             <div className="flex items-center gap-3">
-              <div>
-                {profileImage ? (
-                  <Image
-                    alt={userName ?? ""}
-                    src={profileImage ?? Questionmark}
-                    unoptimized
-                    placeholder="empty"
-                    height={34}
-                    width={34}
-                    style={{
-                      borderRadius: "50%",
-                      height: "34px",
-                      width: "34px",
-                      objectFit: "cover",
-                    }}
-                  />
-                ) : (
-                  <div className="rounded-full w-[35px] h-[35px]" />
-                )}
-              </div>
+              {profileImage ? (
+                <Image
+                  alt={userName ?? ""}
+                  src={profileImage}
+                  unoptimized
+                  placeholder="empty"
+                  height={34}
+                  width={34}
+                  style={{
+                    borderRadius: "50%",
+                    height: "34px",
+                    width: "34px",
+                    objectFit: "cover",
+                  }}
+                  onError={(e) => {
+                    e.currentTarget.src = "/icons/96.png"
+                  }}
+                />
+              ) : (
+                <Jazzicon
+                  diameter={34}
+                  seed={jsNumberForAddress(signer?.EVM.address ?? "")}
+                />
+              )}
               <div className="items-start sentry-mask">
                 <h5>{userName}</h5>
               </div>
