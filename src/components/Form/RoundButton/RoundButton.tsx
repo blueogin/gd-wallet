@@ -114,7 +114,7 @@ export const RoundButton = ({
           ) : null}
         </div>
       </div>
-      <h6 className="text-white text-[11px] leading-4">{text}</h6>
+      <h6 className="text-white text-[11px] leading-4 text-center">{text}</h6>
     </div>
   )
 }

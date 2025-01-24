@@ -1,46 +1,28 @@
 "use client"
 
-import { PropsWithChildren, useCallback, useEffect, useState } from "react"
+import styles from "./SendView.module.css"
+import { SendAmount } from "./components/SendAmount"
+import { SendRecipient } from "./components/SendRecipient"
+import { SendReview } from "./components/SendReview"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
+import { Fallback } from "@/components/Snippet/Fallback"
+import { useTokenBalances } from "@/hooks/useTokenBalances"
+import { useTranslation } from "@/translations"
 
-import { resetFormData } from "./hooks/form"
-import { useGetLayoutMainButton } from "./hooks/layoutMainButton"
-import { SecondaryButton } from "@/components/Form/Button/Button"
+export default function SendView() {
+  const sendTranslations = useTranslation().translations.send
+  setBottomSheetProps({ title: sendTranslations.title })
+  const { tokens, balances, isLoading } = useTokenBalances()
 
-export default function SendView(props: PropsWithChildren) {
-  return <Layout {...props} />
-}
-
-function Layout({ children }: PropsWithChildren) {
-  const { label, disabled, onNext } = useGetLayoutMainButton()
-  const [loading, setLoading] = useState(false)
-  const onNextLoading = useCallback(async () => {
-    if (!onNext) return
-    setLoading(true)
-    try {
-      await onNext()
-    } finally {
-      setLoading(false)
-    }
-  }, [onNext])
-
-  useEffect(() => {
-    return () => {
-      resetFormData()
-    }
-  }, [])
+  if (isLoading) return <Fallback showLoading={true} />
+  if (!tokens || !balances?.byChain)
+    return <Fallback showText={sendTranslations.noTokens} />
 
   return (
-    <div className="flex flex-col p-6 h-full">
-      {children}
-      <div className="mt-auto mb-5">
-        <SecondaryButton
-          loading={loading}
-          disabled={disabled}
-          onClick={onNextLoading}
-        >
-          {label}
-        </SecondaryButton>
-      </div>
+    <div className={styles.container}>
+      <SendAmount />
+      <SendRecipient />
+      <SendReview />
     </div>
   )
 }

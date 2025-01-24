@@ -1,0 +1,20 @@
+.outerContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1px;
+  background: linear-gradient(180deg, #1a85ff 0%, #6933ff 100%);
+  position: relative;
+  max-width: 100%;
+}
+
+.innerContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: black;
+  max-width: 100%;
+  width: 100%;
+}

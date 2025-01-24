@@ -133,30 +133,30 @@ export type InstallAppTranslations = {
 }
 
 export type SendTranslations = {
-  title: string
-  next: string
-  from: string
-  to: string
-  toPlaceholder: string
-  loading: string
-  invalidAddress: string
-  recent: string
-  titleAmount: string
-  noTokens: string
-  insufficientResourcesForGas: (unit: string) => string
-  maxGasFee: string
-  maxFeePerGas: string
-  titleConfirmSend: string
-  confirm: string
-  error: string
   amount: string
+  availableFunds: string
+  cancelBtnLabel: string
+  clearBtnLabel: string
+  closeBtnLabel: string
+  confirmBtnLabel: string
+  error: string
+  insufficientResourcesForGas: (unit: string) => string
+  max: string
+  maxFeePerGas: string
+  maxGasFee: string
+  noTokens: string
+  recent: string
+  reviewTxBtnLabel: string
+  scanQrLabel: string
+  selectToken: string
   sendDisclaimer: string
-  totalCost: string
+  sendFailure: string
   sending: string
   sendSuccess: string
-  sendFailure: string
-  availableFunds: string
-  max: string
+  title: string
+  to: string
+  toPlaceholder: string
+  totalCost: string
 }
 
 export type InviteTranslations = {

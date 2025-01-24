@@ -1,12 +1,11 @@
 "use client"
 
+import { useDebouncedEffect } from "@react-hookz/web"
 import Image from "next/image"
 import React, { useMemo, useState } from "react"
 import { IoMdCheckmark, IoMdCloseCircle } from "react-icons/io"
 import { MdSearch } from "react-icons/md"
-import { useSnapshot } from "valtio"
 
-import { swapState } from "../../swapStore"
 import styles from "./TokensDrawer.module.css"
 import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
@@ -16,6 +15,7 @@ import { getChainName } from "@/ethers-utils/constants"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { TokenIdentifier, TokenInfo } from "@/tokens/types"
 import { useTranslation } from "@/translations"
+import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
 
 export const TokensDrawer = (props: {
@@ -24,23 +24,34 @@ export const TokensDrawer = (props: {
   onClose: () => void
   onSelect: (token: TokenIdentifier & TokenInfo) => void
   openDrawer?: "origin" | "target"
+  selectedToken?: TokenIdentifier & TokenInfo
 }) => {
   const { translations } = useTranslation()
-  const swapSnap = useSnapshot(swapState)
-  const { tokens, prices, balances } = useTokenBalances()
+  const { tokens, prices, balances, isLoading } = useTokenBalances()
 
   const [search, setSearch] = useState<string>("")
 
   const availableChains = useMemo(() => {
     switch (props.filter) {
       case "onlyTokensWithBalance":
-        return Array.from(balances?.byChain.keys() ?? []).sort((a, b) => a - b)
+        return Array.from(balances?.byChain.keys() ?? [])
+          .filter((chainId) => balances?.byChain.get(chainId)?.size)
+          .sort((a, b) => a - b)
       default:
         return Array.from(tokens?.keys() ?? []).sort((a, b) => a - b)
     }
   }, [tokens, balances, props.filter])
-  const [selectedChainId, setSelectedChainId] = useState<number>(
-    availableChains[0],
+
+  const [selectedChainId, setSelectedChainId] = useState<number>(0)
+
+  useDebouncedEffect(
+    () => {
+      if (!selectedChainId && !isLoading) {
+        setSelectedChainId(availableChains[0])
+      }
+    },
+    [availableChains, selectedChainId, isLoading],
+    200,
   )
 
   const consideredTokens = useMemo(() => {
@@ -74,27 +85,30 @@ export const TokensDrawer = (props: {
       <div className={styles.chainList}>
         {/* chains */}
         {availableChains.map((chainId) => (
-          <div
+          <GradBox
             key={chainId}
-            className={[
-              styles.chainBox,
-              selectedChainId === chainId && styles.selected,
-            ].join(" ")}
+            borderColor="--color-dark-grey"
+            padding="--spacing-4"
+            // fullWidth={true}
+            isSelected={selectedChainId === chainId}
             onClick={() => setSelectedChainId(chainId)}
           >
-            <Image
-              src={getChainIcon(chainId)}
-              loader={({ src }) => src}
-              unoptimized
-              style={{ borderRadius: 50 }}
-              alt={getChainName(chainId)}
-              width={32}
-              height={32}
-            />
-            <Typography style="12-400" color="--color-grey" align="left">
-              {getChainName(chainId)}
-            </Typography>
-          </div>
+            <div className={styles.chainBox}>
+              <Image
+                src={getChainIcon(chainId)}
+                loader={({ src }) => src}
+                unoptimized
+                style={{ borderRadius: 50 }}
+                alt={getChainName(chainId)}
+                width={32}
+                height={32}
+              />
+              <Typography style="12-400" color="--color-grey" align="left">
+                {getChainName(chainId)}
+              </Typography>
+            </div>
+          </GradBox>
+          // </div>
         ))}
       </div>
 
@@ -134,7 +148,6 @@ export const TokensDrawer = (props: {
               height={32}
               unoptimized
             />
-
             <div className={styles.tokenSymbolContainer}>
               <Typography style="16-600" truncate={true}>
                 {token.symbol}
@@ -160,9 +173,8 @@ export const TokensDrawer = (props: {
               </div>
             </div>
 
-            {props.openDrawer &&
-            token.symbol === swapSnap?.[props.openDrawer]?.symbol &&
-            token.chainId === swapSnap?.[props.openDrawer]?.chainId ? (
+            {token.address === props.selectedToken?.address &&
+            token.chainId === props.selectedToken?.chainId ? (
               <IoMdCheckmark size={32} />
             ) : null}
           </div>

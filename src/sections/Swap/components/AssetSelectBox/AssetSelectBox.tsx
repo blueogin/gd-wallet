@@ -138,6 +138,7 @@ export default function AssetSelectBox() {
           updateOriginToken(token)
           setOpenDrawer(undefined)
         }}
+        selectedToken={swapSnap.origin}
       />
 
       <TokensDrawer
@@ -151,6 +152,7 @@ export default function AssetSelectBox() {
           updateTargetToken(token)
           setOpenDrawer(undefined)
         }}
+        selectedToken={swapSnap.target}
       />
     </div>
   )

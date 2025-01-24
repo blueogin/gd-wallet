@@ -7,6 +7,7 @@ import { default as useSWRImmutable } from "swr/immutable"
 import {
   BroadcastOptions,
   BroadcastRequest,
+  ZERO_ADDRESS,
   craftERC20TransferCalldata,
   estimateGasLimit,
   estimateTypeAndFees,
@@ -124,7 +125,7 @@ const useBroadcastRequest = () => {
     ([_to, _amountUnits, selectedToken, isSelectedTokenERC20]) => {
       const chainId = selectedToken.chainId
       const amountUnits = _amountUnits ?? BigInt(0)
-      const to = _to ?? "0x0"
+      const to = _to ?? ZERO_ADDRESS
 
       const callData: BroadcastRequest["data"] = isSelectedTokenERC20
         ? craftERC20TransferCalldata(to, amountUnits)
@@ -169,8 +170,6 @@ const useGasLimit = () => {
 }
 
 export const useGasCosts = () => {
-  const amountUnits = useAmountUnits() ?? BigInt(0)
-
   const { data: broadcastOptions } = useBroadcastOptions()
   const maxFeePerGas =
     broadcastOptions &&
@@ -203,9 +202,7 @@ export const useGasCosts = () => {
     selectedNativeToken.decimals,
   )
 
-  const isOutOfGas =
-    nativeTokenBalanceUnits <
-    maxGasCost + (isSelectedTokenERC20 ? BigInt(0) : amountUnits)
+  const isOutOfGas = nativeTokenBalanceUnits < maxGasCost
 
   return {
     maxGasCost,

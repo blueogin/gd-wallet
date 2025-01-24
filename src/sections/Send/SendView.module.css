@@ -1,0 +1,191 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 24px;
+  gap: 24px;
+  margin-bottom: 100px;
+  user-select: none;
+}
+
+.sendAmountContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.sendAmountHeader {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+
+.sendAmountTokenSelector {
+  display: flex;
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.sendAmountTokenInfo {
+  width: fit-content;
+}
+
+.sendAmountInputContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.sendAmountInputWrapper {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: -8px;
+}
+
+.sendAmountInput {
+  width: 100%;
+  background-color: black;
+  outline: 0;
+  text-align: right;
+  height: 60px;
+}
+
+.sendAmountHiddenSpan {
+  visibility: hidden;
+  position: absolute;
+  white-space: pre;
+}
+
+.sendAmountTokenSymbol {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-dark-grey);
+}
+
+.sendAmountFooter {
+  display: flex;
+  justify-content: center;
+}
+
+.recentAddressContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.historyItemsContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: 150px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.recentAddressItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  cursor: pointer;
+}
+
+.recentAddressItem:not(:last-child) {
+  border-bottom: 1px solid #4d4d4d;
+}
+
+.recentAddressItemText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+}
+
+.sendQrScanner {
+  border: 1px dotted rgb(78, 78, 78);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 8px;
+  position: relative;
+  padding: 16px;
+}
+
+.sendRecipientContainer {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+  align-items: center;
+}
+
+.sendRecipientHeader {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.sendRecipientInput {
+  width: 100%;
+  background-color: black;
+  font-size: 14px;
+  font-weight: 600;
+  height: 24px;
+  outline: 0;
+  text-align: left;
+}
+
+.validationMarksContainer {
+  display: flex;
+  gap: 8px;
+  height: 24px;
+}
+
+.validationMarks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qrScannerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.sendReviewInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.sendReviewInfoLine {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+}
+
+.sendReviewDisclaimer {
+  display: flex;
+  min-height: 40px;
+}

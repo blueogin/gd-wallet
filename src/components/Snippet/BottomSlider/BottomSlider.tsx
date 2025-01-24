@@ -44,7 +44,7 @@ export const BottomSlider = (props: {
           visibility: props.isOpen ? "visible" : "hidden",
           width: 768,
           maxWidth: "100%",
-          maxHeight: "100%",
+          maxHeight: "90%",
           background: "linear-gradient(180deg, #1e1e1e 0%, #000000 100%)",
           borderRadius: "11px",
           padding: "16px 24px",

@@ -13,4 +13,19 @@ export const colors = {
 
 export const contentSizes = {
   "--max-content-width": "768px",
+  "--gutter": "24px",
+}
+
+export const borderRadii = {
+  "--radius-4": "4px",
+  "--radius-8": "8px",
+  "--radius-16": "16px",
+}
+
+export const spacings = {
+  "--spacing-4": "4px",
+  "--spacing-8": "8px",
+  "--spacing-16": "16px",
+  "--spacing-24": "24px",
+  "--spacing-32": "32px",
 }

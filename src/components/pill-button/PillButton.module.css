@@ -1,0 +1,21 @@
+.pillBtn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 4px 8px;
+  gap: 4px;
+  width: fit-content;
+  height: 24px;
+  background: rgba(24, 132, 255, 0.3);
+  border-radius: 100px;
+  flex: none;
+  order: 2;
+  flex-grow: 0;
+  text-transform: uppercase;
+}
+
+.pillBtn:disabled {
+  cursor: not-allowed;
+  background-color: grey;
+}
