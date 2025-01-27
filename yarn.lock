@@ -1818,18 +1818,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-hookz/deep-equal@npm:^1.0.4":
-  version: 1.0.4
-  resolution: "@react-hookz/deep-equal@npm:1.0.4"
-  checksum: 10c0/f48774ccc63506e8de29eb6f3beff1204a5f51e481329f6b38b578bb43b35391eeacd9908f35a7fcca008e4c7e5144be7092103236042a8bcbbe4e7594ed4eb9
+"@react-hookz/deep-equal@npm:^3.0.1":
+  version: 3.0.3
+  resolution: "@react-hookz/deep-equal@npm:3.0.3"
+  checksum: 10c0/4ef12e7caaa3a17564bcc9f107ce167ae72e95d057614ff4a675e2ac2f64489c69a7d06f0f146de74c657dbc4d06234177fbc4d8b5af183b274ba888d5b44319
   languageName: node
   linkType: hard
 
-"@react-hookz/web@npm:^24.0.4":
-  version: 24.0.4
-  resolution: "@react-hookz/web@npm:24.0.4"
+"@react-hookz/web@npm:^25.0.1":
+  version: 25.0.1
+  resolution: "@react-hookz/web@npm:25.0.1"
   dependencies:
-    "@react-hookz/deep-equal": "npm:^1.0.4"
+    "@react-hookz/deep-equal": "npm:^3.0.1"
   peerDependencies:
     js-cookie: ^3.0.5
     react: ^16.8 || ^17 || ^18
@@ -1837,7 +1837,7 @@ __metadata:
   peerDependenciesMeta:
     js-cookie:
       optional: true
-  checksum: 10c0/894419b88601938b6b2027c8bc77a7e470de4cf196a2d461d53842b037cae57a2abe8e7279edd01ab56d7c671dd155de7795f6e717331c7fdb89734eafac8769
+  checksum: 10c0/ef633503489f520fbd86714e80ba4506435ab28eba7ff5c539e5ecbed07253c6e8552387c19ace362c4c80b856521628c3188a9871226a0dd567b4bf4bc1127a
   languageName: node
   linkType: hard
 
@@ -6039,7 +6039,7 @@ __metadata:
     "@lifi/sdk": "npm:^3.4.2"
     "@lottiefiles/react-lottie-player": "npm:^3.5.4"
     "@next/bundle-analyzer": "npm:^14.2.15"
-    "@react-hookz/web": "npm:^24.0.4"
+    "@react-hookz/web": "npm:^25.0.1"
     "@sentry/nextjs": "npm:^8.47.0"
     "@toruslabs/customauth": "npm:^20.3.1"
     "@trivago/prettier-plugin-sort-imports": "npm:^5.2.0"
