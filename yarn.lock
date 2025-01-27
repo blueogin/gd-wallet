@@ -6081,7 +6081,7 @@ __metadata:
     tailwindcss: "npm:^3.4.17"
     type-fest: "npm:^4.33.0"
     typescript: "npm:^5.7.3"
-    valtio: "npm:^2.1.2"
+    valtio: "npm:^2.1.3"
     zod: "npm:^3.24.1"
   languageName: unknown
   linkType: soft
@@ -8580,10 +8580,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"proxy-compare@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "proxy-compare@npm:3.0.0"
-  checksum: 10c0/9740af3709496b16ba18ebc337df5ca4c103f345436a8c0ec2e09217b7a06e119c145bedfe7fc4ad50b77b30fa804efaa6a7fe147eafb61aaf7ef44e387710f5
+"proxy-compare@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "proxy-compare@npm:3.0.1"
+  checksum: 10c0/1e3631ef32603d4de263860ce02d84b48384dce9b62238b2148b3c58a4e4ec5b06644615dcc196a339f73b9695443317099d55a9173e02ce8492088c9330c00b
   languageName: node
   linkType: hard
 
@@ -10235,11 +10235,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"valtio@npm:^2.1.2":
-  version: 2.1.2
-  resolution: "valtio@npm:2.1.2"
+"valtio@npm:^2.1.3":
+  version: 2.1.3
+  resolution: "valtio@npm:2.1.3"
   dependencies:
-    proxy-compare: "npm:^3.0.0"
+    proxy-compare: "npm:^3.0.1"
   peerDependencies:
     "@types/react": ">=18.0.0"
     react: ">=18.0.0"
@@ -10248,7 +10248,7 @@ __metadata:
       optional: true
     react:
       optional: true
-  checksum: 10c0/b13fbb8c820ebfb854a6a6fa3d8becbb12b101db0ca23dff8549878e47638a8fe8ac772e8074d85eaf6f103d07469155b0fabecb3ed86aae4174201dd87e48ca
+  checksum: 10c0/eacfe698f278b835eaa8f2f6418a083d5710bf060d61743aa98915f5958a36e71530b8111f3c592a2a37d274297bd0f57025658bcf67cb74334fc5c02342bd2c
   languageName: node
   linkType: hard
 
