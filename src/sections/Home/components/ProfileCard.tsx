@@ -65,7 +65,11 @@ export const ProfileCard = ({
                 <Image
                   alt={userName ?? ""}
                   src={profileImage}
-                  unoptimized
+                  unoptimized={
+                    profileImage.includes("lh3.googleusercontent.com")
+                      ? false
+                      : true
+                  }
                   placeholder="empty"
                   height={34}
                   width={34}

@@ -12,6 +12,11 @@ const nextConfig = {
         port: "",
         pathname: "/ipfs/*",
       },
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        port: "",
+      },
     ],
   },
   headers: async () => [
