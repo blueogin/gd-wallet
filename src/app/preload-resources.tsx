@@ -8,12 +8,9 @@ export function PreloadResources() {
   // LiFI Preconnect
   ReactDOM.preconnect(lifiUrl)
 
-  // Tokens
-  const lifiChainsParam = encodeURIComponent(
-    config.lifiConfig.chainIds.join(","),
-  )
-  const lifiTokensUrl = `${lifiUrl}/tokens?chains=${lifiChainsParam}`
-  ReactDOM.preload(lifiTokensUrl, { as: "fetch", crossOrigin: "anonymous" })
+  // Chains
+  const lifiChainsUrl = `${lifiUrl}/chains`
+  ReactDOM.preload(lifiChainsUrl, { as: "fetch", crossOrigin: "anonymous" })
 
   // RPCs
   Object.values(config.rpcUrls).forEach((rpcUrl) => {
