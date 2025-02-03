@@ -1,5 +1,6 @@
 "use client"
 
+import { useCallback } from "react"
 import { useSnapshot } from "valtio"
 
 import { type Balances } from "./fetchers/balances"
@@ -50,8 +51,10 @@ export function useTokenBalances(): {
         ? error
         : new Error("Unknown Error : " + error)
 
-  const mutateBalancesForChain = (chainId: number) =>
-    refreshAmounts(tokens, evmAddress, chainId)
+  const mutateBalancesForChain = useCallback(
+    (chainId: number) => refreshAmounts(tokens, evmAddress, chainId),
+    [tokens, evmAddress],
+  )
 
   return {
     tokens,
