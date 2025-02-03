@@ -2563,9 +2563,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/customauth@npm:^20.3.1":
-  version: 20.3.1
-  resolution: "@toruslabs/customauth@npm:20.3.1"
+"@toruslabs/customauth@npm:^20.4.0":
+  version: 20.4.0
+  resolution: "@toruslabs/customauth@npm:20.4.0"
   dependencies:
     "@chaitanyapotti/register-service-worker": "npm:^1.7.4"
     "@toruslabs/broadcast-channel": "npm:^11.0.0"
@@ -2587,7 +2587,7 @@ __metadata:
   peerDependenciesMeta:
     "@sentry/types":
       optional: true
-  checksum: 10c0/df69535b03b81d1e6dabed0a86cefdc6c75ca4e393a4e6b51d107a55e18e174765f419511a818531001461e277302c5afea4deaf95484b717b6c6e1241f04647
+  checksum: 10c0/4e2dbbcc3152787659d2e75a8d1a71d9bc1e11734b440551a6a345e6e5ca9a2c0a7702be3bee93d57685aaaf71676a9bce43de26a01b55e96f636b64a6ef0a08
   languageName: node
   linkType: hard
 
@@ -6091,7 +6091,7 @@ __metadata:
     "@next/bundle-analyzer": "npm:^14.2.15"
     "@react-hookz/web": "npm:^25.0.1"
     "@sentry/nextjs": "npm:^8.53.0"
-    "@toruslabs/customauth": "npm:^20.3.1"
+    "@toruslabs/customauth": "npm:^20.4.0"
     "@trivago/prettier-plugin-sort-imports": "npm:^5.2.0"
     "@types/async-retry": "npm:^1"
     "@types/hdkey": "npm:^2.0.1"
