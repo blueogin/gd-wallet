@@ -5,7 +5,7 @@ import { FUSE, estimateTypeAndFees, getProvider } from "ethers-utils"
 import { getConnectedFaucetContract } from "../contracts"
 import { g$Api, postJson } from "../utils"
 
-export const getMinGasAmount = (chainId: number): bigint =>
+export const getDefaultMinGasAmount = (chainId: number): bigint =>
   BigInt(chainId === FUSE ? "250000" : "450000")
 
 export const canTop = async (
@@ -31,6 +31,7 @@ const LAST_TOPPED_UTC_MS_KEY = (chainId: number) =>
 export const topWallet = async (
   chainId: number,
   address: string,
+  gasLimit: bigint | undefined,
 ): Promise<"skipped" | "topped" | "error"> => {
   if (typeof localStorage === "undefined") {
     return "skipped"
@@ -55,7 +56,7 @@ export const topWallet = async (
     const balance = await provider.getBalance(address)
     const toppingAmount = await getToppingAmount(chainId)
     const broadcastOptions = await estimateTypeAndFees(chainId)
-    const minGas = getMinGasAmount(chainId)
+    const minGas = gasLimit ?? getDefaultMinGasAmount(chainId)
 
     let threshold =
       minGas *

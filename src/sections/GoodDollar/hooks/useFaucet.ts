@@ -16,13 +16,16 @@ export const useFaucet = ({
   chainId,
   signer,
 }: UseFaucetOptions): Faucet => {
-  const callFaucet = useCallback(() => {
-    if (!signer) {
-      throw new Error("No address provided")
-    }
-    configureContracts(claimConfig.contracts)
-    return topWallet(chainId, signer.address)
-  }, [signer, chainId, claimConfig.contracts])
+  const callFaucet = useCallback(
+    (gasLimit: bigint | undefined) => {
+      if (!signer) {
+        throw new Error("No address provided")
+      }
+      configureContracts(claimConfig.contracts)
+      return topWallet(chainId, signer.address, gasLimit)
+    },
+    [signer, chainId, claimConfig.contracts],
+  )
 
   return useMemo(
     () => ({
