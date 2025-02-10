@@ -74,29 +74,21 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
           <CopyButtonBW onClick={onClipboardCopyTo} disabled={copiedTo} />
         </div>
       </SliderRow>
-      <SliderRow label="Gas fee">
-        <div className="font-semibold">
-          <TwoElementStacked
-            el1={
-              <div>
-                {sliderItem.gas
-                  ? formatTokenValue(
-                      sliderItem.gas,
-                      sliderItem.nativeToken?.symbol,
-                    )
-                  : "N.A"}
-              </div>
-            }
-            el2={
-              sliderItem.gas
-                ? formatUSDValue(
-                    Number(sliderItem.gas) * Number(sliderItem.priceNative),
-                  )
-                : "N.A"
-            }
-          />
-        </div>
-      </SliderRow>
+      {sliderItem.gas ? (
+        <SliderRow label="Gas fee">
+          <div className="font-semibold">
+            <TwoElementStacked
+              el1={formatTokenValue(
+                sliderItem.gas,
+                sliderItem.nativeToken?.symbol,
+              )}
+              el2={formatUSDValue(
+                Number(sliderItem.gas) * Number(sliderItem.priceNative),
+              )}
+            />
+          </div>
+        </SliderRow>
+      ) : null}
       <SliderRow label="TxHash">
         <div className="break-all w-44 text-xs">{sliderItem.txHash}</div>
         <div className="h-8 w-8">

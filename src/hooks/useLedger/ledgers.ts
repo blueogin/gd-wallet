@@ -1,14 +1,24 @@
 "use server"
 
-import { ALL } from "ethers-utils"
+import { ALL, BASE, ETHEREUM, OPTIMISM, POLYGON } from "ethers-utils"
 
+import { createScanAlchemyExplorerApi } from "./scanAlchemyHandler"
 import { createScanExplorerApi } from "./scanHandler"
 
 const createLedgerApi = (chainId: number) => {
   if (!ALL.includes(chainId)) {
     throw new Error(`Chain ID ${chainId} is not supported`)
   }
-  return createScanExplorerApi(chainId)
+  switch (chainId) {
+    case ETHEREUM:
+    case POLYGON:
+    case BASE:
+    case OPTIMISM:
+      // TODO: BNB is not working properly atm
+      return createScanAlchemyExplorerApi(chainId)
+    default:
+      return createScanExplorerApi(chainId)
+  }
 }
 
 export const getMultiChainLedger = async ([address, chainIds]: [

@@ -1,0 +1,103 @@
+import { z } from "zod"
+
+import { LedgerApi, Tx, TxDirection } from "./types"
+import { config } from "@/config"
+import { ZERO_ADDRESS } from "@/ethers-utils"
+
+const AlchemyResponse = z.object({
+  jsonrpc: z.string(),
+  id: z.number(),
+  result: z.object({
+    transfers: z.array(
+      z.object({
+        from: z.string(),
+        to: z.string(),
+        value: z.number().nullable(),
+        hash: z.string(),
+        rawContract: z.object({
+          address: z.string().nullable(),
+        }),
+        metadata: z.object({
+          blockTimestamp: z.string(),
+        }),
+      }),
+    ),
+  }),
+})
+
+const fetchScanAlchemyData = async (
+  direction: "outgoing" | "incoming",
+  address: string,
+  chainId: number,
+): Promise<Tx[]> => {
+  try {
+    const resp = await fetch(config.rpcUrls[chainId], {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        id: 1,
+        jsonrpc: "2.0",
+        method: "alchemy_getAssetTransfers",
+        params: [
+          {
+            fromBlock: "0x0",
+            toBlock: "latest",
+            fromAddress: direction === "outgoing" ? address : undefined,
+            toAddress: direction === "incoming" ? address : undefined,
+            withMetadata: true,
+            excludeZeroValue: true,
+            maxCount: "0x32",
+            direction: direction,
+            category: ["external", "erc20"].concat(
+              // exclude internal transactions for chains that don't support them
+              [10, 56, 8453].includes(chainId) ? [] : ["internal"],
+            ),
+          },
+        ],
+      }),
+    })
+
+    if (!resp.ok) {
+      console.error("Failed to fetch data from alchemy", resp)
+      return []
+    }
+
+    const parsedResp = AlchemyResponse.safeParse(await resp.json())
+
+    if (!parsedResp.success) {
+      console.error("Error parsing data from alchemy", parsedResp.error)
+      return []
+    }
+
+    return parsedResp.data.result.transfers.map((transfer) => ({
+      chainId,
+      hash: transfer.hash,
+      from: transfer.from,
+      to: transfer.to,
+      timestamp: new Date(transfer.metadata.blockTimestamp).getTime() / 1000,
+      tokenAddress: transfer.rawContract.address ?? ZERO_ADDRESS,
+      rawAmount: transfer.value,
+      amount: transfer.value?.toString() ?? "",
+      method: direction === "incoming" ? "Received" : "Sent",
+      txDirection:
+        direction === "incoming" ? TxDirection.INCOMING : TxDirection.OUTGOING,
+    }))
+  } catch (error) {
+    console.error(`Error fetching transactions for chainId ${chainId}`, error)
+    return []
+  }
+}
+
+export const createScanAlchemyExplorerApi = (chainId: number): LedgerApi => {
+  return {
+    getAllTransactions: async (address: string) => {
+      const incoming = await fetchScanAlchemyData("incoming", address, chainId)
+      const outgoing = await fetchScanAlchemyData("outgoing", address, chainId)
+
+      return [...incoming, ...outgoing]
+    },
+  }
+}
