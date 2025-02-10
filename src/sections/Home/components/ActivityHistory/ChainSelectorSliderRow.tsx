@@ -14,7 +14,7 @@ export const ChainSelectorSliderRow = ({
 }) => {
   return (
     <div
-      className="flex items-center justify-between gap-x-6 py-3"
+      className="flex items-center justify-between gap-x-6 py-3 h-[50px]"
       onClick={onClick}
     >
       <div className="flex gap-x-3 items-center">

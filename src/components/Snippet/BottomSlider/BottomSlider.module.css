@@ -1,0 +1,51 @@
+/* BottomSlider.module.css */
+
+.overlay {
+  max-width: 100%;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 50;
+}
+
+.overlayVisible {
+  visibility: visible;
+  opacity: 1;
+}
+
+.container {
+  visibility: hidden;
+  width: 768px;
+  max-width: 100%;
+  max-height: 90%;
+  background: linear-gradient(180deg, #1e1e1e 0%, #000000 100%);
+  border-radius: 11px;
+  padding: 16px 24px;
+  transform: translateY(100%);
+  transition: all 0.3s ease-in-out;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  text-align: center;
+}
+
+.containerVisible {
+  visibility: visible;
+  transform: translateY(0);
+  transition: all 0.3s ease-in-out;
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+}

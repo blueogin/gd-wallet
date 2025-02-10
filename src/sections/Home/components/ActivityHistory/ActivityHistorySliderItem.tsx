@@ -7,10 +7,6 @@ import { getAddressENSName } from "ethers-utils"
 import { ActivityHistoryItem } from "./ActivityHistoryItem"
 import { CopyButtonBW } from "@/components/Form/Button/Button"
 import { Questionmark } from "@/components/Icons"
-import {
-  SliderRow,
-  TwoElementStacked,
-} from "@/components/Snippet/BottomSlider/BottomSlider"
 import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import {
   formatTokenValue,
@@ -90,7 +86,9 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
         </SliderRow>
       ) : null}
       <SliderRow label="TxHash">
-        <div className="break-all w-44 text-xs">{sliderItem.txHash}</div>
+        <div className="break-all w-44 text-xs">
+          {truncateString(sliderItem.txHash, 20, 20)}
+        </div>
         <div className="h-8 w-8">
           <CopyButtonBW
             onClick={onClipboardCopyTxHash}
@@ -98,6 +96,38 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
           />
         </div>
       </SliderRow>
+    </div>
+  )
+}
+
+export const SliderRow = ({
+  label,
+  children,
+}: {
+  label: string
+  children: React.ReactNode
+}) => {
+  return (
+    <div className="flex items-center justify-between gap-x-6 py-2">
+      <div className="text-gray-5">{label}</div>
+      <div className="flex flex-wrap gap-x-2 items-center text-right">
+        {children}
+      </div>
+    </div>
+  )
+}
+
+export const TwoElementStacked = ({
+  el1,
+  el2,
+}: {
+  el1: React.ReactNode
+  el2: React.ReactNode
+}) => {
+  return (
+    <div className="flex flex-col">
+      <div>{el1}</div>
+      <div className="text-gray-5 text-right text-xs">{el2}</div>
     </div>
   )
 }
