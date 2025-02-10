@@ -25,6 +25,12 @@
   width: 100%;
   overflow: scroll;
   visibility: visible;
+  overflow-x: auto;
+  cursor: grab;
+}
+
+.chainList:active {
+  cursor: grabbing;
 }
 
 .searchBox {

@@ -2,7 +2,7 @@
 
 import { useDebouncedEffect } from "@react-hookz/web"
 import Image from "next/image"
-import React, { useMemo, useState } from "react"
+import React, { useCallback, useMemo, useRef, useState } from "react"
 import { IoMdCheckmark, IoMdCloseCircle } from "react-icons/io"
 import { MdSearch } from "react-icons/md"
 
@@ -80,16 +80,53 @@ export const TokensDrawer = (props: {
     return filteredTokens.slice(0, 100)
   }, [consideredTokens, trimmedSearch])
 
+  const chainListRef = useRef<HTMLDivElement>(null)
+  const [isDragging, setIsDragging] = useState(false)
+  const [startX, setStartX] = useState(0)
+  const [scrollLeft, setScrollLeft] = useState(0)
+
+  const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    setIsDragging(true)
+    setStartX(e.pageX - (chainListRef.current?.offsetLeft || 0))
+    setScrollLeft(chainListRef.current?.scrollLeft || 0)
+  }, [])
+
+  const handleMouseLeave = useCallback(() => {
+    setIsDragging(false)
+  }, [])
+
+  const handleMouseUp = useCallback(() => {
+    setIsDragging(false)
+  }, [])
+
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent) => {
+      if (!isDragging) return
+      e.preventDefault()
+      const x = e.pageX - (chainListRef.current?.offsetLeft || 0)
+      const walk = x - startX
+      if (chainListRef.current) {
+        chainListRef.current.scrollLeft = scrollLeft - walk
+      }
+    },
+    [isDragging, startX, scrollLeft],
+  )
+
   return (
     <BottomSlider isOpen={props.isOpen} setIsOpen={props.onClose}>
-      <div className={styles.chainList}>
-        {/* chains */}
+      <div
+        className={styles.chainList}
+        ref={chainListRef}
+        onMouseDown={handleMouseDown}
+        onMouseLeave={handleMouseLeave}
+        onMouseUp={handleMouseUp}
+        onMouseMove={handleMouseMove}
+      >
         {availableChains.map((chainId) => (
           <GradBox
             key={chainId}
             borderColor="--color-dark-grey"
             padding="--spacing-4"
-            // fullWidth={true}
             isSelected={selectedChainId === chainId}
             onClick={() => setSelectedChainId(chainId)}
           >
@@ -108,7 +145,6 @@ export const TokensDrawer = (props: {
               </Typography>
             </div>
           </GradBox>
-          // </div>
         ))}
       </div>
 
@@ -131,7 +167,6 @@ export const TokensDrawer = (props: {
         ) : null}
       </div>
 
-      {/* tokens */}
       <div className={styles.tokenList}>
         {searchTokens.map((token) => (
           <div
