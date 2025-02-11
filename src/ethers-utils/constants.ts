@@ -8,6 +8,10 @@ export const BNB = 56 as const
 export const OPTIMISM = 10 as const
 export const BASE = 8453 as const
 
+// See Lifi's ChainId enum
+export const DOGE = 20000000000001 as const
+export const DOGE_TESTNET = 20000000000002 as const
+
 export const MAINNETS = [
   ETHEREUM,
   FUSE,
@@ -17,7 +21,7 @@ export const MAINNETS = [
   BASE,
   OPTIMISM,
 ] as number[]
-export const TESTNETS = [HOLESKY, SEPOLIA] as number[]
+export const TESTNETS = [HOLESKY, SEPOLIA, DOGE, DOGE_TESTNET] as number[]
 export const ALL = [...MAINNETS, ...TESTNETS] as number[]
 
 export const getChainName = (chain: number): string => {
@@ -40,6 +44,10 @@ export const getChainName = (chain: number): string => {
       return "Polygon"
     case BNB:
       return "BNB"
+    case DOGE:
+      return "Doge"
+    case DOGE_TESTNET:
+      return "Doge Testnet"
     default:
       throw new Error(`Chain ID '${chain}' is not supported`)
   }

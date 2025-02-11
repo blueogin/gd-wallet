@@ -88,6 +88,7 @@ const da: TypedTranslations = {
   receive: {
     title: "Modtag",
     scan: "Scan kode for at modtage midler",
+    error: "Der opstod en fejl under hentning af adressen.",
   },
   send: {
     amount: "Beløb",

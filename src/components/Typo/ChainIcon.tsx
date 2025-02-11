@@ -4,6 +4,7 @@ import AllIcon from "../Icons/networks/all.svg"
 import BaseIcon from "../Icons/networks/base.svg"
 import BNBIcon from "../Icons/networks/bnb.svg"
 import CeloIcon from "../Icons/networks/celo.png"
+import Doge from "../Icons/networks/doge.svg"
 import EthIcon from "../Icons/networks/eth.svg"
 import FuseIcon from "../Icons/networks/fuse.jpeg"
 import OptimismIcon from "../Icons/networks/optimism.svg"
@@ -32,6 +33,10 @@ export const getChainIcon = (chainId: number) => {
       return CeloIcon
     case 11155111: // Sepolia
       return EthIcon
+    case 20000000000001: // Doge
+      return Doge
+    case 20000000000002: // Doge Testnet
+      return Doge
     default:
       return QuestionMarkIcon
   }

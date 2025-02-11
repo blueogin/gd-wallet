@@ -82,6 +82,7 @@ export type OptionsTranslations = {
 export type ReceiveTranslations = {
   title: string
   scan: string
+  error: string
 }
 
 export type SwapTranslations = {

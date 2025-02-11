@@ -87,6 +87,7 @@ const en: TypedTranslations = {
   receive: {
     title: "Receive",
     scan: "Scan code to receive funds",
+    error: "An error occurred while fetching the address.",
   },
   send: {
     amount: "Amount",
