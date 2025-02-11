@@ -17,7 +17,7 @@ const nextConfig = {
   headers: async () => [
     {
       //Allow browsers to cache content from public folder for one week, to cut down on the number of edge requests
-      source: "/:all*(.png|.jpg|.jpeg|.gif|.svg|.ico|.webp)",
+      source: "/:all*(.png|.jpg|.jpeg|.gif|.svg|.ico|.webp|.webmanifest)",
       headers: [
         {
           key: "Cache-Control",
