@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { useEffect, useState } from "react"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 
 import { AnalyticsEventTypes } from "@/analytics/types"
@@ -28,8 +29,18 @@ export const ProfileCard = ({
   const { translations } = useTranslation()
   const { signer } = useSessionContext()
   const { captureEvent } = useAnalytics()
+  const [cachedSrc, setCachedSrc] = useState<string | null>(null)
+  const [isLoadingImage, setIsLoadingImage] = useState(false)
 
-  const optionsTranslations = translations.options
+  useEffect(() => {
+    if (!profileImage) return
+
+    setIsLoadingImage(true)
+    getCachedProfileImage(profileImage)
+      .then((src) => setCachedSrc(src))
+      .finally(() => setIsLoadingImage(false))
+  }, [profileImage])
+
   const usdFormatted =
     aggregatedUsdValue !== undefined
       ? formatUSDValue(aggregatedUsdValue)
@@ -39,7 +50,7 @@ export const ProfileCard = ({
     captureEvent({ type: AnalyticsEventTypes.PublicKeyCopied })
 
     createNotification({
-      message: optionsTranslations.copiedPublicKey,
+      message: translations.options.copiedPublicKey,
       status: "success",
       autoClose: true,
     })
@@ -49,27 +60,19 @@ export const ProfileCard = ({
     <div
       className={[
         "bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px relative rounded-2xl",
-        isLoadingValue ? "animate-pulse " : "",
+        isLoadingValue || isLoadingImage ? "animate-pulse" : "",
       ].join(" ")}
     >
-      <div
-        className={
-          "flex bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to blur-xl absolute -z-10 stick-to-parent"
-        }
-      />
-      <div className={"flex flex-col p-5 rounded-2xl bg-black"}>
-        <div className={"flex flex-col gap-8"}>
+      <div className="flex bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to blur-xl absolute -z-10 stick-to-parent" />
+      <div className="flex flex-col p-5 rounded-2xl bg-black">
+        <div className="flex flex-col gap-8">
           <div className="flex gap-3 justify-between">
             <div className="flex items-center gap-3">
-              {profileImage ? (
+              {cachedSrc ? (
                 <Image
                   alt={userName ?? ""}
-                  src={profileImage}
-                  unoptimized={
-                    profileImage.includes("lh3.googleusercontent.com")
-                      ? false
-                      : true
-                  }
+                  src={cachedSrc}
+                  unoptimized
                   placeholder="empty"
                   height={34}
                   width={34}
@@ -78,9 +81,6 @@ export const ProfileCard = ({
                     height: "34px",
                     width: "34px",
                     objectFit: "cover",
-                  }}
-                  onError={(e) => {
-                    e.currentTarget.src = "/icons/96.png"
                   }}
                 />
               ) : (
@@ -95,13 +95,13 @@ export const ProfileCard = ({
             </div>
           </div>
 
-          <div className={"flex gap-3 justify-between items-end"}>
+          <div className="flex gap-3 justify-between items-end">
             <div className="text-4xl text-gradient-color">
-              <span className="font-semibold">{usdFormatted ?? "N/A"}</span>{" "}
+              <span className="font-semibold">{usdFormatted ?? "N/A"}</span>
             </div>
           </div>
 
-          <div className=" absolute top-5 right-5 justify-center">
+          <div className="absolute top-5 right-5 justify-center">
             <CopyButton
               text={signer?.EVM.address}
               onClick={handleCopyPublicKey}
@@ -111,4 +111,36 @@ export const ProfileCard = ({
       </div>
     </div>
   )
+}
+
+async function getCachedProfileImage(imageUrl: string): Promise<string | null> {
+  const cache = await caches.open("profile-images")
+  const cachedResponse = await cache.match(imageUrl)
+  const CACHE_MAX_AGE = 24 * 3600 * 1000
+
+  if (cachedResponse) {
+    const cacheTimestamp = cachedResponse.headers.get("time")
+    if (cacheTimestamp) {
+      const isCacheValid =
+        Date.now() - new Date(cacheTimestamp).getTime() < CACHE_MAX_AGE
+
+      if (isCacheValid) {
+        return URL.createObjectURL(await cachedResponse.blob())
+      }
+    }
+  }
+
+  const networkResponse = await fetch(imageUrl)
+  if (!networkResponse.ok) return null
+
+  const blob = await networkResponse.blob()
+  const responseWithTimestamp = new Response(blob, {
+    headers: { time: new Date().toUTCString() },
+  })
+
+  await cache.put(imageUrl, responseWithTimestamp.clone())
+  const updatedCache = await cache.match(imageUrl)
+  if (!updatedCache) return null
+
+  return URL.createObjectURL(await updatedCache.blob())
 }
