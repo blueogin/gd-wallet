@@ -84,23 +84,28 @@ export default function RouteSlider() {
       }
 
       const amountWei = parseUnits(fromAmount.toString(), origin.decimals)
-      const { routes } = await getRoutes({
-        fromAmount: amountWei.toString(),
-        fromChainId: origin.chainId,
-        fromTokenAddress: convertAddress(origin.chainId, origin.address),
-        toChainId: target.chainId,
-        toTokenAddress: convertAddress(target.chainId, target.address),
-        fromAddress: session.signer.EVM.address,
-        //TODO : We need to be able to persist, monitor and control the ongoing zaps before enabling these
-        options: {
-          allowDestinationCall: false,
-          allowSwitchChain: false,
-        },
-      })
-      //LiFi sometimes returns routes with 0 gasCost (represented by the GasCostUSD field) - causing the user to believe it's possible to swap
-      return routes.filter(
-        (route) => route.gasCostUSD && parseFloat(route.gasCostUSD) > 0,
-      )
+      try {
+        const { routes } = await getRoutes({
+          fromAmount: amountWei.toString(),
+          fromChainId: origin.chainId,
+          fromTokenAddress: convertAddress(origin.chainId, origin.address),
+          toChainId: target.chainId,
+          toTokenAddress: convertAddress(target.chainId, target.address),
+          fromAddress: session.signer.EVM.address,
+          //TODO : We need to be able to persist, monitor and control the ongoing zaps before enabling these
+          options: {
+            allowDestinationCall: false,
+            allowSwitchChain: false,
+          },
+        })
+        //LiFi sometimes returns routes with 0 gasCost (represented by the GasCostUSD field) - causing the user to believe it's possible to swap
+        return routes.filter(
+          (route) => route.gasCostUSD && parseFloat(route.gasCostUSD) > 0,
+        )
+      } catch {
+        // If there is an error, return an empty array to fallow the UI to show the error message
+        return []
+      }
     },
     {
       refreshInterval: 120000,
