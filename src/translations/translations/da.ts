@@ -84,6 +84,8 @@ const da: TypedTranslations = {
     legal: "Juridisk",
     welcomeReward: "Velkomstbelønning",
     gotoGW1: "Gammel GoodWallet",
+    privacyPolicy: "Privatlivspolitik",
+    termsOfUse: "Vilkår for brug",
   },
   receive: {
     title: "Modtag",

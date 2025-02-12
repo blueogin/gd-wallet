@@ -10,7 +10,14 @@ import styles from "../OptionsView.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ToolbarButton } from "@/components/Form/Button/Button"
-import { Invite, Legacy, Legal, Logout, Support } from "@/components/Icons"
+import {
+  Invite,
+  Legacy,
+  Legal,
+  Logout,
+  Privacy,
+  Support,
+} from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { config } from "@/config"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -32,7 +39,6 @@ export default function OptionsMenu() {
     }
   }
   const gotoInvite = useRouteTransition(`/${locale}/invite`)
-  const gotoLegal = useRouteTransition(`/${locale}/legal`)
   const gotoRoot = useRouteTransition(`/${locale}`)
 
   const logout = useCallback(async () => {
@@ -74,9 +80,27 @@ export default function OptionsMenu() {
       >
         {optionsTranslations.support}
       </ToolbarButton>
-      <ToolbarButton icon={Legal} onClick={gotoLegal}>
-        {optionsTranslations.legal}
+
+      <ToolbarButton
+        icon={Privacy}
+        onClick={() => {
+          captureEvent({ type: AnalyticsEventTypes.PrivacyPolicyTabSelected })
+          gotoExternal("https://www.gooddollar.org/privacy-policy", "_blank")
+        }}
+      >
+        {optionsTranslations.privacyPolicy}
       </ToolbarButton>
+
+      <ToolbarButton
+        icon={Legal}
+        onClick={() => {
+          captureEvent({ type: AnalyticsEventTypes.TermsOfUseTabSelected })
+          gotoExternal("https://www.gooddollar.org/terms-of-use", "_blank")
+        }}
+      >
+        {optionsTranslations.termsOfUse}
+      </ToolbarButton>
+
       <ToolbarButton
         icon={Legacy}
         onClick={() => {
@@ -86,6 +110,7 @@ export default function OptionsMenu() {
       >
         {optionsTranslations.gotoGW1}
       </ToolbarButton>
+
       <ToolbarButton icon={Logout} onClick={logout}>
         {optionsTranslations.logout}
       </ToolbarButton>

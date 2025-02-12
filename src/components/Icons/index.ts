@@ -17,6 +17,7 @@ import Logout from "./logout.svg"
 import ManageDapps from "./manage-dapps.svg"
 import News from "./news.svg"
 import Person from "./person.svg"
+import Privacy from "./privacy.svg"
 import Questionmark from "./questionmark.png"
 import Settings from "./settings.svg"
 import Support from "./support.svg"
@@ -50,4 +51,5 @@ export {
   SwapGradient,
   Trash,
   Legal,
+  Privacy,
 }

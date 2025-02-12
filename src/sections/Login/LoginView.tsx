@@ -125,7 +125,7 @@ export default function LoginView() {
 
             {/* Show others */}
             {!showOthers && (
-              <div className="animate-bounce" style={{ animationDelay: "5s" }}>
+              <div className="animate-bounce animation-delay-5s">
                 <PrimaryButton onClick={() => setShowOthers(true)}>
                   Other sign in options &#9660;
                 </PrimaryButton>
@@ -140,8 +140,8 @@ export default function LoginView() {
               {loginTranslations.legalText.preText}{" "}
               <Link
                 prefetch={false}
-                href={{ pathname: `/${locale}/legal`, query: { tab: "terms" } }}
-                scroll={false}
+                href="https://www.gooddollar.org/terms-of-use"
+                target="_blank"
                 className="text-white underline bold"
               >
                 {loginTranslations.legalText.terms}
@@ -149,11 +149,8 @@ export default function LoginView() {
               {loginTranslations.legalText.midText}{" "}
               <Link
                 prefetch={false}
-                href={{
-                  pathname: `/${locale}/legal`,
-                  query: { tab: "privacy" },
-                }}
-                scroll={false}
+                href="https://www.gooddollar.org/privacy-policy"
+                target="_blank"
                 className="text-white underline"
               >
                 {loginTranslations.legalText.privacy}

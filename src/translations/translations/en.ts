@@ -83,6 +83,8 @@ const en: TypedTranslations = {
     legal: "Legal",
     welcomeReward: "Welcome Reward",
     gotoGW1: "Legacy GoodWallet",
+    privacyPolicy: "Privacy Policy",
+    termsOfUse: "Terms of Use",
   },
   receive: {
     title: "Receive",

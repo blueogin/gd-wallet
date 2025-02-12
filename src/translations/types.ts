@@ -77,6 +77,8 @@ export type OptionsTranslations = {
   privateKeyExportDisclaimer: string
   legal: string
   welcomeReward: string
+  privacyPolicy: string
+  termsOfUse: string
 }
 
 export type ReceiveTranslations = {
@@ -208,8 +210,6 @@ export type WalletConnectTranslations = {
   connectedStatus: string
   errorTitle: string
 }
-
-// onboarding translations with multiple slides each slide has a title and a description
 
 export type OnboardingTranslations = {
   slides: {
