@@ -1,7 +1,7 @@
 import { z } from "zod"
 
 import { LedgerApi, Tx, TxDirection } from "./types"
-import { config } from "@/config"
+import { ledgerConfig } from "@/configServerless"
 import { ZERO_ADDRESS } from "@/ethers-utils"
 
 const AlchemyResponse = z.object({
@@ -31,7 +31,7 @@ const fetchScanAlchemyData = async (
   chainId: number,
 ): Promise<Tx[]> => {
   try {
-    const resp = await fetch(config.rpcUrls[chainId], {
+    const resp = await fetch(ledgerConfig[chainId].url, {
       method: "POST",
       headers: {
         Accept: "application/json",

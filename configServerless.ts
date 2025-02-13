@@ -14,30 +14,26 @@ export const ledgerConfig: {
   }
 } = {
   [1]: {
-    url: "https://api.etherscan.io",
+    url:
+      "https://eth-mainnet.g.alchemy.com/v2/" +
+      process.env.ALCHEMY_SERVER_API_KEY,
     nativeToken: {
       name: "Ethereum",
       decimals: 18,
       symbol: "ETH",
     },
-    keys: {
-      tokentx: process.env.LEDGER_ETH_KEY1,
-      txlist: process.env.LEDGER_ETH_KEY2,
-      txlistinternal: process.env.LEDGER_ETH_KEY3,
-    },
+    keys: {},
   },
   [10]: {
-    url: "https://api-optimistic.etherscan.io",
+    url:
+      "https://opt-mainnet.g.alchemy.com/v2/" +
+      process.env.ALCHEMY_SERVER_API_KEY,
     nativeToken: {
       name: "Optimism",
       decimals: 18,
       symbol: "OP",
     },
-    keys: {
-      tokentx: process.env.LEDGER_OPTIMISM_KEY1,
-      txlist: process.env.LEDGER_OPTIMISM_KEY2,
-      txlistinternal: process.env.LEDGER_OPTIMISM_KEY3,
-    },
+    keys: {},
   },
   [56]: {
     url: "https://api.bscscan.com",
@@ -67,30 +63,26 @@ export const ledgerConfig: {
     },
   },
   [137]: {
-    url: "https://api.polygonscan.com",
+    url:
+      "https://polygon-mainnet.g.alchemy.com/v2/" +
+      process.env.ALCHEMY_SERVER_API_KEY,
     nativeToken: {
       name: "Polygon",
       decimals: 18,
       symbol: "POL",
     },
-    keys: {
-      tokentx: process.env.LEDGER_POLYGON_KEY1,
-      txlist: process.env.LEDGER_POLYGON_KEY2,
-      txlistinternal: process.env.LEDGER_POLYGON_KEY3,
-    },
+    keys: {},
   },
   [8453]: {
-    url: "https://api.basescan.org",
+    url:
+      "https://base-mainnet.g.alchemy.com/v2/" +
+      process.env.ALCHEMY_SERVER_API_KEY,
     nativeToken: {
       name: "Base",
       decimals: 18,
       symbol: "BASE",
     },
-    keys: {
-      tokentx: process.env.LEDGER_BASE_KEY1,
-      txlist: process.env.LEDGER_BASE_KEY2,
-      txlistinternal: process.env.LEDGER_BASE_KEY3,
-    },
+    keys: {},
   },
   [17000]: {
     url: "https://api-holesky.etherscan.io/",
