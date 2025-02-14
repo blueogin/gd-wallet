@@ -814,16 +814,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hcaptcha/react-hcaptcha@npm:^1.11.0":
-  version: 1.11.0
-  resolution: "@hcaptcha/react-hcaptcha@npm:1.11.0"
+"@hcaptcha/react-hcaptcha@npm:^1.11.2":
+  version: 1.11.2
+  resolution: "@hcaptcha/react-hcaptcha@npm:1.11.2"
   dependencies:
     "@babel/runtime": "npm:^7.17.9"
     "@hcaptcha/loader": "npm:^1.2.1"
   peerDependencies:
     react: ">= 16.3.0"
     react-dom: ">= 16.3.0"
-  checksum: 10c0/f2b2212331b9f60093588e84c8b8d9ad3cd32453606bd89aefadfa7bf17e6aecf1314f9845010d054076a8d3193826ee4dabce12659039f098a245553c136884
+  checksum: 10c0/1bc1be7cf73a64228644dae0bbe7c740bee1c628e78d3a6c638e7da51b57b759c0cd03cdebbdcbeb2c3db87bdd37f2e8ef681ba2f9fcdd24ae698e6535f590f6
   languageName: node
   linkType: hard
 
@@ -6085,7 +6085,7 @@ __metadata:
   dependencies:
     "@amplitude/analytics-browser": "npm:^2.11.11"
     "@gooddollar/goodprotocol": "npm:^2.0.29"
-    "@hcaptcha/react-hcaptcha": "npm:^1.11.0"
+    "@hcaptcha/react-hcaptcha": "npm:^1.11.2"
     "@lifi/sdk": "npm:^3.4.2"
     "@lottiefiles/react-lottie-player": "npm:^3.5.4"
     "@next/bundle-analyzer": "npm:^14.2.15"
