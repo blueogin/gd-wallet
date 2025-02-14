@@ -6120,7 +6120,7 @@ __metadata:
     pino-pretty: "npm:^11.3.0"
     postcss: "npm:^8.5.1"
     prettier: "npm:^3.5.1"
-    qrcode.react: "npm:^4.1.0"
+    qrcode.react: "npm:^4.2.0"
     react: "npm:^18.3.1"
     react-children-utilities: "npm:^2.10.0"
     react-dom: "npm:^18.3.1"
@@ -8681,12 +8681,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"qrcode.react@npm:^4.1.0":
-  version: 4.1.0
-  resolution: "qrcode.react@npm:4.1.0"
+"qrcode.react@npm:^4.2.0":
+  version: 4.2.0
+  resolution: "qrcode.react@npm:4.2.0"
   peerDependencies:
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0
-  checksum: 10c0/716ed23e094613e89b9692d0c11720adf3724133607e097f5221815bfe4ac48235ac312b4991d08a42f3b7735768da9e8f8dd745b5bf87ac2efd5127fba5943f
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+  checksum: 10c0/68c691d130e5fda2f57cee505ed7aea840e7d02033100687b764601f9595e1116e34c13876628a93e1a5c2b85e4efc27d30b2fda72e2050c02f3e1c4e998d248
   languageName: node
   linkType: hard
 
