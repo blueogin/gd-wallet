@@ -26,18 +26,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-browser@npm:^2.11.11":
-  version: 2.11.11
-  resolution: "@amplitude/analytics-browser@npm:2.11.11"
+"@amplitude/analytics-browser@npm:^2.11.12":
+  version: 2.11.12
+  resolution: "@amplitude/analytics-browser@npm:2.11.12"
   dependencies:
     "@amplitude/analytics-client-common": "npm:^2.3.7"
     "@amplitude/analytics-core": "npm:^2.5.5"
     "@amplitude/analytics-remote-config": "npm:^0.4.0"
     "@amplitude/analytics-types": "npm:^2.8.4"
     "@amplitude/plugin-autocapture-browser": "npm:^1.0.2"
-    "@amplitude/plugin-page-view-tracking-browser": "npm:^2.3.7"
+    "@amplitude/plugin-page-view-tracking-browser": "npm:^2.3.8"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/fd228e005dc2e054574d75159568a40f3d0c0618566d1e5b30f33dce883238d52e3b99dda265832d3288f3fac20c9186e0472f34d0005bdf4c0b338738948ed1
+  checksum: 10c0/5a4a76b977e59e5f4247fbefb4cf8d3471e13e70ea8c8dda095d211b74e3b7d48a030a4d595562dda09a8a0ce878f915c3a1b3188d5b0320cedc399dc77e62e2
   languageName: node
   linkType: hard
 
@@ -137,14 +137,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/plugin-page-view-tracking-browser@npm:^2.3.7":
-  version: 2.3.7
-  resolution: "@amplitude/plugin-page-view-tracking-browser@npm:2.3.7"
+"@amplitude/plugin-page-view-tracking-browser@npm:^2.3.8":
+  version: 2.3.8
+  resolution: "@amplitude/plugin-page-view-tracking-browser@npm:2.3.8"
   dependencies:
     "@amplitude/analytics-client-common": "npm:^2.3.7"
     "@amplitude/analytics-types": "npm:^2.8.4"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/5b7e6e2c08adf238b351d54d1b1e335c8755a75283ee999b768805b405f2cbfab3a4e2789da4a78b5a7479674ac4d1660980fc913d7211147108554da3f2aa1e
+  checksum: 10c0/51c546aaf2e6f5b5df916825b44588e020482f1bb259c09c8f455688e9c57ebbf40867ac5dc56af5a5ed49820f9c4a64e72bf2004b197dd0f08551f49ba64d3e
   languageName: node
   linkType: hard
 
@@ -6083,7 +6083,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "goodwallet-v2@workspace:."
   dependencies:
-    "@amplitude/analytics-browser": "npm:^2.11.11"
+    "@amplitude/analytics-browser": "npm:^2.11.12"
     "@gooddollar/goodprotocol": "npm:^2.0.29"
     "@hcaptcha/react-hcaptcha": "npm:^1.11.2"
     "@lifi/sdk": "npm:^3.4.2"
