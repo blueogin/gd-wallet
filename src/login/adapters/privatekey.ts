@@ -10,7 +10,11 @@ export const getPrivateKey = (
 ) => {
   const root = HDKey.fromMasterSeed(Buffer.from(masterSeed))
   const childkey = root.derive(DerivationPaths[chainType])
-  return childkey.privateKey.toString("hex")
+  const { privateKey } = childkey
+  if (!privateKey) {
+    throw new Error("Private key not found")
+  }
+  return privateKey.toString("hex")
 }
 
 export const getPrivateKeySession = async (
@@ -25,11 +29,19 @@ export const getPrivateKeySession = async (
   const { Wallet } = await import("ethers/wallet")
   const evmPrivateKey = root
     .derive(DerivationPaths["EVM"])
-    .privateKey.toString("hex")
+    .privateKey?.toString("hex")
+  if (!evmPrivateKey) {
+    throw new Error("Could not derive EVM private key")
+  }
+
   const evmWallet = new Wallet(evmPrivateKey)
   const dogePubKey = root
     .derive(DerivationPaths["DOGE"])
-    .publicKey.toString("hex")
+    .publicKey?.toString("hex")
+
+  if (!dogePubKey) {
+    throw new Error("Could not derive Doge public key")
+  }
 
   const signer: ISigner = {
     EVM: evmWallet,
@@ -41,8 +53,11 @@ export const getPrivateKeySession = async (
   if (config.includeTestnetTokens) {
     const dogeTestnetPubKey = root
       .derive(DerivationPaths["DOGE_TESTNET"])
-      .publicKey.toString("hex")
+      .publicKey?.toString("hex")
 
+    if (!dogeTestnetPubKey) {
+      throw new Error("Could not derive Doge public key")
+    }
     signer.DOGE_TESTNET = {
       address: dogeTestnetPubKey,
     }
