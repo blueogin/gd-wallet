@@ -2,7 +2,7 @@ import Image from "next/image"
 import React from "react"
 import useSWRImmutable from "swr/immutable"
 
-import { getAddressENSName } from "ethers-utils"
+import { formatUnits, getAddressENSName } from "ethers-utils"
 
 import { ActivityHistoryItem } from "./ActivityHistoryItem"
 import { CopyButtonBW } from "@/components/Form/Button/Button"
@@ -13,6 +13,31 @@ import {
   formatUSDValue,
   truncateString,
 } from "@/components/Utils/format"
+import { config } from "@/config"
+
+export async function getTransactionGasPrice([txHash, chainId]: [
+  string,
+  number,
+]): Promise<number | null> {
+  const url = config.rpcUrls[chainId]
+  if (!url) return null
+  if (!url.includes("alchemy")) return null
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "eth_getTransactionByHash",
+      params: [txHash],
+    }),
+  })
+  const json = await res.json()
+  // Return the numeric value of gasPrice if present.
+  return json.result && json.result.gasPrice
+    ? parseInt(json.result.gasPrice, 16)
+    : null
+}
 
 export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
   const [copiedFrom, onClipboardCopyFrom] = useClipboardCopy(sliderItem.from)
@@ -28,6 +53,17 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
   const [copiedTo, onClipboardCopyTo] = useClipboardCopy(
     ens ? ens : sliderItem.to,
   )
+
+  // Fetch gas price using the transaction hash and chainId only if sliderItem.gas is not provided.
+  const { data: fetchedGas } = useSWRImmutable(
+    sliderItem.gas ? null : [sliderItem.txHash, sliderItem.chainId],
+    getTransactionGasPrice,
+  )
+
+  // If sliderItem.gas exists, use it; otherwise convert fetchedGas using the native token decimals.
+  const displayedGasFee =
+    sliderItem.gas ??
+    (fetchedGas && formatUnits(fetchedGas, sliderItem.nativeToken?.decimals))
 
   return (
     <div className="divide-y divide-gray-2 px-1 text-sm">
@@ -70,16 +106,16 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
           <CopyButtonBW onClick={onClipboardCopyTo} disabled={copiedTo} />
         </div>
       </SliderRow>
-      {sliderItem.gas ? (
+      {displayedGasFee ? (
         <SliderRow label="Gas fee">
           <div className="font-semibold">
             <TwoElementStacked
               el1={formatTokenValue(
-                sliderItem.gas,
+                displayedGasFee,
                 sliderItem.nativeToken?.symbol,
               )}
               el2={formatUSDValue(
-                Number(sliderItem.gas) * Number(sliderItem.priceNative),
+                Number(displayedGasFee) * Number(sliderItem.priceNative),
               )}
             />
           </div>
