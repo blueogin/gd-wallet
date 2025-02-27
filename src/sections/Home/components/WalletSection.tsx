@@ -1,6 +1,7 @@
 "use client"
 
 import { useLocalStorageValue } from "@react-hookz/web"
+import { useDebouncedEffect } from "@react-hookz/web"
 import * as Sentry from "@sentry/nextjs"
 import Link from "next/link"
 import { useSelectedLayoutSegment } from "next/navigation"
@@ -52,13 +53,26 @@ export default function WalletSection({
 
   const { title, subtitle, onBack } = useBottomSheetSnapshot()
   const isBottomSheetOpen = useSelectedLayoutSegment() === "(bottomsheet)"
-  const { identifyUser, captureEvent } = useAnalytics()
+  const { identifyUser, captureEvent, updateNetWorth } = useAnalytics()
   const onCloseBottomSheet = useRouteTransition(`/${locale}`)
   const nextClaimUtcMillis = useLocalStorageValue<number, number, true>(
     "nextClaimUtcMillis",
     {
       defaultValue: 0,
     },
+  )
+
+  useDebouncedEffect(
+    () => {
+      if (balances?.aggregatedUsdValue && !isValidating) {
+        const netWorth = parseFloat(balances.aggregatedUsdValue)
+        if (!isNaN(netWorth)) {
+          updateNetWorth(netWorth)
+        }
+      }
+    },
+    [balances?.aggregatedUsdValue, isValidating, updateNetWorth],
+    5000,
   )
 
   useEffect(() => {

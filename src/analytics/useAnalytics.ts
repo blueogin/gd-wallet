@@ -1,6 +1,13 @@
 "use client"
 
-import { init, reset, setUserId, track } from "@amplitude/analytics-browser"
+import {
+  Identify,
+  identify,
+  init,
+  reset,
+  setUserId,
+  track,
+} from "@amplitude/analytics-browser"
 
 import type { AnalyticsEvent } from "./types"
 import { config } from "@/config"
@@ -34,6 +41,15 @@ export const captureEvent = (event: AnalyticsEvent) => {
   }
 }
 
+export const updateNetWorth = (netWorth: number) => {
+  if (amplitudeApiKey) {
+    const netWorthIdentifier = new Identify()
+    netWorthIdentifier.set("valueUsd", netWorth)
+    identify(netWorthIdentifier)
+    // https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2#user-properties
+  }
+}
+
 export const logout = () => {
   if (amplitudeApiKey) {
     reset()
@@ -41,5 +57,5 @@ export const logout = () => {
 }
 
 export function useAnalytics() {
-  return { identifyUser, captureEvent, logout }
+  return { identifyUser, captureEvent, updateNetWorth, logout }
 }
