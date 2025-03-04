@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from "react"
 
-import { CELO } from "ethers-utils"
 import { useTranslation } from "translations"
 
 import { useOneTimeReward } from "../GoodDollar/hooks/useOneTimeReward"
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import WelcomeRewards from "@/components/WelcomeRewards/WelcomeRewards"
@@ -23,7 +23,7 @@ export default function PromoAuthView() {
 
   const oneTimeReward = useOneTimeReward({
     claimConfig: config.g$claim,
-    chainId: CELO,
+    chainId: CELO_CHAIN_ID,
     signer: signer?.EVM,
   })
   setBottomSheetProps({ title: translations.options.welcomeReward })

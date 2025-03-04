@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useCallback, useMemo, useState } from "react"
 
-import { ALL, CELO, CELO_ADDRESS, MAINNETS, ZERO_ADDRESS } from "ethers-utils"
+import { CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
 import { useTranslation } from "translations"
 
 import { ActivityHistoryItem } from "./ActivityHistoryItem"
@@ -11,25 +11,19 @@ import { SliderItem } from "./ActivityHistorySliderItem"
 import { ChainSelectorSliderRow } from "./ChainSelectorSliderRow"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { AVAILABLE_CHAINS_IDS, getChainName } from "@/chain/chains"
 import { ArrowDown } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
-import { config } from "@/config"
 import { useLedger } from "@/hooks/useLedger"
 import { Tx, TxDirection } from "@/hooks/useLedger/types"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
-import { Chain } from "@/utils/chain"
-import { getAvailableChains } from "@/utils/getAvailableChains"
-import { getDefaultChain } from "@/utils/getDefaultChain"
-
-const chainIds = config.includeTestnetTokens ? ALL : MAINNETS
-const availableChains = getAvailableChains(chainIds)
 
 export const ActivityHistory = () => {
-  const [selectedChain, setSelectedChain] = useState<Chain>(getDefaultChain)
-
+  const [selectedChainId, setSelectedChainId] = useState<number | null>(null)
   const { translations } = useTranslation()
   const { captureEvent } = useAnalytics()
 
@@ -39,7 +33,10 @@ export const ActivityHistory = () => {
   const [isChainSelectorOpen, setIsChainSelectorOpen] = useState(false)
   const [item, setItem] = useState<ActivityHistoryItem>()
 
-  const { multiChainLedger, isLoading } = useLedger(evmAddress, chainIds)
+  const { multiChainLedger, isLoading } = useLedger(
+    evmAddress,
+    AVAILABLE_CHAINS_IDS,
+  )
 
   const { tokens, prices } = useTokenBalances()
 
@@ -56,15 +53,15 @@ export const ActivityHistory = () => {
   )
 
   const onSelectChain = useCallback(
-    (chain: Chain) => {
-      setSelectedChain(chain)
+    (chainId: number | null) => {
+      setSelectedChainId(chainId)
       captureEvent({
         type: AnalyticsEventTypes.ActivityHistoryFilter,
-        chainId: chain.chainId,
+        chainId: chainId ?? 0,
       })
       setIsChainSelectorOpen(false)
     },
-    [captureEvent, setSelectedChain],
+    [captureEvent, setSelectedChainId],
   )
 
   const mapTxListToActivityHistoryItemList = (
@@ -73,7 +70,7 @@ export const ActivityHistory = () => {
     txList
       .map((tx) => {
         if (
-          tx.chainId === CELO &&
+          tx.chainId === CELO_CHAIN_ID &&
           tx.tokenAddress.toLowerCase() === CELO_ADDRESS.toLowerCase()
         ) {
           return {
@@ -115,7 +112,7 @@ export const ActivityHistory = () => {
             address: tx.tokenAddress,
           }),
           incoming: tx.txDirection === TxDirection.INCOMING,
-          showChainName: selectedChain.chainId === 0,
+          showChainName: selectedChainId === null,
         }
       })
 
@@ -125,19 +122,18 @@ export const ActivityHistory = () => {
 
   const normalizedTransactionFilteredBySelectedChain = useMemo(() => {
     return normalizedTransactions
-      .filter(
-        (e) =>
-          selectedChain.chainId === e.chainId || selectedChain.chainId === 0,
-      )
+      .filter((e) => selectedChainId === null || selectedChainId === e.chainId)
       .splice(0, 50)
-  }, [normalizedTransactions, selectedChain])
+  }, [normalizedTransactions, selectedChainId])
 
   const activeChains = useMemo(() => {
-    return availableChains.filter(
-      (chain) =>
-        normalizedTransactions?.some((e) => e.chainId === chain.chainId) ||
-        chain.chainId === 0,
-    )
+    //Undefined is used to represent all chains
+    return [
+      null,
+      ...AVAILABLE_CHAINS_IDS.filter((chainId) =>
+        normalizedTransactions.some((e) => e.chainId === chainId),
+      ),
+    ]
   }, [normalizedTransactions])
 
   const ActivityList = () => {
@@ -163,11 +159,11 @@ export const ActivityHistory = () => {
             onClick={() => setIsChainSelectorOpen(true)}
           >
             <div className="flex justify-center items-center gap-1 px-2">
-              <ChainIcon chainId={selectedChain.chainId} />
+              <ChainIcon chainId={selectedChainId} />
               <span className="font-semibold">
-                {selectedChain.chainId === 0
+                {selectedChainId === null
                   ? translations.home.allTokens
-                  : selectedChain.chainName}
+                  : getChainName(selectedChainId)}
               </span>
               <Image src={ArrowDown} alt="down" />
             </div>
@@ -192,12 +188,12 @@ export const ActivityHistory = () => {
         setIsOpen={setIsChainSelectorOpen}
       >
         <div className="divide-y divide-gray-2 px-1">
-          {activeChains.map((chain) => (
+          {activeChains.map((chainId) => (
             <ChainSelectorSliderRow
-              key={chain.chainId}
-              chain={chain}
-              onClick={() => onSelectChain(chain)}
-              selected={chain.chainId === selectedChain.chainId}
+              key={chainId ?? 0}
+              chainId={chainId}
+              onClick={() => onSelectChain(chainId)}
+              selected={chainId === selectedChainId}
             />
           ))}
         </div>

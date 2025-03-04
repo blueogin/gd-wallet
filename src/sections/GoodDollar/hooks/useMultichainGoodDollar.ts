@@ -1,12 +1,12 @@
 import { useMemo } from "react"
 
-import { CELO, FUSE } from "ethers-utils"
 import { ClaimConfig } from "gooddollar"
 
 import { ChainId, Claim, Faucet, Whitelist } from "./types"
 import { useClaim } from "./useClaim"
 import { useFaucet } from "./useFaucet"
 import { useWhitelist } from "./useWhitelist"
+import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { EVMSigner } from "@/login"
 
 export type UseMultichainGoodDollarOptions = {
@@ -20,8 +20,8 @@ export const useMultichainGoodDollar = (
 ) => {
   const { fuseOptions, celoOptions } = useMemo(() => {
     return {
-      fuseOptions: { ...options, chainId: FUSE },
-      celoOptions: { ...options, chainId: CELO },
+      fuseOptions: { ...options, chainId: FUSE_CHAIN_ID },
+      celoOptions: { ...options, chainId: CELO_CHAIN_ID },
     }
   }, [options])
 
@@ -37,8 +37,8 @@ export const useMultichainGoodDollar = (
       return undefined
     }
     return {
-      [FUSE]: fuseWhitelist,
-      [CELO]: celoWhitelist,
+      [FUSE_CHAIN_ID]: fuseWhitelist,
+      [CELO_CHAIN_ID]: celoWhitelist,
     }
   }, [fuseWhitelist, celoWhitelist]) satisfies
     | undefined
@@ -49,15 +49,15 @@ export const useMultichainGoodDollar = (
       return undefined
     }
     return {
-      [FUSE]: fuseClaim,
-      [CELO]: celoClaim,
+      [FUSE_CHAIN_ID]: fuseClaim,
+      [CELO_CHAIN_ID]: celoClaim,
     }
   }, [fuseClaim, celoClaim]) satisfies undefined | Record<ChainId, Claim>
 
   const faucets = useMemo(
     () => ({
-      [FUSE]: fuseFaucet,
-      [CELO]: celoFaucet,
+      [FUSE_CHAIN_ID]: fuseFaucet,
+      [CELO_CHAIN_ID]: celoFaucet,
     }),
     [fuseFaucet, celoFaucet],
   ) satisfies Record<ChainId, Faucet>

@@ -1,3 +1,15 @@
+import {
+  BASE_CHAIN_ID,
+  BNB_CHAIN_ID,
+  CELO_CHAIN_ID,
+  ETHEREUM_CHAIN_ID,
+  FUSE_CHAIN_ID,
+  HOLESKY_CHAIN_ID,
+  OPTIMISM_CHAIN_ID,
+  POLYGON_CHAIN_ID,
+  SEPOLIA_CHAIN_ID,
+} from "@/chain/chain-ids"
+
 export const ledgerConfig: {
   [key: number]: {
     url: string
@@ -13,7 +25,7 @@ export const ledgerConfig: {
     topupAddress?: string
   }
 } = {
-  [1]: {
+  [ETHEREUM_CHAIN_ID]: {
     url:
       "https://eth-mainnet.g.alchemy.com/v2/" +
       process.env.ALCHEMY_SERVER_API_KEY,
@@ -24,7 +36,7 @@ export const ledgerConfig: {
     },
     keys: {},
   },
-  [10]: {
+  [OPTIMISM_CHAIN_ID]: {
     url:
       "https://opt-mainnet.g.alchemy.com/v2/" +
       process.env.ALCHEMY_SERVER_API_KEY,
@@ -35,7 +47,7 @@ export const ledgerConfig: {
     },
     keys: {},
   },
-  [56]: {
+  [BNB_CHAIN_ID]: {
     url: "https://api.bscscan.com",
     nativeToken: {
       name: "Binance Coin",
@@ -48,7 +60,7 @@ export const ledgerConfig: {
       txlistinternal: process.env.LEDGER_BNB_KEY3,
     },
   },
-  [122]: {
+  [FUSE_CHAIN_ID]: {
     url: "https://explorer.fuse.io",
     nativeToken: {
       name: "Fuse",
@@ -62,7 +74,7 @@ export const ledgerConfig: {
       txlistinternal: "",
     },
   },
-  [137]: {
+  [POLYGON_CHAIN_ID]: {
     url:
       "https://polygon-mainnet.g.alchemy.com/v2/" +
       process.env.ALCHEMY_SERVER_API_KEY,
@@ -73,7 +85,7 @@ export const ledgerConfig: {
     },
     keys: {},
   },
-  [8453]: {
+  [BASE_CHAIN_ID]: {
     url:
       "https://base-mainnet.g.alchemy.com/v2/" +
       process.env.ALCHEMY_SERVER_API_KEY,
@@ -84,7 +96,7 @@ export const ledgerConfig: {
     },
     keys: {},
   },
-  [17000]: {
+  [HOLESKY_CHAIN_ID]: {
     url: "https://api-holesky.etherscan.io/",
     nativeToken: {
       name: "Holesky",
@@ -97,7 +109,7 @@ export const ledgerConfig: {
       txlistinternal: process.env.LEDGER_ETH_KEY3,
     },
   },
-  [42220]: {
+  [CELO_CHAIN_ID]: {
     url: "https://api.celoscan.io",
     nativeToken: {
       name: "Celo",
@@ -112,7 +124,7 @@ export const ledgerConfig: {
       txlistinternal: process.env.LEDGER_CELO_KEY3,
     },
   },
-  [11155111]: {
+  [SEPOLIA_CHAIN_ID]: {
     url: "https://api-sepolia.etherscan.io/",
     nativeToken: {
       name: "Sepolia",

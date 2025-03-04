@@ -7,8 +7,8 @@ import { useSnapshot } from "valtio"
 
 import { TokensDrawer } from "../TokensDrawer/TokensDrawer"
 import styles from "./AssetSelectBox.module.css"
+import { getChainName } from "@/chain/chains"
 import { Questionmark, Swap } from "@/components/Icons"
-import { getChainName } from "@/ethers-utils"
 import {
   swapState,
   updateOriginToken,

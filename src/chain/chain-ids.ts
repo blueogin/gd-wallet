@@ -1,0 +1,11 @@
+export const ETHEREUM_CHAIN_ID = 1 as const
+export const OPTIMISM_CHAIN_ID = 10 as const
+export const BNB_CHAIN_ID = 56 as const
+export const FUSE_CHAIN_ID = 122 as const
+export const POLYGON_CHAIN_ID = 137 as const
+export const BASE_CHAIN_ID = 8453 as const
+export const CELO_CHAIN_ID = 42220 as const
+export const HOLESKY_CHAIN_ID = 17000 as const
+export const SEPOLIA_CHAIN_ID = 11155111 as const
+export const DOGE_CHAIN_ID = 20000000000001 as const
+export const DOGE_TESTNET_CHAIN_ID = 20000000000002 as const

@@ -1,18 +1,15 @@
 import { type SignClientTypes } from "@walletconnect/types"
 import { MdError } from "react-icons/md"
 
-import { ALL, MAINNETS, getChainName } from "ethers-utils"
 import { useTranslation } from "translations"
 
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import styles from "./WalletConnectDialog.module.css"
 import { getIcon } from "./utils"
+import { AVAILABLE_EVM_CHAINS } from "@/chain/chains"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
-import { config } from "@/config"
 import { useSessionContext } from "@/login"
 import Typography from "@/ui/typography/Typography"
-
-const SUPPORTED_CHAIN_IDS = config.includeTestnetTokens ? ALL : MAINNETS
 
 export type Props = {
   sessionProposal: SignClientTypes.EventArguments["session_proposal"]
@@ -62,10 +59,8 @@ export const SessionProposalDialog = ({ sessionProposal }: Props) => {
             <div className={styles.accountsRow} key={chainId}>
               <Typography style="14-400">{trimmedEvmAddress}</Typography>
               <Typography style="14-400">
-                {SUPPORTED_CHAIN_IDS.includes(chainId)
-                  ? getChainName(chainId)
-                  : chainId}
-                {SUPPORTED_CHAIN_IDS.includes(chainId) ? (
+                {AVAILABLE_EVM_CHAINS.get(chainId)?.name ?? chainId}
+                {AVAILABLE_EVM_CHAINS.has(chainId) ? (
                   <ChainIcon chainId={chainId} />
                 ) : (
                   <MdError size={20} color={"red"} />

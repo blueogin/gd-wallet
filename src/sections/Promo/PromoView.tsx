@@ -4,9 +4,9 @@ import { useWindowSize } from "@react-hookz/web"
 import { useEffect, useState } from "react"
 import { MdClose } from "react-icons/md"
 
-import { CELO } from "ethers-utils"
 import { useTranslation } from "translations"
 
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import WelcomeRewards from "@/components/WelcomeRewards/WelcomeRewards"
 import { config } from "@/config"
@@ -24,7 +24,7 @@ export default function PromoView() {
 
   const oneTimeReward = useOneTimeReward({
     claimConfig: config.g$claim,
-    chainId: CELO,
+    chainId: CELO_CHAIN_ID,
   })
 
   useEffect(() => {

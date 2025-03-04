@@ -10,32 +10,43 @@ import FuseIcon from "../Icons/networks/fuse.jpeg"
 import OptimismIcon from "../Icons/networks/optimism.svg"
 import PolygonIcon from "../Icons/networks/polygon.svg"
 import QuestionMarkIcon from "../Icons/questionmark.png"
+import {
+  BASE_CHAIN_ID,
+  BNB_CHAIN_ID,
+  CELO_CHAIN_ID,
+  DOGE_CHAIN_ID,
+  DOGE_TESTNET_CHAIN_ID,
+  ETHEREUM_CHAIN_ID,
+  FUSE_CHAIN_ID,
+  HOLESKY_CHAIN_ID,
+  OPTIMISM_CHAIN_ID,
+  POLYGON_CHAIN_ID,
+  SEPOLIA_CHAIN_ID,
+} from "@/chain/chain-ids"
 
-export const getChainIcon = (chainId: number) => {
+export const getChainIcon = (chainId: number | null) => {
+  if (chainId === null) {
+    return AllIcon
+  }
   switch (chainId) {
-    case 0:
-      return AllIcon
-    case 1:
+    case ETHEREUM_CHAIN_ID:
+    case HOLESKY_CHAIN_ID:
+    case SEPOLIA_CHAIN_ID:
       return EthIcon
-    case 10:
+    case OPTIMISM_CHAIN_ID:
       return OptimismIcon
-    case 56:
+    case BNB_CHAIN_ID:
       return BNBIcon
-    case 122:
+    case FUSE_CHAIN_ID:
       return FuseIcon
-    case 137:
+    case POLYGON_CHAIN_ID:
       return PolygonIcon
-    case 8453:
+    case BASE_CHAIN_ID:
       return BaseIcon
-    case 17000: // Holesky
-      return EthIcon
-    case 42220:
+    case CELO_CHAIN_ID:
       return CeloIcon
-    case 11155111: // Sepolia
-      return EthIcon
-    case 20000000000001: // Doge
-      return Doge
-    case 20000000000002: // Doge Testnet
+    case DOGE_CHAIN_ID:
+    case DOGE_TESTNET_CHAIN_ID:
       return Doge
     default:
       return QuestionMarkIcon
@@ -43,7 +54,7 @@ export const getChainIcon = (chainId: number) => {
 }
 
 type ChainIconProps = {
-  chainId: number
+  chainId: number | null
   chainName?: string
 }
 

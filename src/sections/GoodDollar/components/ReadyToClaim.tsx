@@ -1,10 +1,10 @@
 import { useState } from "react"
 import { IoWarning } from "react-icons/io5"
 
-import { getChainName } from "ethers-utils"
 import { useTranslation } from "translations"
 
 import { EligibleClaimWithGas, formatOptions } from "../GoodDollarView"
+import { getChainName } from "@/chain/chains"
 import { formatValue } from "@/components/Utils/format"
 import Drawer from "@/ui/drawer/Drawer"
 

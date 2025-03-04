@@ -9,9 +9,10 @@ import { GiStarGate } from "react-icons/gi"
 import { IoMdTime } from "react-icons/io"
 import { MdExpandCircleDown, MdOutlineLocalGasStation } from "react-icons/md"
 
-import { formatUnits, getChainName } from "ethers-utils"
+import { formatUnits } from "ethers-utils"
 
 import styles from "./RouteBox.module.css"
+import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
 import { formatValue } from "@/components/Utils/format"
 import Typography from "@/ui/typography/Typography"

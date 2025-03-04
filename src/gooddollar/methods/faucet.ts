@@ -1,12 +1,13 @@
 import type { BigNumberish } from "ethers/utils"
 
-import { FUSE, estimateTypeAndFees, getProvider } from "ethers-utils"
+import { estimateTypeAndFees, getProvider } from "ethers-utils"
 
 import { getConnectedFaucetContract } from "../contracts"
 import { g$Api, postJson } from "../utils"
+import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 
 export const getDefaultMinGasAmount = (chainId: number): bigint =>
-  BigInt(chainId === FUSE ? "250000" : "450000")
+  BigInt(chainId === FUSE_CHAIN_ID ? "250000" : "450000")
 
 export const canTop = async (
   chainId: number,

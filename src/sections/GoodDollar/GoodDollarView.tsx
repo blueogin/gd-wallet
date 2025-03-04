@@ -10,10 +10,7 @@ import useSWRImmutable from "swr/immutable"
 import {
   BroadcastOptions,
   BroadcastResult,
-  CELO,
-  FUSE,
   estimateTypeAndFees,
-  getChainName,
 } from "ethers-utils"
 import { syncWhitelist } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
@@ -39,6 +36,8 @@ import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
+import { getChainName } from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
@@ -55,7 +54,7 @@ import { isEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
 
 export const formatOptions = { precision: 2, useLargeNumberFormat: true }
 
-const PRIMARY_CHAIN: ChainId = FUSE
+const PRIMARY_CHAIN: ChainId = FUSE_CHAIN_ID
 
 type EligibleClaim = {
   chainId: ChainId
@@ -132,7 +131,7 @@ export default function GoodDollarView() {
   const { signer, userName } = useSessionContext()
   const oneTimeReward = useOneTimeReward({
     claimConfig: config.g$claim,
-    chainId: CELO,
+    chainId: CELO_CHAIN_ID,
     signer: signer?.EVM,
     skip: !isEligibleForWelcomeReward(),
   })

@@ -2,8 +2,6 @@ import { type SignClientTypes } from "@walletconnect/types"
 import { useMemo } from "react"
 import { useSnapshot } from "valtio"
 
-import { getChainName } from "ethers-utils"
-
 import { EIP155_SIGNING_METHODS } from "../../data/EIP155Data"
 import { walletConnectState } from "../../store/walletConnectStore"
 import {
@@ -13,6 +11,7 @@ import {
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import styles from "./WalletConnectDialog.module.css"
 import { getIcon } from "./utils"
+import { getChainName } from "@/chain/chains"
 import Typography from "@/ui/typography/Typography"
 
 export type Props = {

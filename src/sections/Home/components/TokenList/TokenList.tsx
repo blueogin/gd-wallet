@@ -2,10 +2,9 @@
 
 import { useMemo } from "react"
 
-import { getChainName } from "ethers-utils"
-
 import { TokenItemView } from "./TokenItem"
 import { TokenItemViewAlt } from "./TokenItemAlt"
+import { getChainName } from "@/chain/chains"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { TokenIdentifier } from "@/tokens/types"

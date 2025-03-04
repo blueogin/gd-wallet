@@ -1,4 +1,11 @@
 import { NormalizedAddressMap } from "./NormalizedAddressMap"
+import {
+  CELO_CHAIN_ID,
+  ETHEREUM_CHAIN_ID,
+  FUSE_CHAIN_ID,
+  HOLESKY_CHAIN_ID,
+  SEPOLIA_CHAIN_ID,
+} from "@/chain/chain-ids"
 import { TokenInfo } from "@/tokens/types"
 
 type ChainId = number
@@ -174,9 +181,9 @@ export const FALLBACK_TOKENS = new Map<
   ChainId,
   NormalizedAddressMap<Address, Token>
 >([
-  [1, ethFallbackTokens],
-  [122, fuseFallbackTokens],
-  [42220, celoFallbackTokens],
-  [17000, holeskyFallbackTokens],
-  [11155111, sepoliaFallbackTokens],
+  [ETHEREUM_CHAIN_ID, ethFallbackTokens],
+  [FUSE_CHAIN_ID, fuseFallbackTokens],
+  [CELO_CHAIN_ID, celoFallbackTokens],
+  [HOLESKY_CHAIN_ID, holeskyFallbackTokens],
+  [SEPOLIA_CHAIN_ID, sepoliaFallbackTokens],
 ])

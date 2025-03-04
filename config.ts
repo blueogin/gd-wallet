@@ -1,19 +1,18 @@
-import {
-  BASE,
-  BNB,
-  CELO,
-  ETHEREUM,
-  FUSE,
-  GasFeeOverrides,
-  HOLESKY,
-  OPTIMISM,
-  POLYGON,
-  SEPOLIA,
-} from "ethers-utils"
-import { RpcUrls } from "ethers-utils"
+import { GasFeeOverrides, RpcUrls } from "ethers-utils"
 import { setCustomRpcUrls, setGasFeeOverrides } from "ethers-utils/config"
 import { ClaimConfig } from "gooddollar"
 
+import {
+  BASE_CHAIN_ID,
+  BNB_CHAIN_ID,
+  CELO_CHAIN_ID,
+  ETHEREUM_CHAIN_ID,
+  FUSE_CHAIN_ID,
+  HOLESKY_CHAIN_ID,
+  OPTIMISM_CHAIN_ID,
+  POLYGON_CHAIN_ID,
+  SEPOLIA_CHAIN_ID,
+} from "@/chain/chain-ids"
 import type { TorusConfig } from "@/login/torus"
 
 const env = process.env.NODE_ENV
@@ -73,28 +72,44 @@ const includeTestnetTokens =
 
 const lifiConfig = {
   apiUrl: "https://li.quest/v1",
-  chainIds: [ETHEREUM, FUSE, CELO, POLYGON, BNB, OPTIMISM, BASE],
+  chainIds: [
+    ETHEREUM_CHAIN_ID,
+    FUSE_CHAIN_ID,
+    CELO_CHAIN_ID,
+    POLYGON_CHAIN_ID,
+    BNB_CHAIN_ID,
+    OPTIMISM_CHAIN_ID,
+    BASE_CHAIN_ID,
+  ],
 }
 
 const alchemyConfig = {
   // This is the chainIds that use Alchemy as RPC
-  chainIds: [ETHEREUM, POLYGON, BNB, OPTIMISM, BASE],
+  chainIds: [
+    ETHEREUM_CHAIN_ID,
+    POLYGON_CHAIN_ID,
+    BNB_CHAIN_ID,
+    OPTIMISM_CHAIN_ID,
+    BASE_CHAIN_ID,
+  ],
 }
 
 const rpcUrls: RpcUrls = {
-  [String(ETHEREUM)]: process.env.NEXT_PUBLIC_ETHEREUM_RPC_URL as string,
-  [String(FUSE)]: process.env.NEXT_PUBLIC_FUSE_RPC_URL as string,
-  [String(CELO)]: process.env.NEXT_PUBLIC_CELO_RPC_URL as string,
-  [String(HOLESKY)]: process.env.NEXT_PUBLIC_HOLESKY_RPC_URL as string,
-  [String(SEPOLIA)]: process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL as string,
-  [String(POLYGON)]: process.env.NEXT_PUBLIC_POLYGON_RPC_URL as string,
-  [String(BNB)]: process.env.NEXT_PUBLIC_BNB_RPC_URL as string,
-  [String(OPTIMISM)]: process.env.NEXT_PUBLIC_OPTIMISM_RPC_URL as string,
-  [String(BASE)]: process.env.NEXT_PUBLIC_BASE_RPC_URL as string,
+  [String(ETHEREUM_CHAIN_ID)]: process.env
+    .NEXT_PUBLIC_ETHEREUM_RPC_URL as string,
+  [String(FUSE_CHAIN_ID)]: process.env.NEXT_PUBLIC_FUSE_RPC_URL as string,
+  [String(CELO_CHAIN_ID)]: process.env.NEXT_PUBLIC_CELO_RPC_URL as string,
+  [String(HOLESKY_CHAIN_ID)]: process.env.NEXT_PUBLIC_HOLESKY_RPC_URL as string,
+  [String(SEPOLIA_CHAIN_ID)]: process.env.NEXT_PUBLIC_SEPOLIA_RPC_URL as string,
+  [String(POLYGON_CHAIN_ID)]: process.env.NEXT_PUBLIC_POLYGON_RPC_URL as string,
+  [String(BNB_CHAIN_ID)]: process.env.NEXT_PUBLIC_BNB_RPC_URL as string,
+  [String(OPTIMISM_CHAIN_ID)]: process.env
+    .NEXT_PUBLIC_OPTIMISM_RPC_URL as string,
+  [String(BASE_CHAIN_ID)]: process.env.NEXT_PUBLIC_BASE_RPC_URL as string,
 }
 
 const gasFeeOverrides: GasFeeOverrides = {
-  [FUSE]: {
+  [FUSE_CHAIN_ID]: {
     type: 2,
     maxFeePerGas: BigInt(
       //12 gwei
@@ -105,7 +120,7 @@ const gasFeeOverrides: GasFeeOverrides = {
       "1000000000",
     ),
   },
-  [CELO]: {
+  [CELO_CHAIN_ID]: {
     type: 0,
     gasPrice: BigInt(
       process.env.NEXT_PUBLIC_CELO_GAS_PRICE_WEI ?? "25000000000",

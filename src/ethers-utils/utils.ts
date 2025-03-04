@@ -4,7 +4,7 @@ import type { Contract } from "ethers/contract"
 import type { TransactionRequest } from "ethers/providers"
 import { BigNumberish, FixedNumber, formatUnits } from "ethers/utils"
 
-import { CELO_ADDRESS, ETHEREUM, ZERO_ADDRESS } from "./constants"
+import { CELO_ADDRESS, ZERO_ADDRESS } from "./constants"
 import { getProvider } from "./providers"
 import type {
   BroadcastOptions,
@@ -13,6 +13,7 @@ import type {
   EVMSigner,
   EncodedMethod,
 } from "./types"
+import { ETHEREUM_CHAIN_ID } from "@/chain/chain-ids"
 
 export { formatUnits }
 
@@ -52,7 +53,7 @@ export const sendTx = async (
   broadcastOptions: BroadcastOptions,
 ): Promise<BroadcastResult> => {
   const from = signer.address
-  const provider = await getProvider(broadcastRequest.chainId)
+  const provider = getProvider(broadcastRequest.chainId)
   const nonce = await provider.getTransactionCount(from)
 
   const signedTx = await signTransaction(
@@ -151,7 +152,7 @@ export const parseAmountBytes = (
 
 export async function getAddressENSName(address: string) {
   try {
-    const provider = await getProvider(ETHEREUM)
+    const provider = getProvider(ETHEREUM_CHAIN_ID)
     const ensName = await provider.lookupAddress(address)
     return ensName ?? ""
   } catch (e) {
@@ -162,7 +163,7 @@ export async function getAddressENSName(address: string) {
 
 export const getENSAddress = async (ens: string) => {
   try {
-    const provider = await getProvider(ETHEREUM)
+    const provider = getProvider(ETHEREUM_CHAIN_ID)
     const address = await provider.resolveName(ens)
     return address ?? ""
   } catch (e) {

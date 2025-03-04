@@ -3,24 +3,24 @@
 import React, { useMemo, useState } from "react"
 import { FaCaretDown } from "react-icons/fa6"
 
-import { ALL, DOGE, DOGE_TESTNET, MAINNETS, getChainName } from "ethers-utils"
 import { useTranslation } from "translations"
 
 import ShareButton from "../../components/share-button/ShareButton"
 import { ChainSelectorSliderRow } from "../Home/components/ActivityHistory/ChainSelectorSliderRow"
 import styles from "./ReceiveView.module.css"
 import { QRCodeWithLogo } from "./components/QRCodeWithLogo"
+import { DOGE_CHAIN_ID, DOGE_TESTNET_CHAIN_ID } from "@/chain/chain-ids"
+import { AVAILABLE_CHAINS_IDS, getChainName } from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { truncateString } from "@/components/Utils/format"
 import CopyButton from "@/components/copy-button/CopyButton"
-import { config } from "@/config"
 import { useSessionContext } from "@/login"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
 
-const chainIds = config.includeTestnetTokens ? ALL : MAINNETS
+const chainIds = AVAILABLE_CHAINS_IDS
 
 export default function ReceiveView() {
   const { translations } = useTranslation()
@@ -33,9 +33,9 @@ export default function ReceiveView() {
   const [currentChain, setCurrentChain] = useState(chainIds[0])
   const currentSignerAddress = useMemo(() => {
     switch (currentChain) {
-      case DOGE:
+      case DOGE_CHAIN_ID:
         return signer?.DOGE?.address
-      case DOGE_TESTNET:
+      case DOGE_TESTNET_CHAIN_ID:
         return signer?.DOGE_TESTNET?.address
       default:
         return signer?.EVM?.address
@@ -101,17 +101,15 @@ export default function ReceiveView() {
       >
         <div className="divide-y divide-gray-2 px-1">
           {chainIds.map((chainId) => {
-            const chain = { chainId, chainName: getChainName(chainId) }
-
             return (
               <ChainSelectorSliderRow
-                key={chain.chainId}
-                chain={chain}
+                key={chainId}
+                chainId={chainId}
                 onClick={() => {
                   setCurrentChain(chainId)
                   setIsBottomSliderOpen(false)
                 }}
-                selected={chain.chainId === currentChain}
+                selected={chainId === currentChain}
               />
             )
           })}

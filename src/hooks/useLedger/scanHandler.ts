@@ -1,7 +1,8 @@
-import { FUSE, ZERO_ADDRESS, formatUnits, isSameAddress } from "ethers-utils"
+import { ZERO_ADDRESS, formatUnits, isSameAddress } from "ethers-utils"
 
 import { LedgerApi, Tx, TxDirection } from "./types"
 import { fetchAndParse, fetchFunctionSignature } from "./utils"
+import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { ledgerConfig } from "@/configServerless"
 import {
   FuseInternalItem,
@@ -103,7 +104,7 @@ const fetchScanData = async (address: string, chainId: number) => {
   const internalUrl = `${url}/api?module=account&action=txlistinternal&address=${address}&sort=desc&apikey=${keys.txlistinternal}&page=1&offset=50`
 
   const [parsedErc20, parsedNative, parsedInternal] =
-    chainId === FUSE
+    chainId === FUSE_CHAIN_ID
       ? ((await Promise.all([
           fetchAndParse(erc20Url, scanERC20Schema),
           fetchAndParse(nativeUrl, scanNativeSchema),

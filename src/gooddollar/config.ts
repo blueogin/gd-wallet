@@ -1,6 +1,5 @@
-import { CELO, FUSE } from "ethers-utils"
-
 import type { Apps, ClaimConfig, G$Contracts } from "./types"
+import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
 
 const g$Config: Partial<ClaimConfig> = {}
 
@@ -33,7 +32,7 @@ const getAppUrl = (name: keyof Apps): string => {
 }
 
 export const getG$Decimals = (chainId: number): number =>
-  chainId === FUSE ? 2 : 18
+  chainId === FUSE_CHAIN_ID ? 2 : 18
 
 export const getContractsNetwork = (chainId: number): string => {
   const chain = Number(chainId)
@@ -44,9 +43,9 @@ export const getContractsNetwork = (chainId: number): string => {
   // by default network name in deployment.json equals to the env name
   let network = contracts as string
 
-  if (chain === CELO) {
+  if (chain === CELO_CHAIN_ID) {
     network += "-celo" // for celo it's suffixed with '-celo'
-  } else if (chain === FUSE) {
+  } else if (chain === FUSE_CHAIN_ID) {
     // but for fuse on dev it's 'fuse'
     if (contracts === "development") {
       network = "fuse"

@@ -1,6 +1,13 @@
 import { CELO_ADDRESS } from "ethers-utils"
 
 import { NormalizedAddressMap } from "./NormalizedAddressMap"
+import {
+  CELO_CHAIN_ID,
+  ETHEREUM_CHAIN_ID,
+  FUSE_CHAIN_ID,
+  HOLESKY_CHAIN_ID,
+  SEPOLIA_CHAIN_ID,
+} from "@/chain/chain-ids"
 
 type ChainId = number
 type Address = string
@@ -20,9 +27,9 @@ export const BLACKLIST_TOKENS = new Map<
   ChainId,
   NormalizedAddressMap<Address, unknown>
 >([
-  [1, ethBlacklistTokens],
-  [122, fuseBlacklistTokens],
-  [42220, celoBlacklistTokens],
-  [17000, holeskyBlackListTokens],
-  [11155111, sepoliaBlackListTokens],
+  [ETHEREUM_CHAIN_ID, ethBlacklistTokens],
+  [FUSE_CHAIN_ID, fuseBlacklistTokens],
+  [CELO_CHAIN_ID, celoBlacklistTokens],
+  [HOLESKY_CHAIN_ID, holeskyBlackListTokens],
+  [SEPOLIA_CHAIN_ID, sepoliaBlackListTokens],
 ])

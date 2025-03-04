@@ -1,7 +1,6 @@
 import Image from "next/image"
 
-import { getChainName } from "ethers-utils"
-
+import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import { TokenInfo } from "@/tokens/types"

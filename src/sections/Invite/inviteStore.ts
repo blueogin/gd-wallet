@@ -1,8 +1,8 @@
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
-import { CELO } from "@/ethers-utils"
 import { configureContracts } from "@/gooddollar"
 import {
   getBountyLevel,
@@ -51,12 +51,12 @@ const refreshInviteState = async (evmAddress: string | undefined) => {
   }
 
   try {
-    const userPromise = getUser(CELO, evmAddress)
-    const inviteesPromise = getInvitees(CELO, evmAddress)
-    const pendingInviteesPromise = getPendingInvitees(CELO, evmAddress)
+    const userPromise = getUser(CELO_CHAIN_ID, evmAddress)
+    const inviteesPromise = getInvitees(CELO_CHAIN_ID, evmAddress)
+    const pendingInviteesPromise = getPendingInvitees(CELO_CHAIN_ID, evmAddress)
 
     const user = await userPromise
-    const bountyLevelPromise = getBountyLevel(CELO, user.level)
+    const bountyLevelPromise = getBountyLevel(CELO_CHAIN_ID, user.level)
     const [invitees, pendingInvitees, bountyLevel] = await Promise.all([
       inviteesPromise,
       pendingInviteesPromise,

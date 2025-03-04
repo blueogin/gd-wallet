@@ -1,11 +1,10 @@
-import { TESTNETS } from "ethers-utils"
-
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { BLACKLIST_TOKENS } from "../blacklistTokens"
 import { Config } from "../config"
 import { FALLBACK_TOKENS } from "../fallbackTokens"
 import * as lifi from "../sdks/lifi"
 import { isEqual, toByChain } from "../utils"
+import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import {
   type TokenIdentifier,
   type TokenInfo,
@@ -20,7 +19,7 @@ export async function getTokens([config]: [Config]): Promise<Tokens> {
 
   // Add fallback tokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {
-    if (!config.includeTestnetTokens && TESTNETS.includes(chainId)) {
+    if (!AVAILABLE_CHAINS_IDS.includes(chainId)) {
       continue
     }
     const tokensOfChain =

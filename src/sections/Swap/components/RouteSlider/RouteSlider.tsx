@@ -16,11 +16,12 @@ import { openSwapDialog } from "../SwapDialog/swapDialogStore"
 import styles from "./RouteSlider.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
-import { CELO, CELO_ADDRESS, ZERO_ADDRESS, isNativeToken } from "@/ethers-utils"
+import { CELO_ADDRESS, ZERO_ADDRESS, isNativeToken } from "@/ethers-utils"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -34,7 +35,7 @@ import Typography from "@/ui/typography/Typography"
 
 //lifi doesn't allow the zero address for addressing CELO
 const convertAddress = (chainId: number, tokenAddress: string) => {
-  if (chainId === CELO && tokenAddress === ZERO_ADDRESS) {
+  if (chainId === CELO_CHAIN_ID && tokenAddress === ZERO_ADDRESS) {
     return CELO_ADDRESS
   }
   return tokenAddress
