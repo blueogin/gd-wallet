@@ -17,7 +17,7 @@ export type ISigner = {
   DOGE_TESTNET?: DogeSigner
 }
 
-export type SupportedChainTypes = keyof ISigner
+export type Addresses = Map<keyof ISigner, string>
 
 export type ISignerSession = {
   signer: ISigner

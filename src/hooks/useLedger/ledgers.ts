@@ -10,6 +10,8 @@ import {
   POLYGON_CHAIN_ID,
 } from "@/chain/chain-ids"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { DOGE_FAMILY, DOGE_TESTNET_FAMILY, EVM_FAMILY } from "@/chain/types"
+import type { Addresses } from "@/login/types"
 
 const createLedgerApi = (chainId: number) => {
   const chain = AVAILABLE_CHAINS.get(chainId)
@@ -17,45 +19,45 @@ const createLedgerApi = (chainId: number) => {
     throw new Error(`Chain ID ${chainId} is not supported`)
   }
 
-  if (chain.family === "DOGE") {
-    const api: LedgerApi = {
-      getAllTransactions: async () => [],
-    }
-    return api
+  switch (chain.family) {
+    case DOGE_FAMILY:
+    case DOGE_TESTNET_FAMILY:
+      const api: LedgerApi = {
+        family: chain.family,
+        getAllTransactions: async () => [],
+      }
+      return api
+    case EVM_FAMILY:
+      switch (chainId) {
+        case ETHEREUM_CHAIN_ID:
+        case POLYGON_CHAIN_ID:
+        case BASE_CHAIN_ID:
+        case OPTIMISM_CHAIN_ID:
+          // TODO: BNB is not working properly atm
+          return createScanAlchemyExplorerApi(chainId)
+        default:
+          return createScanExplorerApi(chainId)
+      }
   }
-
-  if (chain.family === "EVM") {
-    switch (chainId) {
-      case ETHEREUM_CHAIN_ID:
-      case POLYGON_CHAIN_ID:
-      case BASE_CHAIN_ID:
-      case OPTIMISM_CHAIN_ID:
-        // TODO: BNB is not working properly atm
-        return createScanAlchemyExplorerApi(chainId)
-      default:
-        return createScanExplorerApi(chainId)
-    }
-  }
-  throw new Error(`Chain family ${chain.family} is not supported`)
 }
 
-export const getMultiChainLedger = async ([address, chainIds]: [
-  string,
+export const getMultiChainLedger = async ([addresses, chainIds]: [
+  Addresses,
   number[],
 ]) => {
-  if (!address) {
-    return []
-  }
-
   const apis = chainIds.map(createLedgerApi)
 
   const transactions = await Promise.all(
-    apis.map((api) =>
-      api.getAllTransactions(address).catch((error) => {
+    apis.map(async (api) => {
+      const address = addresses.get(api.family)
+      if (!address) {
+        return []
+      }
+      return await api.getAllTransactions(address).catch((error) => {
         console.error(`Error getting transactions ${address}: ${error}`)
         return []
-      }),
-    ),
+      })
+    }),
   )
 
   return transactions.flat().sort((a, b) => b.timestamp - a.timestamp)

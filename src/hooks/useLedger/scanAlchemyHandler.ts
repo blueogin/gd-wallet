@@ -93,6 +93,7 @@ const fetchScanAlchemyData = async (
 
 export const createScanAlchemyExplorerApi = (chainId: number): LedgerApi => {
   return {
+    family: "EVM",
     getAllTransactions: async (address: string) => {
       const incoming = await fetchScanAlchemyData("incoming", address, chainId)
       const outgoing = await fetchScanAlchemyData("outgoing", address, chainId)

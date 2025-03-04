@@ -27,14 +27,13 @@ export const ActivityHistory = () => {
   const { translations } = useTranslation()
   const { captureEvent } = useAnalytics()
 
-  const { signer } = useSessionContext()
-  const evmAddress = signer?.EVM.address
+  const { addresses } = useSessionContext()
   const [isOpen, setIsOpen] = useState(false)
   const [isChainSelectorOpen, setIsChainSelectorOpen] = useState(false)
   const [item, setItem] = useState<ActivityHistoryItem>()
 
   const { multiChainLedger, isLoading } = useLedger(
-    evmAddress,
+    addresses,
     AVAILABLE_CHAINS_IDS,
   )
 

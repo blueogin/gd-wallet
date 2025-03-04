@@ -1,11 +1,11 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 "use client"
+
+import type { ISigner } from "@/login"
 
 type LoginMessage = {
   type: "LOGIN"
   addresses: Array<{
-    type: "EVM" | "BTC" | "DOGE"
+    type: keyof ISigner
     address: string
   }>
   user: {
@@ -34,5 +34,6 @@ type Message =
   | ExitGoodWalletAppMessage
   | GoodDollarClaimed
 
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export const postMessageToReactNative = (message: Message) =>
   (window as any).ReactNativeWebView?.postMessage(JSON.stringify(message))

@@ -39,8 +39,14 @@ export default function WalletSection({
 }) {
   const { locale, translations } = useTranslation()
   const homeTranslations = translations.home
-  const { signer, sessionOrigin, authProvider, userName, profileImage } =
-    useSessionContext()
+  const {
+    signer,
+    addresses,
+    sessionOrigin,
+    authProvider,
+    userName,
+    profileImage,
+  } = useSessionContext()
 
   const { setDefaultLoginMethod } = useDefaultLoginMethod()
   useEffect(
@@ -76,11 +82,13 @@ export default function WalletSection({
   )
 
   useEffect(() => {
-    if (signer) {
-      const evmAddress = signer.EVM.address
-      const dogeAddress = signer.DOGE.address
+    if (signer && addresses) {
+      const evmAddress = addresses.get("EVM")
+      if (!evmAddress) {
+        throw new Error("Fatal! EVM address not found")
+      }
 
-      identifyUser(evmAddress)
+      identifyUser(addresses)
       captureEvent({
         type: AnalyticsEventTypes.LoggedIn,
         sessionOrigin: sessionOrigin ?? "NA",
@@ -97,10 +105,12 @@ export default function WalletSection({
 
       postMessageToReactNative({
         type: "LOGIN",
-        addresses: [
-          { type: "EVM", address: evmAddress },
-          { type: "DOGE", address: dogeAddress },
-        ],
+        addresses: Array.from(
+          addresses.entries().map(([key, value]) => ({
+            type: key,
+            address: value,
+          })),
+        ),
         user: {
           username: evmAddress,
           profilePictureUrl: null,
@@ -109,6 +119,7 @@ export default function WalletSection({
     }
   }, [
     signer,
+    addresses,
     authProvider,
     sessionOrigin,
     identifyUser,

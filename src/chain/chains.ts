@@ -86,7 +86,7 @@ export const DOGE: Chain = {
 
 export const DOGE_TESTNET: Chain = {
   id: DOGE_TESTNET_CHAIN_ID,
-  family: "DOGE",
+  family: "DOGE_TESTNET",
   name: "Doge Testnet",
   isTestnet: true,
 }

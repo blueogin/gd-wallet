@@ -1,7 +1,11 @@
+import { uniqBy } from "lodash"
+import { useMemo } from "react"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 import useSWRImmutable from "swr/immutable"
 
 import styles from "../SendView.module.css"
+import { useSelectedTokens } from "../hooks/transaction"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { truncateString } from "@/components/Utils/format"
 import { config } from "@/config"
@@ -15,13 +19,30 @@ import Typography from "@/ui/typography/Typography"
 export const SendRecent = (props: {
   onSelectAddress: (address: string) => void
 }) => {
-  const { signer } = useSessionContext()
+  const { addresses } = useSessionContext()
   const sendTranslations = useTranslation().translations.send
 
-  const { isLoading: isLoadingLedger, recentTransfers } = useLedger(
-    signer?.EVM.address,
+  const { selectedToken } = useSelectedTokens()
+
+  const { isLoading: isLoadingLedger, multiChainLedger } = useLedger(
+    addresses,
     config.lifiConfig.chainIds,
   )
+
+  const recentTransfers = useMemo(() => {
+    if (!selectedToken) return []
+    const chain = AVAILABLE_CHAINS.get(selectedToken?.chainId)
+    const address = chain && addresses?.get(chain.family)
+    if (!address) return []
+    const transfers = multiChainLedger
+      .filter((e) =>
+        chain.family === "EVM"
+          ? ["Transferred", "Sent"].includes(e.method)
+          : true,
+      )
+      .filter((e) => e.from.toLowerCase() === address.toLowerCase())
+    return uniqBy(transfers, "to").slice(0, 5)
+  }, [multiChainLedger, selectedToken, addresses])
 
   const { data: historyItems, isLoading: isLoadingHistoryItems } =
     useSWRImmutable(recentTransfers, (transfers) => {

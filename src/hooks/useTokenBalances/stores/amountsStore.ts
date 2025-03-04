@@ -73,21 +73,18 @@ refreshAmounts(
   "all",
 )
 subscribeKey(tokensStore, "tokens", (tokens) => {
-  const evmAddress = sessionState.session?.signer?.EVM.address
-  refreshAmounts(tokens, evmAddress, "all")
+  refreshAmounts(tokens, sessionState.addresses?.get("EVM"), "all")
 })
 
-subscribeKey(sessionState, "session", (session) => {
-  const tokens = tokensStore.tokens
-  const evmAddress = session?.signer?.EVM.address
-  refreshAmounts(tokens, evmAddress, "all")
+subscribeKey(sessionState, "addresses", (addresses) => {
+  refreshAmounts(tokensStore.tokens, addresses?.get("EVM"), "all")
 })
 
 setInterval(
   () =>
     refreshAmounts(
       tokensStore.tokens,
-      sessionState.session?.signer?.EVM.address,
+      sessionState.addresses?.get("EVM"),
       "all",
     ),
   AMOUNTS_REFRESH_INTERVAL_MS,

@@ -1,13 +1,10 @@
 import HDKey from "hdkey"
 
-import { ISigner, ISignerSession, SupportedChainTypes } from "../types"
+import type { ISigner, ISignerSession } from "../types"
 import { config } from "@/config"
 import { DerivationPaths } from "@/utils/derivationPaths"
 
-export const getPrivateKey = (
-  chainType: SupportedChainTypes,
-  masterSeed: string,
-) => {
+export const getPrivateKey = (chainType: keyof ISigner, masterSeed: string) => {
   const root = HDKey.fromMasterSeed(Buffer.from(masterSeed))
   const childkey = root.derive(DerivationPaths[chainType])
   const { privateKey } = childkey

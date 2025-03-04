@@ -17,6 +17,7 @@ import styles from "./RouteSlider.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
@@ -54,8 +55,7 @@ export default function RouteSlider() {
 
   const { locale, translations } = useTranslation()
   const gotoHome = useRouteTransition(`/${locale}`)
-  const sessionSnap = useSnapshot(sessionState)
-  const session = sessionSnap.session
+  const addresses = useSnapshot(sessionState).addresses
   const {
     mutateBalancesForChain: mutateBalances,
     balances,
@@ -69,8 +69,8 @@ export default function RouteSlider() {
   } = useSWRImmutable(
     origin &&
       target &&
-      session && [origin, target, session, fromAmount, "lifi/routes"],
-    async ([origin, target, session, fromAmount]) => {
+      addresses && [origin, target, addresses, fromAmount, "lifi/routes"],
+    async ([origin, target, addresses, fromAmount]) => {
       if (origin === target) {
         throw new Error(translations.swap.errors.originEqualsTarget)
       }
@@ -84,6 +84,12 @@ export default function RouteSlider() {
         throw new Error(translations.swap.errors.targetChainNotSupported)
       }
 
+      const originChain = AVAILABLE_CHAINS.get(origin.chainId)
+      const fromAddress = originChain && addresses.get(originChain.family)
+      if (!fromAddress) {
+        throw new Error(translations.swap.errors.originChainNotSupported)
+      }
+
       const amountWei = parseUnits(fromAmount.toString(), origin.decimals)
       try {
         const { routes } = await getRoutes({
@@ -92,7 +98,7 @@ export default function RouteSlider() {
           fromTokenAddress: convertAddress(origin.chainId, origin.address),
           toChainId: target.chainId,
           toTokenAddress: convertAddress(target.chainId, target.address),
-          fromAddress: session.signer.EVM.address,
+          fromAddress,
           //TODO : We need to be able to persist, monitor and control the ongoing zaps before enabling these
           options: {
             allowDestinationCall: false,

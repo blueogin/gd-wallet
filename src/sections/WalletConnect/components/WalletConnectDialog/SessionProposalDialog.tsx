@@ -20,9 +20,10 @@ export const SessionProposalDialog = ({ sessionProposal }: Props) => {
   const { icons, url, name } = sessionProposal.params.proposer.metadata
   const icon = getIcon(url, icons)
 
-  const { signer } = useSessionContext()
+  const { addresses } = useSessionContext()
+  const evmAddress = addresses?.get("EVM")
   const trimmedEvmAddress =
-    signer?.EVM.address?.slice(0, 6) + "..." + signer?.EVM.address?.slice(-4)
+    evmAddress?.slice(0, 6) + "..." + evmAddress?.slice(-4)
 
   const eip155 = sessionProposal.params.requiredNamespaces.eip155 as {
     methods: string[]

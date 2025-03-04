@@ -11,6 +11,7 @@ import {
 
 import type { AnalyticsEvent } from "./types"
 import { config } from "@/config"
+import type { Addresses } from "@/login"
 
 const amplitudeApiKey = config.amplitudeConfig.apiKey
 
@@ -28,9 +29,16 @@ if (amplitudeApiKey) {
   })
 }
 
-export const identifyUser = (id: string) => {
+export const identifyUser = (addresses: Addresses) => {
   if (amplitudeApiKey) {
-    setUserId(id)
+    const userId = addresses.get("EVM")
+    setUserId(userId)
+
+    const identifyUser = new Identify()
+    for (const [key, value] of addresses) {
+      identifyUser.set("ADDR_" + key, value)
+    }
+    identify(identifyUser)
   }
 }
 

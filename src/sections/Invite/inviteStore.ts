@@ -82,12 +82,12 @@ const refreshInviteState = async (evmAddress: string | undefined) => {
 
 configureContracts(config.g$claim.contracts)
 
-subscribeKey(sessionState, "session", (session) => {
+subscribeKey(sessionState, "addresses", (addresses) => {
   //Set loading before doing async call
   inviteState.invite = {
     isLoading: true,
     isError: false,
   }
-  refreshInviteState(session?.signer.EVM.address)
+  refreshInviteState(addresses?.get("EVM"))
 })
-refreshInviteState(sessionState.session?.signer.EVM.address)
+refreshInviteState(sessionState.addresses?.get("EVM"))

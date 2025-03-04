@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useMemo, useState } from "react"
+import React, { useState } from "react"
 import { FaCaretDown } from "react-icons/fa6"
 
 import { useTranslation } from "translations"
@@ -9,8 +9,11 @@ import ShareButton from "../../components/share-button/ShareButton"
 import { ChainSelectorSliderRow } from "../Home/components/ActivityHistory/ChainSelectorSliderRow"
 import styles from "./ReceiveView.module.css"
 import { QRCodeWithLogo } from "./components/QRCodeWithLogo"
-import { DOGE_CHAIN_ID, DOGE_TESTNET_CHAIN_ID } from "@/chain/chain-ids"
-import { AVAILABLE_CHAINS_IDS, getChainName } from "@/chain/chains"
+import {
+  AVAILABLE_CHAINS,
+  AVAILABLE_CHAINS_IDS,
+  getChainName,
+} from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
@@ -28,22 +31,14 @@ export default function ReceiveView() {
   setBottomSheetProps({ title: receiveTranslations.title })
   const [isBottomSliderOpen, setIsBottomSliderOpen] = useState(false)
 
-  const { signer } = useSessionContext()
+  const { addresses } = useSessionContext()
 
   const [currentChain, setCurrentChain] = useState(chainIds[0])
-  const currentSignerAddress = useMemo(() => {
-    switch (currentChain) {
-      case DOGE_CHAIN_ID:
-        return signer?.DOGE?.address
-      case DOGE_TESTNET_CHAIN_ID:
-        return signer?.DOGE_TESTNET?.address
-      default:
-        return signer?.EVM?.address
-    }
-  }, [currentChain, signer])
+  const chain = AVAILABLE_CHAINS.get(currentChain)
+  const currentSignerAddress = chain && addresses?.get(chain.family)
 
   // Handle case where signer or currentChain might be undefined
-  if (!signer || !currentChain) {
+  if (!currentSignerAddress || !currentChain) {
     return <div>{receiveTranslations.error}</div>
   }
 

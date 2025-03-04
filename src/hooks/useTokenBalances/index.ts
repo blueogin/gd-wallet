@@ -32,7 +32,7 @@ export function useTokenBalances(): {
     isValidating: isPricesValidating,
     error: pricesError,
   } = useSnapshot(pricesStore)
-  const evmAddress = useSnapshot(sessionState).session?.signer.EVM.address
+  const evmAddress = useSnapshot(sessionState).addresses?.get("EVM")
   const { isValidating: isAmountsValidating, isLoading: isAmountsLoading } =
     useSnapshot(amountsStore)
 

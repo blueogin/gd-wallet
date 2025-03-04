@@ -139,6 +139,7 @@ const filterNonZeroAmount = (
 
 export const createScanExplorerApi = (chainId: number): LedgerApi => {
   return {
+    family: "EVM",
     getAllTransactions: async (address: string) => {
       const { erc20, native, internal } = await fetchScanData(address, chainId)
       const txList = [...filterNonZeroAmount(native), ...erc20, ...internal]

@@ -2,7 +2,7 @@ import { proxy, ref } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
 import { getPrivateKeySession } from "@/login/adapters/privatekey"
-import { ISignerSession } from "@/login/types"
+import type { Addresses, ISigner, ISignerSession } from "@/login/types"
 
 const SIGNER_SESSION_KEY = "SIGNER_SESSION"
 
@@ -40,16 +40,27 @@ const fromJSON = async (
 
 type SessionState = {
   session: null | ISignerSession
+  addresses?: Addresses
   isLoading: boolean
 }
 
 export const sessionState = proxy<SessionState>({
   session: null,
+  addresses: undefined,
   isLoading: true,
 })
 
 export const setSession = (session: ISignerSession | null) => {
   sessionState.session = session && ref(session)
+  if (session) {
+    const addressMap = new Map<keyof ISigner, string>()
+    for (const [key, value] of Object.entries(session.signer)) {
+      addressMap.set(key as keyof ISigner, value.address)
+    }
+    sessionState.addresses = addressMap
+  } else {
+    sessionState.addresses = undefined
+  }
   sessionState.isLoading = false
 }
 

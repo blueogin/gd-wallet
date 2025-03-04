@@ -18,7 +18,7 @@ import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { truncateString } from "@/components/Utils/format"
 import VersionTag from "@/components/VersionTag/VersionTag"
 import { config } from "@/config"
-import { SupportedChainTypes, useSessionContext } from "@/login"
+import { ISigner, useSessionContext } from "@/login"
 import { getPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
 import { openDialog } from "@/ui/dialog/dialogStore"
@@ -33,8 +33,7 @@ export default function OptionsView() {
   const { signer, type } = useSessionContext()
   const { captureEvent } = useAnalytics()
   const [expanded, setExpanded] = useState(false)
-  const [selectedChainType, setSelectedChainType] =
-    useState<SupportedChainTypes>()
+  const [selectedChainType, setSelectedChainType] = useState<keyof ISigner>()
 
   const handleCopyPrivateKey = async () => {
     if (!selectedChainType) return
@@ -86,7 +85,7 @@ export default function OptionsView() {
     ? Object.keys(signer)
         .map((key) => {
           if (key !== "EVM" && config.env === "production") return null
-          const account = signer[key as SupportedChainTypes]
+          const account = signer[key as keyof ISigner]
           if (!account) return null
           return (
             <div key={account.address} className={styles.dropdownLine}>
@@ -103,7 +102,7 @@ export default function OptionsView() {
                 title="Options"
                 className={styles.dropdownButton}
                 onClick={() => {
-                  setSelectedChainType(key as SupportedChainTypes)
+                  setSelectedChainType(key as keyof ISigner)
                 }}
               >
                 <BsThreeDots />
