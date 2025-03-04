@@ -3,6 +3,7 @@ export type Config = {
   rpcUrls: { [chainId: string]: string }
   lifiConfig: {
     apiUrl: string
+    chainTypes: string[]
     chainIds: number[]
   }
   alchemyConfig: {

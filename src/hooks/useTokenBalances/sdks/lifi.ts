@@ -15,11 +15,16 @@ type TokensResponse = {
 
 export async function getTokens(
   chainIds: ChainId[],
+  chainTypes: string[],
   apiUrl: string,
   extraParams?: Record<string, string>,
 ): Promise<Map<ChainId, Map<Address, Token>>> {
   //Query the currently supported chains by LIFI
-  const chainsResponse = await fetch(apiUrl + "/chains")
+  const chainParams = new URLSearchParams(extraParams)
+  chainParams.set("chainTypes", chainTypes.join(","))
+  const chainsResponse = await fetch(
+    apiUrl + "/chains?" + chainParams.toString(),
+  )
   if (chainsResponse.status >= 400) {
     throw new Error(
       "lifi getChains request http error code: " + chainsResponse.status,
@@ -35,8 +40,8 @@ export async function getTokens(
   //Query tokens
   const params = new URLSearchParams(extraParams)
   params.set("chains", intersection.join(","))
+  params.set("chainTypes", chainTypes.join(","))
   const url = apiUrl + "/tokens?" + params.toString()
-
   const tokensResponse = await fetch(url)
   if (tokensResponse.status >= 400) {
     throw Error(

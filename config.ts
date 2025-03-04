@@ -72,6 +72,7 @@ const includeTestnetTokens =
 
 const lifiConfig = {
   apiUrl: "https://li.quest/v1",
+  chainTypes: ["EVM"],
   chainIds: [
     ETHEREUM_CHAIN_ID,
     FUSE_CHAIN_ID,

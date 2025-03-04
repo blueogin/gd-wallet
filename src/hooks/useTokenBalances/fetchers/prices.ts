@@ -13,10 +13,11 @@ type ChainId = number
 type Address = string
 
 export async function getPrices([config]: [Config]): Promise<Prices> {
+  const { chainIds, chainTypes, apiUrl } = config.lifiConfig
   const pricesLifi: Map<
     ChainId,
     Map<Address, { priceUSD?: string }>
-  > = await lifi.getTokens(config.lifiConfig.chainIds, config.lifiConfig.apiUrl)
+  > = await lifi.getTokens(chainIds, chainTypes, apiUrl)
 
   // Add fallback prices from FallbackTokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {

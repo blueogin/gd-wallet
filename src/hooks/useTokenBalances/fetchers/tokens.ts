@@ -12,10 +12,9 @@ import {
 } from "@/tokens/types"
 
 export async function getTokens([config]: [Config]): Promise<Tokens> {
-  const tokensLifi = await lifi.getTokens(
-    config.lifiConfig.chainIds,
-    config.lifiConfig.apiUrl,
-  )
+  const { chainIds, chainTypes, apiUrl } = config.lifiConfig
+
+  const tokensLifi = await lifi.getTokens(chainIds, chainTypes, apiUrl)
 
   // Add fallback tokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {
