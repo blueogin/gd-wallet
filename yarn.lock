@@ -593,23 +593,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@hcaptcha/loader@npm:^1.2.1":
-  version: 1.2.4
-  resolution: "@hcaptcha/loader@npm:1.2.4"
-  checksum: 10c0/1c9d26dc159f0c5b518c74082439122d3ff97ca304dfeb9a6443f6ca88496827c28080e58e0420ee1e9800af8e798bd0f94a8e373c89643aba6aede1f97b88b3
+"@hcaptcha/loader@npm:^2.0.0":
+  version: 2.0.0
+  resolution: "@hcaptcha/loader@npm:2.0.0"
+  checksum: 10c0/c69c8e62ccf41cc5cce8f25721b9bd8284e201da608022476dc6d69afbd70512a6f272dd2bfe558c4b5fdbc0ee20fb5f062033c4d556e6d523ecb2448203298f
   languageName: node
   linkType: hard
 
-"@hcaptcha/react-hcaptcha@npm:^1.11.2":
-  version: 1.11.2
-  resolution: "@hcaptcha/react-hcaptcha@npm:1.11.2"
+"@hcaptcha/react-hcaptcha@npm:^1.12.0":
+  version: 1.12.0
+  resolution: "@hcaptcha/react-hcaptcha@npm:1.12.0"
   dependencies:
     "@babel/runtime": "npm:^7.17.9"
-    "@hcaptcha/loader": "npm:^1.2.1"
+    "@hcaptcha/loader": "npm:^2.0.0"
   peerDependencies:
     react: ">= 16.3.0"
     react-dom: ">= 16.3.0"
-  checksum: 10c0/1bc1be7cf73a64228644dae0bbe7c740bee1c628e78d3a6c638e7da51b57b759c0cd03cdebbdcbeb2c3db87bdd37f2e8ef681ba2f9fcdd24ae698e6535f590f6
+  checksum: 10c0/58fddf7cbbeb1c9d784a90a4ee76604efd8d0c968d1d256f72d112d95c8d68bbb1255dd4184148e7e43e38491c5614b3747f4d17393a17d320e28935da47f8e8
   languageName: node
   linkType: hard
 
@@ -5392,7 +5392,7 @@ __metadata:
     "@amplitude/analytics-browser": "npm:^2.11.12"
     "@bitcoin-js/tiny-secp256k1-asmjs": "npm:^2.2.3"
     "@gooddollar/goodprotocol": "npm:^2.0.29"
-    "@hcaptcha/react-hcaptcha": "npm:^1.11.2"
+    "@hcaptcha/react-hcaptcha": "npm:^1.12.0"
     "@lifi/sdk": "npm:^3.4.2"
     "@lottiefiles/react-lottie-player": "npm:^3.6.0"
     "@next/bundle-analyzer": "npm:^14.2.15"
