@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@amplitude/analytics-browser": "^2.11.12",
+    "@bitcoin-js/tiny-secp256k1-asmjs": "^2.2.3",
     "@gooddollar/goodprotocol": "^2.0.29",
     "@hcaptcha/react-hcaptcha": "^1.11.2",
     "@lifi/sdk": "^3.4.2",
@@ -21,6 +22,8 @@
     "@walletconnect/utils": "^2.18.0",
     "@walletconnect/web3wallet": "^1.16.1",
     "async-retry": "^1.3.3",
+    "bitcoinjs-lib": "^6.1.7",
+    "ecpair": "^v2.1.0",
     "ethers": "^6.13.5",
     "hdkey": "^2.1.0",
     "itertools": "^2.3.2",

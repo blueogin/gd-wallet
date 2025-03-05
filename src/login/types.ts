@@ -1,3 +1,4 @@
+import type * as bitcoin from "bitcoinjs-lib"
 import type { Signer } from "ethers/providers"
 
 type Address = {
@@ -11,8 +12,16 @@ export type EVMSigner = Pick<
   Address
 export type DogeSigner = Address
 
+export type BTCSigner = {
+  signPsbt: (psbt: bitcoin.Psbt) => Promise<bitcoin.Transaction>
+} & Address
+
 export type ISigner = {
   EVM: EVMSigner
+
+  BTC: BTCSigner
+  BTC_TESTNET?: BTCSigner
+
   DOGE: DogeSigner
   DOGE_TESTNET?: DogeSigner
 }

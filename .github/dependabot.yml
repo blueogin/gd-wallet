@@ -49,6 +49,11 @@ updates:
       walletconnect-deps:
         patterns:
           - "@walletconnect/*"
+      bitcoin-deps:
+        patterns:
+          - "bitcoinjs-lib"
+          - "@bitcoin-js/tiny-secp256k1-asmjs"
+          - "ecpair"
       
       
 
