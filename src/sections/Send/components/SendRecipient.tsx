@@ -11,9 +11,9 @@ import styles from "../SendView.module.css"
 import { setToAddress, setToEns, useFormSnapshot } from "../hooks/form"
 import { useSelectedTokens } from "../hooks/transaction"
 import { SendRecent } from "./SendRecent"
+import { getChainProvider } from "@/chain/provider/provider"
 import QrScanner from "@/components/QrScanner/QrScanner"
 import PillButton from "@/components/pill-button/PillButton"
-import { getENSAddress, isValidAddress } from "@/ethers-utils"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
@@ -36,18 +36,19 @@ export const SendRecipient = (props: { inert?: boolean }) => {
   useDebouncedEffect(
     async () => {
       try {
-        if (!addressLike) {
+        if (!addressLike || !selectedToken) {
           setToAddress(undefined)
           setToEns(undefined)
           return
         }
-        if (isValidAddress(addressLike)) {
+        const chainProvider = getChainProvider(selectedToken.chainId)
+        if (chainProvider.isValidAddress(addressLike)) {
           setToAddress(addressLike)
           setToEns(undefined)
           return
         }
-        const ensAddress = await getENSAddress(addressLike)
-        if (isValidAddress(ensAddress)) {
+        const ensAddress = await chainProvider.getAddressForName(addressLike)
+        if (ensAddress && chainProvider.isValidAddress(ensAddress)) {
           setToAddress(ensAddress)
           setToEns(addressLike)
           return
@@ -58,7 +59,7 @@ export const SendRecipient = (props: { inert?: boolean }) => {
         setIsValidatingAddress(false)
       }
     },
-    [addressLike],
+    [addressLike, selectedToken],
     500,
     15000,
   )

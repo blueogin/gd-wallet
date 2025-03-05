@@ -32,7 +32,7 @@ export function useTokenBalances(): {
     isValidating: isPricesValidating,
     error: pricesError,
   } = useSnapshot(pricesStore)
-  const evmAddress = useSnapshot(sessionState).addresses?.get("EVM")
+  const addresses = useSnapshot(sessionState).addresses
   const { isValidating: isAmountsValidating, isLoading: isAmountsLoading } =
     useSnapshot(amountsStore)
 
@@ -52,8 +52,8 @@ export function useTokenBalances(): {
         : new Error("Unknown Error : " + error)
 
   const mutateBalancesForChain = useCallback(
-    (chainId: number) => refreshAmounts(tokens, evmAddress, chainId),
-    [tokens, evmAddress],
+    (chainId: number) => refreshAmounts(tokens, addresses, chainId),
+    [tokens, addresses],
   )
 
   return {

@@ -6,10 +6,10 @@ import useSWRImmutable from "swr/immutable"
 import styles from "../SendView.module.css"
 import { useSelectedTokens } from "../hooks/transaction"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { getChainProvider } from "@/chain/provider/provider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { truncateString } from "@/components/Utils/format"
 import { config } from "@/config"
-import { getAddressENSName } from "@/ethers-utils"
 import { useLedger } from "@/hooks/useLedger"
 import { useSessionContext } from "@/login"
 import { useTranslation } from "@/translations"
@@ -49,7 +49,7 @@ export const SendRecent = (props: {
       return Promise.all(
         transfers.map(async (item) => ({
           address: item.to,
-          ens: await getAddressENSName(item.to),
+          ens: await getChainProvider(item.chainId).getNameForAddress(item.to),
         })),
       )
     })

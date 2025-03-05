@@ -4,10 +4,10 @@ import { proxy } from "valtio"
 import { proxyMap, subscribeKey } from "valtio/utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
-import { getAmountsForChain } from "../fetchers/amounts"
 import { tokensStore } from "./tokensStore"
-import { config } from "@/config"
+import { getChainProvider } from "@/chain/provider/provider"
 import { sessionState } from "@/login/context/SessionContext/storage"
+import { Addresses } from "@/login/types"
 import { Tokens } from "@/tokens/types"
 
 const AMOUNTS_REFRESH_INTERVAL_MS = 1000 * 60 * 3
@@ -24,14 +24,29 @@ export const amountsStore = proxy<AmountsStore>({
   isValidating: false,
 })
 
+export type TokensOfChain = NonNullable<ReturnType<Tokens["get"]>>
+
+async function getAmountsForChain(
+  tokensOfChain: TokensOfChain,
+  addresses: Addresses,
+  chainId: number,
+): Promise<NormalizedAddressMap<string, FixedNumber>> {
+  const provider = getChainProvider(chainId)
+  const address = addresses.get(provider.family)
+  if (!address) {
+    throw new Error(`Address not found for chainId ${chainId}`)
+  }
+  return provider.getAmounts(chainId, tokensOfChain, address)
+}
+
 export const refreshAmounts = async (
   tokens: Tokens | undefined,
-  evmAddress: string | undefined,
+  addresses: Addresses | undefined,
   chainId: number | "all",
 ) => {
   amountsStore.isValidating = true
   try {
-    if (!tokens || !evmAddress) {
+    if (!tokens || !addresses) {
       amountsStore.amounts.clear()
       return
     }
@@ -39,7 +54,7 @@ export const refreshAmounts = async (
       const promises = imap(
         tokens.entries(),
         async ([chainId, tokensOfChain]) =>
-          getAmountsForChain(config, tokensOfChain, evmAddress, chainId).then(
+          getAmountsForChain(tokensOfChain, addresses, chainId).then(
             (amounts) => {
               amountsStore.amounts.set(chainId, amounts)
             },
@@ -54,9 +69,8 @@ export const refreshAmounts = async (
       const tokensOfChain = tokens.get(chainId)
       if (tokensOfChain) {
         const amountsForChain = await getAmountsForChain(
-          config,
           tokensOfChain,
-          evmAddress,
+          addresses,
           chainId,
         )
         amountsStore.amounts.set(chainId, amountsForChain)
@@ -67,25 +81,16 @@ export const refreshAmounts = async (
     amountsStore.isValidating = false
   }
 }
-refreshAmounts(
-  tokensStore.tokens,
-  sessionState.session?.signer?.EVM.address,
-  "all",
-)
+refreshAmounts(tokensStore.tokens, sessionState.addresses, "all")
 subscribeKey(tokensStore, "tokens", (tokens) => {
-  refreshAmounts(tokens, sessionState.addresses?.get("EVM"), "all")
+  refreshAmounts(tokens, sessionState.addresses, "all")
 })
 
 subscribeKey(sessionState, "addresses", (addresses) => {
-  refreshAmounts(tokensStore.tokens, addresses?.get("EVM"), "all")
+  refreshAmounts(tokensStore.tokens, addresses, "all")
 })
 
 setInterval(
-  () =>
-    refreshAmounts(
-      tokensStore.tokens,
-      sessionState.addresses?.get("EVM"),
-      "all",
-    ),
+  () => refreshAmounts(tokensStore.tokens, sessionState.addresses, "all"),
   AMOUNTS_REFRESH_INTERVAL_MS,
 )

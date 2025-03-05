@@ -1,3 +1,8 @@
+import { FixedNumber } from "ethers/utils"
+
+import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
+import type { TokensOfChain } from "@/hooks/useTokenBalances/stores/amountsStore"
+
 export const EVM_FAMILY = "EVM" as const
 export const DOGE_FAMILY = "DOGE" as const
 export const DOGE_TESTNET_FAMILY = "DOGE_TESTNET" as const
@@ -11,4 +16,15 @@ export type Chain = {
   name: string
   logoUrl?: string
   isTestnet: boolean
+}
+
+export type ChainProvider = {
+  isValidAddress: (address: string) => boolean
+  getAddressForName: (name: string) => Promise<string | null>
+  getNameForAddress: (address: string) => Promise<string | null>
+  getAmounts: (
+    chainId: number,
+    tokensOfChain: TokensOfChain,
+    address: string,
+  ) => Promise<NormalizedAddressMap<string, FixedNumber>>
 }

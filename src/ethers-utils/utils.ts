@@ -1,5 +1,4 @@
 import { type BytesLike } from "ethers"
-import { isAddress } from "ethers/address"
 import type { Contract } from "ethers/contract"
 import type { TransactionRequest } from "ethers/providers"
 import { BigNumberish, FixedNumber, formatUnits } from "ethers/utils"
@@ -13,7 +12,6 @@ import type {
   EVMSigner,
   EncodedMethod,
 } from "./types"
-import { ETHEREUM_CHAIN_ID } from "@/chain/chain-ids"
 
 export { formatUnits }
 
@@ -72,9 +70,6 @@ export const sendTx = async (
   console.info("sendTx got receipt", { txReceipt })
   return { txResponse, txReceipt }
 }
-
-// TODO replace to just isAddress from ethers/address after migration from LiFi
-export const isValidAddress = (address: string) => isAddress(address)
 
 export const isNativeToken = (address?: string) =>
   !address ||
@@ -148,26 +143,4 @@ export const parseAmountBytes = (
     width: WIDTH,
     signed,
   }).toFormat({ decimals: DEFAULT_DECIMALS, width: WIDTH, signed })
-}
-
-export async function getAddressENSName(address: string) {
-  try {
-    const provider = getProvider(ETHEREUM_CHAIN_ID)
-    const ensName = await provider.lookupAddress(address)
-    return ensName ?? ""
-  } catch (e) {
-    console.warn(`Failed to get ENS name for address ${address}`, e)
-    return ""
-  }
-}
-
-export const getENSAddress = async (ens: string) => {
-  try {
-    const provider = getProvider(ETHEREUM_CHAIN_ID)
-    const address = await provider.resolveName(ens)
-    return address ?? ""
-  } catch (e) {
-    console.warn(`Failed to get address for ENS ${ens}`, e)
-    return ""
-  }
 }

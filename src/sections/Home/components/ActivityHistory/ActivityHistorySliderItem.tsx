@@ -2,9 +2,10 @@ import Image from "next/image"
 import React from "react"
 import useSWRImmutable from "swr/immutable"
 
-import { formatUnits, getAddressENSName } from "ethers-utils"
+import { formatUnits } from "ethers-utils"
 
 import { ActivityHistoryItem } from "./ActivityHistoryItem"
+import { getChainProvider } from "@/chain/provider/provider"
 import { CopyButtonBW } from "@/components/Form/Button/Button"
 import { Questionmark } from "@/components/Icons"
 import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
@@ -47,7 +48,8 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
   )
   const { data: ens } = useSWRImmutable(
     sliderItem.to && [sliderItem.to, "sliderItemEns"],
-    ([addressLike]: string) => getAddressENSName(addressLike),
+    ([addressLike]: string) =>
+      getChainProvider(sliderItem.chainId).getNameForAddress(addressLike),
   )
 
   const [copiedTo, onClipboardCopyTo] = useClipboardCopy(
