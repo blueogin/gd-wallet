@@ -26,7 +26,7 @@
     "ecpair": "^v2.1.0",
     "ethers": "^6.13.5",
     "hdkey": "^2.1.0",
-    "itertools": "^2.3.2",
+    "itertools": "^2.4.1",
     "lodash": "^4.17.21",
     "next": "^14.2.15",
     "pino-pretty": "^11.3.0",

@@ -5422,7 +5422,7 @@ __metadata:
     ethers: "npm:^6.13.5"
     hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.7"
-    itertools: "npm:^2.3.2"
+    itertools: "npm:^2.4.1"
     lint-staged: "npm:^15.4.3"
     lodash: "npm:^4.17.21"
     next: "npm:^14.2.15"
@@ -6154,10 +6154,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"itertools@npm:^2.3.2":
-  version: 2.3.2
-  resolution: "itertools@npm:2.3.2"
-  checksum: 10c0/a8298f262ddeb5cc8a78e1bed428459a4e0af76ee778d05159ef2622b1ee4ac87bd05ca374f07fd3d7243bd5f9c41e80028924a7ac61ed66ea0caaa8e81fc248
+"itertools@npm:^2.4.1":
+  version: 2.4.1
+  resolution: "itertools@npm:2.4.1"
+  checksum: 10c0/52fb22bfc94333b8fbeba28bd273b0d488a5944236846d54608d9d329c8b0dbb3338eba4ed403b45c2b3ffcded2908d3107c31628ef8e057848e7b3f5a67c64f
   languageName: node
   linkType: hard
 
