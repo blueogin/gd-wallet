@@ -67,5 +67,5 @@
     "type-fest": "^4.34.1",
     "typescript": "^5.8.2"
   },
-  "packageManager": "yarn@4.6.0"
+  "packageManager": "yarn@4.7.0"
 }
