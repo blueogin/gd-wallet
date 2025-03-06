@@ -1,13 +1,10 @@
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
+import { lifiChainsStore } from "@/stores/lifiChainsStore"
 import { TokenInfo } from "@/tokens/types"
 
 type ChainId = number
 type Address = string
 type Token = TokenInfo & { priceUSD?: string }
-
-type ChainsResponse = {
-  chains: [{ id: number }]
-}
 
 type TokensResponse = {
   tokens: { [chainId: string]: Array<Token & { address: string }> }
@@ -19,22 +16,10 @@ export async function getTokens(
   apiUrl: string,
   extraParams?: Record<string, string>,
 ): Promise<Map<ChainId, Map<Address, Token>>> {
-  //Query the currently supported chains by LIFI
-  const chainParams = new URLSearchParams(extraParams)
-  chainParams.set("chainTypes", chainTypes.join(","))
-  const chainsResponse = await fetch(
-    apiUrl + "/chains?" + chainParams.toString(),
-  )
-  if (chainsResponse.status >= 400) {
-    throw new Error(
-      "lifi getChains request http error code: " + chainsResponse.status,
-    )
-  }
+  const supportedChains = await lifiChainsStore.chainsIds
 
-  const { chains: chainsLifi } = (await chainsResponse.json()) as ChainsResponse
-  const availableChainIds = chainsLifi.map(({ id }) => id)
-  const intersection = chainIds.filter((chainId) =>
-    availableChainIds.includes(chainId),
+  const intersection = supportedChains.filter((chainId) =>
+    chainIds.includes(chainId),
   )
 
   //Query tokens

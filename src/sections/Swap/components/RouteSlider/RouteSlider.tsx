@@ -21,12 +21,12 @@ import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
-import { config } from "@/config"
 import { CELO_ADDRESS, ZERO_ADDRESS, isNativeToken } from "@/ethers-utils"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { sessionState } from "@/login/context/SessionContext/storage"
+import { lifiChainsStore } from "@/stores/lifiChainsStore"
 import { useTranslation } from "@/translations/hooks/useTranslation"
 import {
   createNotification,
@@ -41,8 +41,6 @@ const convertAddress = (chainId: number, tokenAddress: string) => {
   }
   return tokenAddress
 }
-
-const supportedLifiTokens = config.lifiConfig.chainIds as ReadonlyArray<number>
 
 export default function RouteSlider() {
   const { captureEvent } = useAnalytics()
@@ -77,10 +75,15 @@ export default function RouteSlider() {
       if (isNaN(fromAmount) || fromAmount <= 0) {
         throw new Error(translations.swap.errors.invalidAmount)
       }
-      if (!supportedLifiTokens.includes(origin.chainId)) {
+
+      // Get chain data from lifiChainsStore
+      const supportedChains = await lifiChainsStore.chainsIds
+
+      // Check if origin and target chains are supported
+      if (!supportedChains.includes(origin.chainId)) {
         throw new Error(translations.swap.errors.originChainNotSupported)
       }
-      if (!supportedLifiTokens.includes(target.chainId)) {
+      if (!supportedChains.includes(target.chainId)) {
         throw new Error(translations.swap.errors.targetChainNotSupported)
       }
 
