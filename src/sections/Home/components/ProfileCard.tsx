@@ -130,8 +130,17 @@ async function getCachedProfileImage(imageUrl: string): Promise<string | null> {
     }
   }
 
-  const networkResponse = await fetch(imageUrl)
-  if (!networkResponse.ok) return null
+  let networkResponse: Response
+  try {
+    networkResponse = await fetch(imageUrl)
+    if (!networkResponse.ok) {
+      console.error("Error fetching profile image:", networkResponse.status)
+      return null
+    }
+  } catch (error) {
+    console.error("Error fetching profile image:", error)
+    return null
+  }
 
   const blob = await networkResponse.blob()
   const responseWithTimestamp = new Response(blob, {
