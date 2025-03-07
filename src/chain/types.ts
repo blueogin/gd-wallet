@@ -1,6 +1,7 @@
-import { FixedNumber } from "ethers/utils"
+import type { FixedNumber } from "ethers/utils"
 
-import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
+import type { Tx } from "@/hooks/useLedger/types"
+import type { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 import type { TokensOfChain } from "@/hooks/useTokenBalances/stores/amountsStore"
 
 export const EVM_FAMILY = "EVM" as const
@@ -35,4 +36,5 @@ export type ChainProvider = {
     tokensOfChain: TokensOfChain,
     address: string,
   ) => Promise<NormalizedAddressMap<string, FixedNumber>>
+  getTransactions: (chainId: number, address: string) => Promise<Tx[]>
 }

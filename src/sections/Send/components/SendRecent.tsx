@@ -37,7 +37,7 @@ export const SendRecent = (props: {
     const transfers = multiChainLedger
       .filter((e) =>
         chain.family === "EVM"
-          ? ["Transferred", "Sent"].includes(e.method)
+          ? e.method && ["Transferred", "Sent"].includes(e.method)
           : true,
       )
       .filter((e) => e.from.toLowerCase() === address.toLowerCase())

@@ -1,5 +1,3 @@
-import type { ChainFamily } from "@/chain/types"
-
 export enum TxDirection {
   INCOMING = "incoming",
   OUTGOING = "outgoing",
@@ -14,11 +12,6 @@ export type Tx = {
   to: string
   gas?: string
   tokenAddress: string
-  method: string
+  method?: string
   txDirection: TxDirection
-}
-
-export type LedgerApi = {
-  family: ChainFamily
-  getAllTransactions: (address: string) => Promise<Tx[]>
 }

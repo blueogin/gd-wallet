@@ -1,12 +1,19 @@
 import { isAddress } from "ethers/address"
-import { FixedNumber } from "ethers/utils"
+import type { FixedNumber } from "ethers/utils"
 
-import { EVMProvider } from "./types"
+import type { EVMProvider } from "./types"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
-import { ETHEREUM_CHAIN_ID } from "@/chain/chain-ids"
+import {
+  BASE_CHAIN_ID,
+  ETHEREUM_CHAIN_ID,
+  OPTIMISM_CHAIN_ID,
+  POLYGON_CHAIN_ID,
+} from "@/chain/chain-ids"
 import { config } from "@/config"
 import * as Ethers from "@/ethers-utils"
+import { getAllAlchemyTransactions } from "@/hooks/useLedger/alchemyEVMHandler"
+import { getAllScanTransactions } from "@/hooks/useLedger/scanEVMHandler"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 import * as alchemy from "@/hooks/useTokenBalances/sdks/alchemy"
 import * as multicall from "@/hooks/useTokenBalances/sdks/multicall"
@@ -76,6 +83,19 @@ export const getEVMProvider = (): EVMProvider => {
         })
       }
       return amountsForChain
+    },
+
+    getTransactions: async (chainId, address) => {
+      switch (chainId) {
+        case ETHEREUM_CHAIN_ID:
+        case POLYGON_CHAIN_ID:
+        case BASE_CHAIN_ID:
+        case OPTIMISM_CHAIN_ID:
+          // TODO: BNB is not working properly atm
+          return getAllAlchemyTransactions(chainId, address)
+        default:
+          return getAllScanTransactions(chainId, address)
+      }
     },
   }
 }

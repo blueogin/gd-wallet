@@ -5,6 +5,7 @@ import { getBalance } from "./bitcoinUtils"
 import { BitcoinProvider } from "./types"
 import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
 import { parseAmountWei } from "@/ethers-utils/utils"
+import { getAllBitcoinTransactions } from "@/hooks/useLedger/tatumBitcoinHandler"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 
 export const getBitcoinProvider = (
@@ -44,5 +45,7 @@ export const getBitcoinProvider = (
       }
       return amountsForChain
     },
+    getTransactions: async (_, address) =>
+      getAllBitcoinTransactions(family, address),
   }
 }

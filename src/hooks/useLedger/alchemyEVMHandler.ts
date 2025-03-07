@@ -1,6 +1,6 @@
 import { z } from "zod"
 
-import { LedgerApi, Tx, TxDirection } from "./types"
+import { Tx, TxDirection } from "./types"
 import { ledgerConfig } from "@/configServerless"
 import { ZERO_ADDRESS } from "@/ethers-utils"
 
@@ -91,14 +91,12 @@ const fetchScanAlchemyData = async (
   }
 }
 
-export const createScanAlchemyExplorerApi = (chainId: number): LedgerApi => {
-  return {
-    family: "EVM",
-    getAllTransactions: async (address: string) => {
-      const incoming = await fetchScanAlchemyData("incoming", address, chainId)
-      const outgoing = await fetchScanAlchemyData("outgoing", address, chainId)
+export const getAllAlchemyTransactions = async (
+  chainId: number,
+  address: string,
+) => {
+  const incoming = await fetchScanAlchemyData("incoming", address, chainId)
+  const outgoing = await fetchScanAlchemyData("outgoing", address, chainId)
 
-      return [...incoming, ...outgoing]
-    },
-  }
+  return [...incoming, ...outgoing]
 }

@@ -1,6 +1,6 @@
 import { ZERO_ADDRESS, formatUnits, isSameAddress } from "ethers-utils"
 
-import { LedgerApi, Tx, TxDirection } from "./types"
+import { Tx, TxDirection } from "./types"
 import { fetchAndParse, fetchFunctionSignature } from "./utils"
 import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { ledgerConfig } from "@/configServerless"
@@ -137,19 +137,12 @@ const filterNonZeroAmount = (
   return native.filter((tx) => Number(tx.value) > 0)
 }
 
-export const createScanExplorerApi = (chainId: number): LedgerApi => {
-  return {
-    family: "EVM",
-    getAllTransactions: async (address: string) => {
-      const { erc20, native, internal } = await fetchScanData(address, chainId)
-      const txList = [...filterNonZeroAmount(native), ...erc20, ...internal]
-      const transformedTx: Tx[] = await transformTxList(
-        txList,
-        address,
-        chainId,
-      )
-      const sortedTx = transformedTx.sort((a, b) => b.timestamp - a.timestamp)
-      return sortedTx
-    },
-  }
+export const getAllScanTransactions = async (
+  chainId: number,
+  address: string,
+) => {
+  const { erc20, native, internal } = await fetchScanData(address, chainId)
+  const txList = [...filterNonZeroAmount(native), ...erc20, ...internal]
+  const transformedTx: Tx[] = await transformTxList(txList, address, chainId)
+  return transformedTx.sort((a, b) => b.timestamp - a.timestamp)
 }
