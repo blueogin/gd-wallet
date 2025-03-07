@@ -2,6 +2,7 @@ import Image from "next/image"
 
 import AllIcon from "../Icons/networks/all.svg"
 import BaseIcon from "../Icons/networks/base.svg"
+import Bitcoin from "../Icons/networks/bitcoin.svg"
 import BNBIcon from "../Icons/networks/bnb.svg"
 import CeloIcon from "../Icons/networks/celo.png"
 import Doge from "../Icons/networks/doge.svg"
@@ -12,6 +13,8 @@ import PolygonIcon from "../Icons/networks/polygon.svg"
 import QuestionMarkIcon from "../Icons/questionmark.png"
 import {
   BASE_CHAIN_ID,
+  BITCOIN_CHAIN_ID,
+  BITCOIN_TESTNET_CHAIN_ID,
   BNB_CHAIN_ID,
   CELO_CHAIN_ID,
   DOGE_CHAIN_ID,
@@ -48,6 +51,9 @@ export const getChainIcon = (chainId: number | null) => {
     case DOGE_CHAIN_ID:
     case DOGE_TESTNET_CHAIN_ID:
       return Doge
+    case BITCOIN_CHAIN_ID:
+    case BITCOIN_TESTNET_CHAIN_ID:
+      return Bitcoin
     default:
       return QuestionMarkIcon
   }

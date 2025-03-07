@@ -6,8 +6,16 @@ import type { TokensOfChain } from "@/hooks/useTokenBalances/stores/amountsStore
 export const EVM_FAMILY = "EVM" as const
 export const DOGE_FAMILY = "DOGE" as const
 export const DOGE_TESTNET_FAMILY = "DOGE_TESTNET" as const
+export const BITCOIN_FAMILY = "BTC" as const
+export const BITCOIN_TESTNET_FAMILY = "BTC_TESTNET" as const
 
-export const ChainFamily = [EVM_FAMILY, DOGE_FAMILY, DOGE_TESTNET_FAMILY]
+export const ChainFamily = [
+  EVM_FAMILY,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+] as const
 export type ChainFamily = (typeof ChainFamily)[number]
 
 export type Chain = {

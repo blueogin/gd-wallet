@@ -15,7 +15,6 @@ export async function getTokens([config]: [Config]): Promise<Tokens> {
   const { chainIds, chainTypes, apiUrl } = config.lifiConfig
 
   const tokensLifi = await lifi.getTokens(chainIds, chainTypes, apiUrl)
-
   // Add fallback tokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {
     if (!AVAILABLE_CHAINS_IDS.includes(chainId)) {

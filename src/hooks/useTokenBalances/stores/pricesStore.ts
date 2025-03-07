@@ -31,6 +31,7 @@ subscribeKey(tokensStore, "tokens", async (tokens) => {
     pricesStore.prices = await getPrices([config])
     pricesStore.error = undefined
   } catch (error) {
+    console.error("Error fetching prices", error)
     pricesStore.error = error
   } finally {
     pricesStore.isLoading = false

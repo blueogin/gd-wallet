@@ -1,4 +1,6 @@
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { ZERO_ADDRESS } from "@/ethers-utils"
 import { lifiChainsStore } from "@/stores/lifiChainsStore"
 import { TokenInfo } from "@/tokens/types"
 
@@ -37,14 +39,20 @@ export async function getTokens(
   const { tokens: tokensLifi } = (await tokensResponse.json()) as TokensResponse
 
   const tokens = new Map<ChainId, Map<Address, Token>>()
-  for (const chainId in tokensLifi) {
-    const tokensOfChainLifi = tokensLifi[chainId]
+  for (const chainIdString in tokensLifi) {
+    const tokensOfChainLifi = tokensLifi[chainIdString]
+    const chainId = parseInt(chainIdString)
+
     const tokensOfChain = new NormalizedAddressMap<Address, Token>()
     for (const token of tokensOfChainLifi) {
-      tokensOfChain.set(token.address, token)
+      const chain = AVAILABLE_CHAINS.get(chainId)
+      if (chain) {
+        const address = chain.family === "EVM" ? token.address : ZERO_ADDRESS
+        tokensOfChain.set(address, token)
+      }
     }
 
-    tokens.set(parseInt(chainId), tokensOfChain)
+    tokens.set(chainId, tokensOfChain)
   }
 
   return tokens

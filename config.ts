@@ -4,6 +4,7 @@ import { ClaimConfig } from "gooddollar"
 
 import {
   BASE_CHAIN_ID,
+  BITCOIN_CHAIN_ID,
   BNB_CHAIN_ID,
   CELO_CHAIN_ID,
   ETHEREUM_CHAIN_ID,
@@ -72,7 +73,7 @@ const includeTestnetTokens =
 
 const lifiConfig = {
   apiUrl: "https://li.quest/v1",
-  chainTypes: ["EVM"],
+  chainTypes: ["EVM", "UTXO"],
   chainIds: [
     ETHEREUM_CHAIN_ID,
     FUSE_CHAIN_ID,
@@ -81,6 +82,7 @@ const lifiConfig = {
     BNB_CHAIN_ID,
     OPTIMISM_CHAIN_ID,
     BASE_CHAIN_ID,
+    BITCOIN_CHAIN_ID,
   ],
 }
 

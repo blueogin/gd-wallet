@@ -1,11 +1,14 @@
 import { NormalizedAddressMap } from "./NormalizedAddressMap"
 import {
+  BITCOIN_CHAIN_ID,
+  BITCOIN_TESTNET_CHAIN_ID,
   CELO_CHAIN_ID,
   ETHEREUM_CHAIN_ID,
   FUSE_CHAIN_ID,
   HOLESKY_CHAIN_ID,
   SEPOLIA_CHAIN_ID,
 } from "@/chain/chain-ids"
+import { ZERO_ADDRESS } from "@/ethers-utils"
 import { TokenInfo } from "@/tokens/types"
 
 type ChainId = number
@@ -14,7 +17,7 @@ type Token = TokenInfo & { priceUSD?: string }
 
 const ethFallbackTokens = new NormalizedAddressMap([
   [
-    "0x0000000000000000000000000000000000000000",
+    ZERO_ADDRESS,
     {
       symbol: "ETH",
       decimals: 18,
@@ -76,7 +79,7 @@ const ethFallbackTokens = new NormalizedAddressMap([
 
 const fuseFallbackTokens = new NormalizedAddressMap([
   [
-    "0x0000000000000000000000000000000000000000",
+    ZERO_ADDRESS,
     {
       symbol: "FUSE",
       decimals: 18,
@@ -100,7 +103,7 @@ const fuseFallbackTokens = new NormalizedAddressMap([
 //See https://github.com/Ubeswap/default-token-list/blob/master/ubeswap.token-list.json
 const celoFallbackTokens = new NormalizedAddressMap([
   [
-    "0x0000000000000000000000000000000000000000",
+    ZERO_ADDRESS,
     {
       symbol: "CELO",
       decimals: 18,
@@ -153,7 +156,7 @@ const celoFallbackTokens = new NormalizedAddressMap([
 
 const holeskyFallbackTokens = new NormalizedAddressMap([
   [
-    "0x0000000000000000000000000000000000000000",
+    ZERO_ADDRESS,
     {
       symbol: "ETH",
       decimals: 18,
@@ -166,13 +169,37 @@ const holeskyFallbackTokens = new NormalizedAddressMap([
 
 const sepoliaFallbackTokens = new NormalizedAddressMap([
   [
-    "0x0000000000000000000000000000000000000000",
+    ZERO_ADDRESS,
     {
       symbol: "ETH",
       decimals: 18,
       name: "Sepolia",
       logoURI:
         "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
+    },
+  ],
+])
+
+const bitcoinFallbackTokens = new NormalizedAddressMap([
+  [
+    ZERO_ADDRESS,
+    {
+      symbol: "BTC",
+      decimals: 8,
+      name: "Bitcoin",
+      logoURI: "https://cryptologos.cc/logos/bitcoin-btc-logo.png",
+    },
+  ],
+])
+
+const bitcoinTestnetFallbackTokens = new NormalizedAddressMap([
+  [
+    ZERO_ADDRESS,
+    {
+      symbol: "BTC",
+      decimals: 8,
+      name: "Bitcoin Testnet",
+      logoURI: "https://cryptologos.cc/logos/bitcoin-btc-logo.png",
     },
   ],
 ])
@@ -186,4 +213,6 @@ export const FALLBACK_TOKENS = new Map<
   [CELO_CHAIN_ID, celoFallbackTokens],
   [HOLESKY_CHAIN_ID, holeskyFallbackTokens],
   [SEPOLIA_CHAIN_ID, sepoliaFallbackTokens],
+  [BITCOIN_CHAIN_ID, bitcoinFallbackTokens],
+  [BITCOIN_TESTNET_CHAIN_ID, bitcoinTestnetFallbackTokens],
 ])

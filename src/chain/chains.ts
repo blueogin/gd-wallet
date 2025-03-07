@@ -1,5 +1,7 @@
 import {
   BASE_CHAIN_ID,
+  BITCOIN_CHAIN_ID,
+  BITCOIN_TESTNET_CHAIN_ID,
   BNB_CHAIN_ID,
   CELO_CHAIN_ID,
   DOGE_CHAIN_ID,
@@ -91,6 +93,20 @@ export const DOGE_TESTNET: Chain = {
   isTestnet: true,
 }
 
+export const BITCOIN: Chain = {
+  id: BITCOIN_CHAIN_ID,
+  family: "BTC",
+  name: "Bitcoin",
+  isTestnet: false,
+}
+
+export const BITCOIN_TESTNET: Chain = {
+  id: BITCOIN_TESTNET_CHAIN_ID,
+  family: "BTC_TESTNET",
+  name: "Bitcoin Testnet",
+  isTestnet: true,
+}
+
 export const ALL = Object.freeze(
   new Map<number, Chain>([
     [ETHEREUM_CHAIN_ID, ETHEREUM],
@@ -104,6 +120,8 @@ export const ALL = Object.freeze(
     [BASE_CHAIN_ID, BASE],
     [DOGE_CHAIN_ID, DOGE],
     [DOGE_TESTNET_CHAIN_ID, DOGE_TESTNET],
+    [BITCOIN_CHAIN_ID, BITCOIN],
+    [BITCOIN_TESTNET_CHAIN_ID, BITCOIN_TESTNET],
   ]),
 )
 

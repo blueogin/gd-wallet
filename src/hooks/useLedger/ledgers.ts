@@ -10,7 +10,13 @@ import {
   POLYGON_CHAIN_ID,
 } from "@/chain/chain-ids"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
-import { DOGE_FAMILY, DOGE_TESTNET_FAMILY, EVM_FAMILY } from "@/chain/types"
+import {
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+  EVM_FAMILY,
+} from "@/chain/types"
 import type { Addresses } from "@/login/types"
 
 const createLedgerApi = (chainId: number) => {
@@ -20,7 +26,9 @@ const createLedgerApi = (chainId: number) => {
   }
 
   switch (chain.family) {
+    case BITCOIN_FAMILY:
     case DOGE_FAMILY:
+    case BITCOIN_TESTNET_FAMILY:
     case DOGE_TESTNET_FAMILY:
       const api: LedgerApi = {
         family: chain.family,

@@ -9,6 +9,25 @@ import {
   POLYGON_CHAIN_ID,
   SEPOLIA_CHAIN_ID,
 } from "@/chain/chain-ids"
+import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
+
+type TatumConfig = {
+  endpoint: string
+  apiKey: string | undefined
+}
+export const tatumConfig: Record<
+  typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
+  TatumConfig
+> = {
+  BTC: {
+    endpoint: "bitcoin",
+    apiKey: process.env.TATUM_MAINNET_API_KEY,
+  },
+  BTC_TESTNET: {
+    endpoint: "bitcoin-testnet",
+    apiKey: process.env.TATUM_TESTNET_API_KEY,
+  },
+}
 
 export const ledgerConfig: {
   [key: number]: {
