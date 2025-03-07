@@ -9,8 +9,11 @@ const fetchChains = async (): Promise<number[]> => {
   try {
     const data = await asyncRetry<ChainsResponse>(
       async () => {
+        const chainParams = new URLSearchParams()
+        chainParams.set("chainTypes", config.lifiConfig.chainTypes.join(","))
+
         const response = await fetch(
-          `${config.lifiConfig.apiUrl}/chains?limit=100`,
+          `${config.lifiConfig.apiUrl}/chains?${chainParams.toString()}`,
         )
         if (!response.ok) throw new Error("Failed to fetch chains")
         return response.json()
