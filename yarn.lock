@@ -5340,7 +5340,7 @@ __metadata:
     react-dom: "npm:^18.3.1"
     react-icons: "npm:^5.5.0"
     react-jazzicon: "npm:^1.0.4"
-    react-qrcode-reader: "npm:^2.3.15"
+    react-qrcode-reader: "npm:^2.3.16"
     swr: "npm:^2.3.2"
     tailwindcss: "npm:^3.4.17"
     type-fest: "npm:^4.34.1"
@@ -7723,9 +7723,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-qrcode-reader@npm:^2.3.15":
-  version: 2.3.15
-  resolution: "react-qrcode-reader@npm:2.3.15"
+"react-qrcode-reader@npm:^2.3.16":
+  version: 2.3.16
+  resolution: "react-qrcode-reader@npm:2.3.16"
   dependencies:
     "@types/node": "npm:^20.3.2"
     "@types/react": "npm:^18.0.12"
@@ -7735,7 +7735,7 @@ __metadata:
     react-dom: "npm:^18.1.0"
     react-webcam: "npm:^7.0.1"
     typescript: "npm:^5.4.5"
-  checksum: 10c0/0b1749ac189e21b5903822cc2c2632efcb276881d6c325d6f94f88e25b7075ed7acc05ed95353addec7362f4bd394689af5ddd5965ec565beaccd62cbc426aeb
+  checksum: 10c0/f7d946e155a7499a53fc386ab55d300622456799909d5fd91028bc1a836e2bc04706fc711a91827e9e3be18f984b8fb2ba33d9469871e196085f283e1967d124
   languageName: node
   linkType: hard
 
