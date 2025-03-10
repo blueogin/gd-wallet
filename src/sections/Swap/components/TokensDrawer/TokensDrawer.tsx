@@ -8,6 +8,7 @@ import { MdSearch } from "react-icons/md"
 
 import styles from "./TokensDrawer.module.css"
 import { getChainName } from "@/chain/chains"
+import { getChainProvider } from "@/chain/provider/provider"
 import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { getChainIcon } from "@/components/Typo/ChainIcon"
@@ -34,11 +35,17 @@ export const TokensDrawer = (props: {
   const availableChains = useMemo(() => {
     switch (props.filter) {
       case "onlyTokensWithBalance":
-        return Array.from(balances?.byChain.keys() ?? [])
-          .filter((chainId) => balances?.byChain.get(chainId)?.size)
-          .sort((a, b) => a - b)
+        return (
+          Array.from(balances?.byChain.keys() ?? [])
+            .filter((chainId) => balances?.byChain.get(chainId)?.size)
+            //For now only EVM chains can be selected
+            .filter((chainId) => getChainProvider(chainId).family === "EVM")
+            .sort((a, b) => a - b)
+        )
       default:
-        return Array.from(tokens?.keys() ?? []).sort((a, b) => a - b)
+        return Array.from(tokens?.keys() ?? [])
+          .filter((chainId) => getChainProvider(chainId).family === "EVM")
+          .sort((a, b) => a - b)
     }
   }, [tokens, balances, props.filter])
 
