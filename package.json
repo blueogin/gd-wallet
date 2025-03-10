@@ -16,7 +16,7 @@
     "@hcaptcha/react-hcaptcha": "^1.12.0",
     "@lifi/sdk": "^3.4.2",
     "@lottiefiles/react-lottie-player": "^3.6.0",
-    "@react-hookz/web": "^25.0.1",
+    "@react-hookz/web": "^25.1.0",
     "@sentry/nextjs": "^9.3.0",
     "@toruslabs/customauth": "^20.4.0",
     "@walletconnect/utils": "^2.19.0",

@@ -1413,19 +1413,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-hookz/web@npm:^25.0.1":
-  version: 25.0.1
-  resolution: "@react-hookz/web@npm:25.0.1"
+"@react-hookz/web@npm:^25.1.0":
+  version: 25.1.0
+  resolution: "@react-hookz/web@npm:25.1.0"
   dependencies:
     "@react-hookz/deep-equal": "npm:^3.0.1"
   peerDependencies:
     js-cookie: ^3.0.5
-    react: ^16.8 || ^17 || ^18
-    react-dom: ^16.8 || ^17 || ^18
+    react: ^16.8 || ^17 || ^18 || ^19
+    react-dom: ^16.8 || ^17 || ^18 || ^19
   peerDependenciesMeta:
     js-cookie:
       optional: true
-  checksum: 10c0/ef633503489f520fbd86714e80ba4506435ab28eba7ff5c539e5ecbed07253c6e8552387c19ace362c4c80b856521628c3188a9871226a0dd567b4bf4bc1127a
+  checksum: 10c0/1d964bd2558e8a5403fa2ea252f8a947585bc9d74ddba8382afcd1d5620438b5e7e81c4e49b1c0275a25d2d7477703a3fb550f4afe114125feb3886af5927c00
   languageName: node
   linkType: hard
 
@@ -5301,7 +5301,7 @@ __metadata:
     "@lifi/sdk": "npm:^3.4.2"
     "@lottiefiles/react-lottie-player": "npm:^3.6.0"
     "@next/bundle-analyzer": "npm:^14.2.15"
-    "@react-hookz/web": "npm:^25.0.1"
+    "@react-hookz/web": "npm:^25.1.0"
     "@sentry/nextjs": "npm:^9.3.0"
     "@toruslabs/customauth": "npm:^20.4.0"
     "@trivago/prettier-plugin-sort-imports": "npm:^5.2.2"
