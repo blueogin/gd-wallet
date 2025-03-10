@@ -140,7 +140,7 @@ export const TokensDrawer = (props: {
                 width={32}
                 height={32}
               />
-              <Typography style="12-400" color="--color-grey" align="left">
+              <Typography style="12-400" color="--color-grey" align="center">
                 {getChainName(chainId)}
               </Typography>
             </div>
