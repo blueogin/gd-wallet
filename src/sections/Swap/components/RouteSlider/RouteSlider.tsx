@@ -16,7 +16,7 @@ import { openSwapDialog } from "../SwapDialog/swapDialogStore"
 import styles from "./RouteSlider.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { BITCOIN_CHAIN_ID, CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
@@ -39,6 +39,11 @@ const convertAddress = (chainId: number, tokenAddress: string) => {
   if (chainId === CELO_CHAIN_ID && tokenAddress === ZERO_ADDRESS) {
     return CELO_ADDRESS
   }
+
+  if (chainId === BITCOIN_CHAIN_ID && tokenAddress === ZERO_ADDRESS) {
+    return "bitcoin"
+  }
+
   return tokenAddress
 }
 
@@ -93,6 +98,12 @@ export default function RouteSlider() {
         throw new Error(translations.swap.errors.originChainNotSupported)
       }
 
+      const targetChain = AVAILABLE_CHAINS.get(target.chainId)
+      const toAddress = targetChain && addresses.get(targetChain.family)
+      if (!fromAddress) {
+        throw new Error(translations.swap.errors.targetChainNotSupported)
+      }
+
       const amountWei = parseUnits(fromAmount.toString(), origin.decimals)
       try {
         const { routes } = await getRoutes({
@@ -102,6 +113,7 @@ export default function RouteSlider() {
           toChainId: target.chainId,
           toTokenAddress: convertAddress(target.chainId, target.address),
           fromAddress,
+          toAddress,
           //TODO : We need to be able to persist, monitor and control the ongoing zaps before enabling these
           options: {
             allowDestinationCall: false,
