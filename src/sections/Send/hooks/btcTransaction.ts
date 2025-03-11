@@ -1,0 +1,28 @@
+import useSWRImmutable from "swr/immutable"
+
+import { useSelectedTokens } from "./transaction"
+import { getChainProvider } from "@/chain/provider/provider"
+
+export const useNetworkFeePerByteSats = () => {
+  const { selectedToken } = useSelectedTokens()
+  const { data: feePerByteSats } = useSWRImmutable(
+    selectedToken
+      ? [selectedToken.chainId, "estimateBtcNetworkFeePerByteSats"]
+      : null,
+    ([chainId]) => {
+      const chainUtils = getChainProvider(chainId)
+      switch (chainUtils.family) {
+        case "BTC":
+        case "BTC_TESTNET":
+          return chainUtils.getNetworkFeeSatsPerByte()
+        default:
+          console.error("Unsupported chain family")
+          return 0
+      }
+    },
+    {
+      refreshInterval: 30000,
+    },
+  )
+  return feePerByteSats
+}

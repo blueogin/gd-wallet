@@ -1,35 +1,53 @@
-import { isAddress } from "ethers/address"
-import { formatUnits, parseUnits } from "ethers/utils"
-import { useCallback } from "react"
-import { SWRConfiguration, SWRResponse } from "swr"
-import { default as useSWRImmutable } from "swr/immutable"
+import { parseUnits } from "ethers/utils"
+import { useEffect } from "react"
+import useSWRImmutable from "swr/immutable"
+import { useSnapshot } from "valtio"
 
 import {
-  BroadcastOptions,
+  DEFAULT_ERC20_GAS_LIMIT,
+  DEFAULT_NATIVE_GAS_LIMIT,
+} from "./evmTransaction"
+import { useFormSnapshot } from "./form"
+import { getChainProvider } from "@/chain/provider/provider"
+import {
   BroadcastRequest,
   ZERO_ADDRESS,
   craftERC20TransferCalldata,
   estimateGasLimit,
   estimateTypeAndFees,
-  isAmountSafe,
   parseAmount,
-  sendTx,
-} from "ethers-utils"
-import { useTranslation } from "translations"
-
-import { useFormSnapshot } from "./form"
-import { AnalyticsEventTypes } from "@/analytics/types"
-import { useAnalytics } from "@/analytics/useAnalytics"
-import { formatTokenValue } from "@/components/Utils/format"
-import { addPropagatingTx } from "@/hooks/useLedger"
-import { TxDirection } from "@/hooks/useLedger/types"
+} from "@/ethers-utils"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
-import { useSessionContext } from "@/login"
-import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
-import { useNotifications } from "@/ui/notifications/useNotifications"
+import { sessionState } from "@/login/context/SessionContext/storage"
+import { TokenIdentifier } from "@/tokens/types"
 
-const defaultERC20GasLimit = BigInt(100_000)
-const defaultNativeGasLimit = BigInt(21_000)
+const getEVMGasLimit = async (
+  from: string,
+  to: string,
+  amountNativeUnits: bigint,
+  selectedToken: TokenIdentifier,
+  isSelectedTokenERC20: boolean,
+) => {
+  const defaultGasLimit = isSelectedTokenERC20
+    ? DEFAULT_ERC20_GAS_LIMIT
+    : DEFAULT_NATIVE_GAS_LIMIT
+  try {
+    const callData: BroadcastRequest["data"] = isSelectedTokenERC20
+      ? craftERC20TransferCalldata(selectedToken.address, BigInt(0))
+      : undefined
+
+    const broadcastRequest: BroadcastRequest = {
+      chainId: selectedToken.chainId,
+      to: isSelectedTokenERC20 ? selectedToken.address : to,
+      value: isSelectedTokenERC20 ? BigInt(0) : amountNativeUnits,
+      data: callData,
+    }
+    const gasLimit = await estimateGasLimit(from, broadcastRequest)
+    return gasLimit ?? defaultGasLimit
+  } catch {
+    return defaultGasLimit
+  }
+}
 
 export const useSelectedTokens = () => {
   const { tokenId } = useFormSnapshot()
@@ -60,7 +78,7 @@ export const useSelectedTokens = () => {
   }
 }
 
-const useAmountUnits = () => {
+export const useAmountUnits = () => {
   const { selectedToken } = useSelectedTokens()
   const { amount } = useFormSnapshot()
 
@@ -76,20 +94,72 @@ export const useAmountLimits = () => {
     selectedToken,
     selectedNativeToken,
     selectedTokenBalance,
+    selectedNativeTokenBalance,
     isSelectedTokenERC20,
   } = useSelectedTokens()
-  const gasCosts = useGasCosts()
-  if (gasCosts?.isOutOfGas) {
-    return {
-      minAmount: "0",
-      maxAmount: "0",
+
+  const addresses = useSnapshot(sessionState).addresses
+
+  const { data: networkCostNativeUnits, error } = useSWRImmutable(
+    selectedToken && isSelectedTokenERC20 !== undefined && addresses
+      ? [
+          selectedToken,
+          isSelectedTokenERC20,
+          addresses,
+          "estimateNetworkFeeForSend",
+        ]
+      : null,
+    async ([selectedToken, isSelectedTokenERC20, addresses]) => {
+      const chainUtils = getChainProvider(selectedToken.chainId)
+      switch (chainUtils.family) {
+        case "BTC_TESTNET":
+        case "BTC":
+          const feePerByteSats = await chainUtils.getNetworkFeeSatsPerByte()
+          const bytesRequired = chainUtils.calculateNetworkFeeBytesRequired(
+            2,
+            2,
+            "segwit",
+          )
+          return BigInt(Math.ceil(feePerByteSats * bytesRequired))
+        case "EVM":
+          const broadcastOptions = await estimateTypeAndFees(
+            selectedToken.chainId,
+          )
+          const gasPrice =
+            broadcastOptions.type === 0
+              ? broadcastOptions.gasPrice
+              : broadcastOptions.maxFeePerGas
+
+          const evmAddress = addresses.get("EVM") ?? ZERO_ADDRESS
+          const gasLimit = await getEVMGasLimit(
+            evmAddress,
+            evmAddress,
+            BigInt(0),
+            selectedToken,
+            isSelectedTokenERC20,
+          )
+          return gasPrice * gasLimit
+        default:
+          throw new Error("Unsupported chain family")
+      }
+    },
+    {
+      refreshInterval: 30000,
+      keepPreviousData: true,
+    },
+  )
+
+  useEffect(() => {
+    if (error) {
+      console.error("error", error)
     }
-  }
+  }, [error])
 
   if (
     !selectedToken ||
     !selectedTokenBalance ||
     !selectedNativeToken ||
+    !networkCostNativeUnits ||
     isSelectedTokenERC20 === undefined
   ) {
     return undefined
@@ -97,10 +167,21 @@ export const useAmountLimits = () => {
 
   const minAmount = parseAmount(1, selectedToken.decimals).toString()
 
+  const nativeTokenBalanceUnits = parseUnits(
+    selectedNativeTokenBalance?.amount ?? "0",
+    selectedNativeToken.decimals,
+  )
+  if (nativeTokenBalanceUnits < networkCostNativeUnits) {
+    return {
+      minAmount,
+      maxAmount: "0",
+    }
+  }
+
   let maxAmount = selectedTokenBalance.amount
-  if (!isSelectedTokenERC20 && gasCosts !== undefined) {
+  if (!isSelectedTokenERC20 && networkCostNativeUnits !== undefined) {
     maxAmount = parseAmount(selectedTokenBalance.amount)
-      .sub(parseAmount(gasCosts.maxGasCost, selectedNativeToken.decimals))
+      .sub(parseAmount(networkCostNativeUnits, selectedNativeToken.decimals))
       .toString()
   }
 
@@ -109,355 +190,3 @@ export const useAmountLimits = () => {
     maxAmount,
   }
 }
-
-const useBroadcastRequest = () => {
-  const { toAddress } = useFormSnapshot()
-  const amountUnits = useAmountUnits()
-
-  const { selectedToken, isSelectedTokenERC20 } = useSelectedTokens()
-
-  const formIsReady = selectedToken
-
-  return useSWRImmutable(
-    formIsReady
-      ? [toAddress, amountUnits, selectedToken, isSelectedTokenERC20]
-      : null,
-    ([_to, _amountUnits, selectedToken, isSelectedTokenERC20]) => {
-      const chainId = selectedToken.chainId
-      const amountUnits = _amountUnits ?? BigInt(0)
-      const to = _to ?? ZERO_ADDRESS
-
-      const callData: BroadcastRequest["data"] = isSelectedTokenERC20
-        ? craftERC20TransferCalldata(to, amountUnits)
-        : undefined
-      const broadcastRequest: BroadcastRequest = {
-        chainId,
-        to: isSelectedTokenERC20 ? selectedToken.address : to,
-        value: isSelectedTokenERC20 ? BigInt(0) : amountUnits,
-        data: callData,
-      }
-
-      return broadcastRequest
-    },
-    { keepPreviousData: true },
-  )
-}
-
-export const useBroadcastOptions = () => {
-  const { tokenId } = useFormSnapshot()
-  const selectedChainId = tokenId?.chainId
-
-  return useEstimateTypeAndFees(selectedChainId)
-}
-
-const useGasLimit = () => {
-  const { isSelectedTokenERC20 } = useSelectedTokens()
-  const { data: broadcastRequest } = useBroadcastRequest()
-  const { signer } = useSessionContext()
-  const from = signer?.EVM.address
-  return useSWRImmutable(
-    broadcastRequest && from && isSelectedTokenERC20 !== undefined
-      ? [broadcastRequest, from, isSelectedTokenERC20, "estimateGasLimit"]
-      : null,
-    async ([broadcastRequest, from, isSelectedTokenERC20]) => {
-      const defaultGasLimit = isSelectedTokenERC20
-        ? defaultERC20GasLimit
-        : defaultNativeGasLimit
-      return (await estimateGasLimit(from, broadcastRequest)) ?? defaultGasLimit
-    },
-    { keepPreviousData: true },
-  )
-}
-
-export const useGasCosts = () => {
-  const { data: broadcastOptions } = useBroadcastOptions()
-  const maxFeePerGas =
-    broadcastOptions &&
-    (broadcastOptions.type === 0
-      ? broadcastOptions.gasPrice
-      : broadcastOptions.maxFeePerGas)
-
-  const { data: gasLimit } = useGasLimit()
-  const {
-    selectedToken,
-    selectedNativeToken,
-    selectedNativeTokenBalance,
-    isSelectedTokenERC20,
-  } = useSelectedTokens()
-
-  if (
-    maxFeePerGas === undefined ||
-    gasLimit === undefined ||
-    !selectedToken ||
-    !selectedNativeToken ||
-    isSelectedTokenERC20 === undefined
-  ) {
-    return
-  }
-
-  const maxGasCost = gasLimit * maxFeePerGas
-
-  const nativeTokenBalanceUnits = parseUnits(
-    selectedNativeTokenBalance?.amount ?? "0",
-    selectedNativeToken.decimals,
-  )
-
-  const isOutOfGas = nativeTokenBalanceUnits < maxGasCost
-
-  return {
-    maxGasCost,
-    isOutOfGas,
-  }
-}
-
-export const useTotalCosts = () => {
-  const { amount } = useFormSnapshot()
-  const amountUnits = useAmountUnits()
-  const {
-    selectedToken,
-    selectedTokenBalance,
-    selectedNativeToken,
-    selectedNativeTokenBalance,
-    isSelectedTokenERC20,
-  } = useSelectedTokens()
-  const gasCosts = useGasCosts()
-
-  if (
-    amount === undefined ||
-    amountUnits === undefined ||
-    gasCosts === undefined ||
-    selectedToken === undefined ||
-    selectedTokenBalance === undefined ||
-    selectedNativeToken === undefined ||
-    selectedNativeTokenBalance === undefined ||
-    isSelectedTokenERC20 === undefined
-  ) {
-    return
-  }
-
-  const selectedTokenAmountInUsd = mulWithTokenBalanceUsdPrice(
-    amount,
-    selectedTokenBalance,
-  )
-
-  const maxGasCostUsd = mulWithTokenBalanceUsdPrice(
-    parseAmount(gasCosts.maxGasCost, selectedNativeToken.decimals),
-    selectedNativeTokenBalance,
-  )
-
-  const totalCostUsd =
-    selectedTokenAmountInUsd && maxGasCostUsd
-      ? selectedTokenAmountInUsd.add(maxGasCostUsd).toString()
-      : undefined
-  const totalSelectedTokenValueUnits =
-    amountUnits + (isSelectedTokenERC20 ? BigInt(0) : gasCosts.maxGasCost)
-  const totalSelectedNativeTokenValueUnits =
-    gasCosts.maxGasCost + (isSelectedTokenERC20 ? BigInt(0) : amountUnits)
-
-  return {
-    totalCostUsd,
-    totalSelectedTokenValueUnits,
-    totalSelectedNativeTokenValueUnits,
-  }
-}
-
-export const useIsTransactionValid = (): boolean => {
-  const { toAddress, amount } = useFormSnapshot()
-  const {
-    selectedToken,
-    selectedTokenBalance,
-    selectedNativeToken,
-    selectedNativeTokenBalance,
-  } = useSelectedTokens()
-  const gasCosts = useGasCosts()
-  const amountLimits = useAmountLimits()
-
-  if (
-    !toAddress ||
-    !amount ||
-    !selectedToken ||
-    !selectedTokenBalance ||
-    !selectedNativeToken ||
-    !selectedNativeTokenBalance ||
-    !gasCosts ||
-    !amountLimits
-  ) {
-    console.debug("Transaction is not valid: undefined inputs")
-    return false
-  }
-
-  if (isAddress(toAddress) === false) {
-    console.debug("Transaction is not valid: `to` is not a valid address")
-    return false
-  }
-
-  if (gasCosts.isOutOfGas) {
-    console.debug("Transaction is not valid: out of gas")
-    return false
-  }
-
-  if (!isAmountSafe(amount)) {
-    console.debug("Transaction is not valid: amount is not safe")
-    return false
-  }
-
-  const isAmountZero = parseAmount(amount).isZero()
-  if (isAmountZero) {
-    console.debug("Transaction is not valid: amount is zero")
-    return false
-  }
-
-  const isAmountExceedingMax = parseAmount(amount).gt(
-    parseAmount(amountLimits.maxAmount),
-  )
-  if (isAmountExceedingMax) {
-    console.debug("Transaction is not valid: amount is exceeding max amount")
-    return false
-  }
-
-  const isAmountExceedingMin = parseAmount(amount).lt(
-    parseAmount(amountLimits.minAmount),
-  )
-  if (isAmountExceedingMin) {
-    console.debug("Transaction is not valid: amount is exceeding min amount")
-    return false
-  }
-
-  return true
-}
-
-export const useSubmitTransaction = () => {
-  const { translations } = useTranslation()
-  const sendTranslations = translations.send
-  const { captureEvent } = useAnalytics()
-
-  const { signer } = useSessionContext()
-  const { createNotification, updateNotification } = useNotifications()
-
-  const { mutateBalancesForChain: mutateBalances } = useTokenBalances()
-
-  const { selectedToken, selectedNativeToken } = useSelectedTokens()
-  const { amount } = useFormSnapshot()
-
-  const { data: broadcastRequest } = useBroadcastRequest()
-  const { data: broadcastOptions } = useBroadcastOptions()
-  const { data: gasLimit } = useGasLimit()
-
-  const isTransactionValid = useIsTransactionValid()
-
-  return useCallback(async () => {
-    if (isTransactionValid !== true) {
-      throw new Error(`Cannot send transaction: transaction is not valid`)
-    }
-
-    if (
-      !amount ||
-      !signer ||
-      !selectedToken ||
-      !broadcastRequest ||
-      !broadcastOptions ||
-      gasLimit === undefined
-    ) {
-      throw new Error(`Cannot send transaction: missing data`)
-    }
-
-    const formattedAmount = formatTokenValue(amount, selectedToken.symbol)
-
-    const notificationId = createNotification({
-      message: `${sendTranslations.sending} ${formattedAmount}`,
-      status: "pending",
-    })
-
-    const { address, chainId, symbol } = selectedToken
-    return sendTx(signer.EVM, gasLimit, broadcastRequest, broadcastOptions)
-      .then(({ txResponse, txReceipt }) => {
-        captureEvent({
-          type: AnalyticsEventTypes.SendSucceeded,
-          chainId,
-          symbol,
-          tokenAddress: address,
-          amount: Number(amount),
-        })
-
-        updateNotification({
-          id: notificationId,
-          message: `${sendTranslations.sendSuccess} ${formattedAmount}`,
-          status: "success",
-          autoClose: true,
-        })
-        const gasUsed = txReceipt && txReceipt.gasUsed * txReceipt.gasPrice
-        const gas =
-          gasUsed && selectedNativeToken
-            ? formatUnits(gasUsed, selectedNativeToken.decimals)
-            : NaN.toString()
-
-        addPropagatingTx({
-          hash: txResponse.hash,
-          chainId: chainId,
-          method: "Sent",
-          from: signer.EVM.address,
-          to: txResponse.to ?? "0x0",
-          tokenAddress: address,
-          amount: amount,
-          timestamp: new Date().getTime() / 1000,
-          txDirection: TxDirection.OUTGOING,
-          gas,
-        })
-
-        mutateBalances(chainId)
-      })
-      .catch((e) => {
-        captureEvent({
-          type: AnalyticsEventTypes.SendFailed,
-          chainId,
-          symbol,
-          tokenAddress: address,
-          amount: Number(amount),
-        })
-
-        const msg = `${sendTranslations.sendFailure} ${formattedAmount}`
-        updateNotification({
-          id: notificationId,
-          message: msg,
-          status: "error",
-          autoClose: false,
-        })
-
-        if (e instanceof Error) {
-          console.error(msg, e.message)
-        }
-        throw e
-      })
-  }, [
-    isTransactionValid,
-    amount,
-    signer,
-    selectedToken,
-    broadcastRequest,
-    broadcastOptions,
-    gasLimit,
-    createNotification,
-    sendTranslations.sending,
-    sendTranslations.sendSuccess,
-    sendTranslations.sendFailure,
-    captureEvent,
-    updateNotification,
-    selectedNativeToken,
-    mutateBalances,
-  ])
-}
-
-type UseEstimateTypeAndFeesHook = SWRResponse<BroadcastOptions>
-const useEstimateTypeAndFees = (
-  chainId: number | undefined,
-  options?: SWRConfiguration,
-): UseEstimateTypeAndFeesHook =>
-  useSWRImmutable(
-    chainId ? [chainId, "estimateTypeAndFees"] : null,
-    ([chainId]) => estimateTypeAndFees(chainId),
-    {
-      ...(options ?? {}),
-      refreshInterval: 10000,
-      keepPreviousData: true,
-    },
-  )

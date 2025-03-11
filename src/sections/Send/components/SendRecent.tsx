@@ -5,11 +5,10 @@ import useSWRImmutable from "swr/immutable"
 
 import styles from "../SendView.module.css"
 import { useSelectedTokens } from "../hooks/transaction"
-import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { AVAILABLE_CHAINS, AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { truncateString } from "@/components/Utils/format"
-import { config } from "@/config"
 import { useLedger } from "@/hooks/useLedger"
 import { useSessionContext } from "@/login"
 import { useTranslation } from "@/translations"
@@ -26,7 +25,7 @@ export const SendRecent = (props: {
 
   const { isLoading: isLoadingLedger, multiChainLedger } = useLedger(
     addresses,
-    config.lifiConfig.chainIds,
+    AVAILABLE_CHAINS_IDS,
   )
 
   const recentTransfers = useMemo(() => {

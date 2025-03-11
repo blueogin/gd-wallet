@@ -145,7 +145,7 @@ export const SendRecipient = (props: { inert?: boolean }) => {
         )}
       </GradBox>
 
-      <SendRecent onSelectAddress={(address) => setAddressLike(address)} />
+      <SendRecent onSelectAddress={setAddressLike} />
     </>
   )
 }

@@ -99,9 +99,8 @@ export const ActivityHistory = () => {
           direction: tx.txDirection,
           timeStamp: new Date(tx.timestamp * 1000),
           label:
-            (tx.method ?? tx.txDirection === TxDirection.INCOMING)
-              ? "Received"
-              : "Sent",
+            tx.method ??
+            (tx.txDirection === TxDirection.INCOMING ? "Received" : "Sent"),
           name: token?.name ?? "",
           from: tx.from,
           to: tx.to,

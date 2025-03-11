@@ -5,7 +5,7 @@ import { BITCOIN_CHAIN_ID, BITCOIN_TESTNET_CHAIN_ID } from "@/chain/chain-ids"
 import {
   getBalance,
   getTransactions,
-} from "@/chain/provider/Bitcoin/bitcoinUtils"
+} from "@/chain/provider/Bitcoin/bitcoinServerUtils"
 import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
 import { ZERO_ADDRESS } from "@/ethers-utils"
 
@@ -70,6 +70,10 @@ export const getAllBitcoinTransactions = async (
         ? formatUnits(inputAmount.toString(), 8)
         : formatUnits(outputAmount.toString(), 8)
 
+    //Tx's in mempool are reported with ms precision, whereas confirmed tx's are reported with s precision
+    const digits = Math.round(tatumTx.time).toString().length
+    const timestamp =
+      digits > 10 ? Math.round(tatumTx.time / 1000) : tatumTx.time
     if (to && from) {
       const chainId =
         family === BITCOIN_FAMILY ? BITCOIN_CHAIN_ID : BITCOIN_TESTNET_CHAIN_ID
@@ -77,7 +81,7 @@ export const getAllBitcoinTransactions = async (
         chainId,
         hash: tatumTx.hash,
         amount,
-        timestamp: tatumTx.time,
+        timestamp,
         from,
         to,
         tokenAddress: ZERO_ADDRESS,

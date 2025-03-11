@@ -1,179 +1,150 @@
 "use client"
 
-import { useMemo } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
-import style from "../SendView.module.css"
 import { SendAmount } from "../components/SendAmount"
 import {
   SendConfirmDialog,
   openSendDialog,
 } from "../components/SendConfirmDialog/SendConfirmDialog"
 import { resetFormData, useFormSnapshot } from "../hooks/form"
-import {
-  useBroadcastOptions,
-  useGasCosts,
-  useIsTransactionValid,
-  useSelectedTokens,
-  useSubmitTransaction,
-  useTotalCosts,
-} from "../hooks/transaction"
+import { useSelectedTokens } from "../hooks/transaction"
+import { BTCDialogDetails } from "./SendConfirmDialog/BTCDialogDetails"
+import { EVMDialogDetails } from "./SendConfirmDialog/EVMDialogDetails"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { captureEvent } from "@/analytics/useAnalytics"
+import { getChainProvider } from "@/chain/provider/provider"
 import { SecondaryButton } from "@/components/Form/Button/Button"
-import {
-  formatTokenValue,
-  formatTokenWithUSDValue,
-  formatUSDValue,
-  truncateString,
-} from "@/components/Utils/format"
-import { formatUnits, parseAmount } from "@/ethers-utils"
+import { formatTokenValue } from "@/components/Utils/format"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
-import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
+import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useTranslation } from "@/translations"
-import Typography from "@/ui/typography/Typography"
+import {
+  createNotification,
+  updateNotification,
+} from "@/ui/notifications/notificationStore"
 
 export function SendReview() {
-  const gasCosts = useGasCosts()
-  const totalCosts = useTotalCosts()
-
   const { translations, locale } = useTranslation()
   const sendTranslations = translations.send
 
   const gotoHome = useRouteTransition(`/${locale}`)
 
   const useFormSnap = useFormSnapshot()
-  const { toAddress, amount, toEns } = useFormSnap
+  const { amount, toAddress } = useFormSnap
 
-  const isTransactionValid = useIsTransactionValid()
-  const submitTransaction = useSubmitTransaction()
+  const { mutateBalancesForChain } = useTokenBalances()
 
-  const {
-    selectedNativeTokenBalance,
-    selectedToken,
-    selectedNativeToken,
-    isSelectedTokenERC20,
-  } = useSelectedTokens()
+  const { selectedToken } = useSelectedTokens()
 
-  const { data: broadcastOptions } = useBroadcastOptions()
+  const [isValid, setIsValid] = useState(false)
+
+  //TODO : Refactor later, this is a bit ugly but made like this to avoid changing EVM handling too much
+  const submitTransaction = useRef<() => Promise<unknown>>(async () => {})
+  const setSubmitTransaction = useCallback((fn: () => Promise<unknown>) => {
+    submitTransaction.current = fn
+  }, [])
+
+  useEffect(() => {
+    setIsValid(false)
+  }, [selectedToken])
 
   const handleConfirm = async () => {
+    if (!amount || !selectedToken) {
+      throw new Error("Amount or selectedToken is missing")
+    }
+
     const status = await openSendDialog()
     if (status !== "accepted") return null
 
-    submitTransaction()
+    const formattedAmount = formatTokenValue(amount, selectedToken.symbol)
+    const notificationId = createNotification({
+      message: `${sendTranslations.sending} ${formattedAmount}`,
+      status: "pending",
+    })
+
+    submitTransaction
+      .current()
+      .then(() => {
+        captureEvent({
+          type: AnalyticsEventTypes.SendSucceeded,
+          chainId: selectedToken.chainId,
+          symbol: selectedToken.symbol,
+          tokenAddress: selectedToken.address,
+          amount: Number(amount),
+        })
+        updateNotification({
+          id: notificationId,
+          message: `${sendTranslations.sendSuccess} ${formattedAmount}`,
+          status: "success",
+          autoClose: true,
+        })
+        mutateBalancesForChain(selectedToken.chainId)
+      })
+      .catch((error) => {
+        captureEvent({
+          type: AnalyticsEventTypes.SendFailed,
+          chainId: selectedToken.chainId,
+          symbol: selectedToken.symbol,
+          tokenAddress: selectedToken.address,
+          amount: Number(amount),
+        })
+
+        const msg = `${sendTranslations.sendFailure} ${formattedAmount}`
+        updateNotification({
+          id: notificationId,
+          message: msg,
+          status: "error",
+          autoClose: false,
+        })
+
+        if (error instanceof Error) {
+          console.error(msg, error.message)
+        }
+      })
+      .finally(() => {
+        setSubmitTransaction(async () => {})
+      })
     resetFormData()
     gotoHome()
   }
 
-  const maxGasFee = useMemo(() => {
-    if (!gasCosts || !selectedNativeTokenBalance || !selectedNativeToken)
-      return "N/A"
-    const maxGasCostUsd = mulWithTokenBalanceUsdPrice(
-      parseAmount(gasCosts?.maxGasCost, selectedNativeToken.decimals),
-      selectedNativeTokenBalance,
-    )?.toString()
+  const chainProvider = selectedToken && getChainProvider(selectedToken.chainId)
+  if (!chainProvider) {
+    return null
+  }
 
-    return maxGasCostUsd !== undefined
-      ? formatTokenWithUSDValue(
-          formatUnits(gasCosts.maxGasCost, selectedNativeToken.decimals),
-          maxGasCostUsd,
-          selectedNativeToken.symbol,
-        )
-      : "N/A"
-  }, [gasCosts, selectedNativeTokenBalance, selectedNativeToken])
-
-  const maxFeePerGas = formatTokenValue(
-    parseAmount(
-      broadcastOptions?.type === 0
-        ? broadcastOptions.gasPrice
-        : (broadcastOptions?.maxFeePerGas ?? 0),
-      9,
-    ).toString(),
-    "GWEI",
-  )
-
-  const totalCost = (
-    <>
-      {totalCosts?.totalCostUsd &&
-        `(${formatUSDValue(totalCosts.totalCostUsd)}) `}
-      {formatTokenValue(
-        parseAmount(
-          totalCosts?.totalSelectedNativeTokenValueUnits ?? 0,
-          selectedNativeToken?.decimals,
-        ).toString(),
-        selectedNativeToken?.symbol,
-      )}
-      {isSelectedTokenERC20 &&
-        ` + ${formatTokenValue(amount ?? 0, selectedToken?.symbol ?? "")}`}
-    </>
-  )
+  const isAddressValid = toAddress && chainProvider.isValidAddress(toAddress)
+  const isAmountValid = amount && Number(amount) > 0
 
   return (
     <>
-      {selectedToken ? (
-        <SecondaryButton disabled={!isTransactionValid} onClick={handleConfirm}>
-          {sendTranslations.reviewTxBtnLabel}
-        </SecondaryButton>
-      ) : null}
+      <SecondaryButton
+        disabled={!isAddressValid || !isAmountValid}
+        onClick={handleConfirm}
+      >
+        {sendTranslations.reviewTxBtnLabel}
+      </SecondaryButton>
 
       <SendConfirmDialog
         acceptBtnLabel={sendTranslations.confirmBtnLabel}
         rejectBtnLabel={sendTranslations.cancelBtnLabel}
-        disableAcceptBtn={!isTransactionValid}
+        disableAcceptBtn={!isAddressValid || !isAmountValid || !isValid}
       >
         <SendAmount inert={true} />
-
-        <div className={style.sendReviewInfo}>
-          <div className={style.sendReviewInfoLine}>
-            <Typography style="14-600" color="--color-grey" align="left">
-              {sendTranslations.to}
-            </Typography>
-            <Typography style="14-400" align="right">
-              {toEns
-                ? `(${toEns}) ${truncateString(toAddress, 6, 6)}`
-                : truncateString(toAddress, 8, 8)}
-            </Typography>
-          </div>
-
-          <div className={style.sendReviewInfoLine}>
-            <Typography style="14-600" color="--color-grey" align="left">
-              {sendTranslations.maxGasFee}
-            </Typography>
-            <Typography style="14-400" align="right">
-              {maxGasFee}
-            </Typography>
-          </div>
-
-          <div className={style.sendReviewInfoLine}>
-            <Typography style="14-600" color="--color-grey" align="left">
-              {sendTranslations.maxFeePerGas}
-            </Typography>
-            <Typography style="14-400" align="right">
-              {maxFeePerGas}
-            </Typography>
-          </div>
-
-          <div className={style.sendReviewInfoLine}>
-            <Typography style="14-600" color="--color-grey" align="left">
-              {sendTranslations.totalCost}
-            </Typography>
-            <Typography style="14-400" align="right">
-              {totalCost}
-            </Typography>
-          </div>
-        </div>
-
-        <div className={style.sendReviewDisclaimer}>
-          {isTransactionValid ? (
-            <Typography style="12-400" color="--color-grey" align="center">
-              {sendTranslations.sendDisclaimer}
-            </Typography>
-          ) : (
-            <Typography style="12-400" color="--color-red" align="center">
-              {sendTranslations.insufficientResourcesForGas(
-                selectedNativeToken?.symbol ?? "",
-              )}
-            </Typography>
-          )}
-        </div>
+        {chainProvider.family === "EVM" && (
+          <EVMDialogDetails
+            setSubmitTransaction={setSubmitTransaction}
+            setIsValid={setIsValid}
+          />
+        )}
+        {(chainProvider.family === "BTC" ||
+          chainProvider.family === "BTC_TESTNET") && (
+          <BTCDialogDetails
+            setSubmitTransaction={setSubmitTransaction}
+            setIsValid={setIsValid}
+          />
+        )}
       </SendConfirmDialog>
     </>
   )

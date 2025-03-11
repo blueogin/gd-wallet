@@ -1,12 +1,34 @@
 import * as bitcoin from "bitcoinjs-lib"
-import { FixedNumber, parseUnits } from "ethers/utils"
+import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 
-import { getBalance } from "./bitcoinUtils"
+import {
+  broadcastTransaction,
+  getBalance,
+  getNetworkFeeSatsPerByte,
+  getUnspentUtxos,
+} from "./bitcoinServerUtils"
 import { BitcoinProvider } from "./types"
 import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
 import { parseAmountWei } from "@/ethers-utils/utils"
 import { getAllBitcoinTransactions } from "@/hooks/useLedger/tatumBitcoinHandler"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
+
+const DUST_AMOUNT = 296
+
+const calculateTransactionSizeBytes = (
+  inputs: number,
+  outputs: number,
+  type: "segwit" | "legacy",
+) => {
+  switch (type) {
+    case "segwit":
+      return 10 + inputs * 69 + outputs * 31
+    case "legacy":
+      return 10 + inputs * 148 + outputs * 34
+    default:
+      throw new Error("Invalid type", type)
+  }
+}
 
 export const getBitcoinProvider = (
   family: typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
@@ -17,6 +39,7 @@ export const getBitcoinProvider = (
       : bitcoin.networks.testnet
   return {
     family,
+    DUST_AMOUNT,
     getAddressForName: async () => Promise.resolve(null),
     getNameForAddress: async () => Promise.resolve(null),
     isValidAddress: (address) => {
@@ -47,5 +70,90 @@ export const getBitcoinProvider = (
     },
     getTransactions: async (_, address) =>
       getAllBitcoinTransactions(family, address),
+
+    getNetworkFeeSatsPerByte: async () => {
+      const result = await getNetworkFeeSatsPerByte(family)
+      return result.medium
+    },
+
+    calculateNetworkFeeBytesRequired: calculateTransactionSizeBytes,
+
+    createSendToPSBT: async (
+      fromAddress,
+      toAddress,
+      amountSats,
+      feePerByteSats,
+    ) => {
+      const psbt = new bitcoin.Psbt({ network })
+
+      const indicativeNetworkFeeSats =
+        calculateTransactionSizeBytes(2, 2, "segwit") * feePerByteSats
+      const amountRequiredSats =
+        amountSats + BigInt(Math.ceil(indicativeNetworkFeeSats))
+
+      const unspentUtxos = await getUnspentUtxos(
+        family,
+        fromAddress,
+        Number(formatUnits(amountRequiredSats, 8)),
+      )
+      //Add Inputs
+      let totalValueSats = BigInt(0)
+      for (const utxo of unspentUtxos) {
+        if (totalValueSats > amountRequiredSats) {
+          break
+        }
+        const utxoValueSats = parseUnits(utxo.value.toString(), 8)
+        totalValueSats += utxoValueSats
+        const witnessUtxoScript = bitcoin.address.toOutputScript(
+          utxo.address,
+          bitcoin.networks.testnet,
+        )
+
+        psbt.addInput({
+          hash: utxo.txHash,
+          index: utxo.index,
+          witnessUtxo: {
+            script: witnessUtxoScript,
+            value: Number(utxoValueSats),
+          },
+        })
+      }
+
+      if (totalValueSats < amountRequiredSats) {
+        throw new Error("Insufficient funds")
+      }
+
+      const transactionSizeBytes = calculateTransactionSizeBytes(
+        psbt.inputCount,
+        2,
+        "segwit",
+      )
+
+      const networkFeeSats = BigInt(
+        Math.ceil(transactionSizeBytes * feePerByteSats),
+      )
+      const changeSats = totalValueSats - amountSats - networkFeeSats
+
+      //Add Outpus
+      psbt.addOutput({
+        address: toAddress,
+        value: Number(amountSats),
+      })
+
+      //Else it's added as additional network Fee
+      if (changeSats > DUST_AMOUNT) {
+        psbt.addOutput({
+          address: fromAddress,
+          value: Number(changeSats),
+        })
+      }
+      return psbt
+    },
+
+    broadcastTransaction: async (tx) => {
+      const txHex = tx.toHex()
+      const txid = await broadcastTransaction(family, txHex)
+      return txid.txId
+    },
   }
 }
