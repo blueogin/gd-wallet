@@ -249,7 +249,25 @@ export default function RouteSlider() {
 
     try {
       //Clone the selected route to make structuredClone work by LIFI SDK
-      const routeExtendedPromise = executeRoute(deepClone(selectedRoute))
+      const routeExtendedPromise = executeRoute(deepClone(selectedRoute), {
+        acceptExchangeRateUpdateHook: async ({
+          toToken,
+          oldToAmount,
+          newToAmount,
+        }) => {
+          const oldAmount = parseUnits(oldToAmount, toToken.decimals)
+          const newAmount = parseUnits(newToAmount, toToken.decimals)
+          const newAmountThreshold = (oldAmount * BigInt(100)) / BigInt(105)
+          console.log(
+            "Accept exchange rate update hook",
+            toToken,
+            oldAmount,
+            newAmount,
+            newAmountThreshold,
+          )
+          return newAmount >= newAmountThreshold
+        },
+      })
       gotoHome()
 
       const routeExtended = await routeExtendedPromise

@@ -65,6 +65,10 @@ const initializeViemAccount = (signer: EVMSigner | undefined) => {
       ) as Promise<Hex>
     },
     async signTypedData(data) {
+      if (data.types) {
+        // In ethers, the EIP712Domain is implied and needs to be removed from the object
+        delete data.types.EIP712Domain
+      }
       return (await signer.signTypedData(
         data.domain as TypedDataDomain,
         data.types as Record<string, TypedDataField[]>,

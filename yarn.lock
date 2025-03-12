@@ -726,31 +726,33 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lifi/sdk@npm:^3.4.2":
-  version: 3.5.4
-  resolution: "@lifi/sdk@npm:3.5.4"
+"@lifi/sdk@npm:^3.6.1":
+  version: 3.6.1
+  resolution: "@lifi/sdk@npm:3.6.1"
   dependencies:
     "@bigmi/core": "npm:^0.1.1"
-    "@lifi/types": "npm:^16.8.1"
+    "@lifi/types": "npm:^17.5.0"
     "@noble/curves": "npm:^1.8.1"
     "@solana/wallet-adapter-base": "npm:^0.9.23"
     "@solana/web3.js": "npm:^1.98.0"
     bech32: "npm:^2.0.0"
     bitcoinjs-lib: "npm:^7.0.0-rc.0"
     bs58: "npm:^6.0.0"
-    viem: "npm:^2.23.2"
+    viem: "npm:^2.23.9"
   peerDependencies:
     "@solana/wallet-adapter-base": ^0.9.0
     "@solana/web3.js": ^1.98.0
     viem: ^2.21.0
-  checksum: 10c0/a18fa67d2b24ca03dc987e3d675d96ac82b4c14b654d1d7d3187398519d1a819be37e056769c1256998e7afa4485cec908a2ff51a5d9348b866ce4f319f23f4b
+  checksum: 10c0/d3d49f10b96ad1a5bddff5c40453265f7bc9eb2a77bd7c7c14bf81e9b04fe1ba136e09bae2437ddd624b1f981d9cb6e1bb7f63b9af0e86969100025b765a3bd2
   languageName: node
   linkType: hard
 
-"@lifi/types@npm:^16.8.1":
-  version: 16.10.0
-  resolution: "@lifi/types@npm:16.10.0"
-  checksum: 10c0/af62f9bc14aed6e87cc7969be34526b299ae26bc862c8077d8bed5259170e2cbb02f7fdf641360b9d2eb1dd47ac827d99a50050185872e78fd0974858b39e30b
+"@lifi/types@npm:^17.5.0":
+  version: 17.5.0
+  resolution: "@lifi/types@npm:17.5.0"
+  dependencies:
+    viem: "npm:^2.23.5"
+  checksum: 10c0/cec0ea65a08a3c0f69c6e16cefe644f62e4e3398ffecd23d25adeda40e63190b2bf68e3e000172f5776ba287452d37ed1987eff240f2a4b2b538a251d4a08696
   languageName: node
   linkType: hard
 
@@ -5424,7 +5426,7 @@ __metadata:
     "@bitcoin-js/tiny-secp256k1-asmjs": "npm:^2.2.3"
     "@gooddollar/goodprotocol": "npm:^2.0.29"
     "@hcaptcha/react-hcaptcha": "npm:^1.12.0"
-    "@lifi/sdk": "npm:^3.4.2"
+    "@lifi/sdk": "npm:^3.6.1"
     "@lottiefiles/react-lottie-player": "npm:^3.6.0"
     "@next/bundle-analyzer": "npm:^14.2.15"
     "@react-hookz/web": "npm:^25.1.0"
@@ -7234,6 +7236,26 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/f556804e7246cc8aa56e43c6bb91302a792649638afe086a86ed3a71a5a583c05d3ad4318b212835cb8167fe561024db1625253c118018380393e161af3c3edf
+  languageName: node
+  linkType: hard
+
+"ox@npm:0.6.9":
+  version: 0.6.9
+  resolution: "ox@npm:0.6.9"
+  dependencies:
+    "@adraffy/ens-normalize": "npm:^1.10.1"
+    "@noble/curves": "npm:^1.6.0"
+    "@noble/hashes": "npm:^1.5.0"
+    "@scure/bip32": "npm:^1.5.0"
+    "@scure/bip39": "npm:^1.4.0"
+    abitype: "npm:^1.0.6"
+    eventemitter3: "npm:5.0.1"
+  peerDependencies:
+    typescript: ">=5.4.0"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/02a7ea9795eaac0a7a672e983094f62ae6f19b7d0c786e6d7ef4584683faf535b5b133e42452dd3abb77115382e16b2cb5c0f629d5a0f2b80832c47756e0ecd1
   languageName: node
   linkType: hard
 
@@ -9524,7 +9546,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"viem@npm:^2.22.21, viem@npm:^2.23.2":
+"viem@npm:^2.22.21":
   version: 2.23.6
   resolution: "viem@npm:2.23.6"
   dependencies:
@@ -9542,6 +9564,27 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/6879cc5c69c9fd2087eb7ca1818c7a4585d57b4d4791827a4390b7f6b5593dfe98fa524e3a4461c50420cd498930c5fe5f3cef8b01c0f22682f58f1c2c0a7d8c
+  languageName: node
+  linkType: hard
+
+"viem@npm:^2.23.5, viem@npm:^2.23.9":
+  version: 2.23.10
+  resolution: "viem@npm:2.23.10"
+  dependencies:
+    "@noble/curves": "npm:1.8.1"
+    "@noble/hashes": "npm:1.7.1"
+    "@scure/bip32": "npm:1.6.2"
+    "@scure/bip39": "npm:1.5.4"
+    abitype: "npm:1.0.8"
+    isows: "npm:1.0.6"
+    ox: "npm:0.6.9"
+    ws: "npm:8.18.1"
+  peerDependencies:
+    typescript: ">=5.0.4"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/85f2f36ca586c5f6a0c50a052170b5c7a1a07fa7336fd0a1daa1fc627d9724202c66b3ddb7ccc76d6eb0f8402210ed154a74db942122cee44b1da778b366e07c
   languageName: node
   linkType: hard
 
@@ -9767,6 +9810,21 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ws@npm:8.18.1, ws@npm:^8.5.0":
+  version: 8.18.1
+  resolution: "ws@npm:8.18.1"
+  peerDependencies:
+    bufferutil: ^4.0.1
+    utf-8-validate: ">=5.0.2"
+  peerDependenciesMeta:
+    bufferutil:
+      optional: true
+    utf-8-validate:
+      optional: true
+  checksum: 10c0/e498965d6938c63058c4310ffb6967f07d4fa06789d3364829028af380d299fe05762961742971c764973dce3d1f6a2633fe8b2d9410c9b52e534b4b882a99fa
+  languageName: node
+  linkType: hard
+
 "ws@npm:^7.3.1, ws@npm:^7.5.1, ws@npm:^7.5.10":
   version: 7.5.10
   resolution: "ws@npm:7.5.10"
@@ -9779,21 +9837,6 @@ __metadata:
     utf-8-validate:
       optional: true
   checksum: 10c0/bd7d5f4aaf04fae7960c23dcb6c6375d525e00f795dd20b9385902bd008c40a94d3db3ce97d878acc7573df852056ca546328b27b39f47609f80fb22a0a9b61d
-  languageName: node
-  linkType: hard
-
-"ws@npm:^8.5.0":
-  version: 8.18.1
-  resolution: "ws@npm:8.18.1"
-  peerDependencies:
-    bufferutil: ^4.0.1
-    utf-8-validate: ">=5.0.2"
-  peerDependenciesMeta:
-    bufferutil:
-      optional: true
-    utf-8-validate:
-      optional: true
-  checksum: 10c0/e498965d6938c63058c4310ffb6967f07d4fa06789d3364829028af380d299fe05762961742971c764973dce3d1f6a2633fe8b2d9410c9b52e534b4b882a99fa
   languageName: node
   linkType: hard
 
