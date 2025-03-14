@@ -1,3 +1,5 @@
+import type { ISigner } from "@/login/types"
+
 export enum AnalyticsEventTypes {
   LoggedIn = "LoggedIn",
   LoggedOut = "LoggedOut",
@@ -120,6 +122,7 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.PublicKeyCopied
+      family: keyof ISigner
     }
   | {
       type: AnalyticsEventTypes.TermsOfUseTabSelected

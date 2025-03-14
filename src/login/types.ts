@@ -22,7 +22,7 @@ export type ISigner = {
   BTC: BTCSigner
   BTC_TESTNET?: BTCSigner
 
-  DOGE: DogeSigner
+  DOGE?: DogeSigner
   DOGE_TESTNET?: DogeSigner
 }
 

@@ -2,12 +2,16 @@
 
 import Image from "next/image"
 import { useEffect, useState } from "react"
+import { IoCopyOutline } from "react-icons/io5"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 
+import { ChainSelectorSliderRow } from "./ActivityHistory/ChainSelectorSliderRow"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { AVAILABLE_CHAINS, AVAILABLE_CHAINS_IDS } from "@/chain/chains"
+import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { formatUSDValue } from "@/components/Utils/format"
-import CopyButton from "@/components/copy-button/CopyButton"
+import copyButtonStyle from "@/components/copy-button/CopyButton.module.css"
 import { useSessionContext } from "@/login"
 import { useTranslation } from "@/translations"
 import { createNotification } from "@/ui/notifications/notificationStore"
@@ -27,8 +31,9 @@ export const ProfileCard = ({
   isLoadingValue,
 }: ProfileCardProps) => {
   const { translations } = useTranslation()
-  const { signer } = useSessionContext()
+  const { signer, addresses } = useSessionContext()
   const { captureEvent } = useAnalytics()
+  const [isBottomSliderOpen, setIsBottomSliderOpen] = useState(false)
   const [cachedSrc, setCachedSrc] = useState<string | null>(null)
   const [isLoadingImage, setIsLoadingImage] = useState(false)
 
@@ -46,9 +51,17 @@ export const ProfileCard = ({
       ? formatUSDValue(aggregatedUsdValue)
       : undefined
 
-  const handleCopyPublicKey = async () => {
-    captureEvent({ type: AnalyticsEventTypes.PublicKeyCopied })
-
+  const handleCopyPublicKey = async (chainId: number) => {
+    const chain = AVAILABLE_CHAINS.get(chainId)
+    const address = chain && addresses?.get(chain?.family)
+    if (!address) {
+      return
+    }
+    navigator.clipboard.writeText(address)
+    captureEvent({
+      type: AnalyticsEventTypes.PublicKeyCopied,
+      family: chain.family,
+    })
     createNotification({
       message: translations.options.copiedPublicKey,
       status: "success",
@@ -102,13 +115,35 @@ export const ProfileCard = ({
           </div>
 
           <div className="absolute top-5 right-5 justify-center">
-            <CopyButton
-              text={signer?.EVM.address}
-              onClick={handleCopyPublicKey}
+            <IoCopyOutline
+              size={138}
+              color={"rgb(26, 133, 255)"}
+              className={copyButtonStyle.btn}
+              onClick={() => setIsBottomSliderOpen(true)}
             />
           </div>
         </div>
       </div>
+      <BottomSlider
+        isOpen={isBottomSliderOpen}
+        setIsOpen={setIsBottomSliderOpen}
+      >
+        <div className="divide-y divide-gray-2 px-1">
+          {AVAILABLE_CHAINS_IDS.map((chainId) => {
+            return (
+              <ChainSelectorSliderRow
+                key={chainId}
+                chainId={chainId}
+                onClick={() => {
+                  handleCopyPublicKey(chainId)
+                  setIsBottomSliderOpen(false)
+                }}
+                selected={false}
+              />
+            )
+          })}
+        </div>
+      </BottomSlider>
     </div>
   )
 }

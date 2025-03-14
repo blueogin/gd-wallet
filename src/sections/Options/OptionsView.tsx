@@ -17,7 +17,6 @@ import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomShee
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { truncateString } from "@/components/Utils/format"
 import VersionTag from "@/components/VersionTag/VersionTag"
-import { config } from "@/config"
 import { ISigner, useSessionContext } from "@/login"
 import { getPrivateKey } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
@@ -48,8 +47,8 @@ export default function OptionsView() {
     })
 
     if (status === "accepted") {
-      const privateKey = getPrivateKey(selectedChainType, session?.masterSeed)
-      navigator.clipboard.writeText(privateKey ?? "")
+      const privateKey = getPrivateKey(selectedChainType, session.masterSeed)
+      navigator.clipboard.writeText(privateKey)
       captureEvent({ type: AnalyticsEventTypes.PrivateKeyCopied })
       setSelectedChainType(undefined)
       createNotification({
@@ -66,7 +65,10 @@ export default function OptionsView() {
 
     if (!key) return
     navigator.clipboard.writeText(key)
-    captureEvent({ type: AnalyticsEventTypes.PublicKeyCopied })
+    captureEvent({
+      type: AnalyticsEventTypes.PublicKeyCopied,
+      family: selectedChainType,
+    })
     setSelectedChainType(undefined)
     createNotification({
       message: optionsTranslations.copiedPublicKey,
@@ -84,7 +86,6 @@ export default function OptionsView() {
   const accountsLines = signer
     ? Object.keys(signer)
         .map((key) => {
-          if (key !== "EVM" && config.env === "production") return null
           const account = signer[key as keyof ISigner]
           if (!account) return null
           return (

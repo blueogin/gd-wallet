@@ -75,26 +75,26 @@ export const getPrivateKeySession = async (
     network: bitcoin.networks.bitcoin,
   })
 
-  const dogePubKey = root
-    .derive(DerivationPaths["DOGE"])
-    .publicKey?.toString("hex")
-
-  if (!dogePubKey) {
-    throw new Error("Could not derive Doge public key")
-  }
-
   const signer: ISigner = {
     EVM: evmWallet,
     BTC: {
       address: await getBitcoinAddress(btcKeyPair, bitcoin.networks.bitcoin),
       signPsbt: async (psbt: bitcoin.Psbt) => bitcoinSigner(btcKeyPair, psbt),
     },
-    DOGE: {
-      address: dogePubKey,
-    },
   }
 
   if (config.includeTestnetTokens) {
+    const dogePubKey = root
+      .derive(DerivationPaths["DOGE"])
+      .publicKey?.toString("hex")
+
+    if (!dogePubKey) {
+      throw new Error("Could not derive Doge public key")
+    }
+    signer.DOGE = {
+      address: dogePubKey,
+    }
+
     const btcTestnetPrivKey = root.derive(
       DerivationPaths["BTC_TESTNET"],
     ).privateKey
