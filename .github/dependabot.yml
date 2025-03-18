@@ -11,12 +11,13 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     groups: 
-      turbo-deps:
+      react-next-deps:
         patterns:
-          - "turbo"
-          - "eslint-config-turbo"
-      next-deps:
-        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+          - "eslint-plugin-react"
           - "next"
           - "@next/*"
           - "eslint-config-next"
@@ -24,13 +25,6 @@ updates:
         patterns:
           - "typescript"
           - "@typescript-eslint/*"
-      react-deps:
-        patterns:
-          - "react"
-          - "react-dom"
-          - "@types/react"
-          - "@types/react-dom"
-          - "eslint-plugin-react"
       lodash-deps:
         patterns:
           - "lodash"
