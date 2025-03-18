@@ -106,7 +106,7 @@ export const getBitcoinProvider = (
         totalValueSats += utxoValueSats
         const witnessUtxoScript = bitcoin.address.toOutputScript(
           utxo.address,
-          bitcoin.networks.testnet,
+          network,
         )
 
         psbt.addInput({
