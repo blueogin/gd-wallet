@@ -66,6 +66,7 @@ export type AnalyticsEvent =
       type: AnalyticsEventTypes.GoodDollarClaimSucceeded
       chainId: number
       amount: number
+      usdAmount: number
     }
   | {
       type: AnalyticsEventTypes.GoodDollarClaimFailed
@@ -75,6 +76,7 @@ export type AnalyticsEvent =
       type: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded
       chainId: number
       amount: number
+      usdAmount: number
     }
   | {
       type: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed
@@ -92,6 +94,7 @@ export type AnalyticsEvent =
       chainId: number
       symbol: string
       amount: number
+      usdAmount: number
       tokenAddress: string
     }
   | {
@@ -172,6 +175,7 @@ export type AnalyticsEvent =
       fromTokenSymbol: string
       toTokenSymbol: string
       amount: string
+      usdAmount: number
     }
   | {
       type: AnalyticsEventTypes.SwapFailed

@@ -143,6 +143,7 @@ export default function GoodDollarView() {
   const {
     balances,
     tokens,
+    prices,
     mutateBalancesForChain: mutateBalances,
   } = useTokenBalances()
 
@@ -299,6 +300,10 @@ export default function GoodDollarView() {
         const currentClaim = claim
           .claim()
           .then(({ txResponse, txReceipt }) => {
+            const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
+            const tokenPrice = prices?.get(chainId)?.get(tokenAddress)
+            const usdAmount = tokenPrice ? Number(tokenPrice) * amount : 0
+
             captureEvent({
               type:
                 type === "daily"
@@ -306,6 +311,7 @@ export default function GoodDollarView() {
                   : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded,
               chainId,
               amount,
+              usdAmount,
             })
 
             updateNotification({
@@ -329,7 +335,7 @@ export default function GoodDollarView() {
               //The tx-response received, is for the wallet -> contract invocation :
               from: txResponse.to ?? "0x0",
               to: txResponse.from ?? "0x0",
-              tokenAddress: getG$ContractAddress(chainId, "GoodDollar"),
+              tokenAddress,
               amount: amount.toString(),
               timestamp: new Date().getTime() / 1000,
               txDirection: TxDirection.INCOMING,
@@ -355,11 +361,7 @@ export default function GoodDollarView() {
                 acceptBtnText,
               })
             }
-
-            const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
-            if (tokenAddress) {
-              mutateBalances(chainId)
-            }
+            mutateBalances(chainId)
           })
           .catch((e: Error) => {
             captureEvent({

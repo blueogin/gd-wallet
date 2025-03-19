@@ -54,7 +54,7 @@ export default function WalletSection({
     [authProvider, setDefaultLoginMethod],
   )
 
-  const { balances, isValidating } = useTokenBalances()
+  const { tokens, balances, isValidating } = useTokenBalances()
   const { sessions, initializeWalletConnect } = useSnapshot(walletConnectState)
 
   const { title, subtitle, onBack } = useBottomSheetSnapshot()
@@ -70,14 +70,12 @@ export default function WalletSection({
 
   useDebouncedEffect(
     () => {
-      if (balances?.aggregatedUsdValue && !isValidating) {
-        const netWorth = parseFloat(balances.aggregatedUsdValue)
-        if (!isNaN(netWorth)) {
-          updateNetWorth(netWorth)
-        }
+      if (isValidating || !balances || !tokens) {
+        return
       }
+      updateNetWorth(balances, tokens)
     },
-    [balances?.aggregatedUsdValue, isValidating, updateNetWorth],
+    [balances, tokens, isValidating, updateNetWorth],
     5000,
   )
 

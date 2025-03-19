@@ -33,7 +33,7 @@ export function SendReview() {
   const useFormSnap = useFormSnapshot()
   const { amount, toAddress } = useFormSnap
 
-  const { mutateBalancesForChain } = useTokenBalances()
+  const { prices, mutateBalancesForChain } = useTokenBalances()
 
   const { selectedToken } = useSelectedTokens()
 
@@ -66,12 +66,16 @@ export function SendReview() {
     submitTransaction
       .current()
       .then(() => {
+        const tokenAmount = Number(amount)
+        const usdPrice = prices?.getBy(selectedToken)
+        const usdAmount = usdPrice ? Number(usdPrice) * tokenAmount : 0
         captureEvent({
           type: AnalyticsEventTypes.SendSucceeded,
           chainId: selectedToken.chainId,
           symbol: selectedToken.symbol,
           tokenAddress: selectedToken.address,
-          amount: Number(amount),
+          amount: tokenAmount,
+          usdAmount,
         })
         updateNotification({
           id: notificationId,

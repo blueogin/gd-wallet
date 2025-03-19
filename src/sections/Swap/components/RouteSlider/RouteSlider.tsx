@@ -294,6 +294,7 @@ export default function RouteSlider() {
           fromTokenSymbol: selectedRoute.fromToken.symbol,
           toTokenSymbol: selectedRoute.toToken.symbol,
           amount: formattedAmount,
+          usdAmount: Number(selectedRoute.fromAmountUSD),
         })
         mutateBalances(selectedRoute.fromChainId)
         mutateBalances(selectedRoute.toChainId)

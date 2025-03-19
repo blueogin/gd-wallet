@@ -11,7 +11,9 @@ import {
 
 import type { AnalyticsEvent } from "./types"
 import { config } from "@/config"
+import { Balances } from "@/hooks/useTokenBalances/fetchers/balances"
 import type { Addresses } from "@/login"
+import { Tokens } from "@/tokens/types"
 
 const amplitudeApiKey = config.amplitudeConfig.apiKey
 
@@ -48,13 +50,21 @@ export const captureEvent = (event: AnalyticsEvent) => {
     track(type, { ...rest })
   }
 }
-
-export const updateNetWorth = (netWorth: number) => {
+export const updateNetWorth = (balances: Balances, tokens: Tokens) => {
   if (amplitudeApiKey) {
-    const netWorthIdentifier = new Identify()
-    netWorthIdentifier.set("valueUsd", netWorth)
-    identify(netWorthIdentifier)
     // https://amplitude.com/docs/sdks/analytics/browser/browser-sdk-2#user-properties
+    //https://amplitude.com/docs/analytics/charts/cart-analysis
+    const amplitudeIdentifier = new Identify()
+    amplitudeIdentifier.set("valueUsd", Number(balances.aggregatedUsdValue))
+    const assets = balances.byUsdValue.map((balance) => ({
+      chainId: balance.chainId,
+      address: balance.address,
+      symbol: tokens.get(balance.chainId)?.get(balance.address)?.symbol ?? "NA",
+      amount: Number(balance.amount),
+      usdValue: balance.hasValue ? Number(balance.usdValue) : 0,
+    }))
+    amplitudeIdentifier.set("assets", assets)
+    identify(amplitudeIdentifier)
   }
 }
 
