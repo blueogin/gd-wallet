@@ -66,6 +66,9 @@ export const SendRecipient = (props: { inert?: boolean }) => {
 
   if (!selectedToken) return null
 
+  const chainProvider = getChainProvider(selectedToken.chainId)
+  const toPlaceHolder = sendTranslations.toPlaceholder[chainProvider.family]
+
   return (
     <>
       <GradBox
@@ -107,7 +110,7 @@ export const SendRecipient = (props: { inert?: boolean }) => {
               className={styles.sendRecipientInput}
               type="text"
               value={addressLike || ""}
-              placeholder={sendTranslations.toPlaceholder}
+              placeholder={toPlaceHolder}
               onChange={(e) => setAddressLike(e.currentTarget.value)}
             />
 

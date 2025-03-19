@@ -1,3 +1,5 @@
+import type { ISigner } from "@/login"
+
 export type LoginTranslations = {
   signinText: string
   etoro: string
@@ -143,7 +145,7 @@ export type SendTranslations = {
   closeBtnLabel: string
   confirmBtnLabel: string
   error: string
-  insufficientResourcesForGas: (unit: string) => string
+  insufficientResourcesForNetworkCost: (unit: string, isEvm: boolean) => string
   max: string
   maxFeePerGas: string
   maxGasFee: string
@@ -158,7 +160,7 @@ export type SendTranslations = {
   sendSuccess: string
   title: string
   to: string
-  toPlaceholder: string
+  toPlaceholder: Record<keyof ISigner, string>
   totalCost: string
 }
 

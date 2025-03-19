@@ -99,8 +99,8 @@ const en: TypedTranslations = {
     closeBtnLabel: "Close",
     confirmBtnLabel: "Confirm",
     error: "Error",
-    insufficientResourcesForGas: (unit: string) =>
-      `You don't have not enough ${unit} to cover gas costs`,
+    insufficientResourcesForNetworkCost: (unit, isEvm) =>
+      `You do not have not enough ${unit} to cover ${isEvm ? "gas" : "network fee"} costs`,
     max: "MAX",
     maxFeePerGas: "Max fee per gas",
     maxGasFee: "Max gas fee",
@@ -116,7 +116,13 @@ const en: TypedTranslations = {
     sendSuccess: "Succesfully sent",
     title: "Send",
     to: "To",
-    toPlaceholder: "Search, public address (0x), or ENS",
+    toPlaceholder: {
+      EVM: "Search, public address (0x), or ENS",
+      BTC: "Public addresse bc1...",
+      BTC_TESTNET: "Public addresse tb1...",
+      DOGE: "Public addresse...",
+      DOGE_TESTNET: "Public addresse...",
+    },
     totalCost: "Total cost",
   },
   invite: {

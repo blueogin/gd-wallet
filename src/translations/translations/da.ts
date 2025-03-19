@@ -100,8 +100,8 @@ const da: TypedTranslations = {
     closeBtnLabel: "Luk",
     confirmBtnLabel: "Bekræft",
     error: "Fejl",
-    insufficientResourcesForGas: (unit: string) =>
-      `Du har ikke nok ${unit} til at dække gas omkostninger`,
+    insufficientResourcesForNetworkCost: (unit, isEvm) =>
+      `Du har ikke nok ${unit} til at dække ${isEvm ? "gas " : "netværks"}omkostninger`,
     max: "MAKS",
     maxFeePerGas: "Maks Omkostning Per Gas",
     maxGasFee: "Maks gas omkostninger",
@@ -117,7 +117,13 @@ const da: TypedTranslations = {
     sendSuccess: "Afsendelse succesfuld",
     title: "Send",
     to: "Til",
-    toPlaceholder: "Søg, offentlig adresse (0x), eller ENS",
+    toPlaceholder: {
+      EVM: "Søg, offentlig adresse (0x), eller ENS",
+      BTC: "Offentlig addresse bc1...",
+      BTC_TESTNET: "Offentlig addresse tb1...",
+      DOGE: "Offentlig addresse...",
+      DOGE_TESTNET: "Offentlig addresse...",
+    },
     totalCost: "Udgifter i alt",
   },
   invite: {

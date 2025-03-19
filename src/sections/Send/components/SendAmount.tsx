@@ -8,6 +8,7 @@ import styles from "../SendView.module.css"
 import { setAmount, setTokenId, useFormSnapshot } from "../hooks/form"
 import { useAmountLimits, useSelectedTokens } from "../hooks/transaction"
 import { getChainName } from "@/chain/chains"
+import { getChainProvider } from "@/chain/provider/provider"
 import { Questionmark } from "@/components/Icons"
 import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
 import PillButton from "@/components/pill-button/PillButton"
@@ -130,6 +131,8 @@ export const SendAmount = (props: { inert?: boolean }) => {
     [maxAmount, selectedToken],
   )
 
+  const chainProvider = selectedToken && getChainProvider(selectedToken.chainId)
+
   return (
     <GradBox
       align="start"
@@ -206,8 +209,9 @@ export const SendAmount = (props: { inert?: boolean }) => {
               {isExceedingSelectedTokenLimits(amount ?? "") ||
               maxAmount === "0" ? (
                 <Typography style="12-400" color="--color-red" align="center">
-                  {sendTranslations.insufficientResourcesForGas(
+                  {sendTranslations.insufficientResourcesForNetworkCost(
                     selectedNativeToken?.symbol ?? "",
+                    chainProvider?.family === "EVM",
                   )}
                 </Typography>
               ) : (

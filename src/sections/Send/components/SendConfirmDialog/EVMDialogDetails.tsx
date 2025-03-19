@@ -147,8 +147,9 @@ export const EVMDialogDetails = ({
           </Typography>
         ) : (
           <Typography style="12-400" color="--color-red" align="center">
-            {sendTranslations.insufficientResourcesForGas(
+            {sendTranslations.insufficientResourcesForNetworkCost(
               selectedNativeToken?.symbol ?? "",
+              true,
             )}
           </Typography>
         )}
