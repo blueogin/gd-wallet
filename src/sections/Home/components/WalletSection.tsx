@@ -106,7 +106,7 @@ export default function WalletSection({
       postMessageToReactNative({
         type: "LOGIN",
         addresses: Array.from(
-          addresses.entries().map(([key, value]) => ({
+          Array.from(addresses).map(([key, value]) => ({
             type: key,
             address: value,
           })),

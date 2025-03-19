@@ -126,12 +126,12 @@ export const ALL = Object.freeze(
 )
 
 const MAINNETS = new Map<number, Chain>(
-  [...ALL.entries()].filter(([, chain]) => !chain.isTestnet),
+  Array.from(ALL).filter(([, chain]) => !chain.isTestnet),
 )
 
 export const AVAILABLE_CHAINS = config.includeTestnetTokens ? ALL : MAINNETS
 export const AVAILABLE_EVM_CHAINS = new Map<number, Chain>(
-  [...AVAILABLE_CHAINS.entries()].filter(([, chain]) => chain.family === "EVM"),
+  Array.from(AVAILABLE_CHAINS).filter(([, chain]) => chain.family === "EVM"),
 )
 export const AVAILABLE_CHAINS_IDS = Array.from(AVAILABLE_CHAINS.keys()).sort()
 

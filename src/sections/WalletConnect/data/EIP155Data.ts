@@ -3,10 +3,9 @@ import { AVAILABLE_EVM_CHAINS } from "@/chain/chains"
 /**
  * Chains
  */
-export const EIP155_CHAINS = Array.from(
-  AVAILABLE_EVM_CHAINS.keys().map((chainId) => `eip155:${chainId}`),
+export const EIP155_CHAINS = Array.from(AVAILABLE_EVM_CHAINS.keys()).map(
+  (chainId) => `eip155:${chainId}`,
 )
-
 /**
  * Methods
  */
