@@ -22,8 +22,8 @@ export const getAllBitcoinTransactions = async (
   //Fetch history (20 credits)
   const txs: Tx[] = []
   const tatumTxs = await getTransactions(family, address)
+
   for (const tatumTx of tatumTxs) {
-    let inputAmount = 0
     const uniqueInputs = new Set<string>()
     for (const input of tatumTx.inputs) {
       const inputAddress = input.coin.address?.toLowerCase()
@@ -31,10 +31,12 @@ export const getAllBitcoinTransactions = async (
         continue
       }
       uniqueInputs.add(inputAddress)
-      if (inputAddress === address.toLowerCase()) {
-        inputAmount += input.coin.value
-      }
     }
+    const from =
+      uniqueInputs.size > 1 ? "multiple" : uniqueInputs.values().next().value
+    const txDirection = uniqueInputs.has(address.toLowerCase())
+      ? TxDirection.OUTGOING
+      : TxDirection.INCOMING
 
     let outputAmount = 0
     const uniqueOutputs = new Set<string>()
@@ -43,32 +45,29 @@ export const getAllBitcoinTransactions = async (
       if (!outputAddress || output.value === 0) {
         continue
       }
-      uniqueOutputs.add(outputAddress)
-      if (outputAddress === address.toLowerCase()) {
-        outputAmount += output.value
+
+      if (txDirection === TxDirection.OUTGOING) {
+        if (outputAddress === address.toLowerCase()) {
+          //Change output
+          continue
+        }
+      } else {
+        if (outputAddress !== address.toLowerCase()) {
+          //Change output
+          continue
+        }
       }
+      uniqueOutputs.add(outputAddress)
+      outputAmount += output.value
     }
 
-    const from =
-      uniqueInputs.size > 1 ? "multiple" : uniqueInputs.values().next().value
-
-    const txDirection = uniqueInputs.has(address.toLowerCase())
-      ? TxDirection.OUTGOING
-      : TxDirection.INCOMING
-    if (txDirection === TxDirection.OUTGOING) {
-      //We know it will be used as change address if we initiated the Tx
-      uniqueOutputs.delete(address.toLowerCase())
-    }
     const to = uniqueOutputs.has(address.toLowerCase())
       ? address
       : uniqueOutputs.size > 1
         ? "multiple"
         : uniqueOutputs.values().next().value
 
-    const amount =
-      txDirection === TxDirection.OUTGOING
-        ? formatUnits(inputAmount.toString(), 8)
-        : formatUnits(outputAmount.toString(), 8)
+    const amount = formatUnits(outputAmount.toString(), 8)
 
     //Tx's in mempool are reported with ms precision, whereas confirmed tx's are reported with s precision
     const digits = Math.round(tatumTx.time).toString().length
