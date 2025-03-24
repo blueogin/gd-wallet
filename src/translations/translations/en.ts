@@ -22,7 +22,7 @@ const en: TypedTranslations = {
   home: {
     send: "Send",
     receive: "Receive",
-    swap: "Exchange",
+    swap: "Swap",
     claim: "Claim",
     walletConnect: "WalletConnect",
     deposit: "Deposit",
@@ -160,7 +160,7 @@ const en: TypedTranslations = {
     continueButton: "Continue",
   },
   swap: {
-    title: "Exchange",
+    title: "Swap",
     selectBoxFromHeader: "From",
     selectBoxFromPlaceholder: "Select an origin token",
     selectBoxToHeader: "To",
@@ -175,14 +175,14 @@ const en: TypedTranslations = {
     routesSelectRouteTag: "Select a route",
     swapDialog: {
       title: "Review your transaction",
-      acceptBtnText: "Exchange",
+      acceptBtnText: "Swap",
       rejectBtnText: "Cancel",
     },
     swapNotification: {
       swapInitiated: (formattedFromAmount: string, toSymbol: string) =>
-        `Exchanging ${formattedFromAmount} to ${toSymbol}`,
+        `Swapping ${formattedFromAmount} to ${toSymbol}`,
       swapSucceeded: (formattedFromAmount: string, toSymbol: string) =>
-        `Exchanged ${formattedFromAmount} to ${toSymbol}`,
+        `Swapped ${formattedFromAmount} to ${toSymbol}`,
       swapFailed: (formattedFromAmount: string, toSymbol: string) =>
         `Failed to swap ${formattedFromAmount} to ${toSymbol}`,
     },
@@ -238,9 +238,9 @@ const en: TypedTranslations = {
           "Claim button on the home screen to claim from all chains with one click!",
       },
       {
-        title: "Exchange crypto across currencies and networks",
+        title: "Swap crypto across currencies and networks",
         description:
-          'Use the "Exchange" button on the home screen to easily swap and bridge currencies within or across networks!',
+          'Use the "Swap" button on the home screen to easily swap and bridge currencies within or across networks!',
       },
       {
         title: "And if you're an existing GoodWallet user...",

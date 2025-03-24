@@ -22,7 +22,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "GoodWallet",
-  description: "Claim UBI and exchange cryptocurrencies with GoodWallet",
+  description: "Claim UBI and swap cryptocurrencies with GoodWallet",
   appleWebApp: {
     title: "GoodWallet",
     statusBarStyle: "black",

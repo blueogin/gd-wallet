@@ -22,7 +22,7 @@ const da: TypedTranslations = {
   home: {
     send: "Send",
     receive: "Modtag",
-    swap: "Exchange",
+    swap: "Swap",
     claim: "Gør krav på",
     walletConnect: "WalletConnect",
     deposit: "Indbetal",
@@ -163,7 +163,7 @@ const da: TypedTranslations = {
     continueButton: "Fortsæt",
   },
   swap: {
-    title: "Exchange",
+    title: "Swap",
     selectBoxFromHeader: "Fra",
     selectBoxFromPlaceholder: "Vælg en oprindelig token",
     selectBoxToHeader: "Til",
