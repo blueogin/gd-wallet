@@ -17,7 +17,7 @@
     "@lifi/sdk": "^3.6.2",
     "@lottiefiles/react-lottie-player": "^3.6.0",
     "@react-hookz/web": "^25.1.0",
-    "@sentry/nextjs": "^9.6.0",
+    "@sentry/nextjs": "^9.9.0",
     "@toruslabs/customauth": "^20.4.0",
     "@walletconnect/utils": "^2.19.1",
     "@walletconnect/web3wallet": "^1.16.1",
