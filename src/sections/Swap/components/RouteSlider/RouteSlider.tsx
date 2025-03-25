@@ -94,13 +94,13 @@ export default function RouteSlider() {
 
       const originChain = AVAILABLE_CHAINS.get(origin.chainId)
       const fromAddress = originChain && addresses.get(originChain.family)
-      if (!fromAddress) {
+      if (!fromAddress || originChain.family === "BTC") {
         throw new Error(translations.swap.errors.originChainNotSupported)
       }
 
       const targetChain = AVAILABLE_CHAINS.get(target.chainId)
       const toAddress = targetChain && addresses.get(targetChain.family)
-      if (!fromAddress) {
+      if (!toAddress) {
         throw new Error(translations.swap.errors.targetChainNotSupported)
       }
 
