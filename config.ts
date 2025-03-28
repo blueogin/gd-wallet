@@ -126,7 +126,7 @@ const gasFeeOverrides: GasFeeOverrides = {
   [CELO_CHAIN_ID]: {
     type: 0,
     gasPrice: BigInt(
-      process.env.NEXT_PUBLIC_CELO_GAS_PRICE_WEI ?? "25000000000",
+      process.env.NEXT_PUBLIC_CELO_GAS_PRICE_WEI ?? "30000000000",
     ),
   },
 }
