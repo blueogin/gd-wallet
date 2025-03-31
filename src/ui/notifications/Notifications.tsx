@@ -50,9 +50,16 @@ export const Notifications = () => {
           <span className={styles.notificationMessage}>
             {notification.message}
           </span>
-          <button onClick={() => removeNotification({ id: notification.id })}>
-            <FaRegCircleXmark className={styles.notificationIcon} />
-          </button>
+
+          {!notification.autoClose || notification.status !== "pending" ? (
+            <button
+              onClick={() => removeNotification({ id: notification.id })}
+              aria-label="Close notification"
+            >
+              <FaRegCircleXmark className={styles.notificationIcon} />
+            </button>
+          ) : null}
+
           <div
             className={[
               notification.autoClose && styles.notificationProgressBar,
