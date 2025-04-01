@@ -13,6 +13,7 @@ export default function Typography(props: {
     | "16-400"
     | "14-400"
     | "14-600"
+    | "18-600"
     | "20-600"
     | "24-600"
   color?: keyof typeof colors

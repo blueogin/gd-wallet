@@ -131,14 +131,14 @@ export default function WalletSection({
   const menuScrollRef = useRef(null)
 
   return (
-    <div>
+    <>
       <Menu />
       <Backdrop enable={isBottomSheetOpen} />
       <div
         ref={dashboardRootDiv}
         className={
           "w-full scroll-smooth" +
-          (isBottomSheetOpen ? "pointer-events-none" : "")
+          (isBottomSheetOpen ? " pointer-events-none" : "")
         }
       >
         <div className="px-6 flex flex-col gap-6">
@@ -198,7 +198,7 @@ export default function WalletSection({
       >
         {children}
       </BottomSheet>
-    </div>
+    </>
   )
 }
 

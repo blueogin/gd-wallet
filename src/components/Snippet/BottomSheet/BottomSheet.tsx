@@ -1,5 +1,8 @@
-import React, { FC, useEffect } from "react"
+import React, { FC, useEffect, useState } from "react"
 import { MdArrowBack, MdClose } from "react-icons/md"
+
+import Typography from "../../../ui/typography/Typography"
+import styles from "./BottomSheet.module.css"
 
 export type BottomSheetProps = {
   title?: string
@@ -20,55 +23,62 @@ export const BottomSheet: FC<BottomSheetProps> = ({
   onBack,
   className,
 }) => {
+  const [isVisible, setIsVisible] = useState(isOpen)
+
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "auto"
-    // scroll to top
-    if (isOpen && typeof window !== "undefined") {
-      window.scrollTo(0, 0)
+    if (isOpen) {
+      setIsVisible(true)
+      document.body.style.overflow = "hidden"
+      if (typeof window !== "undefined") {
+        window.scrollTo(0, 0)
+      }
+    } else {
+      // Delay hiding the bottom sheet to allow for animation matching the CSS transition duration
+      const timeout = setTimeout(() => {
+        setIsVisible(false)
+        document.body.style.overflow = "auto"
+      }, 400)
+      return () => clearTimeout(timeout)
     }
   }, [isOpen])
+
+  if (!isVisible) return null
+
   return (
     <div
-      style={{
-        height: "100vh",
-        top: 0,
-      }}
       className={[
-        "fixed w-full left-0 transition ease-in-out duration-[400ms] z-10",
-        isOpen ? "translate-y" : "translate-y-[100vh]",
+        styles.bottomSheet,
+        isOpen ? styles.bottomSheetOpen : styles.bottomSheetClosed,
         className,
       ].join(" ")}
     >
-      <div className="h-full bg-black">
-        <div className="flex flex-col h-full max-w-screen-md mx-auto">
+      <div className={styles.bottomSheetBackground}>
+        <div className={styles.bottomSheetContent}>
           {/* header */}
-          <div className="flex bg-gradient-to-b from-[#1B85FF]/40 via-[#6934FF]/20 via-50% to-black h-16 justify-center items-center relative">
+          <div className={styles.bottomSheetHeader}>
             {onBack && (
-              <div
-                className="cursor-pointer absolute rounded-full left-4"
-                onClick={onBack}
-              >
+              <div className={styles.bottomSheetBackButton} onClick={onBack}>
                 <MdArrowBack size={25} />
               </div>
             )}
 
-            <div className="flex flex-col justify-center items-center">
-              {title && <div className="font-bold text-lg">{title}</div>}
-              {subtitle && <h6>{subtitle}</h6>}
+            <div className={styles.titleContainer}>
+              {title && <Typography style="18-600">{title}</Typography>}
+              {subtitle && (
+                <Typography style="14-400" color="--color-white">
+                  {subtitle}
+                </Typography>
+              )}
             </div>
 
-            <div
-              className="cursor-pointer rounded-full absolute right-4"
-              onClick={onClose}
-            >
+            <div className={styles.bottomSheetCloseButton} onClick={onClose}>
               <MdClose size={25} />
             </div>
           </div>
 
           {/* body */}
           <div
-            style={{ scrollbarWidth: "none" }}
-            className="flex-1 overflow-y-auto scrollbar-hide"
+            className={[styles.bottomSheetBody, styles.scrollbarHide].join(" ")}
           >
             {children}
           </div>
