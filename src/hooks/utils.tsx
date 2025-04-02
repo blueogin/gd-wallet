@@ -14,7 +14,7 @@ export const useEffectOnce: typeof useEffect = (effect: EffectCallback) => {
 }
 
 function useRefInitializer<T>(initializer: () => T): MutableRefObject<T> {
-  const ref = useRef<T>()
+  const ref = useRef<T>(undefined)
 
   if (ref.current === undefined) {
     ref.current = initializer()

@@ -34,14 +34,12 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/screenshots/home-wide.webp",
         sizes: "750x1334",
         type: "image/webp",
-        // @ts-expect-error - form_factor is not part of the spec
         form_factor: "wide",
       },
       {
         src: "/screenshots/exchange-wide.webp",
         sizes: "750x1334",
         type: "image/webp",
-        // @ts-expect-error - form_factor is not part of the spec
         form_factor: "wide",
       },
     ],

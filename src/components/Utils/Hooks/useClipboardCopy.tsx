@@ -5,7 +5,7 @@ export const useClipboardCopy = (
   resetTimeoutMs: number = 1500,
 ): [boolean, () => void] => {
   const [copied, setCopied] = useState(false)
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>()
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined)
 
   const clearResetTimeout = useCallback(() => {
     const { current: timeout } = timeoutRef

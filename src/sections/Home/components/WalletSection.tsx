@@ -217,7 +217,10 @@ const Backdrop = ({ enable }: { enable: boolean }) => {
   )
 }
 
-const useEffectScrollToTop = (ref: RefObject<HTMLElement>, scroll: boolean) => {
+const useEffectScrollToTop = (
+  ref: RefObject<HTMLElement | null>,
+  scroll: boolean,
+) => {
   useEffect(() => {
     if (scroll) {
       ref.current?.scrollTo(0, 0)
