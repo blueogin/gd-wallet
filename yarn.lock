@@ -2562,15 +2562,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^20.3.2":
-  version: 20.17.24
-  resolution: "@types/node@npm:20.17.24"
-  dependencies:
-    undici-types: "npm:~6.19.2"
-  checksum: 10c0/2a39ce4c4cd4588a05b2a485cc0a1407cbea608dd1ab03e36add59d61712718d95c84b492ca5190753f0be2bce748aeeb0f2a1412e712775462befe3820b3ff9
-  languageName: node
-  linkType: hard
-
 "@types/node@npm:^22.13.14":
   version: 22.13.14
   resolution: "@types/node@npm:22.13.14"
@@ -2618,7 +2609,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-dom@npm:^18.0.5, @types/react-dom@npm:^18.3.1":
+"@types/react-dom@npm:^18.3.1":
   version: 18.3.5
   resolution: "@types/react-dom@npm:18.3.5"
   peerDependencies:
@@ -2627,7 +2618,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^18.0.12, @types/react@npm:^18.3.12":
+"@types/react@npm:^18.3.12":
   version: 18.3.18
   resolution: "@types/react@npm:18.3.18"
   dependencies:
@@ -5778,6 +5769,7 @@ __metadata:
     hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.7"
     itertools: "npm:^2.4.1"
+    jsqr: "npm:^1.4.0"
     lint-staged: "npm:^15.4.3"
     lodash: "npm:^4.17.21"
     next: "npm:^14.2.25"
@@ -5790,7 +5782,6 @@ __metadata:
     react-dom: "npm:^18.3.1"
     react-icons: "npm:^5.5.0"
     react-jazzicon: "npm:^1.0.4"
-    react-qrcode-reader: "npm:^2.3.16"
     swr: "npm:^2.3.3"
     tailwindcss: "npm:^3.4.17"
     type-fest: "npm:^4.38.0"
@@ -8154,7 +8145,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dom@npm:^18.1.0, react-dom@npm:^18.3.1":
+"react-dom@npm:^18.3.1":
   version: 18.3.1
   resolution: "react-dom@npm:18.3.1"
   dependencies:
@@ -8194,33 +8185,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-qrcode-reader@npm:^2.3.16":
-  version: 2.3.16
-  resolution: "react-qrcode-reader@npm:2.3.16"
-  dependencies:
-    "@types/node": "npm:^20.3.2"
-    "@types/react": "npm:^18.0.12"
-    "@types/react-dom": "npm:^18.0.5"
-    jsqr: "npm:^1.4.0"
-    react: "npm:^18.1.0"
-    react-dom: "npm:^18.1.0"
-    react-webcam: "npm:^7.0.1"
-    typescript: "npm:^5.4.5"
-  checksum: 10c0/f7d946e155a7499a53fc386ab55d300622456799909d5fd91028bc1a836e2bc04706fc711a91827e9e3be18f984b8fb2ba33d9469871e196085f283e1967d124
-  languageName: node
-  linkType: hard
-
-"react-webcam@npm:^7.0.1":
-  version: 7.2.0
-  resolution: "react-webcam@npm:7.2.0"
-  peerDependencies:
-    react: ">=16.2.0"
-    react-dom: ">=16.2.0"
-  checksum: 10c0/d639a9e4cd545f66a5ecbfdc6c38344f6ae40e6609ba5fb26db730b48723158dedeeecdecba94e4d117517f4db0be828169db270c329b9b71d847e54aba6f7f0
-  languageName: node
-  linkType: hard
-
-"react@npm:^18.1.0, react@npm:^18.3.1":
+"react@npm:^18.3.1":
   version: 18.3.1
   resolution: "react@npm:18.3.1"
   dependencies:
@@ -9554,7 +9519,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@npm:^5.4.5, typescript@npm:^5.8.2":
+"typescript@npm:^5.8.2":
   version: 5.8.2
   resolution: "typescript@npm:5.8.2"
   bin:
@@ -9564,7 +9529,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"typescript@patch:typescript@npm%3A^5.4.5#optional!builtin<compat/typescript>, typescript@patch:typescript@npm%3A^5.8.2#optional!builtin<compat/typescript>":
+"typescript@patch:typescript@npm%3A^5.8.2#optional!builtin<compat/typescript>":
   version: 5.8.2
   resolution: "typescript@patch:typescript@npm%3A5.8.2#optional!builtin<compat/typescript>::version=5.8.2&hash=5786d5"
   bin:
