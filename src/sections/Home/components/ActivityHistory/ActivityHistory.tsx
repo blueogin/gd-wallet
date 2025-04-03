@@ -63,63 +63,65 @@ export const ActivityHistory = () => {
     [captureEvent, setSelectedChainId],
   )
 
-  const mapTxListToActivityHistoryItemList = (
-    txList: Tx[],
-  ): ActivityHistoryItem[] =>
-    txList
-      .map((tx) => {
-        if (
-          tx.chainId === CELO_CHAIN_ID &&
-          tx.tokenAddress.toLowerCase() === CELO_ADDRESS.toLowerCase()
-        ) {
-          return {
-            ...tx,
-            tokenAddress: ZERO_ADDRESS,
+  const mapTxListToActivityHistoryItemList = useCallback(
+    (txList: Tx[]): ActivityHistoryItem[] => {
+      return txList
+        .map((tx) => {
+          if (
+            tx.chainId === CELO_CHAIN_ID &&
+            tx.tokenAddress.toLowerCase() === CELO_ADDRESS.toLowerCase()
+          ) {
+            return {
+              ...tx,
+              tokenAddress: ZERO_ADDRESS,
+            }
           }
-        }
-        return tx
-      })
-      .filter(
-        (tx) =>
-          tokens?.getBy({
-            chainId: tx.chainId,
-            address: tx.tokenAddress,
-          }) !== undefined,
-      )
-      .map((tx) => {
-        const token = tokens?.getBy({
-          chainId: tx.chainId,
-          address: tx.tokenAddress,
+          return tx
         })
-        return {
-          chainId: tx.chainId,
-          logoURI: token?.logoURI,
-          symbol: token?.symbol ?? "",
-          amount: tx.amount,
-          direction: tx.txDirection,
-          timeStamp: new Date(tx.timestamp * 1000),
-          label:
-            tx.method ??
-            (tx.txDirection === TxDirection.INCOMING ? "Received" : "Sent"),
-          name: token?.name ?? "",
-          from: tx.from,
-          to: tx.to,
-          gas: tx.gas,
-          txHash: tx.hash,
-          nativeToken: tokens?.getNativeBy({ chainId: tx.chainId }),
-          priceNative: prices?.getNativeBy({ chainId: tx.chainId }),
-          priceToken: prices?.getBy({
+        .filter(
+          (tx) =>
+            tokens?.getBy({
+              chainId: tx.chainId,
+              address: tx.tokenAddress,
+            }) !== undefined,
+        )
+        .map((tx) => {
+          const token = tokens?.getBy({
             chainId: tx.chainId,
             address: tx.tokenAddress,
-          }),
-          incoming: tx.txDirection === TxDirection.INCOMING,
-          showChainName: selectedChainId === null,
-        }
-      })
+          })
+          return {
+            chainId: tx.chainId,
+            logoURI: token?.logoURI,
+            symbol: token?.symbol ?? "",
+            amount: tx.amount,
+            direction: tx.txDirection,
+            timeStamp: new Date(tx.timestamp * 1000),
+            label:
+              tx.method ??
+              (tx.txDirection === TxDirection.INCOMING ? "Received" : "Sent"),
+            name: token?.name ?? "",
+            from: tx.from,
+            to: tx.to,
+            gas: tx.gas,
+            txHash: tx.hash,
+            nativeToken: tokens?.getNativeBy({ chainId: tx.chainId }),
+            priceNative: prices?.getNativeBy({ chainId: tx.chainId }),
+            priceToken: prices?.getBy({
+              chainId: tx.chainId,
+              address: tx.tokenAddress,
+            }),
+            incoming: tx.txDirection === TxDirection.INCOMING,
+            showChainName: selectedChainId === null,
+          }
+        })
+    },
+    [tokens, prices, selectedChainId],
+  )
 
   const normalizedTransactions = useMemo(() => {
     return mapTxListToActivityHistoryItemList(multiChainLedger)
-  }, [multiChainLedger])
+  }, [multiChainLedger, mapTxListToActivityHistoryItemList])
 
   const normalizedTransactionFilteredBySelectedChain = useMemo(() => {
     return normalizedTransactions
