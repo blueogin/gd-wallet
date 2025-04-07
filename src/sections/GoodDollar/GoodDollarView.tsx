@@ -36,7 +36,7 @@ import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { getChainName } from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
@@ -54,7 +54,7 @@ import { isEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
 
 export const formatOptions = { precision: 2, useLargeNumberFormat: true }
 
-const PRIMARY_CHAIN: ChainId = FUSE_CHAIN_ID
+const PRIMARY_CHAIN: ChainId = CELO_CHAIN_ID
 
 type EligibleClaim = {
   chainId: ChainId
