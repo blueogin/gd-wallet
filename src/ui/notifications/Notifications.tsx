@@ -51,7 +51,7 @@ export const Notifications = () => {
             {notification.message}
           </span>
 
-          {!notification.autoClose || notification.status !== "pending" ? (
+          {notification.status !== "pending" ? (
             <button
               onClick={() => removeNotification({ id: notification.id })}
               aria-label="Close notification"
