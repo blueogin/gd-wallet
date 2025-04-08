@@ -1,18 +1,28 @@
 "use client"
 
-import { useRouter } from "next/navigation"
+import { useMountEffect } from "@react-hookz/web"
+import { useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useEffect } from "react"
 
 import { SupportedLocales } from "translations"
 
 import { useLocaleFromQueryParams } from "./useLocaleFromQueryParams"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
+import { setInviteCode } from "@/sections/GoodDollar/stores/inviteCodeStore"
 
 const defaultLocale: SupportedLocales = "en"
 
 function Redirect() {
   const router = useRouter()
   const { locale } = useLocaleFromQueryParams()
+  const searchParams = useSearchParams()
+
+  useMountEffect(() => {
+    const inviteCode = searchParams.get("inviteCode")
+    if (inviteCode) {
+      setInviteCode(inviteCode)
+    }
+  })
 
   // Redirect to locale from query params, if present, otherwise go to default locale
   useEffect(() => {

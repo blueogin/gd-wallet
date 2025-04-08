@@ -1,4 +1,4 @@
-import { Contract } from "ethers"
+import { Contract, encodeBytes32String } from "ethers"
 import type { BigNumberish } from "ethers/utils"
 import { max, memoize } from "lodash"
 
@@ -15,6 +15,7 @@ import {
 import { getContractsVersion } from "../config"
 import {
   getConnectedIdentityContract,
+  getConnectedInvitesContract,
   getConnectedOneTimeRewardContract,
   getConnectedUBIContract,
   getOneTimeRewardContract,
@@ -198,4 +199,18 @@ export const claimOneTimeReward = async (
   const broadcastOptions = await estimateTypeAndFees(chainId)
 
   return sendTx(signer, gasLimit, broadcastRequest, broadcastOptions)
+}
+
+export const isInviteRewardActive = async (chainId: number) => {
+  const contract = await getConnectedInvitesContract(chainId)
+  return contract.active()
+}
+
+export const getInviterAddress = async (
+  chainId: number,
+  inviteCode: string,
+) => {
+  const contract = await getConnectedInvitesContract(chainId)
+  const inviterCodeBytes32 = encodeBytes32String(inviteCode)
+  return contract.codeToUser(inviterCodeBytes32)
 }

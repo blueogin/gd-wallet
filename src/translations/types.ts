@@ -52,6 +52,11 @@ export type GoodDollarTranslations = {
   outOf: string
   available: string
   G$Stats: string
+  inviteRewardDialog: {
+    title: string
+    bodyText: string
+    acceptBtnText: string
+  }
   welcomeRewardDialog: {
     title: string
     bodyText: string

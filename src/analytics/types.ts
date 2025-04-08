@@ -17,6 +17,8 @@ export enum AnalyticsEventTypes {
   GoodDollarOneTimeRewardClaimFailed = "GoodDollar_One_Time_Reward_Claim_Failed",
   GoodDollarFaucetSucceeded = "GoodDollar_Faucet_Succeeded",
   GoodDollarFaucetFailed = "GoodDollar_Faucet_Failed",
+  GoodDollarInviteRewardClaimSucceeded = "GoodDollar_Invite_Reward_Claim_Succeeded",
+  GoodDollarInviteRewardClaimFailed = "GoodDollar_Invite_Reward_Claim_Failed",
   SendSucceeded = "Send_Succeeded",
   SendFailed = "Send_Failed",
   ReceiveQRCodeScanned = "Receive_QRCode_Scanned",
@@ -80,6 +82,16 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed
+      chainId: number
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarInviteRewardClaimSucceeded
+      chainId: number
+      amount: number
+      usdAmount: number
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarInviteRewardClaimFailed
       chainId: number
     }
   | {

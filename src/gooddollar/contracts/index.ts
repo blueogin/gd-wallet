@@ -29,6 +29,9 @@ export const getConnectedOneTimeRewardContract: ContractFactory = async (
   chainId: number,
 ) => getConnectedG$Contract(chainId, "OneTimeReward")
 
+export const getInvitesContract: ContractFactory = async (chainId: number) =>
+  getG$Contract(chainId, "Invites")
+
 export const getConnectedInvitesContract: ContractFactory = async (
   chainId: number,
 ) => getConnectedG$Contract(chainId, "Invites")

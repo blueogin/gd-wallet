@@ -60,6 +60,11 @@ const en: TypedTranslations = {
       bodyText: "Congratulations! You have claimed your welcome reward.",
       acceptBtnText: "OK",
     },
+    inviteRewardDialog: {
+      title: "Invite reward claimed",
+      bodyText: "Congratulations! You have claimed your invite reward.",
+      acceptBtnText: "OK",
+    },
     insufficientGas: {
       title: "Insufficient gas",
       bodyText:

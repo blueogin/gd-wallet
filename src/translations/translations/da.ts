@@ -61,6 +61,11 @@ const da: TypedTranslations = {
       bodyText: "Tillykke! Du har indløst din velkomst bonus.",
       acceptBtnText: "OK",
     },
+    inviteRewardDialog: {
+      title: "Invitations bonus indløst",
+      bodyText: "Tillykke! Du har indløst din invitations bonus.",
+      acceptBtnText: "OK",
+    },
     insufficientGas: {
       title: "Utilstrækkelig gas",
       bodyText:

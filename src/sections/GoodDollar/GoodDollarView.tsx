@@ -6,6 +6,7 @@ import { ethers, formatUnits } from "ethers"
 import { map, max, sum, uniqBy } from "lodash"
 import { useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
+import { useSnapshot } from "valtio"
 
 import {
   BroadcastOptions,
@@ -34,6 +35,7 @@ import {
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
+import { joinAndCollectInviteState } from "./stores/joinAndCollectInviteBountyStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
@@ -42,6 +44,7 @@ import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomShee
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
+import { getUser } from "@/gooddollar/methods/invite"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -61,8 +64,41 @@ type EligibleClaim = {
   amount: number
   gasLimit: bigint
   claim: () => Promise<BroadcastResult>
-  type: "daily" | "oneTime"
-  nextClaimDate?: Date
+} & (
+  | {
+      type: "daily"
+      nextClaimDate: Date
+    }
+  | {
+      type: "oneTime" | "invite"
+    }
+)
+
+const TYPE_TO_SUCCESS_EVENT_MAP: Record<
+  EligibleClaim["type"],
+  | AnalyticsEventTypes.GoodDollarClaimSucceeded
+  | AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded
+  | AnalyticsEventTypes.GoodDollarInviteRewardClaimSucceeded
+> = {
+  daily: AnalyticsEventTypes.GoodDollarClaimSucceeded,
+  oneTime: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded,
+  invite: AnalyticsEventTypes.GoodDollarInviteRewardClaimSucceeded,
+}
+const TYPE_TO_FAILURE_EVENT_MAP: Record<
+  EligibleClaim["type"],
+  | AnalyticsEventTypes.GoodDollarClaimFailed
+  | AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed
+  | AnalyticsEventTypes.GoodDollarInviteRewardClaimFailed
+> = {
+  daily: AnalyticsEventTypes.GoodDollarClaimFailed,
+  oneTime: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed,
+  invite: AnalyticsEventTypes.GoodDollarInviteRewardClaimFailed,
+}
+
+const TYPE_TO_METHOD_MAP: Record<EligibleClaim["type"], string> = {
+  daily: "Claimed",
+  oneTime: "Welcome Reward",
+  invite: "Invite Reward",
 }
 
 export type EligibleClaimWithGas = EligibleClaim & {
@@ -72,7 +108,8 @@ export type EligibleClaimWithGas = EligibleClaim & {
 const getEligibleClaims = (
   whitelists: Record<ChainId, Whitelist>,
   claims: Record<ChainId, Claim>,
-  oneTimeReward: OneTimeReward,
+  welcomeReward: OneTimeReward,
+  inviteReward: EligibleClaim | undefined,
 ) => {
   const eligibleClaims: EligibleClaim[] = GOODDOLLAR_NETS.map((chainId) => ({
     w: whitelists[chainId],
@@ -84,21 +121,26 @@ const getEligibleClaims = (
     )
     .map(({ c }) => ({ ...c, type: "daily" }) as EligibleClaim)
 
+  // Push the invite reward last, as it can first be done after the daily claim
+  if (inviteReward) {
+    eligibleClaims.push(inviteReward)
+  }
+
   if (
     isEligibleForWelcomeReward() &&
-    !oneTimeReward.isError &&
-    oneTimeReward.isActive &&
-    !oneTimeReward.hasClaimedReward &&
-    oneTimeReward.canClaimReward &&
-    oneTimeReward.rewardAmount > 0 &&
-    oneTimeReward.claimReward &&
-    oneTimeReward.gasLimit
+    !welcomeReward.isError &&
+    welcomeReward.isActive &&
+    !welcomeReward.hasClaimedReward &&
+    welcomeReward.canClaimReward &&
+    welcomeReward.rewardAmount > 0 &&
+    welcomeReward.claimReward &&
+    welcomeReward.gasLimit
   ) {
     eligibleClaims.push({
-      chainId: oneTimeReward.chainId,
-      amount: oneTimeReward.rewardAmount,
-      gasLimit: oneTimeReward.gasLimit,
-      claim: oneTimeReward.claimReward,
+      chainId: welcomeReward.chainId,
+      amount: welcomeReward.rewardAmount,
+      gasLimit: welcomeReward.gasLimit,
+      claim: welcomeReward.claimReward,
       type: "oneTime",
     })
   }
@@ -129,7 +171,7 @@ export default function GoodDollarView() {
     useLocalStorageValue<number>("nextClaimUtcMillis")
 
   const { signer, userName } = useSessionContext()
-  const oneTimeReward = useOneTimeReward({
+  const welcomeReward = useOneTimeReward({
     claimConfig: config.g$claim,
     chainId: CELO_CHAIN_ID,
     signer: signer?.EVM,
@@ -153,13 +195,49 @@ export default function GoodDollarView() {
     userName,
   })
 
+  const joinAndCollectInviteBountySnap = useSnapshot(
+    joinAndCollectInviteState,
+  ).state
+
   const eligibleClaims = useMemo(() => {
-    if (!whitelists || !claims || !oneTimeReward) {
+    if (
+      !whitelists ||
+      !claims ||
+      !welcomeReward ||
+      joinAndCollectInviteBountySnap.state === "loading"
+    ) {
       return []
     }
 
-    return getEligibleClaims(whitelists, claims, oneTimeReward)
-  }, [whitelists, claims, oneTimeReward])
+    let inviteReward: EligibleClaim | undefined
+    if (
+      joinAndCollectInviteBountySnap.state === "hasInviteCode" &&
+      joinAndCollectInviteBountySnap.canJoinAndCollectBounty
+    ) {
+      inviteReward = {
+        chainId: CELO_CHAIN_ID,
+        amount: joinAndCollectInviteBountySnap.amount,
+        gasLimit: joinAndCollectInviteBountySnap.gasLimit,
+        claim: joinAndCollectInviteBountySnap.joinAndCollectBounty,
+        type: "invite",
+      }
+    }
+
+    if (
+      joinAndCollectInviteBountySnap.state === "joinedInvite" &&
+      joinAndCollectInviteBountySnap.canCollectBounty
+    ) {
+      inviteReward = {
+        chainId: CELO_CHAIN_ID,
+        amount: joinAndCollectInviteBountySnap.amount,
+        gasLimit: joinAndCollectInviteBountySnap.gasLimit,
+        claim: joinAndCollectInviteBountySnap.collectBounty,
+        type: "invite",
+      }
+    }
+
+    return getEligibleClaims(whitelists, claims, welcomeReward, inviteReward)
+  }, [whitelists, claims, welcomeReward, joinAndCollectInviteBountySnap])
 
   const uniqueChains = useMemo(() => {
     return uniqBy(eligibleClaims, "chainId").map(({ chainId }) => chainId)
@@ -299,16 +377,21 @@ export default function GoodDollarView() {
 
         const currentClaim = claim
           .claim()
-          .then(({ txResponse, txReceipt }) => {
+          .then(async ({ txResponse, txReceipt }) => {
             const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
             const tokenPrice = prices?.get(chainId)?.get(tokenAddress)
             const usdAmount = tokenPrice ? Number(tokenPrice) * amount : 0
 
+            if (type === "invite" && evmAddress) {
+              const user = await getUser(CELO_CHAIN_ID, evmAddress)
+              if (!user.bountyPaid) {
+                //If user is primarily whitelisted on Fuse, this will be the case
+                throw new Error("User joined but couldn't collect bounty")
+              }
+            }
+
             captureEvent({
-              type:
-                type === "daily"
-                  ? AnalyticsEventTypes.GoodDollarClaimSucceeded
-                  : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded,
+              type: TYPE_TO_SUCCESS_EVENT_MAP[type],
               chainId,
               amount,
               usdAmount,
@@ -331,7 +414,7 @@ export default function GoodDollarView() {
             addPropagatingTx({
               hash: txResponse.hash,
               chainId: chainId,
-              method: type === "daily" ? "Claimed" : "Welcome Reward",
+              method: TYPE_TO_METHOD_MAP[type],
               //The tx-response received, is for the wallet -> contract invocation :
               from: txResponse.to ?? "0x0",
               to: txResponse.from ?? "0x0",
@@ -342,33 +425,33 @@ export default function GoodDollarView() {
               gas,
             })
 
-            if (type === "daily") {
-              postMessageToReactNative({
-                type: "GOODDOLLAR_CLAIMED",
-                chainId,
-                amount,
-              })
-              setNextClaimUtcMillis(
-                claim.nextClaimDate?.getTime() ??
-                  Date.now() + 1000 * 60 * 60 * 24,
-              )
-            } else {
-              const { title, bodyText, acceptBtnText } =
-                goodDollarTranslations.welcomeRewardDialog
-              openDialog({
-                title,
-                bodyText,
-                acceptBtnText,
-              })
+            switch (type) {
+              case "daily":
+                postMessageToReactNative({
+                  type: "GOODDOLLAR_CLAIMED",
+                  chainId,
+                  amount,
+                })
+                setNextClaimUtcMillis(claim.nextClaimDate.getTime())
+                break
+              case "invite":
+              case "oneTime":
+                const { title, bodyText, acceptBtnText } =
+                  type === "oneTime"
+                    ? goodDollarTranslations.welcomeRewardDialog
+                    : goodDollarTranslations.inviteRewardDialog
+                openDialog({
+                  title,
+                  bodyText,
+                  acceptBtnText,
+                })
+                break
             }
             mutateBalances(chainId)
           })
           .catch((e: Error) => {
             captureEvent({
-              type:
-                type === "daily"
-                  ? AnalyticsEventTypes.GoodDollarClaimFailed
-                  : AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed,
+              type: TYPE_TO_FAILURE_EVENT_MAP[type],
               chainId,
             })
             updateNotification({
@@ -398,7 +481,13 @@ export default function GoodDollarView() {
   }
 
   // Show loading spinner if hooks are still loading after the player
-  if (!whitelists || !claims || !oneTimeReward || !broadcastOptions) {
+  if (
+    !whitelists ||
+    !claims ||
+    !welcomeReward ||
+    !broadcastOptions ||
+    joinAndCollectInviteBountySnap.state === "loading"
+  ) {
     return <LoadingSpinner />
   }
 

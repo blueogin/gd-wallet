@@ -19,17 +19,15 @@ import {
   Support,
 } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
-import { config } from "@/config"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
-import useLocalStoredInvCode from "@/sections/Invite/useLocalStoredInvCode"
+import { setInviteCode } from "@/sections/GoodDollar/stores/inviteCodeStore"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function OptionsMenu() {
   const { locale, translations } = useTranslation()
   const optionsTranslations = translations.options
   setBottomSheetProps({ title: optionsTranslations.title })
-  const { clearLocalStoredInvCode } = useLocalStoredInvCode()
   const { logout: _logout } = useSessionContext()
   const { captureEvent, logout: logoutAnalytics } = useAnalytics()
 
@@ -42,8 +40,7 @@ export default function OptionsMenu() {
   const gotoRoot = useRouteTransition(`/${locale}`)
 
   const logout = useCallback(async () => {
-    clearLocalStoredInvCode()
-
+    setInviteCode(null)
     if (!_logout) {
       throw new Error("logout function is not defined")
     }
@@ -53,21 +50,14 @@ export default function OptionsMenu() {
     logoutAnalytics()
     postMessageToReactNative({ type: "LOGOUT" })
     gotoRoot()
-  }, [
-    clearLocalStoredInvCode,
-    _logout,
-    captureEvent,
-    logoutAnalytics,
-    gotoRoot,
-  ])
+  }, [_logout, captureEvent, logoutAnalytics, gotoRoot])
 
   return (
     <div className={styles.toolbarContainer}>
-      {config.env !== "production" && (
-        <ToolbarButton icon={Invite} onClick={gotoInvite}>
-          {optionsTranslations.inviteFriends}
-        </ToolbarButton>
-      )}
+      <ToolbarButton icon={Invite} onClick={gotoInvite}>
+        {optionsTranslations.inviteFriends}
+      </ToolbarButton>
+
       <ToolbarButton
         icon={Support}
         onClick={() => {

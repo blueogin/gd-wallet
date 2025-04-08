@@ -13,13 +13,12 @@ import Typography from "@/ui/typography/Typography"
 export default function TotalEarnedBox(props: {
   user: Readonly<Awaited<ReturnType<typeof getUser>>>
 }) {
-  const { totalEarned, bountyAtJoin } = props.user
+  const { totalEarned, bountyAtJoin, bountyPaid } = props.user
 
   const { translations } = useTranslation()
   const inviteTranslations = translations.invite
 
-  const cumulativeEarned =
-    totalEarned || BigInt(0) + (bountyAtJoin || BigInt(0))
+  const cumulativeEarned = totalEarned + (bountyPaid ? bountyAtJoin : BigInt(0))
 
   const getTotalEarned = () =>
     formatValue(formatUnits(cumulativeEarned, 18), {

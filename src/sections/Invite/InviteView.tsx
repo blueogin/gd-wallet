@@ -25,6 +25,7 @@ import Typography from "@/ui/typography/Typography"
 
 export default function InviteView() {
   const { invite } = useSnapshot(inviteState)
+
   const { translations } = useTranslation()
 
   // if not auth redirect to login page

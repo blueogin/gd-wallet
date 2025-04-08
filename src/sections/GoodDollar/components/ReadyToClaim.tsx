@@ -23,8 +23,8 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
   )
 
   const claimableUbiAmounts = claimableAmounts.filter((c) => c.type === "daily")
-  const claimableOneTimeAmounts = claimableAmounts.filter(
-    (c) => c.type === "oneTime",
+  const claimableOtherAmounts = claimableAmounts.filter(
+    (c) => c.type !== "daily",
   )
 
   return (
@@ -83,7 +83,7 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
       </div>
 
       <div className="text-base font-bold">
-        {claimableOneTimeAmounts.map((item, index) => (
+        {claimableOtherAmounts.map((item, index) => (
           <span
             key={index}
             style={{
@@ -110,7 +110,7 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
                 color="orange"
               />
             )}
-            {index < claimableOneTimeAmounts.length - 1 && " · "}
+            {index < claimableOtherAmounts.length - 1 && " · "}
           </span>
         ))}
       </div>
