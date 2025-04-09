@@ -187,6 +187,7 @@ export type InviteTranslations = {
   sponsoredBy: string
   joined: string
   pending: string
+  whitelistRequired: string
 }
 
 export type LegalTranslations = {

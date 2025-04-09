@@ -151,6 +151,8 @@ const en: TypedTranslations = {
     sponsoredBy: "Rewards pool is sponsored by",
     joined: "Joined",
     pending: "Pending",
+    whitelistRequired:
+      "You need to be whitelisted and claim to get an invite link.",
   },
   legal: {
     title: "Legal",

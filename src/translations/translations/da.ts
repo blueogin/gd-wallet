@@ -154,6 +154,8 @@ const da: TypedTranslations = {
     sponsoredBy: "Puljen af belønninger er sponsoreret af",
     joined: "Tilmeldt",
     pending: "Afventer",
+    whitelistRequired:
+      "Du skal være whitelisted og gøre krav på G$ for at få et invitationslink.",
   },
   legal: {
     title: "Juridisk",

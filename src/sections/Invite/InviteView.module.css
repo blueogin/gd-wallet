@@ -83,3 +83,56 @@
   font-weight: 400;
   color: #4d4d4d;
 }
+
+/* InvCodeBox component styles */
+.inputContainer {
+  position: relative;
+  width: 100%;
+}
+
+.inputField {
+  gap: 8px;
+  padding-block: 16px;
+  width: 100%;
+}
+
+.inputFieldWithValidation {
+  padding-right: 40px;
+}
+
+.inputFieldStandard {
+  padding-right: 16px;
+}
+
+.validationIconContainer {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.spinningIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ShareLinkBox component styles */
+.linkContainer {
+  padding-block: 16px;
+}
+
+.buttonContainer {
+  display: flex;
+  gap: 8px;
+  height: 35px;
+}

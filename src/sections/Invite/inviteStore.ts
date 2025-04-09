@@ -9,6 +9,7 @@ import {
   getInvitees,
   getPendingInvitees,
   getUser,
+  getWhitelistedOnChainOrDefault,
 } from "@/gooddollar/methods/invite"
 import { sessionState } from "@/login/context/SessionContext/storage"
 
@@ -21,6 +22,9 @@ type InviteState = {
         invitees: Awaited<ReturnType<typeof getInvitees>>
         pendingInvitees: Awaited<ReturnType<typeof getPendingInvitees>>
         bountyLevel: Awaited<ReturnType<typeof getBountyLevel>>
+        whiteListedOnChain: Awaited<
+          ReturnType<typeof getWhitelistedOnChainOrDefault>
+        >
       }
     | {
         isLoading: true
@@ -54,14 +58,20 @@ const refreshInviteState = async (evmAddress: string | undefined) => {
     const userPromise = getUser(CELO_CHAIN_ID, evmAddress)
     const inviteesPromise = getInvitees(CELO_CHAIN_ID, evmAddress)
     const pendingInviteesPromise = getPendingInvitees(CELO_CHAIN_ID, evmAddress)
+    const whiteListedOnChainPromise = getWhitelistedOnChainOrDefault(
+      CELO_CHAIN_ID,
+      evmAddress,
+    )
 
     const user = await userPromise
     const bountyLevelPromise = getBountyLevel(CELO_CHAIN_ID, user.level)
-    const [invitees, pendingInvitees, bountyLevel] = await Promise.all([
-      inviteesPromise,
-      pendingInviteesPromise,
-      bountyLevelPromise,
-    ])
+    const [invitees, pendingInvitees, bountyLevel, whiteListedOnChain] =
+      await Promise.all([
+        inviteesPromise,
+        pendingInviteesPromise,
+        bountyLevelPromise,
+        whiteListedOnChainPromise,
+      ])
     inviteState.invite = {
       isLoading: false,
       isError: false,
@@ -69,6 +79,7 @@ const refreshInviteState = async (evmAddress: string | undefined) => {
       invitees,
       pendingInvitees,
       bountyLevel,
+      whiteListedOnChain,
     }
   } catch (e) {
     const error = e instanceof Error ? e : new Error("An error occurred")

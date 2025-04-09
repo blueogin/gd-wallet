@@ -89,6 +89,8 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
             style={{
               display: "flex",
               alignItems: "center",
+              alignContent: "center",
+              justifyContent: "space-between",
               gap: "4px",
             }}
           >

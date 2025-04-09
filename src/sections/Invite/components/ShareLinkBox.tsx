@@ -8,32 +8,50 @@ import styles from "../InviteView.module.css"
 import CopyButton from "@/components/copy-button/CopyButton"
 import ShareButton from "@/components/share-button/ShareButton"
 import { getUser } from "@/gooddollar/methods/invite"
-import { convertHexToUtf8 } from "@/sections/WalletConnect/utils/HelperUtils"
+import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
 
 export default function ShareLinkBox(props: {
   user: Readonly<Awaited<ReturnType<typeof getUser>>>
 }) {
   const { inviteCode } = props.user
+  const hasInviteCode = inviteCode.length > 0
 
   const { translations } = useTranslation()
   const inviteTranslations = translations.invite
 
-  const invCodeUtf8 = convertHexToUtf8(inviteCode || "0x").replace(/\0+$/, "")
-  const myInvLink = `http://${window.location.host}?inviteCode=${invCodeUtf8}`
-
+  const myInvLink = hasInviteCode
+    ? `http://${window.location.host}?inviteCode=${inviteCode}`
+    : ""
   return (
-    <div className={styles.inviteSection}>
+    <GradBox
+      padding="--spacing-16"
+      fullWidth
+      align="start"
+      borderColor="--color-dark-grey"
+    >
       <Typography style="16-400">{inviteTranslations.invite}</Typography>
 
-      <Typography style="14-400" color="--color-dark-grey">
-        {myInvLink}
-      </Typography>
+      {hasInviteCode ? (
+        <>
+          <div className={styles.linkContainer}>
+            <Typography style="14-400" color="--color-dark-grey">
+              {myInvLink}
+            </Typography>
+          </div>
 
-      <div style={{ display: "flex", gap: 8, height: 35 }}>
-        <ShareButton text={myInvLink} />
-        <CopyButton text={myInvLink} />
-      </div>
-    </div>
+          <div className={styles.buttonContainer}>
+            <ShareButton text={myInvLink} />
+            <CopyButton text={myInvLink} />
+          </div>
+        </>
+      ) : (
+        <div className={styles.linkContainer}>
+          <Typography style="14-400" color="--color-red">
+            {inviteTranslations.whitelistRequired}
+          </Typography>
+        </div>
+      )}
+    </GradBox>
   )
 }
