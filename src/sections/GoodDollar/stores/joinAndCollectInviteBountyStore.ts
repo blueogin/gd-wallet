@@ -1,4 +1,4 @@
-import { proxy, subscribe } from "valtio"
+import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
 import {
@@ -103,10 +103,6 @@ export const joinAndCollectInviteState = proxy<{
   state: JoinAndCollectInviteBountyState
 }>({
   state: loadingState,
-})
-
-subscribe(joinAndCollectInviteState, () => {
-  console.log("joinAndCollectInviteState", joinAndCollectInviteState.state)
 })
 
 //Normal flow: Join and collect bounty
@@ -244,11 +240,9 @@ export const refresh = async (
 }
 
 subscribeKey(sessionState, "session", (session) => {
-  console.log("sessionState updated")
   refresh(session?.signer.EVM, inviteCodeState.state)
 })
 subscribeKey(inviteCodeState, "state", (state) => {
-  console.log("inviteCodeState updated")
   refresh(sessionState.session?.signer.EVM, state)
 })
 refresh(sessionState.session?.signer.EVM, inviteCodeState.state)

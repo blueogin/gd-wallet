@@ -18,7 +18,8 @@ export default function TotalEarnedBox(props: {
   const { translations } = useTranslation()
   const inviteTranslations = translations.invite
 
-  const cumulativeEarned = totalEarned + (bountyPaid ? bountyAtJoin : BigInt(0))
+  const cumulativeEarned =
+    totalEarned + (bountyPaid ? bountyAtJoin / BigInt(2) : BigInt(0))
 
   const getTotalEarned = () =>
     formatValue(formatUnits(cumulativeEarned, 18), {

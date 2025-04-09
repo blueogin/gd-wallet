@@ -1,5 +1,5 @@
 import { isAddress } from "ethers"
-import { proxy, subscribe } from "valtio"
+import { proxy } from "valtio"
 
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
@@ -40,9 +40,6 @@ export type InviteCodeState =
 configureContracts(config.g$claim.contracts)
 export const inviteCodeState = proxy<{ state: InviteCodeState }>({
   state: invalidCodeState,
-})
-subscribe(inviteCodeState, () => {
-  console.log("inviteCodeState", inviteCodeState.state)
 })
 
 export const setInviteCode = async (inviteCode: string | null) => {
