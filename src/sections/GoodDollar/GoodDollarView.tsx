@@ -35,7 +35,11 @@ import {
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
-import { joinAndCollectInviteState } from "./stores/joinAndCollectInviteBountyStore"
+import { inviteCodeState } from "./stores/inviteCodeStore"
+import {
+  joinAndCollectInviteState,
+  refresh,
+} from "./stores/joinAndCollectInviteBountyStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
@@ -326,6 +330,20 @@ export default function GoodDollarView() {
         }),
       )
   }, [whitelists, faucets, claims, captureEvent, mutateBalances])
+
+  //Refresh joinAndCollectInviteBounty store if whitelist status changes
+  useEffect(() => {
+    if (
+      !whitelists ||
+      joinAndCollectInviteBountySnap.state === "notWhitelisted"
+    ) {
+      return
+    }
+    const celoWhiteList = whitelists[CELO_CHAIN_ID]
+    if (isWhitelistOk(celoWhiteList) && celoWhiteList.isWhitelisted) {
+      refresh(signer?.EVM, inviteCodeState.state)
+    }
+  }, [signer, whitelists, joinAndCollectInviteBountySnap.state])
 
   // Check and call whitelist sync on page load
   useEffect(() => {
