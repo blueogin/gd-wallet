@@ -1,6 +1,5 @@
 "use client"
 
-import { useLocalStorageValue } from "@react-hookz/web"
 import { useDebouncedEffect } from "@react-hookz/web"
 import * as Sentry from "@sentry/nextjs"
 import Link from "next/link"
@@ -24,6 +23,7 @@ import { useBottomSheetSnapshot } from "@/components/Snippet/BottomSheet/bottomS
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { claimUBIStore } from "@/sections/GoodDollar/stores/claimStore"
 import { useDefaultLoginMethod } from "@/sections/Login/useDefaultLoginMethod"
 import {
   INITIALIZE_WALLET_CONNECT_KEY,
@@ -61,12 +61,11 @@ export default function WalletSection({
   const isBottomSheetOpen = useSelectedLayoutSegment() === "(bottomsheet)"
   const { identifyUser, captureEvent, updateNetWorth } = useAnalytics()
   const onCloseBottomSheet = useRouteTransition(`/${locale}`)
-  const nextClaimUtcMillis = useLocalStorageValue<number, number, true>(
-    "nextClaimUtcMillis",
-    {
-      defaultValue: 0,
-    },
-  )
+  const hasClaimedSnap = useSnapshot(claimUBIStore).state
+  const canClaim =
+    !hasClaimedSnap.isLoading &&
+    !hasClaimedSnap.isError &&
+    !hasClaimedSnap.hasClaimed
 
   useDebouncedEffect(
     () => {
@@ -171,7 +170,7 @@ export default function WalletSection({
               <RoundButton
                 buttonType={RoundButtonType.GoodDollar}
                 text={homeTranslations.claim}
-                fill={Date.now() > nextClaimUtcMillis.value}
+                fill={canClaim}
               />
             </Link>
             <Link href={`/${locale}/walletconnect`} scroll={false}>

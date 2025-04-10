@@ -1,7 +1,7 @@
 "use client"
 
 import { Player } from "@lottiefiles/react-lottie-player"
-import { useLocalStorageValue, useTimeoutEffect } from "@react-hookz/web"
+import { useTimeoutEffect } from "@react-hookz/web"
 import { ethers, formatUnits } from "ethers"
 import { map, max, sum, uniqBy } from "lodash"
 import { useEffect, useMemo, useState } from "react"
@@ -35,6 +35,7 @@ import {
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
+import { refreshClaimUbiStore } from "./stores/claimStore"
 import { identityStore, refreshIdentityStore } from "./stores/identityStore"
 import { joinAndCollectStore } from "./stores/joinAndCollectStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
@@ -146,8 +147,6 @@ export default function GoodDollarView() {
   const goodDollarTranslations = translations.gooddollar
   const { captureEvent } = useAnalytics()
   setBottomSheetProps({ title: goodDollarTranslations.title })
-  const { set: setNextClaimUtcMillis } =
-    useLocalStorageValue<number>("nextClaimUtcMillis")
 
   const { signer, userName } = useSessionContext()
   const welcomeReward = useOneTimeReward({
@@ -413,12 +412,12 @@ export default function GoodDollarView() {
 
             switch (type) {
               case "ubi":
+                refreshClaimUbiStore()
                 postMessageToReactNative({
                   type: "GOODDOLLAR_CLAIMED",
                   chainId,
                   amount,
                 })
-                setNextClaimUtcMillis(claim.nextClaimDate.getTime())
                 break
               case "invite":
               case "welcome":
