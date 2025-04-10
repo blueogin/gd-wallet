@@ -35,11 +35,8 @@ import {
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
-import { inviteCodeState } from "./stores/inviteCodeStore"
-import {
-  joinAndCollectInviteState,
-  refresh,
-} from "./stores/joinAndCollectInviteBountyStore"
+import { identityStore, refreshIdentityStore } from "./stores/identityStore"
+import { joinAndCollectStore } from "./stores/joinAndCollectStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
@@ -70,38 +67,16 @@ type EligibleClaim = {
   claim: () => Promise<BroadcastResult>
 } & (
   | {
-      type: "daily"
+      type: "ubi"
       nextClaimDate: Date
     }
   | {
-      type: "oneTime" | "invite"
+      type: "welcome" | "invite"
     }
 )
-
-const TYPE_TO_SUCCESS_EVENT_MAP: Record<
-  EligibleClaim["type"],
-  | AnalyticsEventTypes.GoodDollarClaimSucceeded
-  | AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded
-  | AnalyticsEventTypes.GoodDollarInviteRewardClaimSucceeded
-> = {
-  daily: AnalyticsEventTypes.GoodDollarClaimSucceeded,
-  oneTime: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded,
-  invite: AnalyticsEventTypes.GoodDollarInviteRewardClaimSucceeded,
-}
-const TYPE_TO_FAILURE_EVENT_MAP: Record<
-  EligibleClaim["type"],
-  | AnalyticsEventTypes.GoodDollarClaimFailed
-  | AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed
-  | AnalyticsEventTypes.GoodDollarInviteRewardClaimFailed
-> = {
-  daily: AnalyticsEventTypes.GoodDollarClaimFailed,
-  oneTime: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed,
-  invite: AnalyticsEventTypes.GoodDollarInviteRewardClaimFailed,
-}
-
 const TYPE_TO_METHOD_MAP: Record<EligibleClaim["type"], string> = {
-  daily: "Claimed",
-  oneTime: "Welcome Reward",
+  ubi: "Claimed",
+  welcome: "Welcome Reward",
   invite: "Invite Reward",
 }
 
@@ -123,7 +98,7 @@ const getEligibleClaims = (
       ({ w, c }) =>
         isWhitelistOk(w) && w.isWhitelisted && isClaimOk(c) && !c.hasClaimed,
     )
-    .map(({ c }) => ({ ...c, type: "daily" }) as EligibleClaim)
+    .map(({ c }) => ({ ...c, type: "ubi" }) as EligibleClaim)
 
   // Push the invite reward last, as it can first be done after the daily claim
   if (inviteReward) {
@@ -145,7 +120,7 @@ const getEligibleClaims = (
       amount: welcomeReward.rewardAmount,
       gasLimit: welcomeReward.gasLimit,
       claim: welcomeReward.claimReward,
-      type: "oneTime",
+      type: "welcome",
     })
   }
   return eligibleClaims
@@ -199,43 +174,33 @@ export default function GoodDollarView() {
     userName,
   })
 
-  const joinAndCollectInviteBountySnap = useSnapshot(
-    joinAndCollectInviteState,
-  ).state
+  const identitySnap = useSnapshot(identityStore).state
+  const joinAndCollectInviteBountySnap = useSnapshot(joinAndCollectStore).state
 
   const eligibleClaims = useMemo(() => {
     if (
       !whitelists ||
       !claims ||
       !welcomeReward ||
-      joinAndCollectInviteBountySnap.state === "loading"
+      joinAndCollectInviteBountySnap.step === "loading"
     ) {
       return []
     }
 
     let inviteReward: EligibleClaim | undefined
     if (
-      joinAndCollectInviteBountySnap.state === "hasInviteCode" &&
-      joinAndCollectInviteBountySnap.canJoinAndCollectBounty
+      joinAndCollectInviteBountySnap.step === "canJoinInviterAndCollect" ||
+      joinAndCollectInviteBountySnap.step === "canCollect"
     ) {
+      const claim =
+        joinAndCollectInviteBountySnap.step === "canJoinInviterAndCollect"
+          ? joinAndCollectInviteBountySnap.joinAndCollect
+          : joinAndCollectInviteBountySnap.collect
       inviteReward = {
         chainId: CELO_CHAIN_ID,
-        amount: joinAndCollectInviteBountySnap.amount,
+        amount: joinAndCollectInviteBountySnap.bountyAmount,
         gasLimit: joinAndCollectInviteBountySnap.gasLimit,
-        claim: joinAndCollectInviteBountySnap.joinAndCollectBounty,
-        type: "invite",
-      }
-    }
-
-    if (
-      joinAndCollectInviteBountySnap.state === "joinedInvite" &&
-      joinAndCollectInviteBountySnap.canCollectBounty
-    ) {
-      inviteReward = {
-        chainId: CELO_CHAIN_ID,
-        amount: joinAndCollectInviteBountySnap.amount,
-        gasLimit: joinAndCollectInviteBountySnap.gasLimit,
-        claim: joinAndCollectInviteBountySnap.collectBounty,
+        claim,
         type: "invite",
       }
     }
@@ -331,19 +296,21 @@ export default function GoodDollarView() {
       )
   }, [whitelists, faucets, claims, captureEvent, mutateBalances])
 
-  //Refresh joinAndCollectInviteBounty store if whitelist status changes
+  //Refresh identityStore if whitelist status has just changed
   useEffect(() => {
     if (
       !whitelists ||
-      joinAndCollectInviteBountySnap.state === "notWhitelisted"
+      identitySnap.isLoading ||
+      identitySnap.isError ||
+      identitySnap.isWhitelisted
     ) {
       return
     }
     const celoWhiteList = whitelists[CELO_CHAIN_ID]
     if (isWhitelistOk(celoWhiteList) && celoWhiteList.isWhitelisted) {
-      refresh(signer?.EVM, inviteCodeState.state)
+      refreshIdentityStore()
     }
-  }, [signer, whitelists, joinAndCollectInviteBountySnap.state])
+  }, [signer, whitelists, identitySnap])
 
   // Check and call whitelist sync on page load
   useEffect(() => {
@@ -409,7 +376,8 @@ export default function GoodDollarView() {
             }
 
             captureEvent({
-              type: TYPE_TO_SUCCESS_EVENT_MAP[type],
+              type: AnalyticsEventTypes.GoodDollarClaimSucceeded,
+              subType: type,
               chainId,
               amount,
               usdAmount,
@@ -444,7 +412,7 @@ export default function GoodDollarView() {
             })
 
             switch (type) {
-              case "daily":
+              case "ubi":
                 postMessageToReactNative({
                   type: "GOODDOLLAR_CLAIMED",
                   chainId,
@@ -453,9 +421,9 @@ export default function GoodDollarView() {
                 setNextClaimUtcMillis(claim.nextClaimDate.getTime())
                 break
               case "invite":
-              case "oneTime":
+              case "welcome":
                 const { title, bodyText, acceptBtnText } =
-                  type === "oneTime"
+                  type === "welcome"
                     ? goodDollarTranslations.welcomeRewardDialog
                     : goodDollarTranslations.inviteRewardDialog
                 openDialog({
@@ -469,7 +437,8 @@ export default function GoodDollarView() {
           })
           .catch((e: Error) => {
             captureEvent({
-              type: TYPE_TO_FAILURE_EVENT_MAP[type],
+              type: AnalyticsEventTypes.GoodDollarClaimFailed,
+              subType: type,
               chainId,
             })
             updateNotification({
@@ -504,7 +473,7 @@ export default function GoodDollarView() {
     !claims ||
     !welcomeReward ||
     !broadcastOptions ||
-    joinAndCollectInviteBountySnap.state === "loading"
+    joinAndCollectInviteBountySnap.step === "loading"
   ) {
     return <LoadingSpinner />
   }

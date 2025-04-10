@@ -22,10 +22,8 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
     0,
   )
 
-  const claimableUbiAmounts = claimableAmounts.filter((c) => c.type === "daily")
-  const claimableOtherAmounts = claimableAmounts.filter(
-    (c) => c.type !== "daily",
-  )
+  const claimableUbiAmounts = claimableAmounts.filter((c) => c.type === "ubi")
+  const claimableOtherAmounts = claimableAmounts.filter((c) => c.type !== "ubi")
 
   return (
     <>

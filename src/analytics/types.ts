@@ -19,6 +19,8 @@ export enum AnalyticsEventTypes {
   GoodDollarFaucetFailed = "GoodDollar_Faucet_Failed",
   GoodDollarInviteRewardClaimSucceeded = "GoodDollar_Invite_Reward_Claim_Succeeded",
   GoodDollarInviteRewardClaimFailed = "GoodDollar_Invite_Reward_Claim_Failed",
+  GoodDollarInviteJoinSucceeded = "GoodDollar_Invite_Reward_Join_Succeeded",
+  GoodDollarInviteJoinFailed = "GoodDollar_Invite_Reward_Join_Failed",
   SendSucceeded = "Send_Succeeded",
   SendFailed = "Send_Failed",
   ReceiveQRCodeScanned = "Receive_QRCode_Scanned",
@@ -66,32 +68,14 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.GoodDollarClaimSucceeded
+      subType: "ubi" | "invite" | "welcome"
       chainId: number
       amount: number
       usdAmount: number
     }
   | {
       type: AnalyticsEventTypes.GoodDollarClaimFailed
-      chainId: number
-    }
-  | {
-      type: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimSucceeded
-      chainId: number
-      amount: number
-      usdAmount: number
-    }
-  | {
-      type: AnalyticsEventTypes.GoodDollarOneTimeRewardClaimFailed
-      chainId: number
-    }
-  | {
-      type: AnalyticsEventTypes.GoodDollarInviteRewardClaimSucceeded
-      chainId: number
-      amount: number
-      usdAmount: number
-    }
-  | {
-      type: AnalyticsEventTypes.GoodDollarInviteRewardClaimFailed
+      subType: "ubi" | "invite" | "welcome"
       chainId: number
     }
   | {
@@ -100,6 +84,13 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.GoodDollarWhitelistSynced
       address: string
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarInviteJoinSucceeded
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarInviteJoinFailed
+      reason: string
     }
   | {
       type: AnalyticsEventTypes.SendSucceeded

@@ -38,8 +38,7 @@ export default function InviteView() {
   if (isLoading) return <LoadingSpinner />
   if (isError) return <div>{JSON.stringify(invite.error)}</div>
 
-  const { bountyLevel, user, pendingInvitees, invitees, whiteListedOnChain } =
-    invite
+  const { bountyLevel, user, pendingInvitees, invitees } = invite
 
   const inviterBounty = bountyLevel
   const inviteeBounty = inviterBounty / BigInt(2)
@@ -100,7 +99,7 @@ export default function InviteView() {
       </div>
 
       <ShareLinkBox user={user} />
-      <InvCodeBox user={user} whiteListedOnChain={whiteListedOnChain} />
+      <InvCodeBox user={user} />
       <TotalEarnedBox user={user} />
       <InviteesListBox invitees={invitees} pendingInvitees={pendingInvitees} />
 

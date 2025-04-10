@@ -1,14 +1,20 @@
 "use client"
 
 import React from "react"
+import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
 
 import styles from "../InviteView.module.css"
+import { refreshInviteState } from "../inviteStore"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { captureEvent } from "@/analytics/useAnalytics"
 import CopyButton from "@/components/copy-button/CopyButton"
 import ShareButton from "@/components/share-button/ShareButton"
 import { getUser } from "@/gooddollar/methods/invite"
+import { joinAndCollectStore } from "@/sections/GoodDollar/stores/joinAndCollectStore"
 import GradBox from "@/ui/grad-box/GradBox"
+import { createNotification } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
 
 export default function ShareLinkBox(props: {
@@ -20,9 +26,12 @@ export default function ShareLinkBox(props: {
   const { translations } = useTranslation()
   const inviteTranslations = translations.invite
 
+  const joinAndCollect = useSnapshot(joinAndCollectStore).state
+
   const myInvLink = hasInviteCode
     ? `http://${window.location.host}?inviteCode=${inviteCode}`
     : ""
+
   return (
     <GradBox
       padding="--spacing-16"
@@ -45,6 +54,42 @@ export default function ShareLinkBox(props: {
             <CopyButton text={myInvLink} />
           </div>
         </>
+      ) : joinAndCollect.step === "canJoin" ? (
+        <div
+          onClick={() => {
+            //TODO : Set loading
+            joinAndCollect
+              .join()
+              .then(() => {
+                captureEvent({
+                  type: AnalyticsEventTypes.GoodDollarInviteJoinSucceeded,
+                })
+                refreshInviteState()
+                createNotification({
+                  status: "success",
+                  autoClose: true,
+                  message: "Joined Successfully",
+                })
+              })
+              .catch((error) => {
+                console.error(error)
+                createNotification({
+                  status: "error",
+                  autoClose: true,
+                  message: "Failed to join",
+                })
+                captureEvent({
+                  type: AnalyticsEventTypes.GoodDollarInviteJoinFailed,
+                  reason:
+                    error instanceof Error ? error.message : "Unknown error",
+                })
+              })
+          }}
+        >
+          <Typography style="14-400" color="--color-red">
+            {"JOIN"}
+          </Typography>
+        </div>
       ) : (
         <div className={styles.linkContainer}>
           <Typography style="14-400" color="--color-red">

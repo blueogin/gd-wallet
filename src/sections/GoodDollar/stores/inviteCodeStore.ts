@@ -4,7 +4,8 @@ import { proxy } from "valtio"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import { ZERO_ADDRESS, isSameAddress } from "@/ethers-utils"
-import { configureContracts, getInviterAddress } from "@/gooddollar"
+import { configureContracts } from "@/gooddollar"
+import { getInviterAddress } from "@/gooddollar/methods/invite"
 
 const INVITE_CODE_STORAGE_KEY = "inviteCode"
 const persistInviteCode = (inviteCode: string | null) => {

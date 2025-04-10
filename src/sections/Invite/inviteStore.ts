@@ -9,7 +9,6 @@ import {
   getInvitees,
   getPendingInvitees,
   getUser,
-  getWhitelistedOnChainOrDefault,
 } from "@/gooddollar/methods/invite"
 import { sessionState } from "@/login/context/SessionContext/storage"
 
@@ -22,9 +21,6 @@ type InviteState = {
         invitees: Awaited<ReturnType<typeof getInvitees>>
         pendingInvitees: Awaited<ReturnType<typeof getPendingInvitees>>
         bountyLevel: Awaited<ReturnType<typeof getBountyLevel>>
-        whiteListedOnChain: Awaited<
-          ReturnType<typeof getWhitelistedOnChainOrDefault>
-        >
       }
     | {
         isLoading: true
@@ -44,7 +40,8 @@ export const inviteState = proxy<InviteState>({
   },
 })
 
-const refreshInviteState = async (evmAddress: string | undefined) => {
+export const refreshInviteState = async () => {
+  const evmAddress = sessionState.addresses?.get("EVM")
   if (!evmAddress) {
     inviteState.invite = {
       isLoading: false,
@@ -58,20 +55,14 @@ const refreshInviteState = async (evmAddress: string | undefined) => {
     const userPromise = getUser(CELO_CHAIN_ID, evmAddress)
     const inviteesPromise = getInvitees(CELO_CHAIN_ID, evmAddress)
     const pendingInviteesPromise = getPendingInvitees(CELO_CHAIN_ID, evmAddress)
-    const whiteListedOnChainPromise = getWhitelistedOnChainOrDefault(
-      CELO_CHAIN_ID,
-      evmAddress,
-    )
 
     const user = await userPromise
     const bountyLevelPromise = getBountyLevel(CELO_CHAIN_ID, user.level)
-    const [invitees, pendingInvitees, bountyLevel, whiteListedOnChain] =
-      await Promise.all([
-        inviteesPromise,
-        pendingInviteesPromise,
-        bountyLevelPromise,
-        whiteListedOnChainPromise,
-      ])
+    const [invitees, pendingInvitees, bountyLevel] = await Promise.all([
+      inviteesPromise,
+      pendingInviteesPromise,
+      bountyLevelPromise,
+    ])
     inviteState.invite = {
       isLoading: false,
       isError: false,
@@ -79,7 +70,6 @@ const refreshInviteState = async (evmAddress: string | undefined) => {
       invitees,
       pendingInvitees,
       bountyLevel,
-      whiteListedOnChain,
     }
   } catch (e) {
     const error = e instanceof Error ? e : new Error("An error occurred")
@@ -93,12 +83,12 @@ const refreshInviteState = async (evmAddress: string | undefined) => {
 
 configureContracts(config.g$claim.contracts)
 
-subscribeKey(sessionState, "addresses", (addresses) => {
+subscribeKey(sessionState, "addresses", () => {
   //Set loading before doing async call
   inviteState.invite = {
     isLoading: true,
     isError: false,
   }
-  refreshInviteState(addresses?.get("EVM"))
+  refreshInviteState()
 })
-refreshInviteState(sessionState.addresses?.get("EVM"))
+refreshInviteState()

@@ -125,3 +125,17 @@ export const getWhitelistedOnChainOrDefault = async (
   const contract = await getConnectedIdentityContract(chainId)
   return contract.getWhitelistedOnChainId(address)
 }
+
+export const isInviteRewardActive = async (chainId: number) => {
+  const contract = await getConnectedInvitesContract(chainId)
+  return contract.active()
+}
+
+export const getInviterAddress = async (
+  chainId: number,
+  inviteCode: string,
+): Promise<string> => {
+  const contract = await getConnectedInvitesContract(chainId)
+  const inviterCodeBytes32 = encodeBytes32String(inviteCode)
+  return contract.codeToUser(inviterCodeBytes32)
+}

@@ -17,6 +17,7 @@ import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { ZERO_ADDRESS, isSameAddress } from "@/ethers-utils"
 import { getUser } from "@/gooddollar/methods/invite"
 import { useSessionContext } from "@/login"
+import { identityStore } from "@/sections/GoodDollar/stores/identityStore"
 import {
   inviteCodeState,
   setInviteCode,
@@ -26,9 +27,8 @@ import Typography from "@/ui/typography/Typography"
 
 export default function InvCodeBox(props: {
   user: Readonly<Awaited<ReturnType<typeof getUser>>>
-  whiteListedOnChain: number
 }) {
-  const { invitedBy, bountyPaid, joinedAt, inviteCode } = props.user
+  const { invitedBy, bountyPaid } = props.user
   const { addresses } = useSessionContext()
   const evmAddress = addresses?.get("EVM")
 
@@ -37,8 +37,8 @@ export default function InvCodeBox(props: {
   const homeTranslations = translations.home
 
   const inviteCodeStore = useSnapshot(inviteCodeState).state
+  const identitySnap = useSnapshot(identityStore).state
 
-  const isDirectJoinUser = invitedBy === ZERO_ADDRESS
   const isClaimButtonDisabled = !inviteCodeStore.isValid
 
   const [inviteCodeInputValue, setInviteCodeInputValue] = useState(
@@ -54,9 +54,9 @@ export default function InvCodeBox(props: {
   }, [inviteCodeInputValue])
 
   useDebouncedEffect(
-    () => {
+    async () => {
       if (inviteCodeInputValue) {
-        setInviteCode(inviteCodeInputValue)
+        await setInviteCode(inviteCodeInputValue)
       }
       setIsValidating(false)
     },
@@ -66,16 +66,16 @@ export default function InvCodeBox(props: {
   )
 
   // Hide component if:
-  // 1. User doesn't have an invite code
-  // 2. User has already joined (invitedBy !== ZERO_ADDRESS)
-  // 3. User is whitelisted on the wrong chain (whitelistedOnWrongChainState)
+  // 1. User has gotten his bounty already
+  // 2. User has already joined an inviter (invitedBy is not zero address)
+  // 3. User did not first register on the Celo chain
   if (
     !evmAddress ||
-    !inviteCode ||
-    !isDirectJoinUser ||
     bountyPaid ||
-    joinedAt === BigInt(0) ||
-    props.whiteListedOnChain !== CELO_CHAIN_ID
+    !isSameAddress(invitedBy, ZERO_ADDRESS) ||
+    identitySnap.isLoading ||
+    identitySnap.isError ||
+    identitySnap.whitelistedOnChainOrDefault !== CELO_CHAIN_ID
   ) {
     return null
   }
