@@ -179,6 +179,7 @@ export type InviteTranslations = {
   inviteCodePlaceholder: string
   getReward: string
   totalRewards: string
+  joinToGetInviteLink: string
   whoJoined: string
   friendReminder: string
   shareLink: string

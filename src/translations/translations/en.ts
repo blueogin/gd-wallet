@@ -153,6 +153,8 @@ const en: TypedTranslations = {
     pending: "Pending",
     whitelistRequired:
       "You need to be whitelisted and claim to get an invite link.",
+    joinToGetInviteLink:
+      "Please join the GoodDollar community to get your invite link",
   },
   legal: {
     title: "Legal",

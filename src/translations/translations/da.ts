@@ -156,6 +156,8 @@ const da: TypedTranslations = {
     pending: "Afventer",
     whitelistRequired:
       "Du skal være whitelisted og gøre krav på G$ for at få et invitationslink.",
+    joinToGetInviteLink:
+      "Tilmeld dig venligst GoodDollar fællesskabet for at få dit invitationslink",
   },
   legal: {
     title: "Juridisk",

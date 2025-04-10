@@ -10,6 +10,7 @@ import { refreshInviteState } from "../inviteStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
 import CopyButton from "@/components/copy-button/CopyButton"
+import PillButton from "@/components/pill-button/PillButton"
 import ShareButton from "@/components/share-button/ShareButton"
 import { getUser } from "@/gooddollar/methods/invite"
 import { joinAndCollectStore } from "@/sections/GoodDollar/stores/joinAndCollectStore"
@@ -27,10 +28,44 @@ export default function ShareLinkBox(props: {
   const inviteTranslations = translations.invite
 
   const joinAndCollect = useSnapshot(joinAndCollectStore).state
+  const [isJoining, setIsJoining] = React.useState(false)
 
   const myInvLink = hasInviteCode
     ? `http://${window.location.host}?inviteCode=${inviteCode}`
     : ""
+
+  const handleJoin = async () => {
+    if (isJoining) return
+
+    setIsJoining(true)
+    try {
+      if (joinAndCollect.step !== "canJoin") return
+
+      await joinAndCollect.join()
+      captureEvent({
+        type: AnalyticsEventTypes.GoodDollarInviteJoinSucceeded,
+      })
+      refreshInviteState()
+      createNotification({
+        status: "success",
+        autoClose: true,
+        message: "Joined Successfully",
+      })
+    } catch (error) {
+      console.error(error)
+      createNotification({
+        status: "error",
+        autoClose: true,
+        message: "Failed to join",
+      })
+      captureEvent({
+        type: AnalyticsEventTypes.GoodDollarInviteJoinFailed,
+        reason: error instanceof Error ? error.message : "Unknown error",
+      })
+    } finally {
+      setIsJoining(false)
+    }
+  }
 
   return (
     <GradBox
@@ -55,41 +90,20 @@ export default function ShareLinkBox(props: {
           </div>
         </>
       ) : joinAndCollect.step === "canJoin" ? (
-        <div
-          onClick={() => {
-            //TODO : Set loading
-            joinAndCollect
-              .join()
-              .then(() => {
-                captureEvent({
-                  type: AnalyticsEventTypes.GoodDollarInviteJoinSucceeded,
-                })
-                refreshInviteState()
-                createNotification({
-                  status: "success",
-                  autoClose: true,
-                  message: "Joined Successfully",
-                })
-              })
-              .catch((error) => {
-                console.error(error)
-                createNotification({
-                  status: "error",
-                  autoClose: true,
-                  message: "Failed to join",
-                })
-                captureEvent({
-                  type: AnalyticsEventTypes.GoodDollarInviteJoinFailed,
-                  reason:
-                    error instanceof Error ? error.message : "Unknown error",
-                })
-              })
-          }}
-        >
-          <Typography style="14-400" color="--color-red">
-            {"JOIN"}
-          </Typography>
-        </div>
+        <>
+          <div className={styles.linkContainer}>
+            <Typography style="14-400" color="--color-dark-grey">
+              {inviteTranslations.joinToGetInviteLink}
+            </Typography>
+          </div>
+          <div className={styles.buttonContainer}>
+            <PillButton
+              label={isJoining ? "Joining..." : "Join"}
+              disabled={isJoining}
+              onClick={handleJoin}
+            />
+          </div>
+        </>
       ) : (
         <div className={styles.linkContainer}>
           <Typography style="14-400" color="--color-red">
