@@ -179,7 +179,7 @@ export const refreshJoinAndCollectStore = async () => {
       const join = async () => {
         const broadcastOptions = await estimateTypeAndFees(CELO_CHAIN_ID)
         const myCode = await calculateInviteCode(signer.address)
-        const broadcastRequest = await getJoinTx(
+        const { gasLimit, ...broadcastRequest } = await getJoinTx(
           CELO_CHAIN_ID,
           signer.address,
           myCode,
