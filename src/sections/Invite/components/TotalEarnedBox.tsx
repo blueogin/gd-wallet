@@ -7,12 +7,10 @@ import { useTranslation } from "translations"
 
 import styles from "../InviteView.module.css"
 import { formatValue } from "@/components/Utils/format"
-import { getUser } from "@/gooddollar/methods/invite"
+import type { User } from "@/gooddollar/stores/inviteStore"
 import Typography from "@/ui/typography/Typography"
 
-export default function TotalEarnedBox(props: {
-  user: Readonly<Awaited<ReturnType<typeof getUser>>>
-}) {
+export default function TotalEarnedBox(props: { user: User }) {
   const { totalEarned, bountyAtJoin, bountyPaid } = props.user
 
   const { translations } = useTranslation()

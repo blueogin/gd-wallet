@@ -1,9 +1,9 @@
-import { JsonRpcProvider, type Provider } from "ethers/providers"
+import { type AbstractProvider, JsonRpcProvider } from "ethers/providers"
 import { isEmpty, memoize } from "lodash"
 
 import { rpcUrls } from "./config"
 
-export const getProvider = memoize((chainId: number): Provider => {
+export const getProvider = memoize((chainId: number): AbstractProvider => {
   if (isEmpty(rpcUrls)) {
     throw new Error(`No RPC-URLs configured`)
   }

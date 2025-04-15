@@ -7,12 +7,11 @@ import { useTranslation } from "translations"
 
 import styles from "../InviteView.module.css"
 import { truncateString } from "@/components/Utils/format"
-import { getInvitees, getPendingInvitees } from "@/gooddollar/methods/invite"
 import Typography from "@/ui/typography/Typography"
 
 export default function InviteesListBox(props: {
-  invitees: Readonly<Awaited<ReturnType<typeof getInvitees>>>
-  pendingInvitees: Readonly<Awaited<ReturnType<typeof getPendingInvitees>>>
+  invitees: ReadonlyArray<string>
+  pendingInvitees: ReadonlyArray<string>
 }) {
   const { invitees, pendingInvitees } = props
 

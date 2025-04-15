@@ -13,18 +13,21 @@ import InvCodeBox from "./components/InvCodeBox"
 import InviteesListBox from "./components/InviteesListBox"
 import ShareLinkBox from "./components/ShareLinkBox"
 import TotalEarnedBox from "./components/TotalEarnedBox"
-import { inviteState } from "./inviteStore"
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { Celo, Gift } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
+import { identityStore } from "@/gooddollar/stores/identityStore"
+import { inviteStore } from "@/gooddollar/stores/inviteStore"
 import Typography from "@/ui/typography/Typography"
 
 // https://docs.gooddollar.org/about-the-protocol/protocol-v3-documentation/core-contracts-and-api/invites#inviteejoined
 
 export default function InviteView() {
-  const { invite } = useSnapshot(inviteState)
+  const invite = useSnapshot(inviteStore)[CELO_CHAIN_ID]
+  const identity = useSnapshot(identityStore)[CELO_CHAIN_ID]
 
   const { translations } = useTranslation()
 
@@ -33,14 +36,20 @@ export default function InviteView() {
   const inviteTranslations = translations.invite
 
   setBottomSheetProps({ title: inviteTranslations.title })
-  const { isLoading, isError } = invite
 
-  if (isLoading) return <LoadingSpinner />
-  if (isError) return <div>{JSON.stringify(invite.error)}</div>
+  if (invite.isLoading || identity.isLoading) return <LoadingSpinner />
+  if (invite.isError || identity.isError) return <div>{"ERROR"}</div>
 
-  const { bountyLevel, user, pendingInvitees, invitees } = invite
+  const {
+    bountyLevel,
+    user,
+    pendingInvitees,
+    invitees,
+    getAddressForInviteCode,
+    getJoinCallData,
+  } = invite
 
-  const inviterBounty = bountyLevel
+  const inviterBounty = bountyLevel.bounty
   const inviteeBounty = inviterBounty / BigInt(2)
 
   const { shareLink, ensureSignup, rewardReceival } = inviteTranslations
@@ -98,8 +107,16 @@ export default function InviteView() {
         </div>
       </div>
 
-      <ShareLinkBox user={user} />
-      <InvCodeBox user={user} />
+      <ShareLinkBox
+        user={user}
+        isWhitelisted={identity.isWhitelisted}
+        getJoinCallData={getJoinCallData}
+      />
+      <InvCodeBox
+        user={user}
+        whitelistedOnChain={identity.whitelistedOnChainOrDefault}
+        getAddressForInviteCode={getAddressForInviteCode}
+      />
       <TotalEarnedBox user={user} />
       <InviteesListBox invitees={invitees} pendingInvitees={pendingInvitees} />
 

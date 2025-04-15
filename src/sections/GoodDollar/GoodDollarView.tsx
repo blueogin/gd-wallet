@@ -36,8 +36,7 @@ import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
 import { refreshClaimUbiStore } from "./stores/claimStore"
-import { identityStore, refreshIdentityStore } from "./stores/identityStore"
-import { joinAndCollectStore } from "./stores/joinAndCollectStore"
+import { collectBountyStore } from "./stores/collectBountyStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
@@ -46,7 +45,10 @@ import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomShee
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
-import { getUser } from "@/gooddollar/methods/invite"
+import {
+  identityStore,
+  refreshIdentityStore,
+} from "@/gooddollar/stores/identityStore"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -173,39 +175,32 @@ export default function GoodDollarView() {
     userName,
   })
 
-  const identitySnap = useSnapshot(identityStore).state
-  const joinAndCollectInviteBountySnap = useSnapshot(joinAndCollectStore).state
+  const identity = useSnapshot(identityStore)[CELO_CHAIN_ID]
+  const collectInviteRewards = useSnapshot(collectBountyStore).state
 
   const eligibleClaims = useMemo(() => {
     if (
       !whitelists ||
       !claims ||
       !welcomeReward ||
-      joinAndCollectInviteBountySnap.step === "loading"
+      collectInviteRewards.isLoading
     ) {
       return []
     }
 
     let inviteReward: EligibleClaim | undefined
-    if (
-      joinAndCollectInviteBountySnap.step === "canJoinInviterAndCollect" ||
-      joinAndCollectInviteBountySnap.step === "canCollect"
-    ) {
-      const claim =
-        joinAndCollectInviteBountySnap.step === "canJoinInviterAndCollect"
-          ? joinAndCollectInviteBountySnap.joinAndCollect
-          : joinAndCollectInviteBountySnap.collect
+    if (collectInviteRewards.canCollect) {
       inviteReward = {
         chainId: CELO_CHAIN_ID,
-        amount: joinAndCollectInviteBountySnap.bountyAmount,
-        gasLimit: joinAndCollectInviteBountySnap.gasLimit,
-        claim,
+        amount: collectInviteRewards.amount,
+        gasLimit: collectInviteRewards.gasLimit,
+        claim: collectInviteRewards.collect,
         type: "invite",
       }
     }
 
     return getEligibleClaims(whitelists, claims, welcomeReward, inviteReward)
-  }, [whitelists, claims, welcomeReward, joinAndCollectInviteBountySnap])
+  }, [whitelists, claims, welcomeReward, collectInviteRewards])
 
   const uniqueChains = useMemo(() => {
     return uniqBy(eligibleClaims, "chainId").map(({ chainId }) => chainId)
@@ -299,9 +294,9 @@ export default function GoodDollarView() {
   useEffect(() => {
     if (
       !whitelists ||
-      identitySnap.isLoading ||
-      identitySnap.isError ||
-      identitySnap.isWhitelisted
+      identity.isLoading ||
+      identity.isError ||
+      identity.isWhitelisted
     ) {
       return
     }
@@ -309,7 +304,7 @@ export default function GoodDollarView() {
     if (isWhitelistOk(celoWhiteList) && celoWhiteList.isWhitelisted) {
       refreshIdentityStore()
     }
-  }, [signer, whitelists, identitySnap])
+  }, [signer, whitelists, identity])
 
   // Check and call whitelist sync on page load
   useEffect(() => {
@@ -365,14 +360,6 @@ export default function GoodDollarView() {
             const tokenAddress = getG$ContractAddress(chainId, "GoodDollar")
             const tokenPrice = prices?.get(chainId)?.get(tokenAddress)
             const usdAmount = tokenPrice ? Number(tokenPrice) * amount : 0
-
-            if (type === "invite" && evmAddress) {
-              const user = await getUser(CELO_CHAIN_ID, evmAddress)
-              if (!user.bountyPaid) {
-                //If user is primarily whitelisted on Fuse, this will be the case
-                throw new Error("User joined but couldn't collect bounty")
-              }
-            }
 
             captureEvent({
               type: AnalyticsEventTypes.GoodDollarClaimSucceeded,
@@ -472,7 +459,7 @@ export default function GoodDollarView() {
     !claims ||
     !welcomeReward ||
     !broadcastOptions ||
-    joinAndCollectInviteBountySnap.step === "loading"
+    collectInviteRewards.isLoading
   ) {
     return <LoadingSpinner />
   }

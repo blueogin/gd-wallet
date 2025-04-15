@@ -19,9 +19,9 @@ import {
   Support,
 } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
+import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
-import { setInviteCode } from "@/sections/GoodDollar/stores/inviteCodeStore"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function OptionsMenu() {
@@ -40,7 +40,7 @@ export default function OptionsMenu() {
   const gotoRoot = useRouteTransition(`/${locale}`)
 
   const logout = useCallback(async () => {
-    setInviteCode(null)
+    inviteCodeStore.inviteCode = null
     if (!_logout) {
       throw new Error("logout function is not defined")
     }

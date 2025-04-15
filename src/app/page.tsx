@@ -8,7 +8,7 @@ import { SupportedLocales } from "translations"
 
 import { useLocaleFromQueryParams } from "./useLocaleFromQueryParams"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
-import { setInviteCode } from "@/sections/GoodDollar/stores/inviteCodeStore"
+import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
 
 const defaultLocale: SupportedLocales = "en"
 
@@ -20,7 +20,7 @@ function Redirect() {
   useMountEffect(() => {
     const inviteCode = searchParams.get("inviteCode")
     if (inviteCode) {
-      setInviteCode(inviteCode)
+      inviteCodeStore.inviteCode = inviteCode
     }
   })
 

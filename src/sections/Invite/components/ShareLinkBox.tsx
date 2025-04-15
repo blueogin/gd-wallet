@@ -1,37 +1,39 @@
 "use client"
 
 import React from "react"
-import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
 
 import styles from "../InviteView.module.css"
-import { refreshInviteState } from "../inviteStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import CopyButton from "@/components/copy-button/CopyButton"
 import PillButton from "@/components/pill-button/PillButton"
 import ShareButton from "@/components/share-button/ShareButton"
-import { getUser } from "@/gooddollar/methods/invite"
-import { joinAndCollectStore } from "@/sections/GoodDollar/stores/joinAndCollectStore"
+import { EncodedMethod, estimateTypeAndFees, sendTx } from "@/ethers-utils"
+import { type User, refreshInviteStore } from "@/gooddollar/stores/inviteStore"
+import { getTx } from "@/gooddollar/stores/utils"
+import { sessionState } from "@/login/context/SessionContext/storage"
 import GradBox from "@/ui/grad-box/GradBox"
 import { createNotification } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
 
 export default function ShareLinkBox(props: {
-  user: Readonly<Awaited<ReturnType<typeof getUser>>>
+  user: User
+  isWhitelisted: boolean
+  getJoinCallData: (inviteCode: string | null) => Promise<EncodedMethod>
 }) {
-  const { inviteCode } = props.user
-  const hasInviteCode = inviteCode.length > 0
+  const { user, isWhitelisted, getJoinCallData } = props
+  const hasInviteCode = user.inviteCode.length > 0
 
   const { translations } = useTranslation()
   const inviteTranslations = translations.invite
 
-  const joinAndCollect = useSnapshot(joinAndCollectStore).state
   const [isJoining, setIsJoining] = React.useState(false)
 
   const myInvLink = hasInviteCode
-    ? `http://${window.location.host}?inviteCode=${inviteCode}`
+    ? `http://${window.location.host}?inviteCode=${user.inviteCode}`
     : ""
 
   const handleJoin = async () => {
@@ -39,13 +41,24 @@ export default function ShareLinkBox(props: {
 
     setIsJoining(true)
     try {
-      if (joinAndCollect.step !== "canJoin") return
+      const signer = sessionState.session?.signer.EVM
+      if (!signer) {
+        throw new Error("No signer found")
+      }
 
-      await joinAndCollect.join()
+      const callData = await getJoinCallData(null)
+      const { gasLimit, ...broadCastRequest } = await getTx(
+        CELO_CHAIN_ID,
+        signer.address,
+        callData,
+      )
+      const broadcastOptions = await estimateTypeAndFees(CELO_CHAIN_ID)
+      sendTx(signer, gasLimit, broadCastRequest, broadcastOptions)
+
       captureEvent({
         type: AnalyticsEventTypes.GoodDollarInviteJoinSucceeded,
       })
-      refreshInviteState()
+      refreshInviteStore()
       createNotification({
         status: "success",
         autoClose: true,
@@ -89,7 +102,7 @@ export default function ShareLinkBox(props: {
             <CopyButton text={myInvLink} />
           </div>
         </>
-      ) : joinAndCollect.step === "canJoin" ? (
+      ) : isWhitelisted ? (
         <>
           <div className={styles.linkContainer}>
             <Typography style="14-400" color="--color-dark-grey">

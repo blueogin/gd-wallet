@@ -4647,6 +4647,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dataloader@npm:^2.2.2":
+  version: 2.2.3
+  resolution: "dataloader@npm:2.2.3"
+  checksum: 10c0/9b9a056fbc863ca86da87d59e053e871e263b4966aa4d55e40d61a65e96815fae5530ca220629064ca5f8e3000c0c4ec93292e170c38ff393fb34256b4d7c1aa
+  languageName: node
+  linkType: hard
+
 "dateformat@npm:^4.6.3":
   version: 4.6.3
   resolution: "dateformat@npm:4.6.3"
@@ -5498,6 +5505,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"ethers-multicall-provider@npm:^6.5.0":
+  version: 6.5.0
+  resolution: "ethers-multicall-provider@npm:6.5.0"
+  dependencies:
+    dataloader: "npm:^2.2.2"
+  peerDependencies:
+    ethers: ^6.0.0
+  checksum: 10c0/9586adfeaa954f73dab98369c830b99bf6f0a88e46a99b37c6c66e34bd3ee1e7917fd045150ace4dcae9a956a9aa12785e473b8ebba79615f4f417d11dab6cf8
+  languageName: node
+  linkType: hard
+
 "ethers@npm:6.13.5":
   version: 6.13.5
   resolution: "ethers@npm:6.13.5"
@@ -5990,6 +6008,7 @@ __metadata:
     eslint-plugin-react: "npm:^7.37.5"
     eslint-plugin-valtio: "npm:^0.8.0"
     ethers: "npm:6.13.5"
+    ethers-multicall-provider: "npm:^6.5.0"
     hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.7"
     itertools: "npm:^2.4.1"

@@ -15,20 +15,19 @@ import { useTranslation } from "translations"
 import styles from "../InviteView.module.css"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { ZERO_ADDRESS, isSameAddress } from "@/ethers-utils"
-import { getUser } from "@/gooddollar/methods/invite"
+import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
+import type { User } from "@/gooddollar/stores/inviteStore"
 import { useSessionContext } from "@/login"
-import { identityStore } from "@/sections/GoodDollar/stores/identityStore"
-import {
-  inviteCodeState,
-  setInviteCode,
-} from "@/sections/GoodDollar/stores/inviteCodeStore"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
 
 export default function InvCodeBox(props: {
-  user: Readonly<Awaited<ReturnType<typeof getUser>>>
+  user: User
+  getAddressForInviteCode: (inviteCode: string) => Promise<string>
+  whitelistedOnChain: number
 }) {
-  const { invitedBy, bountyPaid } = props.user
+  const { user, whitelistedOnChain, getAddressForInviteCode } = props
+
   const { addresses } = useSessionContext()
   const evmAddress = addresses?.get("EVM")
 
@@ -36,14 +35,10 @@ export default function InvCodeBox(props: {
   const inviteTranslations = translations.invite
   const homeTranslations = translations.home
 
-  const inviteCodeStore = useSnapshot(inviteCodeState).state
-  const identitySnap = useSnapshot(identityStore).state
+  const { inviteCode } = useSnapshot(inviteCodeStore)
 
-  const isClaimButtonDisabled = !inviteCodeStore.isValid
-
-  const [inviteCodeInputValue, setInviteCodeInputValue] = useState(
-    inviteCodeStore.isValid ? inviteCodeStore.inviteCode : "",
-  )
+  const [inviteCodeInputValue, setInviteCodeInputValue] = useState(inviteCode)
+  const [isValidInviteCode, setIsValidInviteCode] = useState(false)
   const [isValidating, setIsValidating] = useState(false)
 
   // Set validating state whenever input changes
@@ -55,12 +50,31 @@ export default function InvCodeBox(props: {
 
   useDebouncedEffect(
     async () => {
-      if (inviteCodeInputValue) {
-        await setInviteCode(inviteCodeInputValue)
+      inviteCodeStore.inviteCode = inviteCodeInputValue
+
+      if (!inviteCodeInputValue) {
+        setIsValidInviteCode(false)
+        setIsValidating(false)
+        return
       }
+
+      if (!evmAddress) {
+        return
+      }
+
+      const address = await getAddressForInviteCode(inviteCodeInputValue)
+      if (
+        isSameAddress(address, evmAddress) ||
+        isSameAddress(address, ZERO_ADDRESS)
+      ) {
+        setIsValidInviteCode(false)
+        setIsValidating(false)
+        return
+      }
+      setIsValidInviteCode(true)
       setIsValidating(false)
     },
-    [inviteCodeInputValue],
+    [evmAddress, inviteCodeInputValue, getAddressForInviteCode],
     500,
     3000,
   )
@@ -70,20 +84,12 @@ export default function InvCodeBox(props: {
   // 2. User has already joined an inviter (invitedBy is not zero address)
   // 3. User did not first register on the Celo chain
   if (
-    !evmAddress ||
-    bountyPaid ||
-    !isSameAddress(invitedBy, ZERO_ADDRESS) ||
-    identitySnap.isLoading ||
-    identitySnap.isError ||
-    identitySnap.whitelistedOnChainOrDefault !== CELO_CHAIN_ID
+    user.bountyPaid ||
+    !isSameAddress(user.invitedBy, ZERO_ADDRESS) ||
+    whitelistedOnChain !== CELO_CHAIN_ID
   ) {
     return null
   }
-
-  // Check for valid invite code that's not a self-invite
-  const isValidInviteCode =
-    inviteCodeStore.isValid &&
-    !isSameAddress(inviteCodeStore.inviterAddress, evmAddress)
 
   return (
     <GradBox
@@ -103,7 +109,7 @@ export default function InvCodeBox(props: {
           }`}
           type="input"
           placeholder={inviteTranslations.inviteCodePlaceholder}
-          value={inviteCodeInputValue}
+          value={inviteCodeInputValue ?? undefined}
           onChange={(e) => setInviteCodeInputValue(e.target.value)}
         />
 
@@ -126,13 +132,13 @@ export default function InvCodeBox(props: {
 
       <Link
         className={styles.btn}
-        href={isClaimButtonDisabled ? "" : `/${locale}/gooddollar`}
+        href={isValidInviteCode ? `/${locale}/gooddollar` : ""}
         scroll={false}
-        aria-disabled={isClaimButtonDisabled}
+        aria-disabled={!isValidInviteCode}
       >
         <Typography
           style="14-400"
-          color={isClaimButtonDisabled ? "--color-dark-grey" : "--color-blue"}
+          color={!isValidInviteCode ? "--color-dark-grey" : "--color-blue"}
         >
           {homeTranslations.claim}
         </Typography>
