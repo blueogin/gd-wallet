@@ -13,5 +13,4 @@ export type ClaimStats = {
   claimers: number
   claimAmount: number
   distribution: number
-  activeClaimers: number
 }

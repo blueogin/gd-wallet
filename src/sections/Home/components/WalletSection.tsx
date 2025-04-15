@@ -20,10 +20,10 @@ import {
 } from "@/components/Form/RoundButton/RoundButton"
 import { BottomSheet } from "@/components/Snippet/BottomSheet/BottomSheet"
 import { useBottomSheetSnapshot } from "@/components/Snippet/BottomSheet/bottomSheetStore"
+import { claimUBIStore } from "@/gooddollar/stores/ubiStore"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
-import { claimUBIStore } from "@/sections/GoodDollar/stores/claimStore"
 import { useDefaultLoginMethod } from "@/sections/Login/useDefaultLoginMethod"
 import {
   INITIALIZE_WALLET_CONNECT_KEY,
@@ -61,11 +61,11 @@ export default function WalletSection({
   const isBottomSheetOpen = useSelectedLayoutSegment() === "(bottomsheet)"
   const { identifyUser, captureEvent, updateNetWorth } = useAnalytics()
   const onCloseBottomSheet = useRouteTransition(`/${locale}`)
-  const hasClaimedSnap = useSnapshot(claimUBIStore).state
-  const canClaim =
-    !hasClaimedSnap.isLoading &&
-    !hasClaimedSnap.isError &&
-    !hasClaimedSnap.hasClaimed
+
+  const claimSnap = useSnapshot(claimUBIStore)
+  const canClaim = Object.values(claimSnap).some(
+    (state) => !state.isLoading && !state.isError && !state.hasClaimed,
+  )
 
   useDebouncedEffect(
     () => {

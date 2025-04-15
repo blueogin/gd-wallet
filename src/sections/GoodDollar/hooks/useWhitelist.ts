@@ -1,30 +1,24 @@
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useMemo } from "react"
+import { useSnapshot } from "valtio"
 
-import {
-  ClaimConfig,
-  configureContracts,
-  generateGoodIDLink,
-  isWhitelisted,
-} from "gooddollar"
+import { generateGoodIDLink } from "gooddollar"
 
-import { ChainId, Whitelist } from "./types"
+import { type ChainId, Whitelist } from "./types"
+import { identityStore } from "@/gooddollar/stores/identityStore"
 import { type EVMSigner } from "@/login"
 
 type UseWhitelistOptions = {
-  claimConfig: ClaimConfig
   chainId: ChainId
   signer?: EVMSigner
   userName?: string
 }
 
 export const useWhitelist = ({
-  claimConfig,
   chainId,
   signer,
   userName,
 }: UseWhitelistOptions): Whitelist | undefined => {
-  const [whitelisted, setWhitelisted] = useState<boolean>()
-  const [error, setError] = useState<Error>()
+  const identitySnap = useSnapshot(identityStore)[chainId]
 
   const getWhitelistUrl = useCallback(
     async (redirectUrl?: string) => {
@@ -50,32 +44,21 @@ export const useWhitelist = ({
     [getWhitelistUrl],
   )
 
-  useEffect(() => {
-    if (!signer) {
-      return
-    }
-    configureContracts(claimConfig.contracts)
-    isWhitelisted(chainId, signer.address)
-      .then(setWhitelisted)
-      .then(() => setError(undefined))
-      .catch(setError)
-  }, [signer, chainId, claimConfig])
-
   return useMemo(() => {
-    if (error) {
+    if (identitySnap.isLoading) {
+      return undefined
+    }
+    if (identitySnap.isError) {
       return {
         isError: true,
-        error,
+        error: Error("IdentityStore error"),
       }
-    }
-    if (whitelisted === undefined) {
-      return undefined
     }
     return {
       isError: false,
       chainId,
-      isWhitelisted: whitelisted,
+      isWhitelisted: identitySnap.isWhitelisted,
       whitelist,
     }
-  }, [chainId, error, whitelisted, whitelist])
+  }, [chainId, identitySnap, whitelist])
 }

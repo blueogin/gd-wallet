@@ -35,7 +35,6 @@ import {
 import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
 import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
-import { refreshClaimUbiStore } from "./stores/claimStore"
 import { collectBountyStore } from "./stores/collectBountyStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
@@ -49,6 +48,7 @@ import {
   identityStore,
   refreshIdentityStore,
 } from "@/gooddollar/stores/identityStore"
+import { refreshUbiStore } from "@/gooddollar/stores/ubiStore"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -399,7 +399,7 @@ export default function GoodDollarView() {
 
             switch (type) {
               case "ubi":
-                refreshClaimUbiStore()
+                refreshUbiStore(chainId)
                 postMessageToReactNative({
                   type: "GOODDOLLAR_CLAIMED",
                   chainId,

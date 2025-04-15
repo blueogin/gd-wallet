@@ -6,7 +6,7 @@ import {
   claimOneTimeReward,
   configureContracts,
   getOneTimeRewardAmount,
-  getTx,
+  getWelcomeRewardTx,
   hasClaimedOneTimeReward,
   isOneTimeRewardActive,
 } from "gooddollar"
@@ -72,11 +72,10 @@ export const useOneTimeReward = ({
         checkCanClaimOneTimeReward(chainId, signer.address).then(setCanClaim),
       )
       promises.push(
-        getTx(
+        getWelcomeRewardTx(
           chainId,
           signer.address,
           getOneTimeRewardContract,
-          "claimReward",
         ).then(({ gasLimit }) => setGasLimit(gasLimit)),
       )
     }
