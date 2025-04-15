@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { useSessionContext } from "@/login"
+import { DeepLink } from "@/sections/Home/components/DeepLink"
 
 export default function Layout({
   login,
@@ -18,17 +19,18 @@ export default function Layout({
   useEffect(() => setIsFirstMount(false), [])
   const isLoading = isFirstMount || sessionIsLoading
 
-  if (isLoading) {
-    return (
-      <div className="h-screen">
-        <LoadingSpinner />
-      </div>
-    )
-  }
-
-  if (signer) {
-    return home
-  } else {
-    return login
-  }
+  return (
+    <>
+      <DeepLink />
+      {isLoading ? (
+        <div className="h-screen">
+          <LoadingSpinner />
+        </div>
+      ) : signer ? (
+        home
+      ) : (
+        login
+      )}
+    </>
+  )
 }

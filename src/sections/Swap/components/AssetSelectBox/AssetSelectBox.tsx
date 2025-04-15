@@ -1,7 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import React, { useState } from "react"
+import { useSearchParams } from "next/navigation"
+import React, { useEffect, useState } from "react"
 import { TbHandClick } from "react-icons/tb"
 import { useSnapshot } from "valtio"
 
@@ -9,6 +10,7 @@ import { TokensDrawer } from "../TokensDrawer/TokensDrawer"
 import styles from "./AssetSelectBox.module.css"
 import { getChainName } from "@/chain/chains"
 import { Questionmark, Swap } from "@/components/Icons"
+import { useTokenBalances } from "@/hooks/useTokenBalances"
 import {
   swapState,
   updateOriginToken,
@@ -21,6 +23,26 @@ export default function AssetSelectBox() {
   const { translations } = useTranslation()
   const swapSnap = useSnapshot(swapState)
   const [openDrawer, setOpenDrawer] = useState<"origin" | "target">()
+
+  const searchParams = useSearchParams()
+  const { tokens } = useTokenBalances()
+
+  useEffect(() => {
+    const toChainId = searchParams.get("toChainId")
+    const toTokenAddress = searchParams.get("toTokenAddress")
+
+    if (!toChainId || !toTokenAddress) return
+
+    const chainId = parseInt(toChainId, 10)
+    if (isNaN(chainId)) return
+
+    if (!tokens) return
+
+    const token = tokens.get(chainId)?.get(toTokenAddress)
+    if (token) {
+      updateTargetToken(token)
+    }
+  }, [searchParams, tokens])
 
   return (
     <div className={styles.wrapper}>
