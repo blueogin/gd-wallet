@@ -1,5 +1,4 @@
 import { type SignClientTypes } from "@walletconnect/types"
-import { Web3WalletTypes } from "@walletconnect/web3wallet"
 import { proxy, subscribe } from "valtio"
 
 type WalletConnectDialogStatus = "pending" | "accepted" | "rejected"
@@ -14,13 +13,6 @@ export type WalletConnectDialogSessionProposal = {
 export type WalletConnectDialogSessionRequest = {
   type: "sessionRequest"
   sessionRequest: SignClientTypes.EventArguments["session_request"]
-  acceptBtnText: string
-  rejectBtnText: string
-}
-
-export type WalletConnectDialogAuthRequest = {
-  type: "authRequest"
-  authRequest: Web3WalletTypes.AuthRequest
   acceptBtnText: string
   rejectBtnText: string
 }
@@ -43,7 +35,6 @@ export type WalletConnectDialogError = {
 export type WalletConnectDialog =
   | WalletConnectDialogSessionProposal
   | WalletConnectDialogSessionRequest
-  | WalletConnectDialogAuthRequest
   | WalletConnectDialogGeneric
   | WalletConnectDialogError
 

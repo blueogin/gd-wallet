@@ -8,7 +8,6 @@ import {
   updateWalletConnectDialogStatus,
   walletConnectDialogStore,
 } from "../../store/walletConnectDialogStore"
-import { AuthRequestDialog } from "./AuthRequestDialog"
 import { ErrorDialog } from "./ErrorDialog"
 import { GenericDialog } from "./GenericDialog"
 import { SessionProposalDialog } from "./SessionProposalDialog"
@@ -21,8 +20,6 @@ const renderDialog = (dialog: WalletConnectDialogType) => {
       return <SessionProposalDialog sessionProposal={dialog.sessionProposal} />
     case "sessionRequest":
       return <SessionRequestDialog sessionRequest={dialog.sessionRequest} />
-    case "authRequest":
-      return <AuthRequestDialog authRequest={dialog.authRequest} />
     case "generic":
       return <GenericDialog title={dialog.title} bodyText={dialog.bodyText} />
     case "error":

@@ -1,6 +1,6 @@
+import WalletKit from "@reown/walletkit"
 import { Core } from "@walletconnect/core"
 import { SessionTypes } from "@walletconnect/types"
-import Web3Wallet from "@walletconnect/web3wallet"
 import { proxy, ref } from "valtio"
 
 import { EVMSigner } from "ethers-utils"
@@ -10,7 +10,7 @@ import { setupListeners } from "../requests/RequestHandler"
 export const INITIALIZE_WALLET_CONNECT_KEY = "INITIALIZE_WALLET_CONNECT"
 
 type WalletConnectState = {
-  walletConnectInstance: Web3Wallet | "initializing" | undefined
+  walletConnectInstance: WalletKit | "initializing" | undefined
   sessions: SessionTypes.Struct[]
   initializeWalletConnect: (signer: EVMSigner) => Promise<void>
   refreshSessions: () => void
@@ -23,10 +23,10 @@ const initializeWalletConnect = async (signer: EVMSigner) => {
       sessionStorage.setItem(INITIALIZE_WALLET_CONNECT_KEY, "true")
     }
     const core = new Core({
-      projectId: "8cdcbe30f690bae63dfc6f374596be33",
+      projectId: "91f756ebb71eb0e7db98788b4791bf51",
     })
 
-    const wallet = await Web3Wallet.init({
+    const wallet = await WalletKit.init({
       core,
       metadata: {
         name: "GoodWallet",

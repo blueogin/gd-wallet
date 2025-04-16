@@ -1,3 +1,4 @@
+import WalletKit from "@reown/walletkit"
 import { SignClientTypes } from "@walletconnect/types"
 import {
   buildApprovedNamespaces,
@@ -5,7 +6,6 @@ import {
   getSdkError,
   populateAuthPayload,
 } from "@walletconnect/utils"
-import Web3Wallet, { Web3WalletTypes } from "@walletconnect/web3wallet"
 
 import { EVMSigner } from "ethers-utils"
 
@@ -30,7 +30,7 @@ const getSupportedNamespaces = (account: string) => ({
 
 export const setupListeners = (
   signer: EVMSigner,
-  walletConnectInstance: Web3Wallet,
+  walletConnectInstance: WalletKit,
   refreshSessions: () => void,
 ) => {
   const wallet = new WalletWrapper(signer)
@@ -84,47 +84,6 @@ export const setupListeners = (
       origin: proposal.verifyContext.verified.origin,
       chainIds: proposal.params.requiredNamespaces.eip155?.chains ?? [],
       methods: proposal.params.requiredNamespaces.eip155?.methods ?? [],
-      response: status === "accepted" ? "accepted" : "rejected",
-    })
-  }
-
-  const onAuthRequest = async (request: Web3WalletTypes.AuthRequest) => {
-    const address = wallet.address
-    const iss = `did:pkh:eip155:1:${address}`
-    const { params } = request
-    const message = walletConnectInstance.formatMessage(
-      params.cacaoPayload,
-      iss,
-    )
-    const status = await openWalletConnectDialog({
-      type: "authRequest",
-      authRequest: request,
-      acceptBtnText: "Approve",
-      rejectBtnText: "Reject",
-    })
-    if (status === "accepted") {
-      const signature = await wallet.signMessage(message)
-      await walletConnectInstance.respondAuthRequest(
-        {
-          id: request.id,
-          signature: {
-            s: signature,
-            t: "eip191",
-          },
-        },
-        iss,
-      )
-    } else {
-      await walletConnectInstance.respondAuthRequest(
-        {
-          id: request.id,
-          error: getSdkError("USER_REJECTED"),
-        },
-        iss,
-      )
-    }
-    captureEvent({
-      type: AnalyticsEventTypes.WalletConnectAuthRequest,
       response: status === "accepted" ? "accepted" : "rejected",
     })
   }
@@ -262,7 +221,6 @@ export const setupListeners = (
     }
 
   walletConnectInstance.on("session_proposal", onSessionProposal)
-  walletConnectInstance.on("auth_request", onAuthRequest)
   walletConnectInstance.on("session_request", onSessionRequest)
   walletConnectInstance.on("session_authenticate", onSessionAuthenticate)
   walletConnectInstance.engine.signClient.events.on("session_ping", onPing)
@@ -270,7 +228,6 @@ export const setupListeners = (
 
   return () => {
     walletConnectInstance.removeListener("session_proposal", onSessionProposal)
-    walletConnectInstance.removeListener("auth_request", onAuthRequest)
     walletConnectInstance.removeListener("session_request", onSessionRequest)
     walletConnectInstance.removeListener(
       "session_authenticate",
