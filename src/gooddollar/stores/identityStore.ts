@@ -33,7 +33,6 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
     identityStore[chainId] = errorState
     return
   }
-  identityStore[chainId] = loadingState
   try {
     const provider = MulticallWrapper.wrap(getProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "Identity")
@@ -64,8 +63,6 @@ export const refreshIdentityStore = () => {
   }
 }
 
-subscribeKey(sessionState, "addresses", () => {
-  refreshIdentityStore()
-})
+subscribeKey(sessionState, "addresses", refreshIdentityStore)
 
 refreshIdentityStore()

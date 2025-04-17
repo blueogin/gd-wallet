@@ -44,10 +44,7 @@ import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomShee
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
-import {
-  identityStore,
-  refreshIdentityStore,
-} from "@/gooddollar/stores/identityStore"
+import { refreshIdentityStore } from "@/gooddollar/stores/identityStore"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -174,7 +171,6 @@ export default function GoodDollarView() {
     userName,
   })
 
-  const identity = useSnapshot(identityStore)[CELO_CHAIN_ID]
   const collectInviteRewards = useSnapshot(collectBountyStore).state
 
   const eligibleClaims = useMemo(() => {
@@ -249,6 +245,9 @@ export default function GoodDollarView() {
     })
   }, [balances, tokens, eligibleClaims, broadcastOptions])
 
+  // On every page load, recheck if user is whitelisted
+  useEffect(refreshIdentityStore, [])
+
   //Call faucet for each whitelisted chain on page load
   useEffect(() => {
     if (!whitelists || !faucets || !claims) {
@@ -279,22 +278,6 @@ export default function GoodDollarView() {
         }),
       )
   }, [whitelists, faucets, claims, captureEvent, mutateBalances])
-
-  //Refresh identityStore if whitelist status has just changed
-  useEffect(() => {
-    if (
-      !whitelists ||
-      identity.isLoading ||
-      identity.isError ||
-      identity.isWhitelisted
-    ) {
-      return
-    }
-    const celoWhiteList = whitelists[CELO_CHAIN_ID]
-    if (isWhitelistOk(celoWhiteList) && celoWhiteList.isWhitelisted) {
-      refreshIdentityStore()
-    }
-  }, [signer, whitelists, identity])
 
   // Check and call whitelist sync on page load
   useEffect(() => {
