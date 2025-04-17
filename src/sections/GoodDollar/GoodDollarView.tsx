@@ -3,7 +3,7 @@
 import { Player } from "@lottiefiles/react-lottie-player"
 import { useTimeoutEffect } from "@react-hookz/web"
 import { ethers, formatUnits } from "ethers"
-import { map, max, sum, uniqBy } from "lodash"
+import { map, max, sum } from "lodash"
 import { useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
@@ -48,7 +48,6 @@ import {
   identityStore,
   refreshIdentityStore,
 } from "@/gooddollar/stores/identityStore"
-import { refreshUbiStore } from "@/gooddollar/stores/ubiStore"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -179,17 +178,12 @@ export default function GoodDollarView() {
   const collectInviteRewards = useSnapshot(collectBountyStore).state
 
   const eligibleClaims = useMemo(() => {
-    if (
-      !whitelists ||
-      !claims ||
-      !welcomeReward ||
-      collectInviteRewards.isLoading
-    ) {
+    if (!whitelists || !claims || !welcomeReward) {
       return []
     }
 
     let inviteReward: EligibleClaim | undefined
-    if (collectInviteRewards.canCollect) {
+    if (!collectInviteRewards.isLoading && collectInviteRewards.canCollect) {
       inviteReward = {
         chainId: CELO_CHAIN_ID,
         amount: collectInviteRewards.amount,
@@ -202,12 +196,8 @@ export default function GoodDollarView() {
     return getEligibleClaims(whitelists, claims, welcomeReward, inviteReward)
   }, [whitelists, claims, welcomeReward, collectInviteRewards])
 
-  const uniqueChains = useMemo(() => {
-    return uniqBy(eligibleClaims, "chainId").map(({ chainId }) => chainId)
-  }, [eligibleClaims])
-
   const { data: broadcastOptions } = useSWRImmutable(
-    [uniqueChains, "gasPrices"],
+    [GOODDOLLAR_NETS, "gasPrices"],
     async ([chains]) => {
       const chaintoGasPrice = new Map<
         (typeof chains)[number],
@@ -399,7 +389,6 @@ export default function GoodDollarView() {
 
             switch (type) {
               case "ubi":
-                refreshUbiStore(chainId)
                 postMessageToReactNative({
                   type: "GOODDOLLAR_CLAIMED",
                   chainId,
@@ -454,13 +443,7 @@ export default function GoodDollarView() {
   }
 
   // Show loading spinner if hooks are still loading after the player
-  if (
-    !whitelists ||
-    !claims ||
-    !welcomeReward ||
-    !broadcastOptions ||
-    collectInviteRewards.isLoading
-  ) {
+  if (!whitelists || !claims || !welcomeReward || !broadcastOptions) {
     return <LoadingSpinner />
   }
 

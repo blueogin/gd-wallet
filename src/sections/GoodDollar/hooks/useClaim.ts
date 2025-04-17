@@ -56,7 +56,7 @@ export const useClaim = ({
     if (claimSnap.isLoading || claimSnap.isError) {
       return
     }
-    if (claimSnap.hasClaimed && now > claimSnap.nextClaim) {
+    if (now > claimSnap.nextClaim) {
       refreshUbiStore(chainId)
     }
   }, 1000)

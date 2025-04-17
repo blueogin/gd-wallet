@@ -54,106 +54,120 @@ export const claimUBIStore = proxy<Record<ChainId, UBIState>>({
 })
 
 const refresh = async (chainId: ChainId, address: string | undefined) => {
-  if (!address) {
-    claimUBIStore[chainId] = errorState
-    return
-  }
-
-  const identity = identityStore[chainId]
-  if (identity.isLoading) {
-    claimUBIStore[chainId] = loadingState
-    return
-  }
-  if (identity.isError) {
-    claimUBIStore[chainId] = errorState
-    return
-  }
-
-  const provider = MulticallWrapper.wrap(getProvider(chainId))
-  const contractAddress = getG$ContractAddress(chainId, "UBIScheme")
-  const contract = new Contract(contractAddress, UBIScheme.abi, provider)
-
-  const [
-    paused,
-    hasClaimed,
-    lastClaimed,
-    dailyUbi,
-    currentDay,
-    periodStart,
-    [claimers, claimAmount],
-    dailyCyclePool,
-  ] = await Promise.all([
-    contract.paused() as Promise<ValidState["paused"]>,
-    contract.hasClaimed(address) as Promise<ValidState["hasClaimed"]>,
-    contract.lastClaimed(address) as Promise<ValidState["lastClaimed"]>,
-    contract.dailyUbi() as Promise<ValidState["dailyUbi"]>,
-    contract.currentDay() as Promise<bigint>,
-    contract.periodStart() as Promise<bigint>,
-    contract.getDailyStats() as Promise<
-      [
-        ValidState["dailyStats"]["claimers"],
-        ValidState["dailyStats"]["claimAmount"],
-      ]
-    >,
-    contract.dailyCyclePool() as Promise<ValidState["dailyCyclePool"]>,
-  ])
-
-  const now = Date.now()
-
-  const periodMs = Number(periodStart) * 1000
-  const nextClaim =
-    periodMs < now ? periodMs + (Number(currentDay) + 1) * DAY_IN_MS : periodMs
-
-  if (identity.isWhitelisted && !paused && (!hasClaimed || now > nextClaim)) {
-    const callData = await encodeMethodCall(contract, "claim", [])
-    const { gasLimit, ...broadcastRequest } = await getTx(
-      chainId,
-      address,
-      callData,
-    )
-
-    claimUBIStore[chainId] = {
-      isLoading: false,
-      isError: false,
-      paused,
-      hasClaimed: false,
-      lastClaimed,
-      dailyUbi,
-      dailyStats: {
-        claimers,
-        claimAmount,
-      },
-      dailyCyclePool,
-
-      nextClaim,
-
-      canClaim: true,
-      gasLimit,
-      getClaimTx: async () => broadcastRequest,
+  try {
+    if (!address) {
+      claimUBIStore[chainId] = errorState
+      return
     }
-  } else {
-    claimUBIStore[chainId] = {
-      isLoading: false,
-      isError: false,
+
+    const identity = identityStore[chainId]
+    if (identity.isLoading) {
+      claimUBIStore[chainId] = loadingState
+      return
+    }
+    if (identity.isError) {
+      claimUBIStore[chainId] = errorState
+      return
+    }
+
+    const provider = MulticallWrapper.wrap(getProvider(chainId))
+    const contractAddress = getG$ContractAddress(chainId, "UBIScheme")
+    const contract = new Contract(contractAddress, UBIScheme.abi, provider)
+
+    const [
       paused,
       hasClaimed,
       lastClaimed,
       dailyUbi,
-      dailyStats: {
-        claimers,
-        claimAmount,
-      },
+      currentDay,
+      periodStart,
+      [claimers, claimAmount],
       dailyCyclePool,
+    ] = await Promise.all([
+      // Devnet doesn't have paused funtion
+      config.env === "production"
+        ? contract.paused()
+        : (Promise.resolve(false) as Promise<ValidState["paused"]>),
+      contract.hasClaimed(address) as Promise<ValidState["hasClaimed"]>,
+      contract.lastClaimed(address) as Promise<ValidState["lastClaimed"]>,
+      contract.dailyUbi() as Promise<ValidState["dailyUbi"]>,
+      contract.currentDay() as Promise<bigint>,
+      contract.periodStart() as Promise<bigint>,
+      contract.getDailyStats() as Promise<
+        [
+          ValidState["dailyStats"]["claimers"],
+          ValidState["dailyStats"]["claimAmount"],
+        ]
+      >,
+      contract.dailyCyclePool() as Promise<ValidState["dailyCyclePool"]>,
+    ])
 
-      nextClaim,
+    const now = Date.now()
 
-      canClaim: false,
+    const periodMs = Number(periodStart) * 1000
+    const nextClaim =
+      periodMs < now
+        ? periodMs + (Number(currentDay) + 1) * DAY_IN_MS
+        : periodMs
+
+    if (identity.isWhitelisted && !paused && (!hasClaimed || now > nextClaim)) {
+      const callData = await encodeMethodCall(contract, "claim", [])
+      const { gasLimit, ...broadcastRequest } = await getTx(
+        chainId,
+        address,
+        callData,
+      )
+
+      claimUBIStore[chainId] = {
+        isLoading: false,
+        isError: false,
+        paused,
+        hasClaimed: false,
+        lastClaimed,
+        dailyUbi,
+        dailyStats: {
+          claimers,
+          claimAmount,
+        },
+        dailyCyclePool,
+
+        nextClaim,
+
+        canClaim: true,
+        gasLimit,
+        getClaimTx: async () => broadcastRequest,
+      }
+    } else {
+      claimUBIStore[chainId] = {
+        isLoading: false,
+        isError: false,
+        paused,
+        hasClaimed,
+        lastClaimed,
+        dailyUbi,
+        dailyStats: {
+          claimers,
+          claimAmount,
+        },
+        dailyCyclePool,
+
+        nextClaim,
+
+        canClaim: false,
+      }
     }
+  } catch (e) {
+    console.error("refreshUbiStore", chainId, e)
+    claimUBIStore[chainId] = errorState
   }
 }
 
-subscribe(claimUBIStore, () => {
-  console.log("claimUBIStore", claimUBIStore)
+subscribeKey(claimUBIStore, FUSE_CHAIN_ID, () => {
+  console.log("claimUBIStore", FUSE_CHAIN_ID, claimUBIStore[FUSE_CHAIN_ID])
+})
+
+subscribeKey(claimUBIStore, CELO_CHAIN_ID, () => {
+  console.log("claimUBIStore", CELO_CHAIN_ID, claimUBIStore[CELO_CHAIN_ID])
 })
 
 export const refreshUbiStore = (chainId: ChainId | "all") => {
