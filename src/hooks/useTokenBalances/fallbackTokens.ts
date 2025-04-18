@@ -27,6 +27,17 @@ const ethFallbackTokens = new NormalizedAddressMap([
     },
   ],
   [
+    "0x67C5870b4A41D4Ebef24d2456547A03F1f3e094B",
+    {
+      symbol: "G$",
+      decimals: 2,
+      name: "GoodDollar",
+      priceUSD: "0.000085",
+      logoURI:
+        "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
+    },
+  ],
+  [
     "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
     {
       symbol: "WETH",
@@ -93,7 +104,7 @@ const fuseFallbackTokens = new NormalizedAddressMap([
       symbol: "G$",
       decimals: 2,
       name: "GoodDollar",
-      priceUSD: "0.000075",
+      priceUSD: "0.000085",
       logoURI:
         "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
     },
@@ -117,7 +128,7 @@ const celoFallbackTokens = new NormalizedAddressMap([
       symbol: "G$",
       decimals: 18,
       name: "GoodDollar",
-      priceUSD: "0.000075",
+      priceUSD: "0.000085",
       logoURI:
         "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
     },
