@@ -9,7 +9,7 @@ import ContractsAddress from "@gooddollar/goodprotocol/releases/deployment.json"
 import type { InterfaceAbi } from "ethers/abi"
 import type { Contract } from "ethers/contract"
 
-import { getConnectedContract, getContract } from "ethers-utils"
+import { getConnectedContract } from "ethers-utils"
 
 import OneTimeReward from "../abi/OneTimeReward.min.json"
 import { getContractsNetwork } from "../config"
@@ -67,13 +67,4 @@ export const getConnectedG$Contract = async (
   const address = getG$ContractAddress(chainId, name)
 
   return getConnectedContract(chainId, address, abis[name].abi)
-}
-
-export const getG$Contract = async (
-  chainId: number,
-  name: string,
-): Promise<Contract> => {
-  const address = getG$ContractAddress(chainId, name)
-
-  return getContract(address, abis[name].abi)
 }

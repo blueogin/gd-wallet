@@ -6,12 +6,12 @@ import { subscribeKey } from "valtio/utils"
 
 import { configureContracts } from "../config"
 import { getG$ContractAddress } from "../contracts/pool"
+import { type ChainId, GOODDOLLAR_NETS } from "../types"
 import { errorState, loadingState } from "./utils"
 import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import { getProvider } from "@/ethers-utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
-import { ChainId, GOODDOLLAR_NETS } from "@/sections/GoodDollar/hooks/types"
 
 type ValidState = {
   isLoading: false
@@ -20,7 +20,7 @@ type ValidState = {
   whitelistedOnChainOrDefault: number
 }
 
-type IdentityState = typeof loadingState | typeof errorState | ValidState
+export type IdentityState = typeof loadingState | typeof errorState | ValidState
 
 configureContracts(config.g$claim.contracts)
 export const identityStore = proxy<Record<ChainId, IdentityState>>({
@@ -40,15 +40,14 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
 
     const [isWhitelisted, whitelistedOnChainOrDefault] = await Promise.all([
       contract.isWhitelisted(address) as Promise<ValidState["isWhitelisted"]>,
-      contract.getWhitelistedOnChainId(address) as Promise<
-        ValidState["whitelistedOnChainOrDefault"]
-      >,
+      contract.getWhitelistedOnChainId(address) as Promise<bigint>,
     ])
+
     identityStore[chainId] = {
       isLoading: false,
       isError: false,
       isWhitelisted,
-      whitelistedOnChainOrDefault,
+      whitelistedOnChainOrDefault: Number(whitelistedOnChainOrDefault),
     }
   } catch (e) {
     console.log("IdentityStore error", e)

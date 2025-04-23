@@ -6,67 +6,123 @@ import { subscribeKey } from "valtio/utils"
 
 import { configureContracts } from "../config"
 import { getG$ContractAddress } from "../contracts/pool"
+import { type ChainId, GOODDOLLAR_NETS } from "../types"
+import { formatG$ } from "../utils"
 import { identityStore } from "./identityStore"
-import { errorState, getTx, loadingState } from "./utils"
+import { getTx } from "./utils"
 import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import { BroadcastRequest, encodeMethodCall, getProvider } from "@/ethers-utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
-import {
-  type ChainId,
-  GOODDOLLAR_NETS,
-} from "@/sections/GoodDollar/hooks/types"
 
 const DAY_IN_MS = 1000 * 60 * 60 * 24
 
-type ValidState = {
-  isLoading: false
-  isError: false
+type UbiStats = {
+  dailyClaimers: number
+  dailyClaimedAmount: number
+  dailyPool: number
+}
 
-  paused: boolean
-  hasClaimed: boolean
-  lastClaimed: bigint
-  dailyUbi: bigint
-  dailyStats: {
-    claimers: bigint
-    claimAmount: bigint
-  }
-  dailyCyclePool: bigint
-
-  nextClaim: number
-} & (
+export type UbiClaim =
   | {
-      canClaim: true
+      status: "idle"
+    }
+  | {
+      status: "error"
+      error: string
+    }
+  | ({
+      status: "can_claim"
+      claimAmount: number
       gasLimit: bigint
-      getClaimTx: () => Promise<BroadcastRequest>
-    }
-  | {
-      canClaim: false
-    }
-)
-
-export type UBIState = typeof loadingState | typeof errorState | ValidState
+      claimRequest: BroadcastRequest
+      nextClaim: number
+    } & UbiStats)
+  | ({
+      status: "has_claimed"
+      claimAmount: number
+      nextClaim: number
+    } & UbiStats)
 
 configureContracts(config.g$claim.contracts)
-export const claimUBIStore = proxy<Record<ChainId, UBIState>>({
-  [FUSE_CHAIN_ID]: loadingState,
-  [CELO_CHAIN_ID]: loadingState,
+export const claimUBIStore = proxy<Record<ChainId, UbiClaim>>({
+  [FUSE_CHAIN_ID]: {
+    status: "idle",
+  },
+  [CELO_CHAIN_ID]: {
+    status: "idle",
+  },
 })
+
+const actions = {
+  setError: (chainId: ChainId, error: string) => {
+    claimUBIStore[chainId].status = "error"
+    if (claimUBIStore[chainId].status === "error") {
+      claimUBIStore[chainId].error = error
+    }
+  },
+  setCanClaim: (
+    chainId: ChainId,
+    claimAmount: number,
+    gasLimit: bigint,
+    claimRequest: BroadcastRequest,
+    nextClaim: number,
+
+    dailyClaimedAmount: number,
+    dailyClaimers: number,
+    dailyPool: number,
+  ) => {
+    claimUBIStore[chainId].status = "can_claim"
+    if (claimUBIStore[chainId].status === "can_claim") {
+      claimUBIStore[chainId].claimAmount = claimAmount
+      claimUBIStore[chainId].gasLimit = gasLimit
+      claimUBIStore[chainId].claimRequest = claimRequest
+      claimUBIStore[chainId].nextClaim = nextClaim
+
+      claimUBIStore[chainId].dailyClaimedAmount = dailyClaimedAmount
+      claimUBIStore[chainId].dailyClaimers = dailyClaimers
+      claimUBIStore[chainId].dailyPool = dailyPool
+    }
+  },
+  setHasClaimed: (
+    chainId: ChainId,
+    claimAmount: number,
+    nextClaim: number,
+
+    dailyClaimedAmount: number,
+    dailyClaimers: number,
+    dailyPool: number,
+  ) => {
+    claimUBIStore[chainId].status = "has_claimed"
+    if (claimUBIStore[chainId].status === "has_claimed") {
+      claimUBIStore[chainId].claimAmount = claimAmount
+      claimUBIStore[chainId].nextClaim = nextClaim
+
+      claimUBIStore[chainId].dailyClaimedAmount = dailyClaimedAmount
+      claimUBIStore[chainId].dailyClaimers = dailyClaimers
+      claimUBIStore[chainId].dailyPool = dailyPool
+    }
+  },
+}
 
 const refresh = async (chainId: ChainId, address: string | undefined) => {
   try {
     if (!address) {
-      claimUBIStore[chainId] = errorState
+      actions.setError(chainId, "No address")
       return
     }
 
     const identity = identityStore[chainId]
     if (identity.isLoading) {
-      claimUBIStore[chainId] = loadingState
       return
     }
     if (identity.isError) {
-      claimUBIStore[chainId] = errorState
+      actions.setError(chainId, "Identity error")
+      return
+    }
+
+    if (!identity.isWhitelisted) {
+      actions.setError(chainId, "Not whitelisted")
       return
     }
 
@@ -77,7 +133,6 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
     const [
       paused,
       hasClaimed,
-      lastClaimed,
       dailyUbi,
       currentDay,
       periodStart,
@@ -87,21 +142,19 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
       // Devnet doesn't have paused funtion
       config.env === "production"
         ? contract.paused()
-        : (Promise.resolve(false) as Promise<ValidState["paused"]>),
-      contract.hasClaimed(address) as Promise<ValidState["hasClaimed"]>,
-      contract.lastClaimed(address) as Promise<ValidState["lastClaimed"]>,
-      contract.dailyUbi() as Promise<ValidState["dailyUbi"]>,
+        : (Promise.resolve(false) as Promise<boolean>),
+      contract.hasClaimed(address) as Promise<boolean>,
+      contract.dailyUbi() as Promise<bigint>,
       contract.currentDay() as Promise<bigint>,
       contract.periodStart() as Promise<bigint>,
-      contract.getDailyStats() as Promise<
-        [
-          ValidState["dailyStats"]["claimers"],
-          ValidState["dailyStats"]["claimAmount"],
-        ]
-      >,
-      contract.dailyCyclePool() as Promise<ValidState["dailyCyclePool"]>,
+      contract.getDailyStats() as Promise<[bigint, bigint]>,
+      contract.dailyCyclePool() as Promise<bigint>,
     ])
 
+    if (paused) {
+      actions.setError(chainId, "Contract paused")
+      return
+    }
     const now = Date.now()
 
     const periodMs = Number(periodStart) * 1000
@@ -110,65 +163,48 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
         ? periodMs + (Number(currentDay) + 1) * DAY_IN_MS
         : periodMs
 
-    if (identity.isWhitelisted && !paused && (!hasClaimed || now > nextClaim)) {
+    const amount = Number(formatG$(dailyUbi, chainId))
+
+    const dailyClaimedAmount = Number(formatG$(claimAmount, chainId))
+    const dailyClaimers = Number(claimers)
+    const dailyPool = Number(formatG$(dailyCyclePool, chainId))
+
+    if (!hasClaimed || now > nextClaim) {
       const callData = await encodeMethodCall(contract, "claim", [])
       const { gasLimit, ...broadcastRequest } = await getTx(
         chainId,
         address,
         callData,
       )
-
-      claimUBIStore[chainId] = {
-        isLoading: false,
-        isError: false,
-        paused,
-        hasClaimed: false,
-        lastClaimed,
-        dailyUbi,
-        dailyStats: {
-          claimers,
-          claimAmount,
-        },
-        dailyCyclePool,
-
-        nextClaim,
-
-        canClaim: true,
+      actions.setCanClaim(
+        chainId,
+        amount,
         gasLimit,
-        getClaimTx: async () => broadcastRequest,
-      }
-    } else {
-      claimUBIStore[chainId] = {
-        isLoading: false,
-        isError: false,
-        paused,
-        hasClaimed,
-        lastClaimed,
-        dailyUbi,
-        dailyStats: {
-          claimers,
-          claimAmount,
-        },
-        dailyCyclePool,
-
+        broadcastRequest,
         nextClaim,
-
-        canClaim: false,
-      }
+        dailyClaimedAmount,
+        dailyClaimers,
+        dailyPool,
+      )
+      return
+    } else {
+      actions.setHasClaimed(
+        chainId,
+        amount,
+        nextClaim,
+        dailyClaimedAmount,
+        dailyClaimers,
+        dailyPool,
+      )
+      return
     }
   } catch (e) {
     console.error("refreshUbiStore", chainId, e)
-    claimUBIStore[chainId] = errorState
+    const error = e instanceof Error ? e.message : String(e)
+    actions.setError(chainId, error)
+    return
   }
 }
-
-subscribeKey(claimUBIStore, FUSE_CHAIN_ID, () => {
-  console.log("claimUBIStore", FUSE_CHAIN_ID, claimUBIStore[FUSE_CHAIN_ID])
-})
-
-subscribeKey(claimUBIStore, CELO_CHAIN_ID, () => {
-  console.log("claimUBIStore", CELO_CHAIN_ID, claimUBIStore[CELO_CHAIN_ID])
-})
 
 export const refreshUbiStore = (chainId: ChainId | "all") => {
   const address = sessionState.addresses?.get("EVM")
@@ -189,11 +225,18 @@ subscribe(identityStore, () => {
   refreshUbiStore("all")
 })
 
-setInterval(
-  () => {
-    refreshUbiStore("all")
-  },
-  5 * 60 * 1000,
-)
+setInterval(() => {
+  const now = Date.now()
+  for (const chainId of GOODDOLLAR_NETS) {
+    const claim = claimUBIStore[chainId]
+    if (claim.status === "idle" || claim.status === "error") {
+      continue
+    }
+    // This is only true from 12:00 UTC and until the first claim for that cycle has been made.
+    if (now > claim.nextClaim) {
+      refreshUbiStore(chainId)
+    }
+  }
+}, 1000)
 
 refreshUbiStore("all")

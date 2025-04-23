@@ -3,17 +3,18 @@
 import { Player } from "@lottiefiles/react-lottie-player"
 import { useTimeoutEffect } from "@react-hookz/web"
 import { ethers, formatUnits } from "ethers"
-import { map, max, sum } from "lodash"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
 
 import {
   BroadcastOptions,
+  BroadcastRequest,
   BroadcastResult,
   estimateTypeAndFees,
+  sendTx,
 } from "ethers-utils"
-import { syncWhitelist } from "gooddollar"
+import { generateGoodIDLink, syncWhitelist, topWallet } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
 
@@ -22,18 +23,6 @@ import { ClaimFooter } from "./components/ClaimFooter"
 import { Claimed } from "./components/Claimed"
 import { ReadyToClaim } from "./components/ReadyToClaim"
 import { RequireWhitelist } from "./components/RequireWhitelist"
-import {
-  ChainId,
-  Claim,
-  ClaimOk,
-  GOODDOLLAR_NETS,
-  OneTimeReward,
-  Whitelist,
-  isClaimOk,
-  isWhitelistOk,
-} from "./hooks/types"
-import { useMultichainGoodDollar } from "./hooks/useMultichainGoodDollar"
-import { useOneTimeReward } from "./hooks/useOneTimeReward"
 import animationData from "./splash.json"
 import { collectBountyStore } from "./stores/collectBountyStore"
 import { AnalyticsEventTypes } from "@/analytics/types"
@@ -43,8 +32,20 @@ import { getChainName } from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
-import { config } from "@/config"
-import { refreshIdentityStore } from "@/gooddollar/stores/identityStore"
+import {
+  identityStore,
+  refreshIdentityStore,
+} from "@/gooddollar/stores/identityStore"
+import {
+  oneTimeRewardStore,
+  refresh as refreshOneTimeRewardStore,
+} from "@/gooddollar/stores/oneTimeRewardStore"
+import {
+  type UbiClaim,
+  claimUBIStore,
+  refreshUbiStore,
+} from "@/gooddollar/stores/ubiStore"
+import { ChainId, GOODDOLLAR_NETS } from "@/gooddollar/types"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -83,61 +84,25 @@ export type EligibleClaimWithGas = EligibleClaim & {
   sufficientGas: boolean
 }
 
-const getEligibleClaims = (
-  whitelists: Record<ChainId, Whitelist>,
-  claims: Record<ChainId, Claim>,
-  welcomeReward: OneTimeReward,
-  inviteReward: EligibleClaim | undefined,
-) => {
-  const eligibleClaims: EligibleClaim[] = GOODDOLLAR_NETS.map((chainId) => ({
-    w: whitelists[chainId],
-    c: claims[chainId],
-  }))
-    .filter(
-      ({ w, c }) =>
-        isWhitelistOk(w) && w.isWhitelisted && isClaimOk(c) && !c.hasClaimed,
-    )
-    .map(({ c }) => ({ ...c, type: "ubi" }) as EligibleClaim)
-
-  // Push the invite reward last, as it can first be done after the daily claim
-  if (inviteReward) {
-    eligibleClaims.push(inviteReward)
+const getDailyStats = (claims: Record<ChainId, UbiClaim>) => {
+  const combinedStats = {
+    dailyNumberOfClaimers: 0,
+    dailyClaimedAmount: 0,
+    dailyTotalAmount: 0,
   }
-
-  if (
-    isEligibleForWelcomeReward() &&
-    !welcomeReward.isError &&
-    welcomeReward.isActive &&
-    !welcomeReward.hasClaimedReward &&
-    welcomeReward.canClaimReward &&
-    welcomeReward.rewardAmount > 0 &&
-    welcomeReward.claimReward &&
-    welcomeReward.gasLimit
-  ) {
-    eligibleClaims.push({
-      chainId: welcomeReward.chainId,
-      amount: welcomeReward.rewardAmount,
-      gasLimit: welcomeReward.gasLimit,
-      claim: welcomeReward.claimReward,
-      type: "welcome",
-    })
-  }
-  return eligibleClaims
-}
-
-const getDailyStats = (claims: ClaimOk[]) => {
-  const perChainStats = Object.values(claims).map(({ stats }) => {
-    return {
-      claimers: stats.claimers,
-      claimedAmount: stats.claimAmount,
-      distribution: stats.distribution,
+  for (const chainId of GOODDOLLAR_NETS) {
+    const claim = claims[chainId]
+    if (claim.status === "idle" || claim.status === "error") {
+      continue
     }
-  })
-  return {
-    dailyNumberOfClaimers: max(map(perChainStats, "claimers")) as number,
-    dailyClaimedAmount: sum(map(perChainStats, "claimedAmount")),
-    dailyTotalAmount: sum(map(perChainStats, "distribution")),
+    combinedStats.dailyNumberOfClaimers = Math.max(
+      combinedStats.dailyNumberOfClaimers,
+      claim.dailyClaimers,
+    )
+    combinedStats.dailyClaimedAmount += claim.dailyClaimedAmount
+    combinedStats.dailyTotalAmount += claim.dailyPool
   }
+  return combinedStats
 }
 
 export default function GoodDollarView() {
@@ -147,12 +112,6 @@ export default function GoodDollarView() {
   setBottomSheetProps({ title: goodDollarTranslations.title })
 
   const { signer, userName } = useSessionContext()
-  const welcomeReward = useOneTimeReward({
-    claimConfig: config.g$claim,
-    chainId: CELO_CHAIN_ID,
-    signer: signer?.EVM,
-    skip: !isEligibleForWelcomeReward(),
-  })
 
   const evmAddress = signer?.EVM.address
   const [showComponent, setShowComponent] = useState(false)
@@ -165,32 +124,21 @@ export default function GoodDollarView() {
     mutateBalancesForChain: mutateBalances,
   } = useTokenBalances()
 
-  const { whitelists, claims, faucets } = useMultichainGoodDollar({
-    claimConfig: config.g$claim,
-    signer: signer?.EVM,
-    userName,
-  })
-
+  const claims = useSnapshot(claimUBIStore)
+  const identities = useSnapshot(identityStore)
   const collectInviteRewards = useSnapshot(collectBountyStore).state
+  const oneTimeReward = useSnapshot(oneTimeRewardStore)[CELO_CHAIN_ID]
 
-  const eligibleClaims = useMemo(() => {
-    if (!whitelists || !claims || !welcomeReward) {
-      return []
-    }
-
-    let inviteReward: EligibleClaim | undefined
-    if (!collectInviteRewards.isLoading && collectInviteRewards.canCollect) {
-      inviteReward = {
-        chainId: CELO_CHAIN_ID,
-        amount: collectInviteRewards.amount,
-        gasLimit: collectInviteRewards.gasLimit,
-        claim: collectInviteRewards.collect,
-        type: "invite",
+  useEffect(() => {
+    if (isEligibleForWelcomeReward() && evmAddress) {
+      switch (oneTimeReward.status) {
+        case "idle":
+        case "is_active":
+          refreshOneTimeRewardStore(CELO_CHAIN_ID, evmAddress)
+          break
       }
     }
-
-    return getEligibleClaims(whitelists, claims, welcomeReward, inviteReward)
-  }, [whitelists, claims, welcomeReward, collectInviteRewards])
+  }, [oneTimeReward.status, evmAddress])
 
   const { data: broadcastOptions } = useSWRImmutable(
     [GOODDOLLAR_NETS, "gasPrices"],
@@ -212,6 +160,82 @@ export default function GoodDollarView() {
       keepPreviousData: true,
     },
   )
+
+  const submitRequest = useCallback(
+    async (chainId: ChainId, gasLimit: bigint, request: BroadcastRequest) => {
+      if (!signer?.EVM) {
+        throw new Error("No signer provided")
+      }
+      const broadcastOptionsForChain = broadcastOptions?.get(chainId)
+      if (!broadcastOptionsForChain) {
+        throw new Error("No broadcast options found")
+      }
+      return sendTx(signer.EVM, gasLimit, request, broadcastOptionsForChain)
+    },
+    [signer, broadcastOptions],
+  )
+
+  const eligibleClaims = useMemo(() => {
+    const eligibleClaims: EligibleClaim[] = []
+
+    for (const chainId of GOODDOLLAR_NETS) {
+      const claim = claims[chainId]
+
+      if (claim.status === "can_claim") {
+        eligibleClaims.push({
+          chainId,
+          amount: claim.claimAmount,
+          gasLimit: claim.gasLimit,
+          claim: async () => {
+            const res = await submitRequest(
+              chainId,
+              claim.gasLimit,
+              claim.claimRequest,
+            )
+
+            refreshUbiStore(chainId)
+            if (res.txReceipt === null) {
+              throw new Error("No transaction receipt found for claim")
+            }
+            return res
+          },
+          type: "ubi",
+          nextClaimDate: new Date(claim.nextClaim),
+        })
+      }
+    }
+
+    if (oneTimeReward.status === "can_claim") {
+      eligibleClaims.push({
+        chainId: CELO_CHAIN_ID,
+        amount: oneTimeReward.rewardAmount,
+        gasLimit: oneTimeReward.gasLimit,
+        claim: () =>
+          submitRequest(
+            CELO_CHAIN_ID,
+            oneTimeReward.gasLimit,
+            oneTimeReward.claimRequest,
+          ),
+        type: "welcome",
+      })
+    }
+
+    if (!collectInviteRewards.isLoading && collectInviteRewards.canCollect) {
+      eligibleClaims.push({
+        chainId: CELO_CHAIN_ID,
+        amount: collectInviteRewards.amount,
+        gasLimit: collectInviteRewards.gasLimit,
+        claim: () =>
+          submitRequest(
+            CELO_CHAIN_ID,
+            collectInviteRewards.gasLimit,
+            collectInviteRewards.collectRequest,
+          ),
+        type: "invite",
+      })
+    }
+    return eligibleClaims
+  }, [claims, oneTimeReward, collectInviteRewards, submitRequest])
 
   const eligibleClaimsWithGasInfo = useMemo(() => {
     if (!eligibleClaims || !broadcastOptions || !balances || !tokens) {
@@ -246,51 +270,71 @@ export default function GoodDollarView() {
   }, [balances, tokens, eligibleClaims, broadcastOptions])
 
   // On every page load, recheck if user is whitelisted
-  useEffect(refreshIdentityStore, [])
+  useEffect(() => {
+    const nonWhitelisted = Object.values(identities)
+      .filter((wl) => !wl.isLoading && !wl.isError)
+      .find((identity) => !identity.isWhitelisted)
+    if (nonWhitelisted) {
+      refreshIdentityStore()
+    }
+  }, [identities])
 
   //Call faucet for each whitelisted chain on page load
   useEffect(() => {
-    if (!whitelists || !faucets || !claims) {
+    if (!evmAddress) {
       return
     }
 
-    GOODDOLLAR_NETS.map((chainId) => ({
-      wl: whitelists[chainId],
-      f: faucets[chainId],
-      c: claims[chainId],
-    }))
-      .filter(({ wl }) => isWhitelistOk(wl) && wl.isWhitelisted)
-      .map(({ f, c }) =>
-        f.callFaucet(c.isError ? undefined : c.gasLimit).then((result) => {
-          if (result === "topped") {
-            //If any faucet call is successful, then update balances to not trigger insufficientGas warning
-            mutateBalances(f.chainId)
-            captureEvent({
-              type: AnalyticsEventTypes.GoodDollarFaucetSucceeded,
-              chainId: f.chainId,
-            })
-          } else if (result === "error") {
-            captureEvent({
-              type: AnalyticsEventTypes.GoodDollarFaucetFailed,
-              chainId: f.chainId,
-            })
-          }
-        }),
-      )
-  }, [whitelists, faucets, claims, captureEvent, mutateBalances])
+    GOODDOLLAR_NETS.forEach((chainId) => {
+      const identity = identityStore[chainId]
+      const claim = claims[chainId]
+      if (identity.isLoading || identity.isError || !identity.isWhitelisted) {
+        return
+      }
+      if (claim.status === "idle") {
+        return
+      }
+      const gasLimit =
+        claim.status === "error"
+          ? undefined
+          : claim.status === "can_claim"
+            ? claim.gasLimit
+            : undefined
+      topWallet(chainId, evmAddress, gasLimit).then((result) => {
+        if (result === "topped") {
+          //If any faucet call is successful, then update balances to not trigger insufficientGas warning
+          mutateBalances(chainId)
+          captureEvent({
+            type: AnalyticsEventTypes.GoodDollarFaucetSucceeded,
+            chainId,
+          })
+        } else if (result === "error") {
+          captureEvent({
+            type: AnalyticsEventTypes.GoodDollarFaucetFailed,
+            chainId,
+          })
+        }
+      })
+    })
+  }, [identities, evmAddress, claims, captureEvent, mutateBalances])
 
   // Check and call whitelist sync on page load
   useEffect(() => {
-    if (!evmAddress || !whitelists) {
+    if (!evmAddress) {
       return
     }
 
-    const nonWhitelisted = Object.values(whitelists)
-      .filter(isWhitelistOk)
+    const nonWhitelisted = Object.values(identities)
+      .filter((wl) => !wl.isLoading && !wl.isError)
       .find((wl) => !wl.isWhitelisted)
 
-    const primaryWl = whitelists[PRIMARY_CHAIN]
-    if (isWhitelistOk(primaryWl) && primaryWl.isWhitelisted && nonWhitelisted) {
+    const primaryWl = identities[PRIMARY_CHAIN]
+    if (
+      !primaryWl.isLoading &&
+      !primaryWl.isError &&
+      primaryWl.isWhitelisted &&
+      nonWhitelisted
+    ) {
       syncWhitelist(evmAddress).then((wasSynced) => {
         if (wasSynced) {
           captureEvent({
@@ -300,7 +344,7 @@ export default function GoodDollarView() {
         }
       })
     }
-  }, [evmAddress, whitelists, captureEvent])
+  }, [evmAddress, identities, captureEvent])
 
   const goHome = useRouteTransition(`/${locale}`)
 
@@ -425,30 +469,50 @@ export default function GoodDollarView() {
     )
   }
 
+  if (Object.values(identities).every((identity) => identity.isLoading)) {
+    return <LoadingSpinner />
+  }
+
+  if (Object.values(claims).every((claim) => claim.status === "idle")) {
+    return <LoadingSpinner />
+  }
+
   // Show loading spinner if hooks are still loading after the player
-  if (!whitelists || !claims || !welcomeReward || !broadcastOptions) {
+  if (!broadcastOptions) {
     return <LoadingSpinner />
   }
 
   // If not whitelisted on Fuse, then trigger whitelist flow
-  const primaryWl = whitelists[PRIMARY_CHAIN]
-  if (isWhitelistOk(primaryWl) && !primaryWl.isWhitelisted) {
+  const primaryWl = identities[PRIMARY_CHAIN]
+  if (!primaryWl.isLoading && !primaryWl.isError && !primaryWl.isWhitelisted) {
     return (
       <RequireWhitelist
-        onWhitelist={() =>
-          primaryWl.whitelist().then(() =>
-            captureEvent({
-              type: AnalyticsEventTypes.GoodDollarWhiteListTriggered,
-            }),
+        onWhitelist={async () => {
+          if (!signer) {
+            throw new Error("No signer provided")
+          }
+          if (!userName) {
+            throw new Error("No userName provided")
+          }
+          const link = await generateGoodIDLink(
+            signer.EVM,
+            userName,
+            PRIMARY_CHAIN,
           )
-        }
+          window.open(link, "_self")
+          captureEvent({
+            type: AnalyticsEventTypes.GoodDollarWhiteListTriggered,
+          })
+        }}
       />
     )
   }
 
-  const okClaims = Object.values(claims).filter(isClaimOk)
+  const okClaims = Object.values(claims).filter(
+    (c) => c.status === "can_claim" || c.status === "has_claimed",
+  )
   const nextClaimDate =
-    okClaims.length > 0 ? okClaims[0].nextClaimDate : undefined
+    okClaims.length > 0 ? new Date(okClaims[0].nextClaim) : undefined
 
   const hasClaims = eligibleClaimsWithGasInfo.length > 0
   return (
@@ -477,7 +541,7 @@ export default function GoodDollarView() {
 
       {/* bottom */}
       <div>
-        <ClaimFooter dailyStats={getDailyStats(okClaims)} />
+        <ClaimFooter dailyStats={getDailyStats(claims)} />
       </div>
     </div>
   )

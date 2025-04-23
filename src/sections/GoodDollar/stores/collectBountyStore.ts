@@ -3,13 +3,7 @@ import { subscribeKey } from "valtio/utils"
 
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
-import {
-  BroadcastResult,
-  ZERO_ADDRESS,
-  estimateTypeAndFees,
-  isSameAddress,
-  sendTx,
-} from "@/ethers-utils"
+import { BroadcastRequest, ZERO_ADDRESS, isSameAddress } from "@/ethers-utils"
 import { configureContracts, formatG$ } from "@/gooddollar"
 import { identityStore } from "@/gooddollar/stores/identityStore"
 import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
@@ -26,7 +20,7 @@ type CollectBountyState = {
   canCollect: true
   amount: number
   gasLimit: bigint
-  collect: () => Promise<BroadcastResult>
+  collectRequest: BroadcastRequest
 }
 
 const canNotCollectState = {
@@ -48,11 +42,11 @@ const refreshCollectStore = async () => {
   collectBountyStore.state = isLoadingState
 
   try {
-    const signer = sessionState.session?.signer.EVM
+    const address = sessionState.addresses?.get("EVM")
     const identityState = identityStore[CELO_CHAIN_ID]
     const inviteState = inviteStore[CELO_CHAIN_ID]
 
-    if (!signer || identityState.isLoading || inviteState.isLoading) {
+    if (!address || identityState.isLoading || inviteState.isLoading) {
       collectBountyStore.state = isLoadingState
       return
     }
@@ -76,7 +70,7 @@ const refreshCollectStore = async () => {
       const callData = await inviteState.getCollectCallData()
       const { gasLimit, ...broadCastRequest } = await getTx(
         CELO_CHAIN_ID,
-        signer.address,
+        address,
         callData,
       )
       collectBountyStore.state = {
@@ -84,10 +78,7 @@ const refreshCollectStore = async () => {
         canCollect: true,
         amount,
         gasLimit,
-        collect: async () => {
-          const broadcastOptions = await estimateTypeAndFees(CELO_CHAIN_ID)
-          return sendTx(signer, gasLimit, broadCastRequest, broadcastOptions)
-        },
+        collectRequest: broadCastRequest,
       }
       return
     }
@@ -115,7 +106,7 @@ const refreshCollectStore = async () => {
       return
     }
 
-    if (isSameAddress(inviterAddress, signer.address)) {
+    if (isSameAddress(inviterAddress, address)) {
       console.log("Attempted self-invite")
       collectBountyStore.state = canNotCollectState
       return
@@ -124,7 +115,7 @@ const refreshCollectStore = async () => {
     const callData = await inviteState.getJoinCallData(inviteCode)
     const { gasLimit, ...broadCastRequest } = await getTx(
       CELO_CHAIN_ID,
-      signer.address,
+      address,
       callData,
     )
     collectBountyStore.state = {
@@ -132,10 +123,7 @@ const refreshCollectStore = async () => {
       canCollect: true,
       amount,
       gasLimit,
-      collect: async () => {
-        const broadcastOptions = await estimateTypeAndFees(CELO_CHAIN_ID)
-        return sendTx(signer, gasLimit, broadCastRequest, broadcastOptions)
-      },
+      collectRequest: broadCastRequest,
     }
     return
   } catch (e) {
@@ -148,20 +136,9 @@ subscribeKey(collectBountyStore, "state", () => {
   console.log("collectBountyStore state changed", collectBountyStore.state)
 })
 
-subscribeKey(sessionState, "session", () => {
-  refreshCollectStore()
-})
-
-subscribeKey(identityStore, CELO_CHAIN_ID, () => {
-  refreshCollectStore()
-})
-
-subscribeKey(inviteStore, CELO_CHAIN_ID, () => {
-  refreshCollectStore()
-})
-
-subscribeKey(inviteCodeStore, "inviteCode", () => {
-  refreshCollectStore()
-})
+subscribeKey(sessionState, "addresses", () => refreshCollectStore())
+subscribeKey(identityStore, CELO_CHAIN_ID, () => refreshCollectStore())
+subscribeKey(inviteStore, CELO_CHAIN_ID, () => refreshCollectStore())
+subscribeKey(inviteCodeStore, "inviteCode", () => refreshCollectStore())
 
 refreshCollectStore()

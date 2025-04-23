@@ -3,14 +3,19 @@ let isEligible: boolean | undefined = undefined
 
 export const setIsEligibleForWelcomeReward = (value: boolean) => {
   isEligible = value
-  sessionStorage.setItem(
-    PROMO_WELCOME_REWARD_STORAGE_KEY,
-    JSON.stringify(value),
-  )
+  if (typeof sessionStorage !== "undefined") {
+    sessionStorage.setItem(
+      PROMO_WELCOME_REWARD_STORAGE_KEY,
+      JSON.stringify(value),
+    )
+  }
 }
 
 export const isEligibleForWelcomeReward = () => {
   if (isEligible === undefined) {
+    if (typeof localStorage === "undefined") {
+      return false
+    }
     const value = sessionStorage.getItem(PROMO_WELCOME_REWARD_STORAGE_KEY)
     isEligible = value ? value === "true" : false
   }

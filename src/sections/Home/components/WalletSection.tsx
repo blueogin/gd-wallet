@@ -64,7 +64,7 @@ export default function WalletSection({
 
   const claimSnap = useSnapshot(claimUBIStore)
   const canClaim = Object.values(claimSnap).some(
-    (state) => !state.isLoading && !state.isError && !state.hasClaimed,
+    (claims) => claims.status === "can_claim",
   )
 
   useDebouncedEffect(

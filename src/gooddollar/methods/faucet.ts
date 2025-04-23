@@ -2,9 +2,13 @@ import type { BigNumberish } from "ethers/utils"
 
 import { estimateTypeAndFees, getProvider } from "ethers-utils"
 
+import { configureContracts } from "../config"
 import { getConnectedFaucetContract } from "../contracts"
 import { g$Api, postJson } from "../utils"
 import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
+import { config } from "@/config"
+
+configureContracts(config.g$claim.contracts)
 
 export const getDefaultMinGasAmount = (chainId: number): bigint =>
   BigInt(chainId === FUSE_CHAIN_ID ? "250000" : "450000")
@@ -53,7 +57,7 @@ export const topWallet = async (
       return "skipped"
     }
 
-    const provider = await getProvider(chainId)
+    const provider = getProvider(chainId)
     const balance = await provider.getBalance(address)
     const toppingAmount = await getToppingAmount(chainId)
     const broadcastOptions = await estimateTypeAndFees(chainId)

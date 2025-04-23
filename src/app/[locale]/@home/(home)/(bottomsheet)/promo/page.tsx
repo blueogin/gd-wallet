@@ -1,5 +1,5 @@
-import PromoAuthView from "@/sections/PromoAuth/PromoAuthView"
+import PromoView from "@/sections/Promo/PromoView"
 
 export default function Page() {
-  return <PromoAuthView />
+  return <PromoView />
 }

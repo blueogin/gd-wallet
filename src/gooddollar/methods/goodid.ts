@@ -1,10 +1,8 @@
-import type { Signer } from "ethers/providers"
-import { forIn, mapValues, pickBy, template } from "lodash"
+import { forIn, mapValues, memoize, pickBy, template } from "lodash"
 
-import { getGoodIDUrl } from "../config"
-import { deleteJson, g$AccountApi, g$Api, postJson } from "../utils"
-
-type ISigner = Pick<Signer, "signMessage">
+import { getContractsVersion, getGoodIDUrl } from "../config"
+import { deleteJson, fetchJson, g$AccountApi, g$Api, postJson } from "../utils"
+import { type EVMSigner } from "@/login"
 
 const FV_IDENTIFIER_MSG2 = template(
   `Sign this message to request verifying your account <%= address %> and to create your own secret unique identifier for your anonymized record.
@@ -20,8 +18,7 @@ const getDefaultRedirectUrl = (): string => {
 }
 
 export const generateGoodIDLink = async (
-  signer: ISigner,
-  address: string,
+  signer: EVMSigner,
   firstName: string,
   chainId?: number,
   redirectUrl?: string,
@@ -29,6 +26,8 @@ export const generateGoodIDLink = async (
   const url = new URL(getGoodIDUrl())
   const addQueryParam = (value: string, name: string) =>
     url.searchParams.append(name, value)
+
+  const address = signer.address
 
   const goodIdSig = await signer.signMessage(FV_IDENTIFIER_MSG2({ address }))
 
@@ -69,7 +68,7 @@ export const parseGoodIDRedirectUrl = (
 }
 
 export const removeGoodIDPersonalData = async (
-  signer: ISigner,
+  signer: EVMSigner,
   address: string,
 ): Promise<void> => {
   const goodIdSig = await signer.signMessage(FV_IDENTIFIER_MSG2({ address }))
@@ -92,3 +91,20 @@ export const removeGoodIDPersonalData = async (
     throw new Error("Failed to remove GoodID personal data: " + error)
   }
 }
+
+const getAddressCacheKey = (address: string) =>
+  `${address}_${getContractsVersion()}`
+
+export const syncWhitelist = memoize(async (address: string) => {
+  try {
+    const res = await fetchJson(`/syncWhitelist/${address}`, g$Api())
+    return res?.whitelisted
+  } catch (e: unknown) {
+    if (e instanceof Error) {
+      console.log(`Failed to sync whitelist for ${address}: ${e.message}`)
+    }
+
+    syncWhitelist.cache.delete(getAddressCacheKey(address))
+    return false
+  }
+}, getAddressCacheKey)

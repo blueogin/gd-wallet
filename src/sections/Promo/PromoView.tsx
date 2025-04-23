@@ -1,17 +1,21 @@
 "use client"
 
 import { useWindowSize } from "@react-hookz/web"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import { MdClose } from "react-icons/md"
+import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
 
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import WelcomeRewards from "@/components/WelcomeRewards/WelcomeRewards"
-import { config } from "@/config"
+import {
+  oneTimeRewardStore,
+  refresh,
+} from "@/gooddollar/stores/oneTimeRewardStore"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
-import { useOneTimeReward } from "@/sections/GoodDollar/hooks/useOneTimeReward"
+import { sessionState } from "@/login/context/SessionContext/storage"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 import { setIsEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
@@ -19,28 +23,34 @@ import { setIsEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
 export default function PromoView() {
   const { locale } = useTranslation()
   const gotoRoot = useRouteTransition(`/${locale}`)
-  const [showWelcomeReward, setShowWelcomeReward] = useState(false)
   const { height } = useWindowSize()
 
-  const oneTimeReward = useOneTimeReward({
-    claimConfig: config.g$claim,
-    chainId: CELO_CHAIN_ID,
-  })
+  const oneTimeReward = useSnapshot(oneTimeRewardStore)[CELO_CHAIN_ID]
 
   useEffect(() => {
-    if (oneTimeReward) {
-      if (oneTimeReward.isError || !oneTimeReward.isActive) {
-        gotoRoot()
-      } else {
-        // Before login, so we don't know if the user has already claimed the reward.
-        // Checks on the actual Claim page, prevents recurring users from seeing/claiming it again despite this flag.
-        setIsEligibleForWelcomeReward(true)
-        setShowWelcomeReward(true)
-      }
-    }
-  }, [oneTimeReward, gotoRoot])
+    refresh(CELO_CHAIN_ID, sessionState.addresses?.get("EVM"))
+  }, [])
 
-  if (!oneTimeReward || oneTimeReward.isError || !showWelcomeReward) {
+  useEffect(() => {
+    if (oneTimeReward.status === "idle") {
+      return
+    }
+    if (
+      oneTimeReward.status === "is_active" ||
+      oneTimeReward.status === "can_claim"
+    ) {
+      setIsEligibleForWelcomeReward(true)
+    } else {
+      gotoRoot()
+    }
+  }, [oneTimeReward.status, gotoRoot])
+
+  if (
+    !(
+      oneTimeReward.status === "is_active" ||
+      oneTimeReward.status === "can_claim"
+    )
+  ) {
     return <LoadingSpinner />
   }
 
