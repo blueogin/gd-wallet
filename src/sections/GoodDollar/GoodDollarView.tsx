@@ -36,6 +36,7 @@ import {
   identityStore,
   refreshIdentityStore,
 } from "@/gooddollar/stores/identityStore"
+import { refreshInviteStore } from "@/gooddollar/stores/inviteStore"
 import {
   oneTimeRewardStore,
   refresh as refreshOneTimeRewardStore,
@@ -210,12 +211,15 @@ export default function GoodDollarView() {
         chainId: CELO_CHAIN_ID,
         amount: oneTimeReward.rewardAmount,
         gasLimit: oneTimeReward.gasLimit,
-        claim: () =>
-          submitRequest(
+        claim: async () => {
+          const res = await submitRequest(
             CELO_CHAIN_ID,
             oneTimeReward.gasLimit,
             oneTimeReward.claimRequest,
-          ),
+          )
+          refreshInviteStore()
+          return res
+        },
         type: "welcome",
       })
     }
@@ -225,12 +229,15 @@ export default function GoodDollarView() {
         chainId: CELO_CHAIN_ID,
         amount: collectInviteRewards.amount,
         gasLimit: collectInviteRewards.gasLimit,
-        claim: () =>
-          submitRequest(
+        claim: async () => {
+          const res = await submitRequest(
             CELO_CHAIN_ID,
             collectInviteRewards.gasLimit,
             collectInviteRewards.collectRequest,
-          ),
+          )
+          refreshOneTimeRewardStore(CELO_CHAIN_ID, evmAddress)
+          return res
+        },
         type: "invite",
       })
     }
