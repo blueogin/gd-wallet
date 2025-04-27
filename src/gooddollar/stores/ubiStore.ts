@@ -140,9 +140,7 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
       dailyCyclePool,
     ] = await Promise.all([
       // Devnet doesn't have paused funtion
-      config.env === "production"
-        ? contract.paused()
-        : (Promise.resolve(false) as Promise<boolean>),
+      contract.paused().catch(() => Promise.resolve(false)),
       contract.hasClaimed(address) as Promise<boolean>,
       contract.dailyUbi() as Promise<bigint>,
       contract.currentDay() as Promise<bigint>,
