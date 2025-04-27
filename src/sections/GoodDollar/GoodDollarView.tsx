@@ -1,7 +1,7 @@
 "use client"
 
 import { Player } from "@lottiefiles/react-lottie-player"
-import { useTimeoutEffect } from "@react-hookz/web"
+import { useIntervalEffect, useTimeoutEffect } from "@react-hookz/web"
 import { ethers, formatUnits } from "ethers"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
@@ -285,6 +285,9 @@ export default function GoodDollarView() {
       refreshIdentityStore()
     }
   }, [identities])
+
+  // Refresh ubi store every 60 seconds to make sure stats are up to date
+  useIntervalEffect(() => refreshUbiStore("all"), 60000)
 
   //Call faucet for each whitelisted chain on page load
   useEffect(() => {
