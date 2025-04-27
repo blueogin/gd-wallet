@@ -1,7 +1,7 @@
 "use client"
 
 import { Player } from "@lottiefiles/react-lottie-player"
-import { useIntervalEffect, useTimeoutEffect } from "@react-hookz/web"
+import { useTimeoutEffect } from "@react-hookz/web"
 import { ethers, formatUnits } from "ethers"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
@@ -130,6 +130,12 @@ export default function GoodDollarView() {
   const collectInviteRewards = useSnapshot(collectBountyStore).state
   const oneTimeReward = useSnapshot(oneTimeRewardStore)[CELO_CHAIN_ID]
 
+  // Refresh stores on load, as to get latest claim stats and whitelist status (PWAs doesn't refresh stores on focus)
+  useEffect(() => {
+    refreshIdentityStore()
+    refreshUbiStore("all")
+  }, [])
+
   useEffect(() => {
     if (isEligibleForWelcomeReward() && evmAddress) {
       switch (oneTimeReward.status) {
@@ -242,7 +248,7 @@ export default function GoodDollarView() {
       })
     }
     return eligibleClaims
-  }, [claims, oneTimeReward, collectInviteRewards, submitRequest])
+  }, [evmAddress, claims, oneTimeReward, collectInviteRewards, submitRequest])
 
   const eligibleClaimsWithGasInfo = useMemo(() => {
     if (!eligibleClaims || !broadcastOptions || !balances || !tokens) {
@@ -275,19 +281,6 @@ export default function GoodDollarView() {
       }
     })
   }, [balances, tokens, eligibleClaims, broadcastOptions])
-
-  // On every page load, recheck if user is whitelisted
-  useEffect(() => {
-    const nonWhitelisted = Object.values(identities)
-      .filter((wl) => !wl.isLoading && !wl.isError)
-      .find((identity) => !identity.isWhitelisted)
-    if (nonWhitelisted) {
-      refreshIdentityStore()
-    }
-  }, [identities])
-
-  // Refresh ubi store every 60 seconds to make sure stats are up to date
-  useIntervalEffect(() => refreshUbiStore("all"), 60000)
 
   //Call faucet for each whitelisted chain on page load
   useEffect(() => {

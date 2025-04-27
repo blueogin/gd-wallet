@@ -215,13 +215,8 @@ export const refreshUbiStore = (chainId: ChainId | "all") => {
   }
 }
 
-subscribeKey(sessionState, "addresses", () => {
-  refreshUbiStore("all")
-})
-
-subscribe(identityStore, () => {
-  refreshUbiStore("all")
-})
+subscribeKey(sessionState, "addresses", () => refreshUbiStore("all"))
+subscribe(identityStore, () => refreshUbiStore("all"))
 
 setInterval(() => {
   const now = Date.now()
