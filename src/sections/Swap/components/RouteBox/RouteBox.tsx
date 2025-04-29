@@ -15,6 +15,7 @@ import styles from "./RouteBox.module.css"
 import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
 import { formatValue } from "@/components/Utils/format"
+import { useCurrency } from "@/stores/currencyStore"
 import Typography from "@/ui/typography/Typography"
 
 export const RouteBox = (props: {
@@ -25,6 +26,7 @@ export const RouteBox = (props: {
 }) => {
   const [expanded, setExpanded] = useState(props.hideExpand ?? false)
   const route = props.route
+  const { convertUsdValue } = useCurrency()
 
   const totalFormattedTime = React.useMemo(() => {
     const totalSeconds = route.steps
@@ -101,9 +103,7 @@ export const RouteBox = (props: {
 
           <div style={{ display: "flex", gap: 4 }}>
             <Typography style="12-400" color="--color-grey">
-              {formatValue(route.toAmountUSD, {
-                currency: "USD",
-              })}
+              {convertUsdValue(route.toAmountUSD)}
             </Typography>
             <Typography style="12-400" color="--color-grey">
               {route.toToken.symbol} on {getChainName(route.toToken.chainId)}
@@ -172,20 +172,12 @@ export const RouteBox = (props: {
         <div className={styles.footerItem}>
           <MdOutlineLocalGasStation size={20} color="grey" />
           <Typography style="14-600">
-            {formatValue(Number(route.gasCostUSD), {
-              currency: "USD",
-            })}
+            {convertUsdValue(Number(route.gasCostUSD))}
           </Typography>
         </div>
         <div className={styles.footerItem}>
           <FaMoneyBills size={20} color="grey" />
-          <Typography style="14-600">
-            {totalFee
-              ? formatValue(totalFee, {
-                  currency: "USD",
-                })
-              : "No fee"}
-          </Typography>
+          <Typography style="14-600">{convertUsdValue(totalFee)}</Typography>
         </div>
         <div className={styles.footerItem}>
           <IoMdTime size={20} color="grey" />

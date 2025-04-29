@@ -12,6 +12,7 @@ import { truncateString } from "@/components/Utils/format"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { sessionState } from "@/login/context/SessionContext/storage"
+import { useCurrency } from "@/stores/currencyStore"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
 
@@ -26,6 +27,7 @@ export const BTCDialogDetails = ({
   const { toAddress, amount } = formSnap
 
   const { selectedToken } = useSelectedTokens()
+  const currencyState = useCurrency()
 
   const sessionSnap = useSnapshot(sessionState).session
 
@@ -131,6 +133,15 @@ export const BTCDialogDetails = ({
         </Typography>
         <Typography style="14-400" align="right">
           {totalFee?.toFixed(0)} {"Sats"}
+        </Typography>
+      </div>
+      <div className={style.sendReviewInfoLine}>
+        <Typography style="14-600" color="--color-grey" align="left">
+          {"Currency"}
+        </Typography>
+        <Typography style="14-400" align="right">
+          {currencyState?.currencySymbols[currencyState.selectedCurrency] ||
+            "N/A"}
         </Typography>
       </div>
     </div>

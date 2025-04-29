@@ -11,13 +11,9 @@ import {
 import { useFormSnapshot } from "../../hooks/form"
 import { useSelectedTokens } from "../../hooks/transaction"
 import { DetailsProps } from "./types"
-import {
-  formatTokenValue,
-  formatTokenWithUSDValue,
-  formatUSDValue,
-  truncateString,
-} from "@/components/Utils/format"
+import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import { formatUnits, parseAmount } from "@/ethers-utils"
+import { useCurrency } from "@/stores/currencyStore"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
@@ -31,6 +27,7 @@ export const EVMDialogDetails = ({
 
   const { translations } = useTranslation()
   const sendTranslations = translations.send
+  const { convertUsdValue } = useCurrency()
 
   const useFormSnap = useFormSnapshot()
   const { toAddress, amount, toEns } = useFormSnap
@@ -63,14 +60,20 @@ export const EVMDialogDetails = ({
       selectedNativeTokenBalance,
     )?.toString()
 
+    const formattedGasAmount = formatUnits(
+      gasCosts.maxGasCost,
+      selectedNativeToken.decimals,
+    )
+
     return maxGasCostUsd !== undefined
-      ? formatTokenWithUSDValue(
-          formatUnits(gasCosts.maxGasCost, selectedNativeToken.decimals),
-          maxGasCostUsd,
-          selectedNativeToken.symbol,
-        )
+      ? `(${convertUsdValue(maxGasCostUsd)}) ${formatTokenValue(formattedGasAmount, selectedNativeToken.symbol)}`
       : "N/A"
-  }, [gasCosts, selectedNativeTokenBalance, selectedNativeToken])
+  }, [
+    gasCosts,
+    selectedNativeTokenBalance,
+    selectedNativeToken,
+    convertUsdValue,
+  ])
 
   const maxFeePerGas = formatTokenValue(
     parseAmount(
@@ -85,7 +88,7 @@ export const EVMDialogDetails = ({
   const totalCost = (
     <>
       {totalCosts?.totalCostUsd &&
-        `(${formatUSDValue(totalCosts.totalCostUsd)}) `}
+        `(${convertUsdValue(totalCosts.totalCostUsd)}) `}
       {formatTokenValue(
         parseAmount(
           totalCosts?.totalSelectedNativeTokenValueUnits ?? 0,

@@ -9,12 +9,9 @@ import { getChainProvider } from "@/chain/provider/provider"
 import { CopyButtonBW } from "@/components/Form/Button/Button"
 import { Questionmark } from "@/components/Icons"
 import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
-import {
-  formatTokenValue,
-  formatUSDValue,
-  truncateString,
-} from "@/components/Utils/format"
+import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import { config } from "@/config"
+import { useCurrency } from "@/stores/currencyStore"
 
 export async function getTransactionGasPrice([txHash, chainId]: [
   string,
@@ -56,6 +53,9 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
     ens ? ens : sliderItem.to,
   )
 
+  // Get the convertUsdValue function from the currency store
+  const { convertUsdValue } = useCurrency()
+
   // Fetch gas price using the transaction hash and chainId only if sliderItem.gas is not provided.
   const { data: fetchedGas } = useSWRImmutable(
     sliderItem.gas ? null : [sliderItem.txHash, sliderItem.chainId],
@@ -80,7 +80,7 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
         <div className="flex gap-x-2 font-semibold">
           <TwoElementStacked
             el1={formatTokenValue(sliderItem.amount, sliderItem.symbol)}
-            el2={formatUSDValue(
+            el2={convertUsdValue(
               Number(sliderItem.amount) * Number(sliderItem.priceToken),
             )}
           />
@@ -116,7 +116,7 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
                 displayedGasFee,
                 sliderItem.nativeToken?.symbol,
               )}
-              el2={formatUSDValue(
+              el2={convertUsdValue(
                 Number(displayedGasFee) * Number(sliderItem.priceNative),
               )}
             />

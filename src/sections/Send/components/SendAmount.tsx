@@ -10,10 +10,11 @@ import { useAmountLimits, useSelectedTokens } from "../hooks/transaction"
 import { getChainName } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { Questionmark } from "@/components/Icons"
-import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
+import { formatTokenValue } from "@/components/Utils/format"
 import PillButton from "@/components/pill-button/PillButton"
 import { isAmountSafe, parseAmount } from "@/ethers-utils"
 import { TokensDrawer } from "@/sections/Swap/components/TokensDrawer/TokensDrawer"
+import { useCurrency } from "@/stores/currencyStore"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
@@ -23,6 +24,7 @@ export const SendAmount = (props: { inert?: boolean }) => {
   const sendTranslations = useTranslation().translations.send
   const { amount } = useFormSnapshot()
   const { minAmount, maxAmount } = useAmountLimits() ?? {}
+  const { convertUsdValue } = useCurrency()
 
   const isExceedingSelectedTokenLimits = useCallback(
     (inputValue: string) => {
@@ -200,7 +202,7 @@ export const SendAmount = (props: { inert?: boolean }) => {
             </div>
 
             <Typography style="12-400" color="--color-light-grey">
-              {amountInUsd ? formatUSDValue(amountInUsd) : null}
+              {convertUsdValue(amountInUsd)}
             </Typography>
           </div>
 

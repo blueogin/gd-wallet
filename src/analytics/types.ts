@@ -40,6 +40,7 @@ export enum AnalyticsEventTypes {
   GotoHelp = "Goto_Help",
   TorusLoginFailed = "Torus_Login_Failed",
   TokenBalanceError = "Token_Balance_Error",
+  CurrencySelected = "Currency_Selected",
 }
 
 export type AnalyticsEvent =
@@ -197,4 +198,9 @@ export type AnalyticsEvent =
       type: AnalyticsEventTypes.TokenBalanceError
       chainId: number
       reason: string
+    }
+  | {
+      type: AnalyticsEventTypes.CurrencySelected
+      currency: string
+      previousCurrency: string
     }

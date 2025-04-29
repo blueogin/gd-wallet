@@ -11,8 +11,9 @@ import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { getChainIcon } from "@/components/Typo/ChainIcon"
-import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
+import { formatTokenValue } from "@/components/Utils/format"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
+import { useCurrency } from "@/stores/currencyStore"
 import { TokenIdentifier, TokenInfo } from "@/tokens/types"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
@@ -28,6 +29,7 @@ export const TokensDrawer = (props: {
 }) => {
   const { translations } = useTranslation()
   const { tokens, prices, balances, isLoading } = useTokenBalances()
+  const { convertUsdValue } = useCurrency()
 
   const [search, setSearch] = useState<string>("")
 
@@ -191,9 +193,7 @@ export const TokensDrawer = (props: {
               <div className={styles.tokenValues}>
                 <Typography style="12-400" color="--color-grey">
                   {translations.swap.drawerPriceTag}:{" "}
-                  {prices?.getBy(token)
-                    ? formatUSDValue(prices?.getBy(token) ?? "")
-                    : "NA"}
+                  {convertUsdValue(prices?.getBy(token))}
                   {balances?.byChain.getBy(token) ? (
                     <>
                       {" "}

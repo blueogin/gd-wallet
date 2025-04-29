@@ -27,7 +27,16 @@
 
 .boxFooter {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 8px;
+}
+
+@media (max-width: 340px) {
+  .boxFooter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .expandedBox {

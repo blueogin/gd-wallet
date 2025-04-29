@@ -2,6 +2,7 @@
 
 import Image from "next/image"
 import { useEffect, useState } from "react"
+import { IoMdCheckmark } from "react-icons/io"
 import { IoCopyOutline } from "react-icons/io5"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 
@@ -10,9 +11,9 @@ import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { AVAILABLE_CHAINS, AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
-import { formatUSDValue } from "@/components/Utils/format"
 import copyButtonStyle from "@/components/copy-button/CopyButton.module.css"
 import { useSessionContext } from "@/login"
+import { CurrencyCode, useCurrency } from "@/stores/currencyStore"
 import { useTranslation } from "@/translations"
 import { createNotification } from "@/ui/notifications/notificationStore"
 
@@ -34,8 +35,18 @@ export const ProfileCard = ({
   const { signer, addresses } = useSessionContext()
   const { captureEvent } = useAnalytics()
   const [isBottomSliderOpen, setIsBottomSliderOpen] = useState(false)
+  const [isCurrencySliderOpen, setIsCurrencySliderOpen] = useState(false)
   const [cachedSrc, setCachedSrc] = useState<string | null>(null)
   const [isLoadingImage, setIsLoadingImage] = useState(false)
+
+  // Using the useCurrency hook to access all currency-related functionality
+  const {
+    availableCurrencies,
+    selectedCurrency,
+    convertUsdValue,
+    selectCurrency,
+    currencySymbols,
+  } = useCurrency()
 
   useEffect(() => {
     if (!profileImage) return
@@ -46,10 +57,10 @@ export const ProfileCard = ({
       .finally(() => setIsLoadingImage(false))
   }, [profileImage])
 
-  const usdFormatted =
-    aggregatedUsdValue !== undefined
-      ? formatUSDValue(aggregatedUsdValue)
-      : undefined
+  const handleCurrencyChange = (currency: string) => {
+    selectCurrency(currency as CurrencyCode)
+    setIsCurrencySliderOpen(false)
+  }
 
   const handleCopyPublicKey = async (chainId: number) => {
     const chain = AVAILABLE_CHAINS.get(chainId)
@@ -108,9 +119,14 @@ export const ProfileCard = ({
             </div>
           </div>
 
-          <div className="flex gap-3 justify-between items-end">
+          <div
+            className="flex gap-3 justify-between items-end cursor-pointer"
+            onClick={() => setIsCurrencySliderOpen(true)}
+          >
             <div className="text-4xl text-gradient-color">
-              <span className="font-semibold">{usdFormatted ?? "N/A"}</span>
+              <span className="font-semibold">
+                {convertUsdValue(aggregatedUsdValue)}
+              </span>
             </div>
           </div>
 
@@ -142,6 +158,34 @@ export const ProfileCard = ({
               />
             )
           })}
+        </div>
+      </BottomSlider>
+
+      {/* Currency Selector Slider */}
+      <BottomSlider
+        isOpen={isCurrencySliderOpen}
+        setIsOpen={setIsCurrencySliderOpen}
+      >
+        <div className="divide-y divide-gray-2 px-1">
+          {availableCurrencies.map((currency) => (
+            <div
+              key={currency}
+              className="flex items-center justify-between py-4 px-2 hover:bg-gray-800/10 cursor-pointer"
+              onClick={() => handleCurrencyChange(currency)}
+            >
+              <div className="flex items-center gap-2">
+                {currencySymbols[currency] && (
+                  <span className="text-2xl font-medium text-gradient-color mr-1">
+                    {currencySymbols[currency]}
+                  </span>
+                )}
+                <span className="font-medium">{currency}</span>
+              </div>
+              {selectedCurrency === currency && (
+                <IoMdCheckmark size={32} color={"white"} />
+              )}
+            </div>
+          ))}
         </div>
       </BottomSlider>
     </div>

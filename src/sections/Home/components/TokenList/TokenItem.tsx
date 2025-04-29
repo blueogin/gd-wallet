@@ -5,7 +5,8 @@ import { MdCheck } from "react-icons/md"
 
 import type { TokenItem } from "./types"
 import { Questionmark } from "@/components/Icons"
-import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
+import { formatTokenValue } from "@/components/Utils/format"
+import { useCurrency } from "@/stores/currencyStore"
 
 type TokenItemViewProps = {
   token: TokenItem
@@ -19,6 +20,7 @@ export const TokenItemView = ({
   onClick,
 }: TokenItemViewProps) => {
   const { chainName, symbol, name, usdValue, amount, logoURI } = token
+  const { convertUsdValue } = useCurrency()
 
   return (
     <div onClick={onClick}>
@@ -48,7 +50,7 @@ export const TokenItemView = ({
             <h4>
               {amount && symbol && <>{formatTokenValue(amount, symbol)}</>}
             </h4>
-            <h6>{usdValue ? formatUSDValue(usdValue) : ""}</h6>
+            <h6>{convertUsdValue(usdValue)}</h6>
           </div>
         </div>
       </div>
