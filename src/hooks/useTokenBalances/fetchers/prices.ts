@@ -8,11 +8,13 @@ import { toByChain } from "../utils"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import type { Prices } from "@/tokens/types"
+import { getGoodDollarPrice } from "@/utils/priceCache"
 
 type ChainId = number
 type Address = string
 
 export async function getPrices([config]: [Config]): Promise<Prices> {
+  const gdPrice = await getGoodDollarPrice()
   const { chainIds, chainTypes, apiUrl } = config.lifiConfig
   const pricesLifi: Map<
     ChainId,
@@ -29,6 +31,9 @@ export async function getPrices([config]: [Config]): Promise<Prices> {
       new NormalizedAddressMap<string, { priceUSD?: string }>()
     for (const [address, tokenFallback] of tokensOfChainFallback.entries()) {
       let priceUSD = tokenFallback.priceUSD
+      if (tokenFallback.symbol === "G$" && gdPrice) {
+        priceUSD = gdPrice
+      }
       if (!pricesOfChain.has(address)) {
         //Special case for CELO where LIFI only provides prices for the ERC20 representation
         if (chainId === CELO_CHAIN_ID && address === ZERO_ADDRESS) {
