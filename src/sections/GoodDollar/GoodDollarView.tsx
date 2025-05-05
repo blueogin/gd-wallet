@@ -340,6 +340,7 @@ export default function GoodDollarView() {
     ) {
       syncWhitelist(evmAddress).then((wasSynced) => {
         if (wasSynced) {
+          refreshIdentityStore()
           captureEvent({
             type: AnalyticsEventTypes.GoodDollarWhitelistSynced,
             address: evmAddress,
