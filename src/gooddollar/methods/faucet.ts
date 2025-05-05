@@ -94,7 +94,6 @@ export const topWallet = async (
     console.error(`Failed to top wallet ${chainId} ${address}`, result)
   } catch (e) {
     console.error(`Failed to top wallet ${chainId} ${address}`, e)
-    localStorage.removeItem(LAST_TOPPED_UTC_MS_KEY(chainId))
   }
   return "error"
 }
