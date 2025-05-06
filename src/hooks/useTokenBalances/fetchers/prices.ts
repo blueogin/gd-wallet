@@ -8,13 +8,14 @@ import { toByChain } from "../utils"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import type { Prices } from "@/tokens/types"
-import { getGoodDollarPrice } from "@/utils/priceCache"
+import { getGoodDollarPrice } from "@/utils/onChainGoodDollarPrice"
 
 type ChainId = number
 type Address = string
 
 export async function getPrices([config]: [Config]): Promise<Prices> {
   const gdPrice = await getGoodDollarPrice()
+  console.log("gdPrice", gdPrice)
   const { chainIds, chainTypes, apiUrl } = config.lifiConfig
   const pricesLifi: Map<
     ChainId,
