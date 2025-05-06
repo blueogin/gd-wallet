@@ -10,7 +10,7 @@
     "format": "prettier --write \"**/*.{js,ts,tsx,md}\""
   },
   "dependencies": {
-    "@amplitude/analytics-browser": "^2.16.0",
+    "@amplitude/analytics-browser": "^2.17.3",
     "@bitcoin-js/tiny-secp256k1-asmjs": "^2.2.3",
     "@gooddollar/goodprotocol": "^2.0.32",
     "@hcaptcha/react-hcaptcha": "^1.12.0",
