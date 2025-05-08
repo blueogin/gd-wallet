@@ -32,7 +32,7 @@ async function getTokenBalancesInternal(
 
   // Create a function to fetch with retries
   const resp = await retry(
-    async () => {
+    async (bail) => {
       const controller = new AbortController()
       const timeoutId = setTimeout(
         () => controller.abort(`Request takes too long for chain ID ${rpcUrl}`),
@@ -50,6 +50,19 @@ async function getTokenBalancesInternal(
           throw new Error("Rate Limit. Retrying...")
         }
         return response
+      } catch (error) {
+        clearTimeout(timeoutId)
+        // If it's an AbortError, we should not retry
+        if (error instanceof Error && error.name === "AbortError") {
+          console.error(
+            `Error getting alchemy balance for chainId ${rpcUrl.split("/").pop()}`,
+            error.message,
+          )
+          // Use bail to stop retrying on AbortError
+          bail(error)
+          return null
+        }
+        throw error
       } finally {
         clearTimeout(timeoutId)
       }
@@ -63,15 +76,25 @@ async function getTokenBalancesInternal(
     },
   )
 
+  // Return empty array if response is null (happens when aborted)
+  if (!resp) {
+    return []
+  }
+
   if (!resp.ok) {
     throw Error(`alchemy request http error code: ${resp.status}`)
   }
 
-  const {
-    result: { tokenBalances },
-  } = await resp.json()
+  try {
+    const {
+      result: { tokenBalances },
+    } = await resp.json()
 
-  return tokenBalances as TokenBalance[]
+    return tokenBalances as TokenBalance[]
+  } catch (error) {
+    console.error(`Error parsing JSON from Alchemy response`, error)
+    return []
+  }
 }
 
 type Address = string
