@@ -198,7 +198,8 @@ const bitcoinFallbackTokens = new NormalizedAddressMap([
       symbol: "BTC",
       decimals: 8,
       name: "Bitcoin",
-      logoURI: "https://cryptologos.cc/logos/bitcoin-btc-logo.png",
+      logoURI:
+        "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/bitcoin/info/logo.png",
     },
   ],
 ])
@@ -210,7 +211,8 @@ const bitcoinTestnetFallbackTokens = new NormalizedAddressMap([
       symbol: "BTC",
       decimals: 8,
       name: "Bitcoin Testnet",
-      logoURI: "https://cryptologos.cc/logos/bitcoin-btc-logo.png",
+      logoURI:
+        "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/bitcoin/info/logo.png",
     },
   ],
 ])
