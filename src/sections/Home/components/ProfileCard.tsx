@@ -16,6 +16,7 @@ import { useSessionContext } from "@/login"
 import { CurrencyCode, useCurrency } from "@/stores/currencyStore"
 import { useTranslation } from "@/translations"
 import { createNotification } from "@/ui/notifications/notificationStore"
+import { getCachedProfileImage } from "@/utils/getCachedProfileImage"
 
 type ProfileCardProps = {
   userName?: string
@@ -190,45 +191,4 @@ export const ProfileCard = ({
       </BottomSlider>
     </div>
   )
-}
-
-async function getCachedProfileImage(imageUrl: string): Promise<string | null> {
-  const cache = await caches.open("profile-images")
-  const cachedResponse = await cache.match(imageUrl)
-  const CACHE_MAX_AGE = 24 * 3600 * 1000
-
-  if (cachedResponse) {
-    const cacheTimestamp = cachedResponse.headers.get("time")
-    if (cacheTimestamp) {
-      const isCacheValid =
-        Date.now() - new Date(cacheTimestamp).getTime() < CACHE_MAX_AGE
-
-      if (isCacheValid) {
-        return URL.createObjectURL(await cachedResponse.blob())
-      }
-    }
-  }
-
-  let networkResponse: Response
-  try {
-    networkResponse = await fetch(imageUrl)
-    if (!networkResponse.ok) {
-      console.error("Error fetching profile image:", networkResponse.status)
-      return null
-    }
-  } catch (error) {
-    console.error("Error fetching profile image:", error)
-    return null
-  }
-
-  const blob = await networkResponse.blob()
-  const responseWithTimestamp = new Response(blob, {
-    headers: { time: new Date().toUTCString() },
-  })
-
-  await cache.put(imageUrl, responseWithTimestamp.clone())
-  const updatedCache = await cache.match(imageUrl)
-  if (!updatedCache) return null
-
-  return URL.createObjectURL(await updatedCache.blob())
 }
