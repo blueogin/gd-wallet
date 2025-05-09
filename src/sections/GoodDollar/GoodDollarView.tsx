@@ -14,7 +14,7 @@ import {
   estimateTypeAndFees,
   sendTx,
 } from "ethers-utils"
-import { generateGoodIDLink, syncWhitelist, topWallet } from "gooddollar"
+import { generateGoodIDLink, syncWhitelist } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
 
@@ -32,6 +32,7 @@ import { getChainName } from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
+import { topWallet } from "@/gooddollar/methods/faucet"
 import {
   identityStore,
   refreshIdentityStore,
@@ -282,44 +283,34 @@ export default function GoodDollarView() {
     })
   }, [balances, tokens, eligibleClaims, broadcastOptions])
 
-  //Call faucet for each whitelisted chain on page load
   useEffect(() => {
-    if (!evmAddress) {
+    if (!signer || !broadcastOptions) {
       return
     }
 
     GOODDOLLAR_NETS.forEach((chainId) => {
-      const identity = identityStore[chainId]
-      const claim = claims[chainId]
-      if (identity.isLoading || identity.isError || !identity.isWhitelisted) {
-        return
+      const broadcastOption = broadcastOptions.get(chainId)
+      if (broadcastOption) {
+        topWallet(signer.EVM, chainId, broadcastOption).then((result) => {
+          switch (result) {
+            case "topped_via_contract":
+            case "topped_via_api":
+              mutateBalances(chainId)
+              captureEvent({
+                type: AnalyticsEventTypes.GoodDollarFaucetSucceeded,
+                subType: result,
+                chainId,
+              })
+            case "error":
+              captureEvent({
+                type: AnalyticsEventTypes.GoodDollarFaucetFailed,
+                chainId,
+              })
+          }
+        })
       }
-      if (claim.status === "idle") {
-        return
-      }
-      const gasLimit =
-        claim.status === "error"
-          ? undefined
-          : claim.status === "can_claim"
-            ? claim.gasLimit
-            : undefined
-      topWallet(chainId, evmAddress, gasLimit).then((result) => {
-        if (result === "topped") {
-          //If any faucet call is successful, then update balances to not trigger insufficientGas warning
-          mutateBalances(chainId)
-          captureEvent({
-            type: AnalyticsEventTypes.GoodDollarFaucetSucceeded,
-            chainId,
-          })
-        } else if (result === "error") {
-          captureEvent({
-            type: AnalyticsEventTypes.GoodDollarFaucetFailed,
-            chainId,
-          })
-        }
-      })
     })
-  }, [identities, evmAddress, claims, captureEvent, mutateBalances])
+  }, [signer, broadcastOptions, captureEvent, mutateBalances])
 
   // Check and call whitelist sync on page load
   useEffect(() => {

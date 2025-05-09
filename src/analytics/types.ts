@@ -141,6 +141,7 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.GoodDollarFaucetSucceeded
+      subType: "topped_via_contract" | "topped_via_api"
       chainId: number
     }
   | {
