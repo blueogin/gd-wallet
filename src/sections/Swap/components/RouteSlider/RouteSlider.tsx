@@ -5,7 +5,6 @@ import { formatUnits, parseUnits } from "ethers"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
-import { deepClone } from "valtio/utils"
 
 import { getPropagatingTxs } from "../../lifiUtils"
 import { clearStore, swapState } from "../../swapStore"
@@ -248,8 +247,7 @@ export default function RouteSlider() {
     })
 
     try {
-      //Clone the selected route to make structuredClone work by LIFI SDK
-      const routeExtendedPromise = executeRoute(deepClone(selectedRoute), {
+      const routeExtendedPromise = executeRoute(selectedRoute, {
         acceptExchangeRateUpdateHook: async ({
           toToken,
           oldToAmount,

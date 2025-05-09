@@ -1,5 +1,5 @@
 import { Route } from "@lifi/sdk"
-import { proxy, subscribe } from "valtio"
+import { proxy, ref, subscribe } from "valtio"
 
 type SwapDialog = {
   title: string
@@ -16,13 +16,15 @@ export const swapDialogStore = proxy<SwapDialog>()
 export const openSwapDialog = async (
   args: Omit<SwapDialog, "status" | "exiting">,
 ) => {
+  const route = args.route
   Object.assign(swapDialogStore, {
     status: "pending",
     exiting: false,
     acceptBtnText: args.acceptBtnText,
     rejectBtnText: args.rejectBtnText,
     title: args.title,
-    route: args.route,
+    //Use ref as proxy mutates the route and makes structured clone in executeRoute fail
+    route: route ? ref(route) : undefined,
     message: args.message,
   } satisfies SwapDialog)
 
