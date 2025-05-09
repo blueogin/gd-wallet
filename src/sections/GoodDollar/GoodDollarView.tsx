@@ -288,8 +288,17 @@ export default function GoodDollarView() {
       return
     }
 
-    GOODDOLLAR_NETS.forEach((chainId) => {
+    for (const chainId of GOODDOLLAR_NETS) {
       const broadcastOption = broadcastOptions.get(chainId)
+      const whitelist = identities[chainId]
+      if (
+        whitelist.isLoading ||
+        whitelist.isError ||
+        !whitelist.isWhitelisted
+      ) {
+        continue
+      }
+
       if (broadcastOption) {
         topWallet(signer.EVM, chainId, broadcastOption).then((result) => {
           switch (result) {
@@ -309,8 +318,8 @@ export default function GoodDollarView() {
           }
         })
       }
-    })
-  }, [signer, broadcastOptions, captureEvent, mutateBalances])
+    }
+  }, [signer, identities, broadcastOptions, captureEvent, mutateBalances])
 
   // Check and call whitelist sync on page load
   useEffect(() => {
