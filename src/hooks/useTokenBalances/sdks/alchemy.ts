@@ -4,14 +4,9 @@ import { NormalizedAddressMap } from "../NormalizedAddressMap"
 
 type TokenBalance = {
   contractAddress: string
-} & (
-  | {
-      error: string
-    }
-  | {
-      tokenBalance: string
-    }
-)
+  tokenBalance: string
+  error?: unknown
+}
 
 // TODO: Create zod schema parsing,
 //       as errors can arrise response without being http errors.
@@ -103,15 +98,14 @@ export async function getTokenBalances(
   address: string,
 ): Promise<Map<Address, string>> {
   const balances = new NormalizedAddressMap<Address, string>()
+
   for (const balance of await getTokenBalancesInternal(rpcUrl, address)) {
-    if ("error" in balance) {
-      console.error(
-        `error getting alchemy balance for contract ${address}`,
-        balance.error,
+    if (balance.error) {
+      console.warn(
+        `Error getting token balance for address ${balance.contractAddress}: ${balance.error}`,
       )
       continue
     }
-
     if (BigInt(balance.tokenBalance) > 0) {
       balances.set(balance.contractAddress, balance.tokenBalance)
     }
