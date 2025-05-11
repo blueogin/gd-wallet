@@ -310,11 +310,13 @@ export default function GoodDollarView() {
                 subType: result,
                 chainId,
               })
+              break
             case "error":
               captureEvent({
                 type: AnalyticsEventTypes.GoodDollarFaucetFailed,
                 chainId,
               })
+              break
           }
         })
       }
