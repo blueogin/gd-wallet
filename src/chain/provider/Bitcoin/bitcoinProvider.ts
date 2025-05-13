@@ -1,3 +1,4 @@
+import AsyncRetry from "async-retry"
 import * as bitcoin from "bitcoinjs-lib"
 import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 
@@ -56,7 +57,17 @@ export const getBitcoinProvider = (
       if (!token) {
         return amountsForChain
       }
-      const { incoming, outgoing } = await getBalance(family, address)
+
+      //Calls server action from outside NextJs universe, so it may not be initialized.
+      // TODO : This should be refactored to not use server actions
+      const { incoming, outgoing } = await AsyncRetry(
+        () => getBalance(family, address),
+        {
+          retries: 3,
+          minTimeout: 200,
+        },
+      )
+
       const balance = incoming - outgoing
       if (balance) {
         const satoshis = parseUnits(
