@@ -1,3 +1,5 @@
+"use server"
+
 import { ZERO_ADDRESS, formatUnits, isSameAddress } from "ethers-utils"
 
 import { Tx, TxDirection } from "./types"

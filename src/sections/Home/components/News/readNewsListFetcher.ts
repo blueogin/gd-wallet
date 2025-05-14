@@ -1,32 +1,39 @@
-import { config } from "@/config"
-import updateQueryParams from "@/utils/updateQueryParams"
+import { cache } from "react"
+import "server-only"
 
-const url =
-  "https://ylgfjdlgyjmdikqavpcj.supabase.co/rest/v1/rpc/default_posts_09"
+import { newsStreamConfig } from "@/configServerless"
 
-export const readNewsListFetcher = async ({
-  offset = 0,
-  limit = 20,
-  order = "timestamp.desc",
-} = {}) => {
-  const res = await fetch(updateQueryParams(url, { offset, limit, order }), {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: config.newsStream.apiKey,
-    },
-    body: JSON.stringify({
-      q_context: config.newsStream.context,
-      q_tag: config.newsStream.tag,
-    }),
-  })
+export const revalidate = 3600
 
-  if (!res.ok) return null
+//Explicitly cache, since this component uses a Post request
+export const readNewsListFetcher = cache(
+  async ({ offset = 0, limit = 20, order = "timestamp.desc" } = {}) => {
+    const urlObj = new URL(
+      "https://ylgfjdlgyjmdikqavpcj.supabase.co/rest/v1/rpc/default_posts_09",
+    )
+    urlObj.searchParams.set("offset", offset.toString())
+    urlObj.searchParams.set("limit", limit.toString())
+    urlObj.searchParams.set("order", order)
 
-  const data: NewsItemType[] = await res.json()
+    const res = await fetch(urlObj, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: newsStreamConfig.apiKey,
+      },
+      body: JSON.stringify({
+        q_context: newsStreamConfig.context,
+        q_tag: newsStreamConfig.tag,
+      }),
+    })
 
-  return data
-}
+    if (!res.ok) return null
+
+    const data: NewsItemType[] = await res.json()
+
+    return data
+  },
+)
 
 export type NewsItemType = {
   content: {

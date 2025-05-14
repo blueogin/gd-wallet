@@ -18,13 +18,6 @@ import type { TorusConfig } from "@/login/torus"
 
 const env = process.env.NODE_ENV
 
-export type NewsStreamConfig = {
-  apiKey: string
-  origin: string
-  context: string
-  tag?: string
-}
-
 const sentryConfig = {
   // Omitting NEXT_PUBLIC_SENTRY_DSN will disable Sentry silently
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
@@ -175,13 +168,6 @@ const g$claim: ClaimConfig = {
     .NEXT_PUBLIC_GOODDOLLAR_CONTRACTS as ClaimConfig["contracts"],
 }
 
-const newsStream: NewsStreamConfig = {
-  origin: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_ORIGIN ?? "GoodDollar",
-  context: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_CTX as string,
-  tag: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_TAG,
-  apiKey: process.env.NEXT_PUBLIC_GOODDOLLAR_FEED_API_KEY ?? "",
-}
-
 const amplitudeConfig = {
   apiKey: process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY,
 }
@@ -196,7 +182,6 @@ export const config = Object.freeze({
   gasFeeOverrides,
   torus,
   g$claim,
-  newsStream,
   sentryConfig,
   amplitudeConfig,
 })

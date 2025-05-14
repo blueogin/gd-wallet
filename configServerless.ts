@@ -1,3 +1,5 @@
+import "server-only"
+
 import {
   BASE_CHAIN_ID,
   BNB_CHAIN_ID,
@@ -10,6 +12,20 @@ import {
   SEPOLIA_CHAIN_ID,
 } from "@/chain/chain-ids"
 import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
+
+type NewsStreamConfig = {
+  apiKey: string
+  origin: string
+  context: string
+  tag?: string
+}
+
+export const newsStreamConfig: NewsStreamConfig = {
+  origin: process.env.GOODDOLLAR_FEED_ORIGIN ?? "GoodDollar",
+  context: process.env.GOODDOLLAR_FEED_CTX as string,
+  tag: process.env.GOODDOLLAR_FEED_TAG,
+  apiKey: process.env.GOODDOLLAR_FEED_API_KEY ?? "",
+}
 
 type TatumConfig = {
   endpoint: string
