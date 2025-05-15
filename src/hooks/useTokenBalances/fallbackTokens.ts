@@ -99,6 +99,14 @@ const fuseFallbackTokens = new NormalizedAddressMap([
     },
   ],
   [
+    "0x79BeecC4b165Ccf547662cB4f7C0e83b3796E5b3",
+    {
+      symbol: "G$ Dev",
+      decimals: 2,
+      name: "GoodDollar Dev",
+    },
+  ],
+  [
     "0x495d133B938596C9984d462F007B676bDc57eCEC",
     {
       symbol: "G$",
@@ -131,6 +139,14 @@ const celoFallbackTokens = new NormalizedAddressMap([
       priceUSD: "0.000085",
       logoURI:
         "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
+    },
+  ],
+  [
+    "0xfa51efdc0910ccda91732e6806912fa12e2fd475",
+    {
+      symbol: "G$ Dev",
+      decimals: 18,
+      name: "GoodDollar Dev",
     },
   ],
   [
