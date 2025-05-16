@@ -3,14 +3,24 @@ import { subscribeKey } from "valtio/utils"
 
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
-import { BITCOIN_CHAIN_ID, ETHEREUM_CHAIN_ID } from "@/chain/chain-ids"
+import {
+  BITCOIN_CHAIN_ID,
+  CELO_CHAIN_ID,
+  ETHEREUM_CHAIN_ID,
+} from "@/chain/chain-ids"
 import { ZERO_ADDRESS } from "@/ethers-utils"
 import { pricesStore } from "@/hooks/useTokenBalances/stores/pricesStore"
 
-export const AVAILABLE_CURRENCIES = ["USD", "BTC", "ETH", "EUR"] as const
-export type CurrencyCode = (typeof AVAILABLE_CURRENCIES)[number]
+// Helper functions
+const safeParsePrice = (priceStr?: string) =>
+  priceStr ? parseFloat(priceStr) || null : null
+const calculateExchangeRate = (usdPrice: number | null) =>
+  usdPrice && usdPrice > 0 ? 1 / usdPrice : null
 
-export const currencySymbols = {
+export const SUPPORTED_CURRENCIES = ["USD", "BTC", "ETH", "EUR"] as const
+export type CurrencyCode = (typeof SUPPORTED_CURRENCIES)[number]
+
+export const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
   USD: "$",
   BTC: "₿",
   ETH: "Ξ",
@@ -56,12 +66,10 @@ export const formatConfigs: Record<CurrencyCode, CurrencyFormatConfig[]> = {
   ],
 }
 
-interface CurrencyStore {
+type CurrencyStore = {
   availableCurrencies: readonly CurrencyCode[]
   selectedCurrency: CurrencyCode
-  btcRate: number | null
-  ethRate: number | null
-  eurRate: number | null
+  rates: Record<CurrencyCode, number | null>
 }
 
 const CURRENCY_STORAGE_KEY = "goodwallet_currency_preference"
@@ -73,7 +81,7 @@ const getInitialCurrency = (): CurrencyCode => {
   try {
     const stored = localStorage.getItem(CURRENCY_STORAGE_KEY)
     // Type-safe check using array.find instead of includes + cast
-    const validCurrency = AVAILABLE_CURRENCIES.find(
+    const validCurrency = SUPPORTED_CURRENCIES.find(
       (currency) => currency === stored,
     )
     return validCurrency || DEFAULT_CURRENCY
@@ -84,12 +92,66 @@ const getInitialCurrency = (): CurrencyCode => {
 }
 
 export const currencyStore = proxy<CurrencyStore>({
-  availableCurrencies: AVAILABLE_CURRENCIES,
+  availableCurrencies: ["USD"],
   selectedCurrency: getInitialCurrency(),
-  btcRate: null,
-  ethRate: null,
-  eurRate: null,
+  rates: {
+    USD: 1,
+    BTC: null,
+    ETH: null,
+    EUR: null,
+  },
 })
+
+const refreshCurrencyRates = () => {
+  const prices = pricesStore.prices
+  if (!prices) return
+  try {
+    const btcPrice = safeParsePrice(
+      prices.getBy({ chainId: BITCOIN_CHAIN_ID, address: ZERO_ADDRESS }),
+    )
+    const ethPrice = safeParsePrice(
+      prices.getBy({ chainId: ETHEREUM_CHAIN_ID, address: ZERO_ADDRESS }),
+    )
+
+    let eurPrice = safeParsePrice(
+      prices.getBy({
+        chainId: ETHEREUM_CHAIN_ID,
+        address: "0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
+      }),
+    )
+
+    // Fallback to CELO price if EUR price is not available
+    if (!eurPrice) {
+      eurPrice = safeParsePrice(
+        prices.getBy({
+          chainId: CELO_CHAIN_ID,
+          address: "0xD8763CBa276a3738E6DE85b4b3bF5FDed6D6cA73",
+        }),
+      )
+    }
+
+    currencyStore.rates.USD = 1
+    currencyStore.rates.BTC = calculateExchangeRate(btcPrice)
+    currencyStore.rates.ETH = calculateExchangeRate(ethPrice)
+    currencyStore.rates.EUR = calculateExchangeRate(eurPrice)
+
+    const availableCurrencies: CurrencyCode[] = []
+    for (const currency of SUPPORTED_CURRENCIES) {
+      const rate = currencyStore.rates[currency]
+      if (rate !== null) {
+        availableCurrencies.push(currency)
+      }
+    }
+    currencyStore.availableCurrencies = availableCurrencies
+  } catch (e) {
+    console.error("Failed to update currency rates", e)
+  }
+}
+// Update exchange rates when prices change
+subscribeKey(pricesStore, "prices", refreshCurrencyRates)
+
+// Initialize exchange rates on startup
+refreshCurrencyRates()
 
 // Save currency preference
 subscribeKey(currencyStore, "selectedCurrency", (currency) => {
@@ -100,37 +162,6 @@ subscribeKey(currencyStore, "selectedCurrency", (currency) => {
     console.error("Failed to save currency preference", e)
   }
 })
-
-// Update exchange rates when prices change
-subscribeKey(pricesStore, "prices", (prices) => {
-  if (!prices) return
-  try {
-    const btcPrice = safeParsePrice(
-      prices.getBy({ chainId: BITCOIN_CHAIN_ID, address: ZERO_ADDRESS }),
-    )
-    const ethPrice = safeParsePrice(
-      prices.getBy({ chainId: ETHEREUM_CHAIN_ID, address: ZERO_ADDRESS }),
-    )
-    const eurPrice = safeParsePrice(
-      prices.getBy({
-        chainId: ETHEREUM_CHAIN_ID,
-        address: "0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c",
-      }),
-    )
-
-    currencyStore.btcRate = calculateExchangeRate(btcPrice)
-    currencyStore.ethRate = calculateExchangeRate(ethPrice)
-    currencyStore.eurRate = calculateExchangeRate(eurPrice)
-  } catch (e) {
-    console.error("Failed to update currency rates", e)
-  }
-})
-
-// Helper functions
-const safeParsePrice = (priceStr?: string) =>
-  priceStr ? parseFloat(priceStr) || null : null
-const calculateExchangeRate = (usdPrice: number | null) =>
-  usdPrice && usdPrice > 0 ? 1 / usdPrice : null
 
 // Format currency value with suffix (K, M, B)
 const formatWithSuffix = (value: number, decimals: number): string => {
@@ -159,22 +190,15 @@ const getFormatConfig = (
 
 // Format currency value
 const formatCurrencyValue = (value: number, currency: CurrencyCode): string => {
-  const symbol = currencySymbols[currency]
+  const symbol = CURRENCY_SYMBOLS[currency]
   const config = getFormatConfig(value, currency)
 
   if (config.minValue !== undefined && value < config.minValue)
     return `${symbol}<${config.minValue.toFixed(config.decimals)}`
 
-  let formattedValue = config.useSuffix
+  const formattedValue = config.useSuffix
     ? formatWithSuffix(value, config.decimals)
     : value.toFixed(config.decimals)
-
-  // Remove trailing zeros and decimal point if needed
-  if (formattedValue.includes(".")) {
-    formattedValue = formattedValue.replace(/\.?0+$/, "")
-    if (formattedValue.endsWith("."))
-      formattedValue = formattedValue.slice(0, -1)
-  }
 
   return `${symbol}${formattedValue}`
 }
@@ -189,33 +213,12 @@ const convertUsdToTarget = (
     typeof valueInUsd === "string" ? parseFloat(valueInUsd) : valueInUsd
   if (isNaN(numValue)) return null
 
-  const rates = {
-    USD: 1,
-    BTC: currencyStore.btcRate,
-    ETH: currencyStore.ethRate,
-    EUR: currencyStore.eurRate,
-  }
-
-  const rate = rates[targetCurrency]
+  const rate = currencyStore.rates[targetCurrency]
   return rate !== null ? numValue * rate : null
 }
 
-// Exported utility functions
-export const formatValueInCurrency = (
-  valueInUsd?: string | number,
-  currency: CurrencyCode = "USD",
-): string => {
-  const converted = convertUsdToTarget(valueInUsd, currency)
-  return converted === null ? "N/A" : formatCurrencyValue(converted, currency)
-}
-
-export const getValueInCurrency = (
-  valueInUsd?: string | number,
-  currency: CurrencyCode = "USD",
-): number => convertUsdToTarget(valueInUsd, currency) ?? 0
-
 export const selectCurrency = (currency: CurrencyCode): void => {
-  if (AVAILABLE_CURRENCIES.includes(currency)) {
+  if (currencyStore.availableCurrencies.includes(currency)) {
     const prev = currencyStore.selectedCurrency
     if (prev !== currency) {
       captureEvent({
@@ -234,23 +237,25 @@ export const selectCurrency = (currency: CurrencyCode): void => {
 // Hook for consuming currency state
 export const useCurrency = () => {
   const snapshot = useSnapshot(currencyStore)
+  const selectedCurrency = snapshot.selectedCurrency
+  const availableCurrencies = snapshot.availableCurrencies
 
   const convertUsdValue = (usdValue?: string | number): string => {
     if (!usdValue) return ""
 
-    const converted = convertUsdToTarget(
-      usdValue,
-      currencyStore.selectedCurrency,
-    )
-    return converted !== null
-      ? formatCurrencyValue(converted, currencyStore.selectedCurrency)
-      : ""
+    const usedCurrency = availableCurrencies.includes(selectedCurrency)
+      ? selectedCurrency
+      : "USD"
+    const convertedValue = convertUsdToTarget(usdValue, usedCurrency)
+    return convertedValue !== null
+      ? formatCurrencyValue(convertedValue, usedCurrency)
+      : "NaN"
   }
 
   return {
-    availableCurrencies: currencyStore.availableCurrencies,
+    availableCurrencies,
     selectedCurrency: snapshot.selectedCurrency,
-    currencySymbols,
+    currencySymbols: CURRENCY_SYMBOLS,
     selectCurrency,
     convertUsdValue,
   }
