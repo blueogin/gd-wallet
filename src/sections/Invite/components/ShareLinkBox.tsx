@@ -53,7 +53,7 @@ export default function ShareLinkBox(props: {
         callData,
       )
       const broadcastOptions = await estimateTypeAndFees(CELO_CHAIN_ID)
-      sendTx(signer, gasLimit, broadCastRequest, broadcastOptions)
+      await sendTx(signer, gasLimit, broadCastRequest, broadcastOptions)
 
       captureEvent({
         type: AnalyticsEventTypes.GoodDollarInviteJoinSucceeded,
