@@ -8,36 +8,53 @@ import {
   getNetworkFeeSatsPerByte,
   getUnspentUtxos,
 } from "./bitcoinServerUtils"
-import { BitcoinProvider } from "./types"
-import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
+import { BitcoinProvider, SUPPORTED_FAMILIES } from "./types"
+import {
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+} from "@/chain/types"
 import { parseAmountWei } from "@/ethers-utils/utils"
 import { getAllBitcoinTransactions } from "@/hooks/useLedger/tatumBitcoinHandler"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
+import { dogeNetwork, dogeTestNetwork } from "@/login/adapters/bitcoinNetworks"
 
 const DUST_AMOUNT = 296
 
-const calculateTransactionSizeBytes = (
-  inputs: number,
-  outputs: number,
-  type: "segwit" | "legacy",
-) => {
-  switch (type) {
-    case "segwit":
-      return 10 + inputs * 69 + outputs * 31
-    case "legacy":
-      return 10 + inputs * 148 + outputs * 34
+const getNetwork = (family: SUPPORTED_FAMILIES) => {
+  switch (family) {
+    case BITCOIN_FAMILY:
+      return bitcoin.networks.bitcoin
+    case BITCOIN_TESTNET_FAMILY:
+      return bitcoin.networks.testnet
+    case DOGE_FAMILY:
+      return dogeNetwork
+    case DOGE_TESTNET_FAMILY:
+      return dogeTestNetwork
     default:
-      throw new Error("Invalid type", type)
+      throw new Error(`Unsupported family: ${family}`)
   }
 }
 
 export const getBitcoinProvider = (
-  family: typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
+  family: SUPPORTED_FAMILIES,
 ): BitcoinProvider => {
-  const network =
-    family === BITCOIN_FAMILY
-      ? bitcoin.networks.bitcoin
-      : bitcoin.networks.testnet
+  const network = getNetwork(family)
+
+  const calculateTransactionSizeBytes = (inputs: number, outputs: number) => {
+    switch (family) {
+      case BITCOIN_FAMILY:
+      case BITCOIN_TESTNET_FAMILY:
+        return 10 + inputs * 69 + outputs * 31
+      case DOGE_FAMILY:
+      case DOGE_TESTNET_FAMILY:
+        return 10 + inputs * 148 + outputs * 34
+      default:
+        throw new Error("Invalid type", family)
+    }
+  }
+
   return {
     family,
     DUST_AMOUNT,
@@ -98,7 +115,7 @@ export const getBitcoinProvider = (
       const psbt = new bitcoin.Psbt({ network })
 
       const indicativeNetworkFeeSats =
-        calculateTransactionSizeBytes(2, 2, "segwit") * feePerByteSats
+        calculateTransactionSizeBytes(2, 2) * feePerByteSats
       const amountRequiredSats =
         amountSats + BigInt(Math.ceil(indicativeNetworkFeeSats))
 
@@ -137,7 +154,6 @@ export const getBitcoinProvider = (
       const transactionSizeBytes = calculateTransactionSizeBytes(
         psbt.inputCount,
         2,
-        "segwit",
       )
 
       const networkFeeSats = BigInt(

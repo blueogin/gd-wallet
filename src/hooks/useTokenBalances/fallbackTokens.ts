@@ -3,6 +3,8 @@ import {
   BITCOIN_CHAIN_ID,
   BITCOIN_TESTNET_CHAIN_ID,
   CELO_CHAIN_ID,
+  DOGE_CHAIN_ID,
+  DOGE_TESTNET_CHAIN_ID,
   ETHEREUM_CHAIN_ID,
   FUSE_CHAIN_ID,
   HOLESKY_CHAIN_ID,
@@ -233,6 +235,31 @@ const bitcoinTestnetFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
+const dogeFallbackTokens = new NormalizedAddressMap([
+  [
+    ZERO_ADDRESS,
+    {
+      symbol: "DOGE",
+      decimals: 8,
+      name: "Doge",
+      logoURI:
+        "https://banner2.cleanpng.com/20180904/fpf/kisspng-dogecoin-portable-network-graphics-cryptocurrency-1713944262820.webp",
+    },
+  ],
+])
+const dogeTestnetFallbackTokens = new NormalizedAddressMap([
+  [
+    ZERO_ADDRESS,
+    {
+      symbol: "DOGE",
+      decimals: 8,
+      name: "Doge",
+      logoURI:
+        "https://banner2.cleanpng.com/20180904/fpf/kisspng-dogecoin-portable-network-graphics-cryptocurrency-1713944262820.webp",
+    },
+  ],
+])
+
 export const FALLBACK_TOKENS = new Map<
   ChainId,
   NormalizedAddressMap<Address, Token>
@@ -244,4 +271,6 @@ export const FALLBACK_TOKENS = new Map<
   [SEPOLIA_CHAIN_ID, sepoliaFallbackTokens],
   [BITCOIN_CHAIN_ID, bitcoinFallbackTokens],
   [BITCOIN_TESTNET_CHAIN_ID, bitcoinTestnetFallbackTokens],
+  [DOGE_CHAIN_ID, dogeFallbackTokens],
+  [DOGE_TESTNET_CHAIN_ID, dogeTestnetFallbackTokens],
 ])

@@ -61,7 +61,6 @@ export const BTCDialogDetails = ({
                 chainProvider.calculateNetworkFeeBytesRequired(
                   psbt.inputCount,
                   2,
-                  "segwit",
                 )
               setTotalFee(bytesRequired * feePerByteSats)
 

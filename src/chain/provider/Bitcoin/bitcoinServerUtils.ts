@@ -1,8 +1,15 @@
 "use server"
 
+import { parseUnits } from "ethers"
 import { z } from "zod"
 
-import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
+import { SUPPORTED_FAMILIES } from "./types"
+import {
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+} from "@/chain/types"
 import { tatumConfig } from "@/configServerless"
 
 const BalanceSchema = z.object({
@@ -10,16 +17,28 @@ const BalanceSchema = z.object({
   outgoing: z.string().transform(parseFloat),
 })
 
+const getChainName = (family: SUPPORTED_FAMILIES) => {
+  switch (family) {
+    case BITCOIN_FAMILY:
+    case BITCOIN_TESTNET_FAMILY:
+      return "bitcoin"
+    case DOGE_FAMILY:
+    case DOGE_TESTNET_FAMILY:
+      return "dogecoin"
+  }
+}
+
 export const getBalance = async (
-  family: typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
+  family: SUPPORTED_FAMILIES,
   address: string,
 ) => {
   const config = tatumConfig[family]
   if (!config.apiKey) {
     throw new Error(`API Key not found for ${family}`)
   }
+  const chainName = getChainName(family)
   const resp = await fetch(
-    `https://api.tatum.io/v3/bitcoin/address/balance/${address}`,
+    `https://api.tatum.io/v3/${chainName}/address/balance/${address}`,
     {
       headers: {
         "x-api-key": config.apiKey,
@@ -39,22 +58,30 @@ export const getBalance = async (
   return parsedResp.data
 }
 
+const coercedNumber = z.preprocess((val) => {
+  //Doge + DogeTestnet returns as string in whole units :/
+  if (typeof val === "string") {
+    return Number(parseUnits(val, 8))
+  }
+  return val
+}, z.number())
+
 const transactionSchema = z.object({
   hash: z.string(),
-  fee: z.number(),
+  fee: coercedNumber,
   time: z.number(),
   inputs: z.array(
     z.object({
       coin: z.object({
         address: z.string().nullable(),
-        value: z.number(),
+        value: coercedNumber,
       }),
     }),
   ),
   outputs: z.array(
     z.object({
       address: z.string().nullable(),
-      value: z.number(),
+      value: coercedNumber,
     }),
   ),
 })
@@ -62,15 +89,16 @@ const transactionSchema = z.object({
 const transactionsSchema = z.array(transactionSchema)
 
 export const getTransactions = async (
-  family: typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
+  family: SUPPORTED_FAMILIES,
   address: string,
 ) => {
   const config = tatumConfig[family]
   if (!config.apiKey) {
     throw new Error(`API Key not found for ${family}`)
   }
+  const chainName = getChainName(family)
   const resp = await fetch(
-    `https://api.tatum.io/v3/bitcoin/transaction/address/${address}?pageSize=50`,
+    `https://api.tatum.io/v3/${chainName}/transaction/address/${address}?pageSize=50`,
     {
       headers: {
         "x-api-key": config.apiKey,
@@ -86,7 +114,6 @@ export const getTransactions = async (
       `Failed to parse transactions for ${address} on ${family} : ${parsedResp.error}}`,
     )
   }
-
   return parsedResp.data
 }
 
@@ -94,12 +121,12 @@ const unspentUTXOSchema = z.object({
   address: z.string(),
   txHash: z.string(),
   index: z.number(),
-  value: z.number(),
+  value: coercedNumber,
 })
 const unspentUTXOsSchema = z.array(unspentUTXOSchema)
 
 export const getUnspentUtxos = async (
-  family: typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
+  family: SUPPORTED_FAMILIES,
   address: string,
   totalValueBtc: number,
 ) => {
@@ -139,15 +166,13 @@ const networkFeeSchema = z.object({
   block: z.number(),
 })
 
-export const getNetworkFeeSatsPerByte = async (
-  family: typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
-) => {
+export const getNetworkFeeSatsPerByte = async (family: SUPPORTED_FAMILIES) => {
   const config = tatumConfig[family]
   if (!config.apiKey) {
     throw new Error(`API Key not found for ${family}`)
   }
-
-  const resp = await fetch("https://api.tatum.io/v3/blockchain/fee/BTC", {
+  const symbol = getChainName(family) === "bitcoin" ? "BTC" : "DOGE"
+  const resp = await fetch(`https://api.tatum.io/v3/blockchain/fee/${symbol}`, {
     headers: {
       "x-api-key": config.apiKey,
     },
@@ -167,7 +192,7 @@ const transactionResponseSchema = z.object({
 })
 
 export const broadcastTransaction = async (
-  family: typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
+  family: SUPPORTED_FAMILIES,
   txData: string,
 ) => {
   const config = tatumConfig[family]
@@ -175,8 +200,9 @@ export const broadcastTransaction = async (
     throw new Error(`API Key not found for ${family}`)
   }
 
+  const chainName = getChainName(family)
   const body = JSON.stringify({ txData })
-  const resp = await fetch(`https://api.tatum.io/v3/bitcoin/broadcast`, {
+  const resp = await fetch(`https://api.tatum.io/v3/${chainName}/broadcast`, {
     method: "POST",
     headers: {
       "content-type": "application/json",

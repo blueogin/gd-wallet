@@ -1,16 +1,40 @@
 import { formatUnits } from "ethers"
 
 import { Tx, TxDirection } from "./types"
-import { BITCOIN_CHAIN_ID, BITCOIN_TESTNET_CHAIN_ID } from "@/chain/chain-ids"
+import {
+  BITCOIN_CHAIN_ID,
+  BITCOIN_TESTNET_CHAIN_ID,
+  DOGE_CHAIN_ID,
+  DOGE_TESTNET_CHAIN_ID,
+} from "@/chain/chain-ids"
 import {
   getBalance,
   getTransactions,
 } from "@/chain/provider/Bitcoin/bitcoinServerUtils"
-import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
+import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
+import {
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+} from "@/chain/types"
 import { ZERO_ADDRESS } from "@/ethers-utils"
 
+const getChainId = (family: SUPPORTED_FAMILIES) => {
+  switch (family) {
+    case BITCOIN_FAMILY:
+      return BITCOIN_CHAIN_ID
+    case BITCOIN_TESTNET_FAMILY:
+      return BITCOIN_TESTNET_CHAIN_ID
+    case DOGE_FAMILY:
+      return DOGE_CHAIN_ID
+    case DOGE_TESTNET_FAMILY:
+      return DOGE_TESTNET_CHAIN_ID
+  }
+}
+
 export const getAllBitcoinTransactions = async (
-  family: typeof BITCOIN_FAMILY | typeof BITCOIN_TESTNET_FAMILY,
+  family: SUPPORTED_FAMILIES,
   address: string,
 ) => {
   //preburn the balance (1 credits)
@@ -74,10 +98,8 @@ export const getAllBitcoinTransactions = async (
     const timestamp =
       digits > 10 ? Math.round(tatumTx.time / 1000) : tatumTx.time
     if (to && from) {
-      const chainId =
-        family === BITCOIN_FAMILY ? BITCOIN_CHAIN_ID : BITCOIN_TESTNET_CHAIN_ID
       txs.push({
-        chainId,
+        chainId: getChainId(family),
         hash: tatumTx.hash,
         amount,
         timestamp,

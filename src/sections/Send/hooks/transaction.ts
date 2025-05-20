@@ -118,7 +118,6 @@ export const useAmountLimits = () => {
           const bytesRequired = chainUtils.calculateNetworkFeeBytesRequired(
             2,
             2,
-            "segwit",
           )
           return BigInt(Math.ceil(feePerByteSats * bytesRequired))
         case "EVM":

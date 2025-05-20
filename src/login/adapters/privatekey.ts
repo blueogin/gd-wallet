@@ -5,7 +5,7 @@ import { Wallet } from "ethers/wallet"
 import HDKey from "hdkey"
 
 import type { ISigner, ISignerSession } from "../types"
-import { dogeNetwork, dogeTestNetwork } from "./ bitcoinNetworks"
+import { dogeNetwork, dogeTestNetwork } from "./bitcoinNetworks"
 import { config } from "@/config"
 import { DerivationPaths } from "@/utils/derivationPaths"
 
