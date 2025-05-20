@@ -5,7 +5,7 @@ import { Config } from "../config"
 import { FALLBACK_TOKENS } from "../fallbackTokens"
 import * as lifi from "../sdks/lifi"
 import { toByChain } from "../utils"
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { BNB_CHAIN_ID, CELO_CHAIN_ID, DOGE_CHAIN_ID } from "@/chain/chain-ids"
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import type { Prices } from "@/tokens/types"
 import { getGoodDollarPrice } from "@/utils/onChainGoodDollarPrice"
@@ -13,9 +13,9 @@ import { getGoodDollarPrice } from "@/utils/onChainGoodDollarPrice"
 type ChainId = number
 type Address = string
 
+let gdPrice: string | undefined = undefined
+
 export async function getPrices([config]: [Config]): Promise<Prices> {
-  const gdPrice = await getGoodDollarPrice()
-  console.log("gdPrice", gdPrice)
   const { chainIds, chainTypes, apiUrl } = config.lifiConfig
   const pricesLifi: Map<
     ChainId,
@@ -31,11 +31,22 @@ export async function getPrices([config]: [Config]): Promise<Prices> {
       pricesLifi.get(chainId) ??
       new NormalizedAddressMap<string, { priceUSD?: string }>()
     for (const [address, tokenFallback] of tokensOfChainFallback.entries()) {
-      let priceUSD = tokenFallback.priceUSD
-      if (tokenFallback.symbol === "G$" && gdPrice) {
-        priceUSD = gdPrice
-      }
       if (!pricesOfChain.has(address)) {
+        let priceUSD = tokenFallback.priceUSD
+        if (tokenFallback.symbol === "G$") {
+          if (!gdPrice) {
+            gdPrice = await getGoodDollarPrice()
+          }
+          priceUSD = gdPrice
+        }
+
+        if (chainId === DOGE_CHAIN_ID && address === ZERO_ADDRESS) {
+          //Binance Pegged Doge
+          priceUSD = pricesLifi
+            .get(BNB_CHAIN_ID)
+            ?.get("0xbA2aE424d960c26247Dd6c32edC70B295c744C43")?.priceUSD
+        }
+
         //Special case for CELO where LIFI only provides prices for the ERC20 representation
         if (chainId === CELO_CHAIN_ID && address === ZERO_ADDRESS) {
           const celoPrice = pricesOfChain.get(CELO_ADDRESS)?.priceUSD
