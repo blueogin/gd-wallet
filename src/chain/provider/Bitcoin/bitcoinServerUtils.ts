@@ -28,6 +28,35 @@ const getChainName = (family: SUPPORTED_FAMILIES) => {
   }
 }
 
+export const getRawTransaction = async (
+  family: SUPPORTED_FAMILIES,
+  txHash: string,
+): Promise<string> => {
+  const config = tatumConfig[family]
+  if (!config.apiKey) {
+    throw new Error(`API Key not found for ${family}`)
+  }
+
+  const resp = await fetch(config.rpcUrl, {
+    headers: {
+      "x-api-key": config.apiKey,
+      "content-type": "application/json",
+    },
+    method: "POST",
+    body: JSON.stringify({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "getrawtransaction",
+      params: [txHash],
+    }),
+  })
+  if (!resp.ok) {
+    console.error("getRawTransaction", resp)
+    throw new Error(`Failed to call RPC for ${family}`)
+  }
+  return (await resp.json()).result
+}
+
 export const getBalance = async (
   family: SUPPORTED_FAMILIES,
   address: string,

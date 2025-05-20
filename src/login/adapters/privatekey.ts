@@ -50,7 +50,7 @@ const bitcoinSigner = async (keyPair: ECPairInterface, psbt: bitcoin.Psbt) => {
     throw new Error("Signature validation failed")
   }
   psbt.finalizeAllInputs()
-  return psbt.extractTransaction()
+  return psbt.extractTransaction(true)
 }
 
 export const getPrivateKeySession = async (

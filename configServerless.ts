@@ -30,23 +30,29 @@ export const newsStreamConfig: NewsStreamConfig = {
 type TatumConfig = {
   endpoint: string
   apiKey: string | undefined
+  rpcUrl: string
 }
+
 export const tatumConfig: Record<SUPPORTED_FAMILIES, TatumConfig> = {
   BTC: {
     endpoint: "bitcoin",
     apiKey: process.env.TATUM_MAINNET_API_KEY,
+    rpcUrl: "https://bitcoin-mainnet.gateway.tatum.io/",
   },
   BTC_TESTNET: {
     endpoint: "bitcoin-testnet",
     apiKey: process.env.TATUM_TESTNET_API_KEY,
+    rpcUrl: "https://bitcoin-testnet.gateway.tatum.io/",
   },
   DOGE: {
-    endpoint: "dogecoin",
+    endpoint: "doge",
     apiKey: process.env.TATUM_MAINNET_API_KEY,
+    rpcUrl: "https://doge-mainnet.gateway.tatum.io/",
   },
   DOGE_TESTNET: {
-    endpoint: "dogecoin-testnet",
+    endpoint: "doge-testnet",
     apiKey: process.env.TATUM_TESTNET_API_KEY,
+    rpcUrl: "https://doge-testnet.gateway.tatum.io/",
   },
 }
 

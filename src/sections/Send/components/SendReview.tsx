@@ -142,8 +142,9 @@ export function SendReview() {
             setIsValid={setIsValid}
           />
         )}
-        {(chainProvider.family === "BTC" ||
-          chainProvider.family === "BTC_TESTNET") && (
+        {["BTC", "BTC_TESTNET", "DOGE", "DOGE_TESTNET"].includes(
+          chainProvider.family,
+        ) && (
           <BTCDialogDetails
             setSubmitTransaction={setSubmitTransaction}
             setIsValid={setIsValid}

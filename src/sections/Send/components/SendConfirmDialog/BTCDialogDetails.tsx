@@ -42,6 +42,8 @@ export const BTCDialogDetails = ({
       switch (chainProvider.family) {
         case "BTC":
         case "BTC_TESTNET":
+        case "DOGE":
+        case "DOGE_TESTNET":
           const signers = sessionSnap.signer
           const signer = signers[chainProvider.family]
           if (!signer) {

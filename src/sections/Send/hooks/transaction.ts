@@ -114,6 +114,8 @@ export const useAmountLimits = () => {
       switch (chainUtils.family) {
         case "BTC_TESTNET":
         case "BTC":
+        case "DOGE_TESTNET":
+        case "DOGE":
           const feePerByteSats = await chainUtils.getNetworkFeeSatsPerByte()
           const bytesRequired = chainUtils.calculateNetworkFeeBytesRequired(
             2,

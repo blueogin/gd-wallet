@@ -6,6 +6,7 @@ import {
   broadcastTransaction,
   getBalance,
   getNetworkFeeSatsPerByte,
+  getRawTransaction,
   getUnspentUtxos,
 } from "./bitcoinServerUtils"
 import { BitcoinProvider, SUPPORTED_FAMILIES } from "./types"
@@ -37,21 +38,31 @@ const getNetwork = (family: SUPPORTED_FAMILIES) => {
   }
 }
 
+const getTxType = (family: SUPPORTED_FAMILIES) => {
+  switch (family) {
+    case BITCOIN_FAMILY:
+    case BITCOIN_TESTNET_FAMILY:
+      return "segwit"
+    case DOGE_FAMILY:
+    case DOGE_TESTNET_FAMILY:
+      return "legacy"
+    default:
+      throw new Error(`Unsupported family: ${family}`)
+  }
+}
+
 export const getBitcoinProvider = (
   family: SUPPORTED_FAMILIES,
 ): BitcoinProvider => {
   const network = getNetwork(family)
+  const txType = getTxType(family)
 
   const calculateTransactionSizeBytes = (inputs: number, outputs: number) => {
-    switch (family) {
-      case BITCOIN_FAMILY:
-      case BITCOIN_TESTNET_FAMILY:
+    switch (txType) {
+      case "segwit":
         return 10 + inputs * 69 + outputs * 31
-      case DOGE_FAMILY:
-      case DOGE_TESTNET_FAMILY:
+      case "legacy":
         return 10 + inputs * 148 + outputs * 34
-      default:
-        throw new Error("Invalid type", family)
     }
   }
 
@@ -132,19 +143,31 @@ export const getBitcoinProvider = (
         }
         const utxoValueSats = parseUnits(utxo.value.toString(), 8)
         totalValueSats += utxoValueSats
-        const witnessUtxoScript = bitcoin.address.toOutputScript(
-          utxo.address,
-          network,
-        )
 
-        psbt.addInput({
-          hash: utxo.txHash,
-          index: utxo.index,
-          witnessUtxo: {
-            script: witnessUtxoScript,
-            value: Number(utxoValueSats),
-          },
-        })
+        switch (txType) {
+          case "legacy":
+            const rawTx = await getRawTransaction(family, utxo.txHash)
+            psbt.addInput({
+              hash: utxo.txHash,
+              index: utxo.index,
+              nonWitnessUtxo: Buffer.from(rawTx, "hex"),
+            })
+            break
+          case "segwit":
+            const witnessUtxoScript = bitcoin.address.toOutputScript(
+              utxo.address,
+              network,
+            )
+            psbt.addInput({
+              hash: utxo.txHash,
+              index: utxo.index,
+              witnessUtxo: {
+                script: witnessUtxoScript,
+                value: Number(utxoValueSats),
+              },
+            })
+            break
+        }
       }
 
       if (totalValueSats < amountRequiredSats) {

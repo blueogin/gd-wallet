@@ -14,6 +14,8 @@ export const useNetworkFeePerByteSats = () => {
       switch (chainUtils.family) {
         case "BTC":
         case "BTC_TESTNET":
+        case "DOGE":
+        case "DOGE_TESTNET":
           return chainUtils.getNetworkFeeSatsPerByte()
         default:
           console.error("Unsupported chain family")
