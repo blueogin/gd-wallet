@@ -5,6 +5,7 @@ import { Wallet } from "ethers/wallet"
 import HDKey from "hdkey"
 
 import type { ISigner, ISignerSession } from "../types"
+import { dogeNetwork, dogeTestNetwork } from "./ bitcoinNetworks"
 import { config } from "@/config"
 import { DerivationPaths } from "@/utils/derivationPaths"
 
@@ -28,9 +29,11 @@ export const getPrivateKey = (chainType: keyof ISigner, masterSeed: string) => {
 const getBitcoinAddress = async (
   keyPair: ECPairInterface,
   network: bitcoin.networks.Network,
+  type: "p2wpkh" | "p2pkh",
 ) => {
   //P2WPKH -> "Native Segwit"
-  const { address } = bitcoin.payments.p2wpkh({
+  //P2PKH -> "Legacy"
+  const { address } = bitcoin.payments[type]({
     pubkey: keyPair.publicKey,
     network,
   })
@@ -75,26 +78,34 @@ export const getPrivateKeySession = async (
     network: bitcoin.networks.bitcoin,
   })
 
+  const dogePrivKey = root.derive(DerivationPaths["DOGE"]).privateKey
+  if (!dogePrivKey) {
+    throw new Error("Could not derive Doge private key")
+  }
+  const dogeKeyPair = ECPair.fromPrivateKey(dogePrivKey, {
+    network: dogeNetwork,
+  })
+  if (!dogeKeyPair) {
+    throw new Error("Could not derive DOGE private key")
+  }
+
   const signer: ISigner = {
     EVM: evmWallet,
     BTC: {
-      address: await getBitcoinAddress(btcKeyPair, bitcoin.networks.bitcoin),
+      address: await getBitcoinAddress(
+        btcKeyPair,
+        bitcoin.networks.bitcoin,
+        "p2wpkh",
+      ),
       signPsbt: async (psbt: bitcoin.Psbt) => bitcoinSigner(btcKeyPair, psbt),
+    },
+    DOGE: {
+      address: await getBitcoinAddress(dogeKeyPair, dogeNetwork, "p2pkh"),
+      signPsbt: async (psbt: bitcoin.Psbt) => bitcoinSigner(dogeKeyPair, psbt),
     },
   }
 
   if (config.includeTestnetTokens) {
-    const dogePubKey = root
-      .derive(DerivationPaths["DOGE"])
-      .publicKey?.toString("hex")
-
-    if (!dogePubKey) {
-      throw new Error("Could not derive Doge public key")
-    }
-    signer.DOGE = {
-      address: dogePubKey,
-    }
-
     const btcTestnetPrivKey = root.derive(
       DerivationPaths["BTC_TESTNET"],
     ).privateKey
@@ -110,19 +121,33 @@ export const getPrivateKeySession = async (
       address: await getBitcoinAddress(
         btcTestnetKeyPair,
         bitcoin.networks.testnet,
+        "p2wpkh",
       ),
       signPsbt: async (psbt: bitcoin.Psbt) =>
         bitcoinSigner(btcTestnetKeyPair, psbt),
     }
-    const dogeTestnetPubKey = root
-      .derive(DerivationPaths["DOGE_TESTNET"])
-      .publicKey?.toString("hex")
 
-    if (!dogeTestnetPubKey) {
-      throw new Error("Could not derive Doge public key")
+    const dogeTestPrivKey = root.derive(
+      DerivationPaths["DOGE_TESTNET"],
+    ).privateKey
+    if (!dogeTestPrivKey) {
+      throw new Error("Could not derive Doge Testnet private key")
     }
+    const dogeTestKeyPair = ECPair.fromPrivateKey(dogeTestPrivKey, {
+      network: dogeTestNetwork,
+    })
+    if (!dogeTestKeyPair) {
+      throw new Error("Could not derive DOGE_TESTNET private key")
+    }
+
     signer.DOGE_TESTNET = {
-      address: dogeTestnetPubKey,
+      address: await getBitcoinAddress(
+        dogeTestKeyPair,
+        dogeTestNetwork,
+        "p2pkh",
+      ),
+      signPsbt: async (psbt: bitcoin.Psbt) =>
+        bitcoinSigner(dogeTestKeyPair, psbt),
     }
   }
 

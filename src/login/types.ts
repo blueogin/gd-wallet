@@ -10,7 +10,6 @@ export type EVMSigner = Pick<
   "signTransaction" | "signMessage" | "signTypedData"
 > &
   Address
-export type DogeSigner = Address
 
 export type BTCSigner = {
   signPsbt: (psbt: bitcoin.Psbt) => Promise<bitcoin.Transaction>
@@ -22,8 +21,8 @@ export type ISigner = {
   BTC: BTCSigner
   BTC_TESTNET?: BTCSigner
 
-  DOGE?: DogeSigner
-  DOGE_TESTNET?: DogeSigner
+  DOGE: BTCSigner
+  DOGE_TESTNET?: BTCSigner
 }
 
 export type Addresses = Map<keyof ISigner, string>
