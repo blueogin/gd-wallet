@@ -112,7 +112,14 @@ export const getBitcoinProvider = (
 
     getNetworkFeeSatsPerByte: async () => {
       const result = await getNetworkFeeSatsPerByte(family)
-      return result.medium
+      switch (family) {
+        case DOGE_FAMILY:
+        case DOGE_TESTNET_FAMILY:
+          // Medium feerate from Tatum for DOGE is usually way too high
+          return Math.min(result.slow * 1.5, result.medium)
+        default:
+          return result.medium
+      }
     },
 
     calculateNetworkFeeBytesRequired: calculateTransactionSizeBytes,

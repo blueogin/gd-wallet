@@ -48,13 +48,13 @@ export const getAllBitcoinTransactions = async (
   const tatumTxs = await getTransactions(family, address)
 
   for (const tatumTx of tatumTxs) {
-    const uniqueInputs = new Set<string>()
+    const uniqueInputs = new Map<string, string>()
     for (const input of tatumTx.inputs) {
-      const inputAddress = input.coin.address?.toLowerCase()
+      const inputAddress = input.coin.address
       if (!inputAddress || input.coin.value === 0) {
         continue
       }
-      uniqueInputs.add(inputAddress)
+      uniqueInputs.set(inputAddress.toLowerCase(), inputAddress)
     }
     const from =
       uniqueInputs.size > 1 ? "multiple" : uniqueInputs.values().next().value
@@ -63,25 +63,27 @@ export const getAllBitcoinTransactions = async (
       : TxDirection.INCOMING
 
     let outputAmount = 0
-    const uniqueOutputs = new Set<string>()
+    //We need to preserve casing of the addresses (val) while using lower case for the keys
+    const uniqueOutputs = new Map<string, string>()
     for (const output of tatumTx.outputs) {
-      const outputAddress = output.address?.toLowerCase()
+      const outputAddress = output.address
       if (!outputAddress || output.value === 0) {
         continue
       }
+      const lowerCaseOutputAddress = outputAddress.toLowerCase()
 
       if (txDirection === TxDirection.OUTGOING) {
-        if (outputAddress === address.toLowerCase()) {
+        if (lowerCaseOutputAddress === address.toLowerCase()) {
           //Change output
           continue
         }
       } else {
-        if (outputAddress !== address.toLowerCase()) {
+        if (lowerCaseOutputAddress !== address.toLowerCase()) {
           //Change output
           continue
         }
       }
-      uniqueOutputs.add(outputAddress)
+      uniqueOutputs.set(lowerCaseOutputAddress, outputAddress)
       outputAmount += output.value
     }
 

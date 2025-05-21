@@ -1,5 +1,5 @@
-import { parseUnits } from "ethers"
-import { useEffect, useState } from "react"
+import { formatUnits, parseUnits } from "ethers"
+import { useEffect, useMemo, useState } from "react"
 import { useSnapshot } from "valtio"
 
 import style from "../../SendView.module.css"
@@ -8,11 +8,14 @@ import { useFormSnapshot } from "../../hooks/form"
 import { useSelectedTokens } from "../../hooks/transaction"
 import { DetailsProps } from "./types"
 import { getChainProvider } from "@/chain/provider/provider"
-import { truncateString } from "@/components/Utils/format"
+import {
+  formatTokenValue,
+  formatValue,
+  truncateString,
+} from "@/components/Utils/format"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { sessionState } from "@/login/context/SessionContext/storage"
-import { useCurrency } from "@/stores/currencyStore"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
 
@@ -27,13 +30,19 @@ export const BTCDialogDetails = ({
   const { toAddress, amount } = formSnap
 
   const { selectedToken } = useSelectedTokens()
-  const currencyState = useCurrency()
 
   const sessionSnap = useSnapshot(sessionState).session
 
   const [totalFee, setTotalFee] = useState<number>()
 
   const feePerByteSats = useNetworkFeePerByteSats()
+
+  const totalFeeNative = useMemo(() => {
+    if (totalFee && selectedToken) {
+      return formatUnits(Math.ceil(totalFee), selectedToken.decimals)
+    }
+    return undefined
+  }, [totalFee, selectedToken])
 
   useEffect(() => {
     setIsValid(false)
@@ -124,7 +133,13 @@ export const BTCDialogDetails = ({
           {"Fee Rate"}
         </Typography>
         <Typography style="14-400" align="right">
-          {feePerByteSats} {"Sats/Byte"}
+          {feePerByteSats
+            ? formatValue(feePerByteSats, {
+                symbol: "Sats/B",
+                precision: 2,
+                useLargeNumberFormat: true,
+              })
+            : "N/A"}
         </Typography>
       </div>
 
@@ -133,16 +148,18 @@ export const BTCDialogDetails = ({
           {"Total Fee"}
         </Typography>
         <Typography style="14-400" align="right">
-          {totalFee?.toFixed(0)} {"Sats"}
-        </Typography>
-      </div>
-      <div className={style.sendReviewInfoLine}>
-        <Typography style="14-600" color="--color-grey" align="left">
-          {"Currency"}
-        </Typography>
-        <Typography style="14-400" align="right">
-          {currencyState?.currencySymbols[currencyState.selectedCurrency] ||
-            "N/A"}
+          {totalFeeNative
+            ? formatTokenValue(totalFeeNative, selectedToken?.symbol)
+            : "N/A"}
+          {" ("}
+          {totalFee
+            ? formatValue(totalFee, {
+                symbol: "Sats",
+                precision: 2,
+                useLargeNumberFormat: true,
+              })
+            : "N/A"}
+          {")"}
         </Typography>
       </div>
     </div>
