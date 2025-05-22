@@ -1,4 +1,5 @@
 import { type EncodedMethod, estimateGasLimit } from "@/ethers-utils"
+import { GD_DATASUFFIX, isDivviMarked } from "../methods/divvi"
 
 export const loadingState = {
   isLoading: true,
@@ -16,10 +17,17 @@ export const getTx = async (
 ) => {
   const { contractAddress, data } = callData
 
+  // append marker for divvi campaign
+  const wasDivviApplied = isDivviMarked(chainId, fromAddress)
+  let modifiedData = data
+  if (chainId === 42220 && wasDivviApplied === false) {
+    modifiedData = modifiedData ? modifiedData + GD_DATASUFFIX : "0x" + GD_DATASUFFIX
+  }
+
   const broadcastRequest = {
     chainId,
     to: contractAddress,
-    data,
+    data: modifiedData,
     value: BigInt(0),
   }
 
