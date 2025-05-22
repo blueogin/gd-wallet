@@ -52,7 +52,9 @@ export const getRawTransaction = async (
   })
   if (!resp.ok) {
     console.error("getRawTransaction", resp)
-    throw new Error(`Failed to call RPC for ${family}`)
+    throw new Error(
+      `Failed to call RPC for ${family}: ${resp.status}-${resp.statusText}`,
+    )
   }
   return (await resp.json()).result
 }
@@ -75,7 +77,9 @@ export const getBalance = async (
     },
   )
   if (!resp.ok) {
-    throw new Error(`Failed to get balance for ${address} on ${family}`)
+    throw new Error(
+      `Failed to get balance for ${address} on ${family}: ${resp.status}-${resp.statusText}`,
+    )
   }
   const parsedResp = BalanceSchema.safeParse(await resp.json())
   if (!parsedResp.success) {
@@ -135,7 +139,9 @@ export const getTransactions = async (
     },
   )
   if (!resp.ok) {
-    throw new Error(`Failed to get transactions for ${address} on ${family}`)
+    throw new Error(
+      `Failed to get transactions for ${address} on ${family}: ${resp.status}-${resp.statusText}`,
+    )
   }
   const parsedResp = transactionsSchema.safeParse(await resp.json())
   if (!parsedResp.success) {
@@ -177,7 +183,9 @@ export const getUnspentUtxos = async (
   )
 
   if (!resp.ok) {
-    throw new Error(`Failed to get unspent UTXOs for ${address} on ${family}`)
+    throw new Error(
+      `Failed to get unspent UTXOs for ${address} on ${family}: ${resp.status}-${resp.statusText}`,
+    )
   }
   const parsedResp = unspentUTXOsSchema.safeParse(await resp.json())
   if (!parsedResp.success) {
@@ -207,6 +215,11 @@ export const getNetworkFeeSatsPerByte = async (family: SUPPORTED_FAMILIES) => {
     },
   })
 
+  if (!resp.ok) {
+    throw new Error(
+      `Failed to get network fee on ${family}: ${resp.status}-${resp.statusText}`,
+    )
+  }
   const parsedResp = networkFeeSchema.safeParse(await resp.json())
   if (!parsedResp.success) {
     throw new Error(
@@ -239,6 +252,11 @@ export const broadcastTransaction = async (
     },
     body,
   })
+  if (!resp.ok) {
+    throw new Error(
+      `Failed to broadcast transaction for ${family}: ${resp.status}-${resp.statusText}`,
+    )
+  }
 
   const parsedResp = transactionResponseSchema.safeParse(await resp.json())
   if (!parsedResp.success) {

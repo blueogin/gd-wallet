@@ -29,5 +29,5 @@ export type BitcoinProvider = ChainProvider & {
     feePerByteSats: number,
   ) => Promise<bitcoin.Psbt>
 
-  broadcastTransaction: (tx: bitcoin.Transaction) => Promise<string>
+  broadcastTransaction: (txHex: string) => Promise<string>
 }

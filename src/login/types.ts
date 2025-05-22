@@ -12,7 +12,7 @@ export type EVMSigner = Pick<
   Address
 
 export type BTCSigner = {
-  signPsbt: (psbt: bitcoin.Psbt) => Promise<bitcoin.Transaction>
+  signPsbt: (psbt: bitcoin.Psbt) => Promise<string>
 } & Address
 
 export type ISigner = {

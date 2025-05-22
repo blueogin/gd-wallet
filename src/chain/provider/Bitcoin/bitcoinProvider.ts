@@ -207,8 +207,7 @@ export const getBitcoinProvider = (
       return psbt
     },
 
-    broadcastTransaction: async (tx) => {
-      const txHex = tx.toHex()
+    broadcastTransaction: async (txHex) => {
       const txid = await broadcastTransaction(family, txHex)
       return txid.txId
     },

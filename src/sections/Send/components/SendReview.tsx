@@ -101,10 +101,7 @@ export function SendReview() {
           status: "error",
           autoClose: false,
         })
-
-        if (error instanceof Error) {
-          console.error(msg, error.message)
-        }
+        console.error(msg, error)
       })
       .finally(() => {
         setSubmitTransaction(async () => {})
