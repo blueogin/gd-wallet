@@ -10,9 +10,11 @@ import { useAnalytics } from "@/analytics/useAnalytics"
 import { Logo } from "@/components/Typo/Logo"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 
-const MenuBeforeScroll: React.FC<{
+type Props = {
   returnToDelta: () => void
-}> = ({ returnToDelta }) => {
+}
+
+const MenuBeforeScroll: React.FC<Props> = ({ returnToDelta }: Props) => {
   const { locale } = useTranslation()
   return (
     <div className="flex justify-between items-center h-[72px] px-4">
