@@ -1,5 +1,6 @@
-import { type EncodedMethod, estimateGasLimit } from "@/ethers-utils"
 import { GD_DATASUFFIX, isDivviMarked } from "../methods/divvi"
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { type EncodedMethod, estimateGasLimit } from "@/ethers-utils"
 
 export const loadingState = {
   isLoading: true,
@@ -20,8 +21,8 @@ export const getTx = async (
   // append marker for divvi campaign
   const wasDivviApplied = isDivviMarked(chainId, fromAddress)
   let modifiedData = data
-  if (chainId === 42220 && wasDivviApplied === false) {
-    modifiedData = modifiedData ? modifiedData + GD_DATASUFFIX : "0x" + GD_DATASUFFIX
+  if (chainId === CELO_CHAIN_ID && wasDivviApplied === false) {
+    modifiedData = (data ?? "0x") + GD_DATASUFFIX
   }
 
   const broadcastRequest = {
@@ -37,10 +38,7 @@ export const getTx = async (
   }
 
   return {
-    chainId,
-    to: contractAddress,
-    data,
+    ...broadcastRequest,
     gasLimit,
-    value: BigInt(0),
   }
 }
