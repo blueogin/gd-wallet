@@ -241,7 +241,7 @@ export const useCurrency = () => {
   const availableCurrencies = snapshot.availableCurrencies
 
   const convertUsdValue = (usdValue?: string | number): string => {
-    if (!usdValue) return ""
+    if (usdValue === undefined) return ""
 
     const usedCurrency = availableCurrencies.includes(selectedCurrency)
       ? selectedCurrency

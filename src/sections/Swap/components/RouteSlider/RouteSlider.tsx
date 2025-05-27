@@ -1,7 +1,7 @@
 "use client"
 
 import { Route, executeRoute, getRoutes } from "@lifi/sdk"
-import { formatUnits, parseUnits } from "ethers"
+import { type FeeData, formatUnits, parseUnits } from "ethers"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
@@ -20,7 +20,12 @@ import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
-import { CELO_ADDRESS, ZERO_ADDRESS, isNativeToken } from "@/ethers-utils"
+import {
+  CELO_ADDRESS,
+  ZERO_ADDRESS,
+  getProvider,
+  isNativeToken,
+} from "@/ethers-utils"
 import { addPropagatingTx } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -152,15 +157,26 @@ export default function RouteSlider() {
     setSelectedRoute(routes?.[0])
   }, [isValidating, routes, selectedRoute])
 
-  const calculateRequiredGasPerChain = (route: Route) => {
+  const { data: feeData } = useSWRImmutable(
+    selectedRoute && [selectedRoute.fromChainId, "getFeeData"],
+    ([chainId]) => getProvider(chainId).getFeeData(),
+    {
+      refreshInterval: 30000,
+      refreshWhenHidden: false,
+    },
+  )
+
+  const calculateRequiredGasPerChain = (feeData: FeeData, route: Route) => {
     const requiredGasPerChainId = new Map<number, bigint>()
+
     for (const step of route.steps) {
       step.estimate.gasCosts?.forEach((gasCost) => {
         const chainId = gasCost.token.chainId
+        const gasPrice =
+          feeData.maxFeePerGas ?? feeData.gasPrice ?? BigInt(gasCost.price)
 
         const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
-        const newGasForChain =
-          gasForChain + BigInt(gasCost.limit) * BigInt(gasCost.price)
+        const newGasForChain = gasForChain + BigInt(gasCost.limit) * gasPrice
         requiredGasPerChainId.set(chainId, newGasForChain)
       })
       step.estimate.feeCosts?.forEach((feeCost) => {
@@ -175,11 +191,11 @@ export default function RouteSlider() {
   }
 
   const requiredGasForSelectedRoute = useMemo(() => {
-    if (!selectedRoute) {
+    if (!selectedRoute || !feeData) {
       return new Map<number, bigint>()
     }
-    return calculateRequiredGasPerChain(selectedRoute)
-  }, [selectedRoute])
+    return calculateRequiredGasPerChain(feeData, selectedRoute)
+  }, [feeData, selectedRoute])
 
   const hasSufficientGasForSelectedRoute = useMemo(() => {
     if (!selectedRoute) {
