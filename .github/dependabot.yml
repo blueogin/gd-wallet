@@ -43,6 +43,7 @@ updates:
       walletconnect-deps:
         patterns:
           - "@walletconnect/*"
+          - "@reown/walletkit"
       bitcoin-deps:
         patterns:
           - "bitcoinjs-lib"
