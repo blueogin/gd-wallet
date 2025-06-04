@@ -1,5 +1,7 @@
 import type * as bitcoin from "bitcoinjs-lib"
+import { z } from "zod"
 
+import { BalanceSchema } from "@/app/api/schemas/schemas"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
@@ -31,3 +33,5 @@ export type BitcoinProvider = ChainProvider & {
 
   broadcastTransaction: (txHex: string) => Promise<string>
 }
+
+export type ParsedBalanceSchema = z.infer<typeof BalanceSchema>

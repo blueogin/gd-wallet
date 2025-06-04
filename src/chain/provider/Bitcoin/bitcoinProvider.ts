@@ -1,15 +1,17 @@
-import AsyncRetry from "async-retry"
 import * as bitcoin from "bitcoinjs-lib"
 import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 
 import {
   broadcastTransaction,
-  getBalance,
   getNetworkFeeSatsPerByte,
   getRawTransaction,
   getUnspentUtxos,
 } from "./bitcoinServerUtils"
-import { BitcoinProvider, SUPPORTED_FAMILIES } from "./types"
+import {
+  BitcoinProvider,
+  ParsedBalanceSchema,
+  SUPPORTED_FAMILIES,
+} from "./types"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
@@ -86,17 +88,20 @@ export const getBitcoinProvider = (
         return amountsForChain
       }
 
-      //Calls server action from outside NextJs universe, so it may not be initialized.
-      // TODO : This should be refactored to not use server actions
-      const { incoming, outgoing } = await AsyncRetry(
-        () => getBalance(family, address),
+      const res = await fetch(
+        `/api/chains/${family}/addresses/${address}/balance`,
         {
-          retries: 3,
-          minTimeout: 200,
+          method: "GET",
+          headers: {
+            Accept: "application/json",
+          },
         },
       )
 
-      const balance = incoming - outgoing
+      const resJson = (await res.json()) as ParsedBalanceSchema
+
+      const balance = resJson.incoming - resJson.outgoing
+
       if (balance) {
         const satoshis = parseUnits(
           balance.toFixed(token.decimals),

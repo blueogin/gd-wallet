@@ -12,7 +12,11 @@ import type {
   EVMSigner,
   EncodedMethod,
 } from "./types"
-import { GD_DATASUFFIX, setDivviMarked, submitReferral } from "@/gooddollar/methods/divvi"
+import {
+  GD_DATASUFFIX,
+  setDivviMarked,
+  submitReferral,
+} from "@/gooddollar/methods/divvi"
 
 export { formatUnits }
 
@@ -69,13 +73,17 @@ export const sendTx = async (
   const txReceipt = await txResponse.wait()
   // send marker to divvi and mark as done
   if (broadcastRequest.data?.includes(GD_DATASUFFIX) && txReceipt?.hash) {
-    submitReferral({ txHash: txReceipt.hash, chainId: broadcastRequest.chainId }).then(async _ => {
-      console.info("divvi success", await _.json())
-      setDivviMarked(broadcastRequest.chainId, signer.address)
-    }).catch(error => {
-      console.error("divvi failed", { error })
+    submitReferral({
+      txHash: txReceipt.hash,
+      chainId: broadcastRequest.chainId,
     })
-
+      .then(async (_) => {
+        console.info("divvi success", await _.json())
+        setDivviMarked(broadcastRequest.chainId, signer.address)
+      })
+      .catch((error) => {
+        console.error("divvi failed", { error })
+      })
   }
 
   console.info("sendTx got receipt", { txReceipt })

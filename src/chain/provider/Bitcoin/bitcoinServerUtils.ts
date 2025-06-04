@@ -12,11 +12,6 @@ import {
 } from "@/chain/types"
 import { tatumConfig } from "@/configServerless"
 
-const BalanceSchema = z.object({
-  incoming: z.string().transform(parseFloat),
-  outgoing: z.string().transform(parseFloat),
-})
-
 const getChainName = (family: SUPPORTED_FAMILIES) => {
   switch (family) {
     case BITCOIN_FAMILY:
@@ -57,38 +52,6 @@ export const getRawTransaction = async (
     )
   }
   return (await resp.json()).result
-}
-
-export const getBalance = async (
-  family: SUPPORTED_FAMILIES,
-  address: string,
-) => {
-  const config = tatumConfig[family]
-  if (!config.apiKey) {
-    throw new Error(`API Key not found for ${family}`)
-  }
-  const chainName = getChainName(family)
-  const resp = await fetch(
-    `https://api.tatum.io/v3/${chainName}/address/balance/${address}`,
-    {
-      headers: {
-        "x-api-key": config.apiKey,
-      },
-    },
-  )
-  if (!resp.ok) {
-    throw new Error(
-      `Failed to get balance for ${address} on ${family}: ${resp.status}-${resp.statusText}`,
-    )
-  }
-  const parsedResp = BalanceSchema.safeParse(await resp.json())
-  if (!parsedResp.success) {
-    throw new Error(
-      `Failed to parse balance for ${address} on ${family} : ${parsedResp.error}`,
-    )
-  }
-
-  return parsedResp.data
 }
 
 const coercedNumber = z.preprocess((val) => {

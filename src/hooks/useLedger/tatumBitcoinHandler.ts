@@ -7,11 +7,11 @@ import {
   DOGE_CHAIN_ID,
   DOGE_TESTNET_CHAIN_ID,
 } from "@/chain/chain-ids"
+import { getTransactions } from "@/chain/provider/Bitcoin/bitcoinServerUtils"
 import {
-  getBalance,
-  getTransactions,
-} from "@/chain/provider/Bitcoin/bitcoinServerUtils"
-import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
+  ParsedBalanceSchema,
+  SUPPORTED_FAMILIES,
+} from "@/chain/provider/Bitcoin/types"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
@@ -38,8 +38,20 @@ export const getAllBitcoinTransactions = async (
   address: string,
 ) => {
   //preburn the balance (1 credits)
-  const { incoming } = await getBalance(family, address)
-  if (incoming <= 0) {
+  //const { incoming } = await getBalance(family, address)
+  const res = await fetch(
+    `/api/chains/${family}/addresses/${address}/balance`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+    },
+  )
+  const resJson = (await res.json()) as ParsedBalanceSchema
+
+  if (resJson.incoming <= 0) {
     return []
   }
 
