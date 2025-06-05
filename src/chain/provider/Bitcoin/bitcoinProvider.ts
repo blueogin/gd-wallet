@@ -2,7 +2,6 @@ import * as bitcoin from "bitcoinjs-lib"
 import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 
 import {
-  broadcastTransaction,
   getNetworkFeeSatsPerByte,
   getUnspentUtxos,
 } from "./bitcoinServerUtils"
@@ -222,7 +221,14 @@ export const getBitcoinProvider = (
     },
 
     broadcastTransaction: async (txHex) => {
-      const txid = await broadcastTransaction(family, txHex)
+      const resp = await fetch(`/api/chains/${family}/transactions/broadcast`, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ txData: txHex }),
+      })
+      const txid = await resp.json()
       return txid.txId
     },
   }

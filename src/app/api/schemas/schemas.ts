@@ -14,6 +14,9 @@ export const BalanceSchema = z.object({
   outgoing: z.string().transform(parseFloat),
 })
 
+export const transactionResponseSchema = z.object({
+  txId: z.string(),
+})
 const transactionSchema = z.object({
   hash: z.string(),
   fee: coercedNumber,
