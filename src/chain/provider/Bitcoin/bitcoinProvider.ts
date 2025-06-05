@@ -2,9 +2,6 @@ import * as bitcoin from "bitcoinjs-lib"
 import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 
 import {
-  getUnspentUtxos,
-} from "./bitcoinServerUtils"
-import {
   BitcoinProvider,
   ParsedBalanceSchema,
   SUPPORTED_FAMILIES,
@@ -146,11 +143,20 @@ export const getBitcoinProvider = (
       const amountRequiredSats =
         amountSats + BigInt(Math.ceil(indicativeNetworkFeeSats))
 
-      const unspentUtxos = await getUnspentUtxos(
-        family,
-        fromAddress,
-        Number(formatUnits(amountRequiredSats, 8)),
-      )
+      const params = new URLSearchParams({
+        totalValueBtc: formatUnits(amountRequiredSats, 8),
+      })
+      const fullUrl = `/api/chains/${family}/addresses/${fromAddress}/utxos?${params}`
+
+      const res = await fetch(fullUrl, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+      })
+      const unspentUtxos = await res.json()
+
       //Add Inputs
       let totalValueSats = BigInt(0)
       for (const utxo of unspentUtxos) {

@@ -43,4 +43,12 @@ const transactionSchema = z.object({
   ),
 })
 
+const unspentUTXOSchema = z.object({
+  address: z.string(),
+  txHash: z.string(),
+  index: z.number(),
+  value: coercedNumber,
+})
+
 export const transactionsSchema = z.array(transactionSchema)
+export const unspentUTXOsSchema = z.array(unspentUTXOSchema)
