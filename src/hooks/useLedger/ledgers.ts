@@ -1,5 +1,3 @@
-"use server"
-
 import { getChainProvider } from "@/chain/provider/provider"
 import type { Addresses } from "@/login/types"
 

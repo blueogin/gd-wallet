@@ -27,7 +27,6 @@ export function useLedger(
       keepPreviousData: true,
       onSuccess: (newData) => {
         if (!newData) return
-
         for (const tx of newData) {
           if (Object.values(propagatingListSnap).length === 0) break
           Reflect.deleteProperty(propagatingListStore, tx.hash + tx.chainId)

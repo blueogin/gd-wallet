@@ -1,6 +1,37 @@
+import { parseUnits } from "ethers"
 import { z } from "zod"
+
+const coercedNumber = z.preprocess((val) => {
+  //Doge + DogeTestnet returns as string in whole units :/
+  if (typeof val === "string") {
+    return Number(parseUnits(val, 8))
+  }
+  return val
+}, z.number())
 
 export const BalanceSchema = z.object({
   incoming: z.string().transform(parseFloat),
   outgoing: z.string().transform(parseFloat),
 })
+
+const transactionSchema = z.object({
+  hash: z.string(),
+  fee: coercedNumber,
+  time: z.number(),
+  inputs: z.array(
+    z.object({
+      coin: z.object({
+        address: z.string().nullable(),
+        value: coercedNumber,
+      }),
+    }),
+  ),
+  outputs: z.array(
+    z.object({
+      address: z.string().nullable(),
+      value: coercedNumber,
+    }),
+  ),
+})
+
+export const transactionsSchema = z.array(transactionSchema)

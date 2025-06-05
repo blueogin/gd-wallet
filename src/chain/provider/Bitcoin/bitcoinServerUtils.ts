@@ -62,59 +62,6 @@ const coercedNumber = z.preprocess((val) => {
   return val
 }, z.number())
 
-const transactionSchema = z.object({
-  hash: z.string(),
-  fee: coercedNumber,
-  time: z.number(),
-  inputs: z.array(
-    z.object({
-      coin: z.object({
-        address: z.string().nullable(),
-        value: coercedNumber,
-      }),
-    }),
-  ),
-  outputs: z.array(
-    z.object({
-      address: z.string().nullable(),
-      value: coercedNumber,
-    }),
-  ),
-})
-
-const transactionsSchema = z.array(transactionSchema)
-
-export const getTransactions = async (
-  family: SUPPORTED_FAMILIES,
-  address: string,
-) => {
-  const config = tatumConfig[family]
-  if (!config.apiKey) {
-    throw new Error(`API Key not found for ${family}`)
-  }
-  const chainName = getChainName(family)
-  const resp = await fetch(
-    `https://api.tatum.io/v3/${chainName}/transaction/address/${address}?pageSize=50`,
-    {
-      headers: {
-        "x-api-key": config.apiKey,
-      },
-    },
-  )
-  if (!resp.ok) {
-    throw new Error(
-      `Failed to get transactions for ${address} on ${family}: ${resp.status}-${resp.statusText}`,
-    )
-  }
-  const parsedResp = transactionsSchema.safeParse(await resp.json())
-  if (!parsedResp.success) {
-    throw new Error(
-      `Failed to parse transactions for ${address} on ${family} : ${parsedResp.error}}`,
-    )
-  }
-  return parsedResp.data
-}
-
 const unspentUTXOSchema = z.object({
   address: z.string(),
   txHash: z.string(),

@@ -7,7 +7,6 @@ import {
   DOGE_CHAIN_ID,
   DOGE_TESTNET_CHAIN_ID,
 } from "@/chain/chain-ids"
-import { getTransactions } from "@/chain/provider/Bitcoin/bitcoinServerUtils"
 import {
   ParsedBalanceSchema,
   SUPPORTED_FAMILIES,
@@ -38,17 +37,13 @@ export const getAllBitcoinTransactions = async (
   address: string,
 ) => {
   //preburn the balance (1 credits)
-  //const { incoming } = await getBalance(family, address)
-  const res = await fetch(
-    `/api/chains/${family}/addresses/${address}/balance`,
-    {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
+  let res = await fetch(`/api/chains/${family}/addresses/${address}/balance`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
     },
-  )
+  })
   const resJson = (await res.json()) as ParsedBalanceSchema
 
   if (resJson.incoming <= 0) {
@@ -57,8 +52,16 @@ export const getAllBitcoinTransactions = async (
 
   //Fetch history (20 credits)
   const txs: Tx[] = []
-  const tatumTxs = await getTransactions(family, address)
 
+  res = await fetch(`/api/chains/${family}/addresses/${address}/transactions`, {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+  })
+
+  const tatumTxs = await res.json()
   for (const tatumTx of tatumTxs) {
     const uniqueInputs = new Map<string, string>()
     for (const input of tatumTx.inputs) {
