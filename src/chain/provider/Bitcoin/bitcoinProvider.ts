@@ -2,7 +2,6 @@ import * as bitcoin from "bitcoinjs-lib"
 import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 
 import {
-  getNetworkFeeSatsPerByte,
   getUnspentUtxos,
 } from "./bitcoinServerUtils"
 import {
@@ -114,7 +113,14 @@ export const getBitcoinProvider = (
       getAllBitcoinTransactions(family, address),
 
     getNetworkFeeSatsPerByte: async () => {
-      const result = await getNetworkFeeSatsPerByte(family)
+      const resp = await fetch(`/api/chains/${family}/fee`, {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
+      })
+      const result = await resp.json()
+
       switch (family) {
         case DOGE_FAMILY:
         case DOGE_TESTNET_FAMILY:

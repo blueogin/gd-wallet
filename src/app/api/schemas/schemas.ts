@@ -14,6 +14,12 @@ export const BalanceSchema = z.object({
   outgoing: z.string().transform(parseFloat),
 })
 
+export const networkFeeSchema = z.object({
+  fast: z.number(),
+  medium: z.number(),
+  slow: z.number(),
+  block: z.number(),
+})
 export const transactionResponseSchema = z.object({
   txId: z.string(),
 })

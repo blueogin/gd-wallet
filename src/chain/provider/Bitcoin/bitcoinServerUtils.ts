@@ -4,24 +4,7 @@ import { parseUnits } from "ethers"
 import { z } from "zod"
 
 import { SUPPORTED_FAMILIES } from "./types"
-import {
-  BITCOIN_FAMILY,
-  BITCOIN_TESTNET_FAMILY,
-  DOGE_FAMILY,
-  DOGE_TESTNET_FAMILY,
-} from "@/chain/types"
 import { tatumConfig } from "@/configServerless"
-
-const getChainName = (family: SUPPORTED_FAMILIES) => {
-  switch (family) {
-    case BITCOIN_FAMILY:
-    case BITCOIN_TESTNET_FAMILY:
-      return "bitcoin"
-    case DOGE_FAMILY:
-    case DOGE_TESTNET_FAMILY:
-      return "dogecoin"
-  }
-}
 
 const coercedNumber = z.preprocess((val) => {
   //Doge + DogeTestnet returns as string in whole units :/
@@ -70,39 +53,6 @@ export const getUnspentUtxos = async (
   if (!parsedResp.success) {
     throw new Error(
       `Failed to parse unspent UTXOs for ${address} on ${family} : ${parsedResp.error}}`,
-    )
-  }
-  return parsedResp.data
-}
-
-const networkFeeSchema = z.object({
-  fast: z.number(),
-  medium: z.number(),
-  slow: z.number(),
-  block: z.number(),
-})
-
-export const getNetworkFeeSatsPerByte = async (family: SUPPORTED_FAMILIES) => {
-  const config = tatumConfig[family]
-  if (!config.apiKey) {
-    throw new Error(`API Key not found for ${family}`)
-  }
-  const symbol = getChainName(family) === "bitcoin" ? "BTC" : "DOGE"
-  const resp = await fetch(`https://api.tatum.io/v3/blockchain/fee/${symbol}`, {
-    headers: {
-      "x-api-key": config.apiKey,
-    },
-  })
-
-  if (!resp.ok) {
-    throw new Error(
-      `Failed to get network fee on ${family}: ${resp.status}-${resp.statusText}`,
-    )
-  }
-  const parsedResp = networkFeeSchema.safeParse(await resp.json())
-  if (!parsedResp.success) {
-    throw new Error(
-      `Failed to parse networkFees on ${family} : ${parsedResp.error}}`,
     )
   }
   return parsedResp.data
