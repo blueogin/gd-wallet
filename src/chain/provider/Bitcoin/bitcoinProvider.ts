@@ -4,7 +4,6 @@ import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 import {
   broadcastTransaction,
   getNetworkFeeSatsPerByte,
-  getRawTransaction,
   getUnspentUtxos,
 } from "./bitcoinServerUtils"
 import {
@@ -158,7 +157,17 @@ export const getBitcoinProvider = (
 
         switch (txType) {
           case "legacy":
-            const rawTx = await getRawTransaction(family, utxo.txHash)
+            const res = await fetch(
+              `/api/chains/${family}/transactions/${utxo.txHash}`,
+              {
+                method: "GET",
+                headers: {
+                  Accept: "application/json",
+                },
+              },
+            )
+            const rawTx = await res.json()
+
             psbt.addInput({
               hash: utxo.txHash,
               index: utxo.index,
