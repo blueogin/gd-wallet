@@ -1,6 +1,6 @@
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
-import { ZERO_ADDRESS } from "@/ethers-utils"
+import { SOLANA_NATIVE_ADDRESS, ZERO_ADDRESS } from "@/ethers-utils"
 import { lifiChainsStore } from "@/stores/lifiChainsStore"
 import { TokenInfo } from "@/tokens/types"
 
@@ -47,8 +47,21 @@ export async function getTokens(
     for (const token of tokensOfChainLifi) {
       const chain = AVAILABLE_CHAINS.get(chainId)
       if (chain) {
-        const address = chain.family === "EVM" ? token.address : ZERO_ADDRESS
-        tokensOfChain.set(address, token)
+        if (chain.family === "EVM") {
+          tokensOfChain.set(token.address, token)
+          continue
+        }
+
+        if (chain.family === "SOLANA" || chain.family === "SOLANA_DEVNET") {
+          //Native Token
+          if (token.address === SOLANA_NATIVE_ADDRESS) {
+            tokensOfChain.set(ZERO_ADDRESS, token)
+            break
+          }
+          continue
+        }
+
+        tokensOfChain.set(ZERO_ADDRESS, token)
       }
     }
 

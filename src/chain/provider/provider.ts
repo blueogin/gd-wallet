@@ -6,11 +6,15 @@ import {
   ChainFamily,
   DOGE_FAMILY,
   DOGE_TESTNET_FAMILY,
+  SOLANA_DEVNET_FAMILY,
+  SOLANA_FAMILY,
 } from "../types"
 import { getBitcoinProvider } from "./Bitcoin/bitcoinProvider"
 import { BitcoinProvider } from "./Bitcoin/types"
 import { getEVMProvider } from "./EVM/evmProvider"
 import { EVMProvider } from "./EVM/types"
+import { getSolanaProvider } from "./Solana/solanaProvider"
+import { SolanaProvider } from "./Solana/types"
 
 const evmChain: EVMProvider = getEVMProvider()
 
@@ -21,6 +25,10 @@ const bitcoinTestnetChain: BitcoinProvider = getBitcoinProvider(
 const dogeChain: BitcoinProvider = getBitcoinProvider(DOGE_FAMILY)
 const dogeTestnetChain: BitcoinProvider =
   getBitcoinProvider(DOGE_TESTNET_FAMILY)
+
+const solanaChain: SolanaProvider = getSolanaProvider(SOLANA_FAMILY)
+const solanaDevnetChain: SolanaProvider =
+  getSolanaProvider(SOLANA_DEVNET_FAMILY)
 
 export const getChainProvider = (chainId: number | Chain) => {
   let family: ChainFamily
@@ -45,6 +53,10 @@ export const getChainProvider = (chainId: number | Chain) => {
       return dogeChain
     case "DOGE_TESTNET":
       return dogeTestnetChain
+    case "SOLANA":
+      return solanaChain
+    case "SOLANA_DEVNET":
+      return solanaDevnetChain
     default:
       throw new Error(`Chain family '${family}' is not supported!`)
   }

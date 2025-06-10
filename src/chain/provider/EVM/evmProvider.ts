@@ -11,7 +11,7 @@ import {
   POLYGON_CHAIN_ID,
 } from "@/chain/chain-ids"
 import { config } from "@/config"
-import * as Ethers from "@/ethers-utils"
+import { getProvider, parseAmount, parseAmountBytes } from "@/ethers-utils"
 import { getAllAlchemyTransactions } from "@/hooks/useLedger/alchemyEVMHandler"
 import { getAllScanTransactions } from "@/hooks/useLedger/scanEVMHandler"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
@@ -25,7 +25,7 @@ export const getEVMProvider = (): EVMProvider => {
     family: "EVM",
     getAddressForName: async (name) => {
       try {
-        const ethersProvider = Ethers.getProvider(ETHEREUM_CHAIN_ID)
+        const ethersProvider = getProvider(ETHEREUM_CHAIN_ID)
         return await ethersProvider.resolveName(name)
       } catch (e) {
         console.warn(`Failed to get address for ENS ${name}`, e)
@@ -34,7 +34,7 @@ export const getEVMProvider = (): EVMProvider => {
     },
     getNameForAddress: async (address) => {
       try {
-        const ethersProvider = Ethers.getProvider(ETHEREUM_CHAIN_ID)
+        const ethersProvider = getProvider(ETHEREUM_CHAIN_ID)
         return await ethersProvider.resolveName(address)
       } catch (e) {
         console.warn(`Failed to get Name for Address ${address}`, e)
@@ -55,10 +55,10 @@ export const getEVMProvider = (): EVMProvider => {
       const alchemyTokenBalancesPromise = alchemy.getTokenBalances(rpc, address)
       const nativeToken = tokensOfChain.native
       if (nativeToken) {
-        const ethersProvider = Ethers.getProvider(chainId)
+        const ethersProvider = getProvider(chainId)
         const nativeBalanceWei = await ethersProvider.getBalance(address)
         if (nativeBalanceWei > 0) {
-          const nativeBalance = Ethers.parseAmountWei(
+          const nativeBalance = parseAmount(
             nativeBalanceWei,
             nativeToken.decimals,
           )
@@ -70,7 +70,7 @@ export const getEVMProvider = (): EVMProvider => {
         for (const [address, amountWei] of alchemyAmounts) {
           const token = tokensOfChain.get(address)
           if (token) {
-            const balance = Ethers.parseAmountBytes(amountWei, token.decimals)
+            const balance = parseAmountBytes(amountWei, token.decimals)
             amountsForChain.set(address, balance)
           }
         }

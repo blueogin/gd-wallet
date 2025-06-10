@@ -12,7 +12,7 @@ import {
   DOGE_FAMILY,
   DOGE_TESTNET_FAMILY,
 } from "@/chain/types"
-import { parseAmountWei } from "@/ethers-utils/utils"
+import { parseAmount } from "@/ethers-utils/utils"
 import { getAllBitcoinTransactions } from "@/hooks/useLedger/tatumBitcoinHandler"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 import { dogeNetwork, dogeTestNetwork } from "@/login/adapters/bitcoinNetworks"
@@ -101,7 +101,7 @@ export const getBitcoinProvider = (
           balance.toFixed(token.decimals),
           token.decimals,
         )
-        const amount = parseAmountWei(satoshis, token.decimals)
+        const amount = parseAmount(satoshis, token.decimals)
         amountsForChain.set(token.address, amount)
       }
       return amountsForChain

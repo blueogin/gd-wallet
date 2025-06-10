@@ -13,6 +13,8 @@ import {
   OPTIMISM_CHAIN_ID,
   POLYGON_CHAIN_ID,
   SEPOLIA_CHAIN_ID,
+  SOLANA_CHAIN_ID,
+  SOLANA_DEVNET_CHAIN_ID,
 } from "@/chain/chain-ids"
 import type { TorusConfig } from "@/login/torus"
 
@@ -66,7 +68,7 @@ const includeTestnetTokens =
 
 const lifiConfig = {
   apiUrl: "https://li.quest/v1",
-  chainTypes: ["EVM", "UTXO"],
+  chainTypes: ["EVM", "UTXO", "SVM"],
   chainIds: [
     ETHEREUM_CHAIN_ID,
     FUSE_CHAIN_ID,
@@ -76,6 +78,7 @@ const lifiConfig = {
     OPTIMISM_CHAIN_ID,
     BASE_CHAIN_ID,
     BITCOIN_CHAIN_ID,
+    SOLANA_CHAIN_ID,
   ],
 }
 
@@ -102,6 +105,12 @@ const rpcUrls: RpcUrls = {
   [String(OPTIMISM_CHAIN_ID)]: process.env
     .NEXT_PUBLIC_OPTIMISM_RPC_URL as string,
   [String(BASE_CHAIN_ID)]: process.env.NEXT_PUBLIC_BASE_RPC_URL as string,
+}
+
+const solanaRpcsUrls: RpcUrls = {
+  [String(SOLANA_CHAIN_ID)]: process.env.NEXT_PUBLIC_SOLANA_RPC_URL as string,
+  [String(SOLANA_DEVNET_CHAIN_ID)]: process.env
+    .NEXT_PUBLIC_SOLANA_DEVNET_RPC_URL as string,
 }
 
 const gasFeeOverrides: GasFeeOverrides = {
@@ -184,6 +193,7 @@ export const config = Object.freeze({
   g$claim,
   sentryConfig,
   amplitudeConfig,
+  solanaRpcsUrls,
 })
 
 setCustomRpcUrls(config.rpcUrls)

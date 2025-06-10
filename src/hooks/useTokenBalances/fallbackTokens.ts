@@ -9,6 +9,8 @@ import {
   FUSE_CHAIN_ID,
   HOLESKY_CHAIN_ID,
   SEPOLIA_CHAIN_ID,
+  SOLANA_CHAIN_ID,
+  SOLANA_DEVNET_CHAIN_ID,
 } from "@/chain/chain-ids"
 import { ZERO_ADDRESS } from "@/ethers-utils"
 import { TokenInfo } from "@/tokens/types"
@@ -260,6 +262,29 @@ const dogeTestnetFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
+const solFallbackTokens = new NormalizedAddressMap([
+  [
+    ZERO_ADDRESS,
+    {
+      symbol: "SOL",
+      decimals: 9,
+      name: "Solana",
+      logoURI: "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+    },
+  ],
+])
+const solDevnetFallbackTokens = new NormalizedAddressMap([
+  [
+    ZERO_ADDRESS,
+    {
+      symbol: "SOL",
+      decimals: 9,
+      name: "Solana",
+      logoURI: "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+    },
+  ],
+])
+
 export const FALLBACK_TOKENS = new Map<
   ChainId,
   NormalizedAddressMap<Address, Token>
@@ -273,4 +298,6 @@ export const FALLBACK_TOKENS = new Map<
   [BITCOIN_TESTNET_CHAIN_ID, bitcoinTestnetFallbackTokens],
   [DOGE_CHAIN_ID, dogeFallbackTokens],
   [DOGE_TESTNET_CHAIN_ID, dogeTestnetFallbackTokens],
+  [SOLANA_CHAIN_ID, solFallbackTokens],
+  [SOLANA_DEVNET_CHAIN_ID, solDevnetFallbackTokens],
 ])
