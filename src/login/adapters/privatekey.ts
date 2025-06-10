@@ -2,6 +2,7 @@ import * as ecc from "@bitcoin-js/tiny-secp256k1-asmjs"
 import * as bitcoin from "bitcoinjs-lib"
 import ECPairFactory, { ECPairInterface } from "ecpair"
 import { Wallet } from "ethers/wallet"
+import { createKeyPairSignerFromPrivateKeyBytes } from "gill"
 import HDKey from "hdkey"
 
 import type { ISigner, ISignerSession } from "../types"
@@ -89,6 +90,14 @@ export const getPrivateKeySession = async (
     throw new Error("Could not derive DOGE private key")
   }
 
+  const solanaPrivKey = root.derive(DerivationPaths["SOLANA"]).privateKey
+  if (!solanaPrivKey) {
+    throw new Error("Could not derive Solana private key")
+  }
+
+  const solanaSigner =
+    await createKeyPairSignerFromPrivateKeyBytes(solanaPrivKey)
+
   const signer: ISigner = {
     EVM: evmWallet,
     BTC: {
@@ -102,6 +111,9 @@ export const getPrivateKeySession = async (
     DOGE: {
       address: await getBitcoinAddress(dogeKeyPair, dogeNetwork, "p2pkh"),
       signPsbt: async (psbt: bitcoin.Psbt) => bitcoinSigner(dogeKeyPair, psbt),
+    },
+    SOLANA: {
+      address: solanaSigner.address,
     },
   }
 
@@ -149,6 +161,19 @@ export const getPrivateKeySession = async (
       signPsbt: async (psbt: bitcoin.Psbt) =>
         bitcoinSigner(dogeTestKeyPair, psbt),
     }
+  }
+
+  const solanaTestPrivKey = root.derive(
+    DerivationPaths["SOLANA_DEVNET"],
+  ).privateKey
+  if (!solanaTestPrivKey) {
+    throw new Error("Could not derive Solana Devnet private key")
+  }
+
+  const solanaTestSigner =
+    await createKeyPairSignerFromPrivateKeyBytes(solanaTestPrivKey)
+  signer.SOLANA_DEVNET = {
+    address: solanaTestSigner.address,
   }
 
   return {

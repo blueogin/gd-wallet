@@ -128,6 +128,8 @@ const da: TypedTranslations = {
       BTC_TESTNET: "Offentlig addresse tb1...",
       DOGE: "Offentlig addresse...",
       DOGE_TESTNET: "Offentlig addresse...",
+      SOLANA: "Offentlig addresse...",
+      SOLANA_DEVNET: "Offentlig addresse...",
     },
     totalCost: "Udgifter i alt",
   },

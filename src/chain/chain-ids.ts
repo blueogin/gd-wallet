@@ -7,7 +7,13 @@ export const BASE_CHAIN_ID = 8453 as const
 export const CELO_CHAIN_ID = 42220 as const
 export const HOLESKY_CHAIN_ID = 17000 as const
 export const SEPOLIA_CHAIN_ID = 11155111 as const
+
+//Chain IDs are taken from LiFi
 export const BITCOIN_CHAIN_ID = 20000000000001 as const
 export const BITCOIN_TESTNET_CHAIN_ID = 21000000000001 as const
+export const SOLANA_CHAIN_ID = 1151111081099710 as const
+export const SOLANA_DEVNET_CHAIN_ID = 1251111081099710 as const
+
+// Made up chain ID for Dogecoin
 export const DOGE_CHAIN_ID = 30000000000001 as const
 export const DOGE_TESTNET_CHAIN_ID = 31000000000001 as const

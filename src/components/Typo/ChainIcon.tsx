@@ -10,6 +10,7 @@ import EthIcon from "../Icons/networks/eth.svg"
 import FuseIcon from "../Icons/networks/fuse.jpeg"
 import OptimismIcon from "../Icons/networks/optimism.svg"
 import PolygonIcon from "../Icons/networks/polygon.svg"
+import SolanaIcon from "../Icons/networks/solana.svg"
 import QuestionMarkIcon from "../Icons/questionmark.png"
 import {
   BASE_CHAIN_ID,
@@ -25,6 +26,8 @@ import {
   OPTIMISM_CHAIN_ID,
   POLYGON_CHAIN_ID,
   SEPOLIA_CHAIN_ID,
+  SOLANA_CHAIN_ID,
+  SOLANA_DEVNET_CHAIN_ID,
 } from "@/chain/chain-ids"
 
 export const getChainIcon = (chainId: number | null) => {
@@ -54,6 +57,9 @@ export const getChainIcon = (chainId: number | null) => {
     case BITCOIN_CHAIN_ID:
     case BITCOIN_TESTNET_CHAIN_ID:
       return Bitcoin
+    case SOLANA_CHAIN_ID:
+    case SOLANA_DEVNET_CHAIN_ID:
+      return SolanaIcon
     default:
       return QuestionMarkIcon
   }

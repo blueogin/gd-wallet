@@ -12,6 +12,8 @@ import {
   OPTIMISM_CHAIN_ID,
   POLYGON_CHAIN_ID,
   SEPOLIA_CHAIN_ID,
+  SOLANA_CHAIN_ID,
+  SOLANA_DEVNET_CHAIN_ID,
 } from "./chain-ids"
 import type { Chain } from "./types"
 import { config } from "@/config"
@@ -107,6 +109,20 @@ export const BITCOIN_TESTNET: Chain = {
   isTestnet: true,
 }
 
+export const SOLANA: Chain = {
+  id: SOLANA_CHAIN_ID,
+  family: "SOLANA",
+  name: "Solana",
+  isTestnet: true,
+}
+
+export const SOLANA_DEVNET: Chain = {
+  id: SOLANA_DEVNET_CHAIN_ID,
+  family: "SOLANA_DEVNET",
+  name: "Solana Devnet",
+  isTestnet: true,
+}
+
 export const ALL = Object.freeze(
   new Map<number, Chain>([
     [ETHEREUM_CHAIN_ID, ETHEREUM],
@@ -122,6 +138,8 @@ export const ALL = Object.freeze(
     [DOGE_TESTNET_CHAIN_ID, DOGE_TESTNET],
     [BITCOIN_CHAIN_ID, BITCOIN],
     [BITCOIN_TESTNET_CHAIN_ID, BITCOIN_TESTNET],
+    [SOLANA_CHAIN_ID, SOLANA],
+    [SOLANA_DEVNET_CHAIN_ID, SOLANA_DEVNET],
   ]),
 )
 

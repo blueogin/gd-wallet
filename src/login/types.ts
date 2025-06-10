@@ -15,6 +15,8 @@ export type BTCSigner = {
   signPsbt: (psbt: bitcoin.Psbt) => Promise<string>
 } & Address
 
+export type SVMSigner = Address
+
 export type ISigner = {
   EVM: EVMSigner
 
@@ -23,6 +25,9 @@ export type ISigner = {
 
   DOGE: BTCSigner
   DOGE_TESTNET?: BTCSigner
+
+  SOLANA: SVMSigner
+  SOLANA_DEVNET?: SVMSigner
 }
 
 export type Addresses = Map<keyof ISigner, string>

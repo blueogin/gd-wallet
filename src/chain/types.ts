@@ -9,6 +9,8 @@ export const DOGE_FAMILY = "DOGE" as const
 export const DOGE_TESTNET_FAMILY = "DOGE_TESTNET" as const
 export const BITCOIN_FAMILY = "BTC" as const
 export const BITCOIN_TESTNET_FAMILY = "BTC_TESTNET" as const
+export const SOLANA_FAMILY = "SOLANA" as const
+export const SOLANA_DEVNET_FAMILY = "SOLANA_DEVNET" as const
 
 export const ChainFamily = [
   EVM_FAMILY,
@@ -16,6 +18,8 @@ export const ChainFamily = [
   DOGE_TESTNET_FAMILY,
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
+  SOLANA_FAMILY,
+  SOLANA_DEVNET_FAMILY,
 ] as const
 export type ChainFamily = (typeof ChainFamily)[number]
 
