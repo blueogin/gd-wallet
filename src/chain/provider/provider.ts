@@ -6,6 +6,7 @@ import {
   ChainFamily,
   DOGE_FAMILY,
   DOGE_TESTNET_FAMILY,
+  EVM_FAMILY,
   SOLANA_DEVNET_FAMILY,
   SOLANA_FAMILY,
 } from "../types"
@@ -43,19 +44,19 @@ export const getChainProvider = (chainId: number | Chain) => {
   }
 
   switch (family) {
-    case "EVM":
+    case EVM_FAMILY:
       return evmChain
-    case "BTC":
+    case BITCOIN_FAMILY:
       return bitcoinChain
-    case "BTC_TESTNET":
+    case BITCOIN_TESTNET_FAMILY:
       return bitcoinTestnetChain
-    case "DOGE":
+    case DOGE_FAMILY:
       return dogeChain
-    case "DOGE_TESTNET":
+    case DOGE_TESTNET_FAMILY:
       return dogeTestnetChain
-    case "SOLANA":
+    case SOLANA_FAMILY:
       return solanaChain
-    case "SOLANA_DEVNET":
+    case SOLANA_DEVNET_FAMILY:
       return solanaDevnetChain
     default:
       throw new Error(`Chain family '${family}' is not supported!`)

@@ -4,7 +4,8 @@ import { chunked, imap, izip } from "itertools"
 
 import { getProvider, isNativeToken, parseAmountBytes } from "ethers-utils"
 
-import { NormalizedAddressMap } from "../NormalizedAddressMap"
+import { EVM_FAMILY } from "@/chain/types"
+import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 
 type ChainId = number
 type Address = string
@@ -13,7 +14,7 @@ export async function getAmounts(
   chainId: ChainId,
   tokens: ReadonlyMap<string, { readonly decimals: number }>,
   walletAddress: string,
-): Promise<Map<Address, FixedNumber>> {
+): Promise<NormalizedAddressMap<Address, FixedNumber>> {
   const provider = getProvider(chainId)
   const contract = new Contract(MULTICALL_ADDRESS, MULTICALL_ABI, provider)
 
@@ -23,7 +24,7 @@ export async function getAmounts(
   const chunkedCallData = chunked(callData, MULTICALL_MAX_CALLS)
   const chunkedTokenAddresses = chunked(tokens.keys(), MULTICALL_MAX_CALLS)
 
-  const balances = new NormalizedAddressMap<Address, FixedNumber>()
+  const balances = new NormalizedAddressMap<Address, FixedNumber>(EVM_FAMILY)
   await Promise.all(
     imap(
       izip(chunkedCallData, chunkedTokenAddresses),

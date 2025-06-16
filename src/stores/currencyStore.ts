@@ -8,7 +8,6 @@ import {
   CELO_CHAIN_ID,
   ETHEREUM_CHAIN_ID,
 } from "@/chain/chain-ids"
-import { ZERO_ADDRESS } from "@/ethers-utils"
 import { pricesStore } from "@/hooks/useTokenBalances/stores/pricesStore"
 
 // Helper functions
@@ -107,10 +106,10 @@ const refreshCurrencyRates = () => {
   if (!prices) return
   try {
     const btcPrice = safeParsePrice(
-      prices.getBy({ chainId: BITCOIN_CHAIN_ID, address: ZERO_ADDRESS }),
+      prices.getNativeBy({ chainId: BITCOIN_CHAIN_ID }),
     )
     const ethPrice = safeParsePrice(
-      prices.getBy({ chainId: ETHEREUM_CHAIN_ID, address: ZERO_ADDRESS }),
+      prices.getNativeBy({ chainId: ETHEREUM_CHAIN_ID }),
     )
 
     let eurPrice = safeParsePrice(

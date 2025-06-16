@@ -1,6 +1,5 @@
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
-import { SOLANA_NATIVE_ADDRESS, ZERO_ADDRESS } from "@/ethers-utils"
 import { lifiChainsStore } from "@/stores/lifiChainsStore"
 import { TokenInfo } from "@/tokens/types"
 
@@ -37,36 +36,19 @@ export async function getTokens(
   }
 
   const { tokens: tokensLifi } = (await tokensResponse.json()) as TokensResponse
-
   const tokens = new Map<ChainId, Map<Address, Token>>()
   for (const chainIdString in tokensLifi) {
     const tokensOfChainLifi = tokensLifi[chainIdString]
     const chainId = parseInt(chainIdString)
-
-    const tokensOfChain = new NormalizedAddressMap<Address, Token>()
-    for (const token of tokensOfChainLifi) {
-      const chain = AVAILABLE_CHAINS.get(chainId)
-      if (chain) {
-        if (chain.family === "EVM") {
-          tokensOfChain.set(token.address, token)
-          continue
-        }
-
-        if (chain.family === "SOLANA" || chain.family === "SOLANA_DEVNET") {
-          //Native Token
-          if (token.address === SOLANA_NATIVE_ADDRESS) {
-            tokensOfChain.set(ZERO_ADDRESS, token)
-            break
-          }
-          continue
-        }
-
-        tokensOfChain.set(ZERO_ADDRESS, token)
-      }
+    const chain = AVAILABLE_CHAINS.get(chainId)
+    if (!chain) {
+      continue
     }
-
+    const tokensOfChain = new NormalizedAddressMap<Address, Token>(chain.family)
+    for (const token of tokensOfChainLifi) {
+      tokensOfChain.set(token.address, token)
+    }
     tokens.set(chainId, tokensOfChain)
   }
-
   return tokens
 }

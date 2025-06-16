@@ -4,7 +4,7 @@ import { Config } from "../config"
 import { FALLBACK_TOKENS } from "../fallbackTokens"
 import * as lifi from "../sdks/lifi"
 import { isEqual, toByChain } from "../utils"
-import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
 import {
   type TokenIdentifier,
   type TokenInfo,
@@ -17,11 +17,13 @@ export async function getTokens([config]: [Config]): Promise<Tokens> {
   const tokensLifi = await lifi.getTokens(chainIds, chainTypes, apiUrl)
   // Add fallback tokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {
-    if (!AVAILABLE_CHAINS_IDS.includes(chainId)) {
+    const chain = AVAILABLE_CHAINS.get(chainId)
+    if (!chain) {
       continue
     }
     const tokensOfChain =
-      tokensLifi.get(chainId) ?? new NormalizedAddressMap<string, TokenInfo>()
+      tokensLifi.get(chainId) ??
+      new NormalizedAddressMap<string, TokenInfo>(chain.family)
     for (const [address, tokenFallback] of tokensOfChainFallback.entries()) {
       if (!tokensOfChain.has(address)) {
         tokensOfChain.set(address, tokenFallback)

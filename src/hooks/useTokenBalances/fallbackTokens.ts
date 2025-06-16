@@ -12,14 +12,19 @@ import {
   SOLANA_CHAIN_ID,
   SOLANA_DEVNET_CHAIN_ID,
 } from "@/chain/chain-ids"
-import { ZERO_ADDRESS } from "@/ethers-utils"
+import {
+  BITCOIN_NATIVE_ADDRESS,
+  DOGE_NATIVE_ADDRESS,
+  SOLANA_NATIVE_ADDRESS,
+  ZERO_ADDRESS,
+} from "@/ethers-utils"
 import { TokenInfo } from "@/tokens/types"
 
 type ChainId = number
 type Address = string
 type Token = TokenInfo & { priceUSD?: string }
 
-const ethFallbackTokens = new NormalizedAddressMap([
+const ethFallbackTokens = new NormalizedAddressMap("EVM", [
   [
     ZERO_ADDRESS,
     {
@@ -92,7 +97,7 @@ const ethFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
-const fuseFallbackTokens = new NormalizedAddressMap([
+const fuseFallbackTokens = new NormalizedAddressMap("EVM", [
   [
     ZERO_ADDRESS,
     {
@@ -124,7 +129,7 @@ const fuseFallbackTokens = new NormalizedAddressMap([
 ])
 
 //See https://github.com/Ubeswap/default-token-list/blob/master/ubeswap.token-list.json
-const celoFallbackTokens = new NormalizedAddressMap([
+const celoFallbackTokens = new NormalizedAddressMap("EVM", [
   [
     ZERO_ADDRESS,
     {
@@ -185,7 +190,7 @@ const celoFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
-const holeskyFallbackTokens = new NormalizedAddressMap([
+const holeskyFallbackTokens = new NormalizedAddressMap("EVM", [
   [
     ZERO_ADDRESS,
     {
@@ -198,7 +203,7 @@ const holeskyFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
-const sepoliaFallbackTokens = new NormalizedAddressMap([
+const sepoliaFallbackTokens = new NormalizedAddressMap("EVM", [
   [
     ZERO_ADDRESS,
     {
@@ -211,9 +216,9 @@ const sepoliaFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
-const bitcoinFallbackTokens = new NormalizedAddressMap([
+const bitcoinFallbackTokens = new NormalizedAddressMap("BTC", [
   [
-    ZERO_ADDRESS,
+    BITCOIN_NATIVE_ADDRESS,
     {
       symbol: "BTC",
       decimals: 8,
@@ -224,9 +229,9 @@ const bitcoinFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
-const bitcoinTestnetFallbackTokens = new NormalizedAddressMap([
+const bitcoinTestnetFallbackTokens = new NormalizedAddressMap("BTC_TESTNET", [
   [
-    ZERO_ADDRESS,
+    BITCOIN_NATIVE_ADDRESS,
     {
       symbol: "BTC",
       decimals: 8,
@@ -237,9 +242,9 @@ const bitcoinTestnetFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
-const dogeFallbackTokens = new NormalizedAddressMap([
+const dogeFallbackTokens = new NormalizedAddressMap("DOGE", [
   [
-    ZERO_ADDRESS,
+    DOGE_NATIVE_ADDRESS,
     {
       symbol: "DOGE",
       decimals: 8,
@@ -249,9 +254,9 @@ const dogeFallbackTokens = new NormalizedAddressMap([
     },
   ],
 ])
-const dogeTestnetFallbackTokens = new NormalizedAddressMap([
+const dogeTestnetFallbackTokens = new NormalizedAddressMap("DOGE_TESTNET", [
   [
-    ZERO_ADDRESS,
+    DOGE_NATIVE_ADDRESS,
     {
       symbol: "DOGE",
       decimals: 8,
@@ -262,9 +267,9 @@ const dogeTestnetFallbackTokens = new NormalizedAddressMap([
   ],
 ])
 
-const solFallbackTokens = new NormalizedAddressMap([
+const solFallbackTokens = new NormalizedAddressMap("SOLANA", [
   [
-    ZERO_ADDRESS,
+    SOLANA_NATIVE_ADDRESS,
     {
       symbol: "SOL",
       decimals: 9,
@@ -273,14 +278,33 @@ const solFallbackTokens = new NormalizedAddressMap([
     },
   ],
 ])
-const solDevnetFallbackTokens = new NormalizedAddressMap([
+const solDevnetFallbackTokens = new NormalizedAddressMap("SOLANA_DEVNET", [
   [
-    ZERO_ADDRESS,
+    SOLANA_NATIVE_ADDRESS,
     {
       symbol: "SOL",
       decimals: 9,
       name: "Solana",
       logoURI: "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
+    },
+  ],
+  [
+    "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU",
+    {
+      symbol: "USDC",
+      decimals: 6,
+      name: "USDC on Solana Devnet",
+      logoURI:
+        "https://raw.githubusercontent.com/solana-labs/token-list/main/assets/mainnet/4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU/logo.png",
+    },
+  ],
+  [
+    "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+    {
+      symbol: "EURC",
+      decimals: 6,
+      name: "EURC on Solana Devnet",
+      logoURI: "https://www.circle.com/hubfs/Brand/EURC/EURC-icon_128x128.png",
     },
   ],
 ])

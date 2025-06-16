@@ -10,6 +10,12 @@ import {
 import { useFormSnapshot } from "./form"
 import { getChainProvider } from "@/chain/provider/provider"
 import {
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+} from "@/chain/types"
+import {
   BroadcastRequest,
   ZERO_ADDRESS,
   craftERC20TransferCalldata,
@@ -112,10 +118,10 @@ export const useAmountLimits = () => {
     async ([selectedToken, isSelectedTokenERC20, addresses]) => {
       const chainUtils = getChainProvider(selectedToken.chainId)
       switch (chainUtils.family) {
-        case "BTC_TESTNET":
-        case "BTC":
-        case "DOGE_TESTNET":
-        case "DOGE":
+        case BITCOIN_FAMILY:
+        case BITCOIN_TESTNET_FAMILY:
+        case DOGE_FAMILY:
+        case DOGE_TESTNET_FAMILY:
           const feePerByteSats = await chainUtils.getNetworkFeeSatsPerByte()
           const bytesRequired = chainUtils.calculateNetworkFeeBytesRequired(
             2,

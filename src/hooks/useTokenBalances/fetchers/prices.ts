@@ -1,4 +1,4 @@
-import { CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
+import { CELO_ADDRESS, DOGE_NATIVE_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { Config } from "../config"
@@ -6,7 +6,7 @@ import { FALLBACK_TOKENS } from "../fallbackTokens"
 import * as lifi from "../sdks/lifi"
 import { toByChain } from "../utils"
 import { BNB_CHAIN_ID, CELO_CHAIN_ID, DOGE_CHAIN_ID } from "@/chain/chain-ids"
-import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
 import type { Prices } from "@/tokens/types"
 import { getGoodDollarPrice } from "@/utils/onChainGoodDollarPrice"
 
@@ -24,12 +24,13 @@ export async function getPrices([config]: [Config]): Promise<Prices> {
 
   // Add fallback prices from FallbackTokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {
-    if (!AVAILABLE_CHAINS_IDS.includes(chainId)) {
+    const chain = AVAILABLE_CHAINS.get(chainId)
+    if (!chain) {
       continue
     }
     const pricesOfChain =
       pricesLifi.get(chainId) ??
-      new NormalizedAddressMap<string, { priceUSD?: string }>()
+      new NormalizedAddressMap<string, { priceUSD?: string }>(chain.family)
     for (const [address, tokenFallback] of tokensOfChainFallback.entries()) {
       if (!pricesOfChain.has(address)) {
         let priceUSD = tokenFallback.priceUSD
@@ -40,7 +41,7 @@ export async function getPrices([config]: [Config]): Promise<Prices> {
           priceUSD = gdPrice
         }
 
-        if (chainId === DOGE_CHAIN_ID && address === ZERO_ADDRESS) {
+        if (chainId === DOGE_CHAIN_ID && address === DOGE_NATIVE_ADDRESS) {
           //Binance Pegged Doge
           priceUSD = pricesLifi
             .get(BNB_CHAIN_ID)

@@ -3,7 +3,13 @@ import type { Contract } from "ethers/contract"
 import type { TransactionRequest } from "ethers/providers"
 import { BigNumberish, FixedNumber, formatUnits } from "ethers/utils"
 
-import { CELO_ADDRESS, ZERO_ADDRESS } from "./constants"
+import {
+  BITCOIN_NATIVE_ADDRESS,
+  CELO_ADDRESS,
+  DOGE_NATIVE_ADDRESS,
+  SOLANA_NATIVE_ADDRESS,
+  ZERO_ADDRESS,
+} from "./constants"
 import { getProvider } from "./providers"
 import type {
   BroadcastOptions,
@@ -92,9 +98,13 @@ export const sendTx = async (
 
 export const isNativeToken = (address?: string) =>
   !address ||
-  [ZERO_ADDRESS, CELO_ADDRESS].some((tokenAddress) =>
-    isSameAddress(address, tokenAddress),
-  )
+  [
+    ZERO_ADDRESS,
+    CELO_ADDRESS,
+    SOLANA_NATIVE_ADDRESS,
+    BITCOIN_NATIVE_ADDRESS,
+    DOGE_NATIVE_ADDRESS,
+  ].some((tokenAddress) => isSameAddress(address, tokenAddress))
 
 export const isSameAddress = (address1: string, address2: string): boolean =>
   0 === address1.localeCompare(address2, undefined, { sensitivity: "base" })

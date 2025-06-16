@@ -3,20 +3,37 @@ import { isAddress } from "ethers/address"
 import { isNativeToken } from "ethers-utils/utils"
 
 import { NormalizedAddressMap } from "./NormalizedAddressMap"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { ChainFamily } from "@/chain/types"
+import { BITCOIN_NATIVE_ADDRESS, DOGE_NATIVE_ADDRESS } from "@/ethers-utils"
 import type { BaseTokenIdentifier, ByChain } from "@/tokens/types"
 import { isEqual as isEqualTokens } from "@/tokens/utils"
 
 type ChainId = number
 type Address = string
 
-export function normalizedAddress<K extends string>(address: K): string {
-  const keyWith0x = address.startsWith("0x") ? address : "0x" + address
+export function normalizedAddress<K extends string>(
+  family: ChainFamily,
+  address: K,
+): string {
+  switch (family) {
+    case "EVM":
+      const keyWith0x = address.startsWith("0x") ? address : "0x" + address
 
-  if (process.env.NODE_ENV !== "production" && !isAddress(keyWith0x)) {
-    throw new Error(`Invalid address: ${address}`)
+      if (process.env.NODE_ENV !== "production" && !isAddress(keyWith0x)) {
+        throw new Error(`Invalid address: ${address}`)
+      }
+      return keyWith0x.toLowerCase()
+    case "BTC":
+    case "BTC_TESTNET":
+      return BITCOIN_NATIVE_ADDRESS
+    case "DOGE":
+    case "DOGE_TESTNET":
+      return DOGE_NATIVE_ADDRESS
+    default:
+      //Don't normalize addresses, may be case-sensitive
+      return address
   }
-
-  return keyWith0x.toLowerCase()
 }
 
 function getBy<T>(this: ByChain<T>, tokenId: BaseTokenIdentifier) {
@@ -47,11 +64,15 @@ export function toByChain<T, U>(
   >()
 
   for (const [chainId, ts] of inByChain) {
+    const chain = AVAILABLE_CHAINS.get(chainId)
+    if (!chain) {
+      continue
+    }
     let native: U | undefined = undefined
-    const tokensOfChain = new NormalizedAddressMap<Address, U>()
+    const tokensOfChain = new NormalizedAddressMap<Address, U>(chain.family)
 
     for (const [address, t] of ts) {
-      const addressNorm = normalizedAddress(address)
+      const addressNorm = normalizedAddress(chain.family, address)
       const u = map(chainId, addressNorm, t)
       if (u !== undefined) {
         tokensOfChain.set(addressNorm, u)

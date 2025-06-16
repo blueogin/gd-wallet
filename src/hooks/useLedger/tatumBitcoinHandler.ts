@@ -17,7 +17,7 @@ import {
   DOGE_FAMILY,
   DOGE_TESTNET_FAMILY,
 } from "@/chain/types"
-import { ZERO_ADDRESS } from "@/ethers-utils"
+import { BITCOIN_NATIVE_ADDRESS } from "@/ethers-utils"
 
 const getChainId = (family: SUPPORTED_FAMILIES) => {
   switch (family) {
@@ -122,7 +122,7 @@ export const getAllBitcoinTransactions = async (
         timestamp,
         from,
         to,
-        tokenAddress: ZERO_ADDRESS,
+        tokenAddress: BITCOIN_NATIVE_ADDRESS,
         txDirection,
       })
     }

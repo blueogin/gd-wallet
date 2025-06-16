@@ -76,7 +76,9 @@ export const getBitcoinProvider = (
     },
 
     getAmounts: async (_, tokensOfChain, address) => {
-      const amountsForChain = new NormalizedAddressMap<string, FixedNumber>()
+      const amountsForChain = new NormalizedAddressMap<string, FixedNumber>(
+        family,
+      )
       const token = tokensOfChain.native
       if (!token) {
         return amountsForChain

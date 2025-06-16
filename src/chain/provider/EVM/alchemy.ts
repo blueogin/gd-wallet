@@ -1,6 +1,6 @@
 import retry from "async-retry"
 
-import { NormalizedAddressMap } from "../NormalizedAddressMap"
+import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 
 type TokenBalance = {
   contractAddress: string
@@ -97,7 +97,7 @@ export async function getTokenBalances(
   rpcUrl: string,
   address: string,
 ): Promise<Map<Address, string>> {
-  const balances = new NormalizedAddressMap<Address, string>()
+  const balances = new NormalizedAddressMap<Address, string>("EVM")
 
   for (const balance of await getTokenBalancesInternal(rpcUrl, address)) {
     if (balance.error) {

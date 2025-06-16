@@ -1,6 +1,8 @@
 import { isAddress } from "ethers/address"
 import type { FixedNumber } from "ethers/utils"
 
+import * as alchemy from "../EVM/alchemy"
+import * as multicall from "../EVM/multicall"
 import type { EVMProvider } from "./types"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
@@ -10,19 +12,18 @@ import {
   OPTIMISM_CHAIN_ID,
   POLYGON_CHAIN_ID,
 } from "@/chain/chain-ids"
+import { EVM_FAMILY } from "@/chain/types"
 import { config } from "@/config"
 import { getProvider, parseAmount, parseAmountBytes } from "@/ethers-utils"
 import { getAllAlchemyTransactions } from "@/hooks/useLedger/alchemyEVMHandler"
 import { getAllScanTransactions } from "@/hooks/useLedger/scanEVMHandler"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
-import * as alchemy from "@/hooks/useTokenBalances/sdks/alchemy"
-import * as multicall from "@/hooks/useTokenBalances/sdks/multicall"
 
 const alchemySupportedChainIds = config.alchemyConfig.chainIds as number[]
 
 export const getEVMProvider = (): EVMProvider => {
   return {
-    family: "EVM",
+    family: EVM_FAMILY,
     getAddressForName: async (name) => {
       try {
         const ethersProvider = getProvider(ETHEREUM_CHAIN_ID)
@@ -51,7 +52,9 @@ export const getEVMProvider = (): EVMProvider => {
         throw Error(`RPC for chainId ${chainId} does not exist`)
       }
 
-      const amountsForChain = new NormalizedAddressMap<string, FixedNumber>()
+      const amountsForChain = new NormalizedAddressMap<string, FixedNumber>(
+        EVM_FAMILY,
+      )
       const alchemyTokenBalancesPromise = alchemy.getTokenBalances(rpc, address)
       const nativeToken = tokensOfChain.native
       if (nativeToken) {

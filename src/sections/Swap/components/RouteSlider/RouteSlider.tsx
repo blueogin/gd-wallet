@@ -21,6 +21,7 @@ import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import {
+  BITCOIN_NATIVE_ADDRESS,
   CELO_ADDRESS,
   ZERO_ADDRESS,
   getProvider,
@@ -44,7 +45,7 @@ const convertAddress = (chainId: number, tokenAddress: string) => {
     return CELO_ADDRESS
   }
 
-  if (chainId === BITCOIN_CHAIN_ID && tokenAddress === ZERO_ADDRESS) {
+  if (chainId === BITCOIN_CHAIN_ID && tokenAddress === BITCOIN_NATIVE_ADDRESS) {
     return "bitcoin"
   }
 
