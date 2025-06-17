@@ -1,7 +1,6 @@
 import { CELO_ADDRESS, DOGE_NATIVE_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
-import { Config } from "../config"
 import { FALLBACK_TOKENS } from "../fallbackTokens"
 import * as lifi from "../sdks/lifi"
 import { toByChain } from "../utils"
@@ -15,12 +14,11 @@ type Address = string
 
 let gdPrice: string | undefined = undefined
 
-export async function getPrices([config]: [Config]): Promise<Prices> {
-  const { chainIds, chainTypes, apiUrl } = config.lifiConfig
+export async function getPrices(): Promise<Prices> {
   const pricesLifi: Map<
     ChainId,
     Map<Address, { priceUSD?: string }>
-  > = await lifi.getTokens(chainIds, chainTypes, apiUrl)
+  > = await lifi.getTokens()
 
   // Add fallback prices from FallbackTokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {

@@ -3,7 +3,6 @@ import { subscribeKey } from "valtio/utils"
 
 import { getPrices } from "../fetchers/prices"
 import { tokensStore } from "./tokensStore"
-import { config } from "@/config"
 import { Prices } from "@/tokens/types"
 
 type PricesStore = {
@@ -28,7 +27,7 @@ subscribeKey(tokensStore, "tokens", async (tokens) => {
   }
   pricesStore.isValidating = true
   try {
-    pricesStore.prices = await getPrices([config])
+    pricesStore.prices = await getPrices()
     pricesStore.error = undefined
   } catch (error) {
     console.error("Error fetching prices", error)

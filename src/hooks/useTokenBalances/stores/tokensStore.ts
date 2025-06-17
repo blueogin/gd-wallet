@@ -1,7 +1,6 @@
 import { proxy } from "valtio"
 
 import { getTokens } from "../fetchers/tokens"
-import { config } from "@/config"
 import { Tokens } from "@/tokens/types"
 
 const TOKENS_REFRESH_INTERVAL_MS = 1000 * 60 * 60
@@ -23,7 +22,7 @@ export const tokensStore = proxy<TokensStore>({
 const refreshTokens = async () => {
   tokensStore.isValidating = true
   try {
-    tokensStore.tokens = await getTokens([config])
+    tokensStore.tokens = await getTokens()
     tokensStore.error = undefined
   } catch (error) {
     console.error("Error fetching tokens", error)

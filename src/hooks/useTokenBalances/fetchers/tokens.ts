@@ -1,6 +1,5 @@
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { BLACKLIST_TOKENS } from "../blacklistTokens"
-import { Config } from "../config"
 import { FALLBACK_TOKENS } from "../fallbackTokens"
 import * as lifi from "../sdks/lifi"
 import { isEqual, toByChain } from "../utils"
@@ -11,10 +10,8 @@ import {
   type Tokens,
 } from "@/tokens/types"
 
-export async function getTokens([config]: [Config]): Promise<Tokens> {
-  const { chainIds, chainTypes, apiUrl } = config.lifiConfig
-
-  const tokensLifi = await lifi.getTokens(chainIds, chainTypes, apiUrl)
+export async function getTokens(): Promise<Tokens> {
+  const tokensLifi = await lifi.getTokens()
   // Add fallback tokens
   for (const [chainId, tokensOfChainFallback] of FALLBACK_TOKENS.entries()) {
     const chain = AVAILABLE_CHAINS.get(chainId)
