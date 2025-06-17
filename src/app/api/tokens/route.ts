@@ -1,23 +1,15 @@
 // /api/tokens
+import { type TokensResponse } from "@lifi/sdk"
 import { NextResponse } from "next/server"
 
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { config } from "@/config"
 import { lifiChainsStore } from "@/stores/lifiChainsStore"
-import { TokenInfo } from "@/tokens/types"
 
 export const dynamic = "force-static"
 export const revalidate = 600
 
-type Token = TokenInfo & { priceUSD?: string }
-
-type TokensResponse = {
-  tokens: { [chainId: string]: Array<Token & { address: string }> }
-}
-
-type TokensByChain = {
-  [chainId: number]: { [address: string]: Token }
-}
+type ClientResponse = TokensResponse
 
 export async function GET() {
   try {
@@ -30,36 +22,36 @@ export async function GET() {
     params.set("chains", intersection.join(","))
     params.set("chainTypes", c.chainTypes.join(","))
     const url = c.apiUrl + "/tokens?" + params.toString()
-    const tokensResponse = await fetch(url)
-    if (tokensResponse.status >= 400) {
+    const liFiAPIResponse = await fetch(url)
+    if (liFiAPIResponse.status >= 400) {
       throw Error(
-        `lifi getTokens request http error code: ${tokensResponse.status}`,
+        `lifi getTokens request http error code: ${liFiAPIResponse.status}`,
       )
     }
     const { tokens: tokensLifi } =
-      (await tokensResponse.json()) as TokensResponse
-    const tokens: TokensByChain = {}
+      (await liFiAPIResponse.json()) as TokensResponse
+    const formattedTokens: ClientResponse["tokens"] = {}
+
     for (const chainIdString in tokensLifi) {
-      const tokensOfChainLifi = tokensLifi[chainIdString]
       const chainId = parseInt(chainIdString)
       const chain = AVAILABLE_CHAINS.get(chainId)
       if (!chain) {
         continue
       }
-      const tokensOfChain: { [address: string]: Token } = {}
-      for (const token of tokensOfChainLifi) {
-        tokensOfChain[token.address] = token
-      }
-      tokens[chainId] = tokensOfChain
+      const tokensOfChain = tokensLifi[chainIdString]
+      formattedTokens[chainIdString] = tokensOfChain
     }
 
-    return NextResponse.json(tokens, {
-      headers: {
-        "Cache-Control": "public, max-age=600",
-        "CDN-Cache-Control": "public, max-age=60",
-        "Vercel-CDN-Cache-Control": "public, max-age=3600",
+    return NextResponse.json(
+      { tokens: formattedTokens },
+      {
+        headers: {
+          "Cache-Control": "public, max-age=600",
+          "CDN-Cache-Control": "public, max-age=60",
+          "Vercel-CDN-Cache-Control": "public, max-age=3600",
+        },
       },
-    })
+    )
   } catch (e: unknown) {
     console.error(e)
     return Response.json({ message: "Failed to process request", error: e })
