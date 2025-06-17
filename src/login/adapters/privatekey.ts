@@ -54,6 +54,18 @@ const bitcoinSigner = async (keyPair: ECPairInterface, psbt: bitcoin.Psbt) => {
   return psbt.extractTransaction(true).toHex()
 }
 
+//TODO Issues with Firefox
+const createKeyPairSignerWithPolyfillFallback = async (privateKey: Buffer) => {
+  try {
+    return await createKeyPairSignerFromPrivateKeyBytes(privateKey)
+  } catch {
+    console.log("installing polyfill for ed25519")
+    const { install } = await import("@solana/webcrypto-ed25519-polyfill")
+    install()
+    return createKeyPairSignerFromPrivateKeyBytes(privateKey)
+  }
+}
+
 export const getPrivateKeySession = async (
   masterSeed: string,
   sessionOrigin: string,
@@ -96,7 +108,7 @@ export const getPrivateKeySession = async (
   }
 
   const solanaSigner =
-    await createKeyPairSignerFromPrivateKeyBytes(solanaPrivKey)
+    await createKeyPairSignerWithPolyfillFallback(solanaPrivKey)
 
   const signer: ISigner = {
     EVM: evmWallet,
@@ -171,7 +183,7 @@ export const getPrivateKeySession = async (
   }
 
   const solanaTestSigner =
-    await createKeyPairSignerFromPrivateKeyBytes(solanaTestPrivKey)
+    await createKeyPairSignerWithPolyfillFallback(solanaTestPrivKey)
   signer.SOLANA_DEVNET = {
     address: solanaTestSigner.address,
   }
