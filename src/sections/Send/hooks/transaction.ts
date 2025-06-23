@@ -21,6 +21,7 @@ import {
   craftERC20TransferCalldata,
   estimateGasLimit,
   estimateTypeAndFees,
+  isNativeToken,
   parseAmount,
 } from "@/ethers-utils"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -146,6 +147,11 @@ export const useAmountLimits = () => {
             isSelectedTokenERC20,
           )
           return gasPrice * gasLimit
+        case "SOLANA":
+        case "SOLANA_DEVNET":
+          return isNativeToken(selectedToken.address)
+            ? BigInt(5000)
+            : BigInt(10000)
         default:
           throw new Error("Unsupported chain family")
       }

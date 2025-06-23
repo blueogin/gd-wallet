@@ -2,7 +2,13 @@ import * as ecc from "@bitcoin-js/tiny-secp256k1-asmjs"
 import * as bitcoin from "bitcoinjs-lib"
 import ECPairFactory, { ECPairInterface } from "ecpair"
 import { Wallet } from "ethers/wallet"
-import { createKeyPairSignerFromPrivateKeyBytes } from "gill"
+import {
+  ReadonlyUint8Array,
+  createKeyPairSignerFromPrivateKeyBytes,
+  getTransactionDecoder,
+  getTransactionEncoder,
+  signTransaction,
+} from "gill"
 import HDKey from "hdkey"
 
 import type { ISigner, ISignerSession } from "../types"
@@ -52,6 +58,17 @@ const bitcoinSigner = async (keyPair: ECPairInterface, psbt: bitcoin.Psbt) => {
   }
   psbt.finalizeAllInputs()
   return psbt.extractTransaction(true).toHex()
+}
+
+const solanaSigner = async (
+  keyPair: CryptoKeyPair,
+  serializedTransaction: ReadonlyUint8Array,
+) => {
+  const deserializedTransaction = getTransactionDecoder().decode(
+    serializedTransaction,
+  )
+  const signedTx = await signTransaction([keyPair], deserializedTransaction)
+  return getTransactionEncoder().encode(signedTx)
 }
 
 //TODO Issues with Firefox
@@ -107,7 +124,7 @@ export const getPrivateKeySession = async (
     throw new Error("Could not derive Solana private key")
   }
 
-  const solanaSigner =
+  const solanaKeyPairSigner =
     await createKeyPairSignerWithPolyfillFallback(solanaPrivKey)
 
   const signer: ISigner = {
@@ -125,7 +142,9 @@ export const getPrivateKeySession = async (
       signPsbt: async (psbt: bitcoin.Psbt) => bitcoinSigner(dogeKeyPair, psbt),
     },
     SOLANA: {
-      address: solanaSigner.address,
+      address: solanaKeyPairSigner.address,
+      signTransaction: async (tx) =>
+        solanaSigner(solanaKeyPairSigner.keyPair, tx),
     },
   }
 
@@ -182,10 +201,12 @@ export const getPrivateKeySession = async (
     throw new Error("Could not derive Solana Devnet private key")
   }
 
-  const solanaTestSigner =
+  const solanaDevnetKeyPairSigner =
     await createKeyPairSignerWithPolyfillFallback(solanaTestPrivKey)
   signer.SOLANA_DEVNET = {
-    address: solanaTestSigner.address,
+    address: solanaDevnetKeyPairSigner.address,
+    signTransaction: async (tx) =>
+      solanaSigner(solanaDevnetKeyPairSigner.keyPair, tx),
   }
 
   return {

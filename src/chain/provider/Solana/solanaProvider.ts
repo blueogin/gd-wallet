@@ -1,7 +1,29 @@
 import { FixedNumber } from "ethers"
-import { Address, createSolanaClient, isAddress } from "gill"
+import {
+  Address,
+  MicroLamports,
+  Transaction,
+  TransactionMessageBytesBase64,
+  compileTransaction,
+  createNoopSigner,
+  createSolanaClient,
+  createTransaction,
+  getBase64Decoder,
+  getBase64EncodedWireTransaction,
+  isAddress,
+  lamports,
+} from "gill"
+import { getTransferSolInstruction } from "gill/programs"
+import {
+  TOKEN_2022_PROGRAM_ADDRESS,
+  TOKEN_PROGRAM_ADDRESS,
+  getAssociatedTokenAccountAddress,
+  getCreateAssociatedTokenIdempotentInstruction,
+  getTransferInstruction,
+} from "gill/programs/token"
 import { z } from "zod"
 
+import { confirmTransaction } from "./solanaUtils"
 import { SUPPORTED_FAMILIES, SolanaProvider } from "./types"
 import { SOLANA_CHAIN_ID, SOLANA_DEVNET_CHAIN_ID } from "@/chain/chain-ids"
 import { SOLANA_DEVNET_FAMILY, SOLANA_FAMILY } from "@/chain/types"
@@ -33,7 +55,11 @@ const AlchemyPortfolioResponseSchema = z.object({
 export const getSolanaProvider = (
   family: SUPPORTED_FAMILIES,
 ): SolanaProvider => {
-  const { rpc } = createSolanaClient({ urlOrMoniker: getUrlOrMoniker(family) })
+  const SolanaClient = createSolanaClient({
+    urlOrMoniker: getUrlOrMoniker(family),
+  })
+  const { rpc } = SolanaClient
+
   return {
     family,
     getAddressForName: async () => Promise.resolve(null),
@@ -139,6 +165,166 @@ export const getSolanaProvider = (
     getTransactions: async (chainId, address) => {
       console.log("TODO Lookup transactions for Solana", chainId, address)
       return []
+    },
+
+    createSendSolTransaction: async (
+      source,
+      destination,
+      amount,
+    ): Promise<Transaction> => {
+      const noopSourceSigner = createNoopSigner(source)
+      const { value: latestBlockhash } = await rpc.getLatestBlockhash().send()
+      const tx = createTransaction({
+        version: "legacy",
+        feePayer: noopSourceSigner,
+        instructions: [
+          getTransferSolInstruction({
+            source: noopSourceSigner,
+            destination,
+            amount,
+          }),
+        ],
+        //Valid for 90 seconds - see durable nonces
+        latestBlockhash,
+      })
+      return compileTransaction(tx)
+    },
+
+    createSendSplTransaction: async (
+      source,
+      destination,
+      mint,
+      tokenProgram,
+      amount,
+    ): Promise<Transaction> => {
+      const noopSourceSigner = createNoopSigner(source)
+      const sourceAta = await getAssociatedTokenAccountAddress(
+        mint,
+        source,
+        tokenProgram,
+      )
+
+      const destinationAta = await getAssociatedTokenAccountAddress(
+        mint,
+        destination,
+        tokenProgram,
+      )
+
+      const { value: latestBlockhash } = await rpc.getLatestBlockhash().send()
+      const tx = createTransaction({
+        feePayer: noopSourceSigner,
+        version: "legacy",
+        instructions: [
+          // create idempotent will gracefully fail if the ata already exists. this is the gold standard!
+          getCreateAssociatedTokenIdempotentInstruction({
+            mint,
+            payer: noopSourceSigner,
+            tokenProgram,
+            owner: destination,
+            ata: destinationAta,
+          }),
+          getTransferInstruction(
+            {
+              source: sourceAta,
+              authority: noopSourceSigner,
+              destination: destinationAta,
+              amount,
+            },
+            { programAddress: tokenProgram },
+          ),
+        ],
+        //Valid for 90 seconds - see durable nonces
+        latestBlockhash,
+      })
+      return compileTransaction(tx)
+    },
+
+    getTokenProgramForMint: async (source, mint) => {
+      const response = await rpc
+        .getTokenAccountsByOwner(
+          source,
+          {
+            mint,
+          },
+          { encoding: "base64" },
+        )
+        .send()
+
+      for (const account of response.value) {
+        const { owner, lamports } = account.account
+        if (
+          lamports > 0 &&
+          (owner === TOKEN_PROGRAM_ADDRESS ||
+            owner === TOKEN_2022_PROGRAM_ADDRESS)
+        ) {
+          return owner
+        }
+      }
+      throw new Error(
+        `No token program found for mint ${mint} owned by ${source}`,
+      )
+    },
+
+    getBaseFee: async (tx) => {
+      const base64EncodedMessage = getBase64Decoder().decode(
+        tx.messageBytes,
+      ) as TransactionMessageBytesBase64
+      const response = await rpc.getFeeForMessage(base64EncodedMessage).send()
+      if (!response.value) {
+        throw new Error("Failed to fetch base fee for the transaction")
+      }
+      return lamports(response.value)
+    },
+
+    getPrioritizationFee: async () => {
+      const response = await rpc.getRecentPrioritizationFees().send()
+      if (!response.values) {
+        throw new Error("Failed to fetch prioritization fee")
+      }
+
+      const responseArray = Array.from(response.values())
+      if (responseArray.length === 0) {
+        return BigInt(0) as MicroLamports
+      }
+      let accumulatedFee = BigInt(0)
+      for (const fee of responseArray) {
+        accumulatedFee += fee.prioritizationFee
+      }
+      const avgFee = accumulatedFee / BigInt(responseArray.length)
+      return avgFee as MicroLamports
+    },
+
+    getComputeUnits: async (tx) => {
+      const simulationResult = await SolanaClient.simulateTransaction(tx)
+      return simulationResult.value.unitsConsumed ?? BigInt(0)
+    },
+
+    getAtaCreationCost: async (destination, mint, tokenProgram) => {
+      const destinationAta = await getAssociatedTokenAccountAddress(
+        mint,
+        destination,
+        tokenProgram,
+      )
+      const balance = await rpc.getBalance(destinationAta).send()
+      if (balance.value <= BigInt(0)) {
+        return await rpc.getMinimumBalanceForRentExemption(BigInt(165)).send()
+      }
+      return lamports(BigInt(0))
+    },
+
+    broadcastTransaction: async (tx) => {
+      const encodedTx = getBase64EncodedWireTransaction(tx)
+      const signature = await rpc
+        .sendTransaction(encodedTx, { encoding: "base64" })
+        .send()
+      console.info("Solana Tx Signature", signature)
+      const confirmation = await confirmTransaction(
+        SolanaClient,
+        signature,
+        "finalized",
+      )
+      console.info("Solana Tx Confirmation", confirmation)
+      return signature
     },
   }
 }

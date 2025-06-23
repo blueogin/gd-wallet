@@ -1,5 +1,6 @@
 import type * as bitcoin from "bitcoinjs-lib"
 import type { Signer } from "ethers/providers"
+import { ReadonlyUint8Array } from "gill"
 
 type Address = {
   address: string
@@ -15,7 +16,11 @@ export type BTCSigner = {
   signPsbt: (psbt: bitcoin.Psbt) => Promise<string>
 } & Address
 
-export type SVMSigner = Address
+export type SVMSigner = {
+  signTransaction: (
+    transaction: ReadonlyUint8Array,
+  ) => Promise<ReadonlyUint8Array>
+} & Address
 
 export type ISigner = {
   EVM: EVMSigner

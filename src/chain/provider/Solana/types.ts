@@ -1,3 +1,12 @@
+import {
+  Address,
+  FullySignedTransaction,
+  Lamports,
+  MicroLamports,
+  Signature,
+  Transaction,
+} from "gill"
+
 import type {
   ChainProvider,
   SOLANA_DEVNET_FAMILY,
@@ -10,4 +19,34 @@ export type SUPPORTED_FAMILIES =
 
 export type SolanaProvider = ChainProvider & {
   family: SUPPORTED_FAMILIES
+
+  createSendSolTransaction: (
+    source: Address,
+    destination: Address,
+    amount: Lamports,
+  ) => Promise<Transaction>
+
+  createSendSplTransaction: (
+    source: Address,
+    destination: Address,
+    mint: Address,
+    tokenProgram: Address,
+    amount: bigint,
+  ) => Promise<Transaction>
+
+  getTokenProgramForMint: (source: Address, mint: Address) => Promise<Address>
+
+  getAtaCreationCost: (
+    destination: Address,
+    mint: Address,
+    tokenProgram: Address,
+  ) => Promise<Lamports>
+
+  getBaseFee: (tx: Transaction) => Promise<Lamports>
+
+  getPrioritizationFee: () => Promise<MicroLamports>
+
+  getComputeUnits: (tx: Transaction) => Promise<bigint>
+
+  broadcastTransaction: (tx: FullySignedTransaction) => Promise<Signature>
 }

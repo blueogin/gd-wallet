@@ -11,9 +11,19 @@ import { resetFormData, useFormSnapshot } from "../hooks/form"
 import { useSelectedTokens } from "../hooks/transaction"
 import { BTCDialogDetails } from "./SendConfirmDialog/BTCDialogDetails"
 import { EVMDialogDetails } from "./SendConfirmDialog/EVMDialogDetails"
+import { SVMDialogDetails } from "./SendConfirmDialog/SVMDialogDetails"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
 import { getChainProvider } from "@/chain/provider/provider"
+import {
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+  EVM_FAMILY,
+  SOLANA_DEVNET_FAMILY,
+  SOLANA_FAMILY,
+} from "@/chain/types"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { formatTokenValue } from "@/components/Utils/format"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -133,20 +143,26 @@ export function SendReview() {
         disableAcceptBtn={!isAddressValid || !isAmountValid || !isValid}
       >
         <SendAmount inert={true} />
-        {chainProvider.family === "EVM" && (
+        {chainProvider.family === EVM_FAMILY ? (
           <EVMDialogDetails
             setSubmitTransaction={setSubmitTransaction}
             setIsValid={setIsValid}
           />
-        )}
-        {["BTC", "BTC_TESTNET", "DOGE", "DOGE_TESTNET"].includes(
-          chainProvider.family,
-        ) && (
+        ) : chainProvider.family === BITCOIN_FAMILY ||
+          chainProvider.family === BITCOIN_TESTNET_FAMILY ||
+          chainProvider.family === DOGE_FAMILY ||
+          chainProvider.family === DOGE_TESTNET_FAMILY ? (
           <BTCDialogDetails
             setSubmitTransaction={setSubmitTransaction}
             setIsValid={setIsValid}
           />
-        )}
+        ) : chainProvider.family === SOLANA_FAMILY ||
+          chainProvider.family === SOLANA_DEVNET_FAMILY ? (
+          <SVMDialogDetails
+            setSubmitTransaction={setSubmitTransaction}
+            setIsValid={setIsValid}
+          />
+        ) : null}
       </SendConfirmDialog>
     </>
   )

@@ -6031,9 +6031,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gill@npm:^0.9.1":
-  version: 0.9.1
-  resolution: "gill@npm:0.9.1"
+"gill@npm:^0.10.1":
+  version: 0.10.1
+  resolution: "gill@npm:0.10.1"
   dependencies:
     "@solana-program/address-lookup-table": "npm:^0.7.0"
     "@solana-program/compute-budget": "npm:^0.8.0"
@@ -6045,7 +6045,7 @@ __metadata:
     "@solana/transaction-confirmation": "npm:^2.1.1"
   peerDependencies:
     typescript: ">=5"
-  checksum: 10c0/b4a2e59f6fe59f141d292dded1ce9fdf7a1dbe1855e35d75acdfb25787a359a02e5db23b7366af5201c93d68407f5f6406f0771a52375e4aeb99efc70c16448b
+  checksum: 10c0/acf2c947ed30787a0fb98f88fe67acd756a4e1677562f52a40d782690e581f1c9ec25d177dd214816db6272c99f90fdefec7dc2062ff7dde029292f3b242656a
   languageName: node
   linkType: hard
 
@@ -6156,7 +6156,7 @@ __metadata:
     eslint-plugin-valtio: "npm:^0.8.0"
     ethers: "npm:^6.14.3"
     ethers-multicall-provider: "npm:^6.5.0"
-    gill: "npm:^0.9.1"
+    gill: "npm:^0.10.1"
     hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.7"
     itertools: "npm:^2.4.1"

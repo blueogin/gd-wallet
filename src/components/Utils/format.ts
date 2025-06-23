@@ -1,5 +1,5 @@
 const tokenValuePrecision = 5
-const maxSymbolLength = 6
+const maxSymbolLength = 9
 
 export const truncateString = (
   input: string | undefined,
