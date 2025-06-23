@@ -14,6 +14,7 @@ import {
   SEPOLIA_CHAIN_ID,
   SOLANA_CHAIN_ID,
   SOLANA_DEVNET_CHAIN_ID,
+  XDC_CHAIN_ID,
 } from "./chain-ids"
 import type { Chain } from "./types"
 import { config } from "@/config"
@@ -29,6 +30,13 @@ export const OPTIMISM: Chain = {
   id: OPTIMISM_CHAIN_ID,
   family: "EVM",
   name: "Optimism",
+  isTestnet: false,
+}
+
+export const XDC: Chain = {
+  id: XDC_CHAIN_ID,
+  family: "EVM",
+  name: "XDC",
   isTestnet: false,
 }
 
@@ -128,6 +136,7 @@ export const ALL = Object.freeze(
     [ETHEREUM_CHAIN_ID, ETHEREUM],
     [OPTIMISM_CHAIN_ID, OPTIMISM],
     [BNB_CHAIN_ID, BNB],
+    [XDC_CHAIN_ID, XDC],
     [FUSE_CHAIN_ID, FUSE],
     [POLYGON_CHAIN_ID, POLYGON],
     [CELO_CHAIN_ID, CELO],

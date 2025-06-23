@@ -10,6 +10,7 @@ import {
   OPTIMISM_CHAIN_ID,
   POLYGON_CHAIN_ID,
   SEPOLIA_CHAIN_ID,
+  XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
 import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
 
@@ -143,7 +144,7 @@ export const ledgerConfig: {
     keys: {},
   },
   [HOLESKY_CHAIN_ID]: {
-    url: "https://api-holesky.etherscan.io/",
+    url: "https://api-holesky.etherscan.io",
     nativeToken: {
       name: "Holesky",
       decimals: 18,
@@ -171,7 +172,7 @@ export const ledgerConfig: {
     },
   },
   [SEPOLIA_CHAIN_ID]: {
-    url: "https://api-sepolia.etherscan.io/",
+    url: "https://api-sepolia.etherscan.io",
     nativeToken: {
       name: "Sepolia",
       decimals: 18,
@@ -181,6 +182,19 @@ export const ledgerConfig: {
       tokentx: process.env.LEDGER_ETH_KEY1,
       txlist: process.env.LEDGER_ETH_KEY2,
       txlistinternal: process.env.LEDGER_ETH_KEY3,
+    },
+  },
+  [XDC_CHAIN_ID]: {
+    url: "https://api.etherscan.io/v2/",
+    nativeToken: {
+      name: "XDC",
+      decimals: 18,
+      symbol: "XDC",
+    },
+    keys: {
+      tokentx: process.env.LEDGER_XDC_KEY1,
+      txlist: process.env.LEDGER_XDC_KEY2,
+      txlistinternal: process.env.LEDGER_XDC_KEY3,
     },
   },
 }

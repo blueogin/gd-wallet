@@ -1,5 +1,6 @@
 export const ETHEREUM_CHAIN_ID = 1 as const
 export const OPTIMISM_CHAIN_ID = 10 as const
+export const XDC_CHAIN_ID = 50 as const
 export const BNB_CHAIN_ID = 56 as const
 export const FUSE_CHAIN_ID = 122 as const
 export const POLYGON_CHAIN_ID = 137 as const

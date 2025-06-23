@@ -4,6 +4,7 @@ import { chunked, imap, izip } from "itertools"
 
 import { getProvider, isNativeToken, parseAmountBytes } from "ethers-utils"
 
+import { XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { EVM_FAMILY } from "@/chain/types"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 
@@ -16,10 +17,13 @@ export async function getAmounts(
   walletAddress: string,
 ): Promise<NormalizedAddressMap<Address, FixedNumber>> {
   const provider = getProvider(chainId)
-  const contract = new Contract(MULTICALL_ADDRESS, MULTICALL_ABI, provider)
+
+  const multicallAddress =
+    chainId === XDC_CHAIN_ID ? XDC_MULTICALL_ADDRESS : MULTICALL_ADDRESS
+  const contract = new Contract(multicallAddress, MULTICALL_ABI, provider)
 
   const callData = imap(tokens.keys(), (tokenAddress) =>
-    getCallData(tokenAddress, walletAddress),
+    getCallData(tokenAddress, walletAddress, multicallAddress),
   )
   const chunkedCallData = chunked(callData, MULTICALL_MAX_CALLS)
   const chunkedTokenAddresses = chunked(tokens.keys(), MULTICALL_MAX_CALLS)
@@ -66,10 +70,11 @@ export async function getAmounts(
 function getCallData(
   tokenAddress: string,
   walletAddress: string,
+  multicallAddress: string = MULTICALL_ADDRESS,
 ): readonly [string, string] {
   if (isNativeToken(tokenAddress)) {
     return [
-      MULTICALL_ADDRESS,
+      multicallAddress,
       BALANCE_INTERFACE.encodeFunctionData("getEthBalance", [walletAddress]),
     ] as const
   } else {
@@ -106,6 +111,7 @@ const BALANCE_INTERFACE = new Interface([
 const MULTICALL_MAX_CALLS = 100
 const MULTICALL_REQUIRE_SUCCESS = false
 const MULTICALL_ADDRESS = "0xcA11bde05977b3631167028862bE2a173976CA11"
+const XDC_MULTICALL_ADDRESS = "0x0B1795ccA8E4eC4df02346a082df54D437F8D9aF"
 const MULTICALL_ABI = [
   {
     inputs: [

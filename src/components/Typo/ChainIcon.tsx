@@ -1,5 +1,6 @@
 import Image from "next/image"
 
+import XdcIcon from "../Icons/networks/XDC.svg"
 import AllIcon from "../Icons/networks/all.svg"
 import BaseIcon from "../Icons/networks/base.svg"
 import Bitcoin from "../Icons/networks/bitcoin.svg"
@@ -28,6 +29,7 @@ import {
   SEPOLIA_CHAIN_ID,
   SOLANA_CHAIN_ID,
   SOLANA_DEVNET_CHAIN_ID,
+  XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
 
 export const getChainIcon = (chainId: number | null) => {
@@ -60,6 +62,8 @@ export const getChainIcon = (chainId: number | null) => {
     case SOLANA_CHAIN_ID:
     case SOLANA_DEVNET_CHAIN_ID:
       return SolanaIcon
+    case XDC_CHAIN_ID:
+      return XdcIcon
     default:
       return QuestionMarkIcon
   }

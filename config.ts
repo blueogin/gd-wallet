@@ -15,6 +15,7 @@ import {
   SEPOLIA_CHAIN_ID,
   SOLANA_CHAIN_ID,
   SOLANA_DEVNET_CHAIN_ID,
+  XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
 import type { TorusConfig } from "@/login/torus"
 
@@ -79,6 +80,7 @@ const lifiConfig = {
     BASE_CHAIN_ID,
     BITCOIN_CHAIN_ID,
     SOLANA_CHAIN_ID,
+    XDC_CHAIN_ID,
   ],
 }
 
@@ -106,6 +108,7 @@ const rpcUrls: RpcUrls = {
   [String(OPTIMISM_CHAIN_ID)]: process.env
     .NEXT_PUBLIC_OPTIMISM_RPC_URL as string,
   [String(BASE_CHAIN_ID)]: process.env.NEXT_PUBLIC_BASE_RPC_URL as string,
+  [String(XDC_CHAIN_ID)]: process.env.NEXT_PUBLIC_XDC_RPC_URL as string,
 }
 
 const solanaRpcsUrls: RpcUrls = {
