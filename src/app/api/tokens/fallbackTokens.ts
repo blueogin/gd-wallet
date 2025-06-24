@@ -1,4 +1,3 @@
-import { NormalizedAddressMap } from "./NormalizedAddressMap"
 import {
   BITCOIN_CHAIN_ID,
   BITCOIN_TESTNET_CHAIN_ID,
@@ -18,6 +17,7 @@ import {
   SOLANA_NATIVE_ADDRESS,
   ZERO_ADDRESS,
 } from "@/ethers-utils"
+import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 import { TokenInfo } from "@/tokens/types"
 
 type ChainId = number

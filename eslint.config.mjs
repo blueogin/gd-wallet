@@ -13,6 +13,7 @@ const eslintConfig = [
     rules: {
       "@next/next/no-html-link-for-pages": "off",
       "react/react-in-jsx-scope": "off",
+      "jest/valid-expect": 0
     },
   }),
 ]
