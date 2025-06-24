@@ -86,7 +86,6 @@ const lifiConfig = {
 
 const alchemyConfig = {
   // This is the chainIds that use Alchemy as RPC
-  clientApiKey: process.env.NEXT_PUBLIC_ALCHEMY_CLIENT_API_KEY as string,
   chainIds: [
     ETHEREUM_CHAIN_ID,
     POLYGON_CHAIN_ID,

@@ -68,7 +68,7 @@ export const SVMDialogDetails = ({
               )
             }
             const mint = address(selectedToken.address)
-            const tokenProgram = await chainProvider.getTokenProgramForMint(
+            const tokenProgram = chainProvider.getTokenProgramForMint(
               source,
               mint,
             )

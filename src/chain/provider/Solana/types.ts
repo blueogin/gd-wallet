@@ -34,7 +34,7 @@ export type SolanaProvider = ChainProvider & {
     amount: bigint,
   ) => Promise<Transaction>
 
-  getTokenProgramForMint: (source: Address, mint: Address) => Promise<Address>
+  getTokenProgramForMint: (source: Address, mint: Address) => Address
 
   getAtaCreationCost: (
     destination: Address,

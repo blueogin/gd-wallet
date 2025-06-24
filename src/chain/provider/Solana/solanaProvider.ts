@@ -21,14 +21,13 @@ import {
   getCreateAssociatedTokenIdempotentInstruction,
   getTransferInstruction,
 } from "gill/programs/token"
-import { z } from "zod"
 
 import { confirmTransaction } from "./solanaUtils"
 import { SUPPORTED_FAMILIES, SolanaProvider } from "./types"
 import { SOLANA_CHAIN_ID, SOLANA_DEVNET_CHAIN_ID } from "@/chain/chain-ids"
 import { SOLANA_DEVNET_FAMILY, SOLANA_FAMILY } from "@/chain/types"
 import { config } from "@/config"
-import { parseAmount, parseAmountBytes } from "@/ethers-utils"
+import { parseAmount } from "@/ethers-utils"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 
 const getUrlOrMoniker = (family: SUPPORTED_FAMILIES) => {
@@ -40,18 +39,6 @@ const getUrlOrMoniker = (family: SUPPORTED_FAMILIES) => {
   }
 }
 
-const AlchemyPortfolioResponseSchema = z.object({
-  data: z.object({
-    tokens: z.array(
-      z.object({
-        address: z.string(),
-        tokenAddress: z.string().nullable(),
-        tokenBalance: z.string(),
-      }),
-    ),
-  }),
-})
-
 export const getSolanaProvider = (
   family: SUPPORTED_FAMILIES,
 ): SolanaProvider => {
@@ -59,6 +46,8 @@ export const getSolanaProvider = (
     urlOrMoniker: getUrlOrMoniker(family),
   })
   const { rpc } = SolanaClient
+
+  const mintToProgramMap = new Map<Address, Address>()
 
   return {
     family,
@@ -70,94 +59,54 @@ export const getSolanaProvider = (
         family,
       )
 
-      // Alchemy api currently not supported for devnet, so here only native is fetched
-      if (family === SOLANA_DEVNET_FAMILY) {
-        for (const token of tokensOfChain.values()) {
-          try {
-            if (tokensOfChain.native?.isEqual(token)) {
-              const { value } = await rpc.getBalance(address as Address).send()
-              if (value > 0) {
-                const amount = parseAmount(value, token.decimals)
-                amountsForChain.set(token.address, amount)
-              }
-            } else {
-              const response = await rpc
-                .getTokenAccountsByOwner(
-                  address as Address,
-                  { mint: token.address as Address },
-                  { encoding: "jsonParsed" },
-                )
-                .send()
-              if (response.value.length === 0) {
-                continue
-              }
-              const parsedTokenAmount =
-                response.value[0].account.data.parsed.info.tokenAmount
-              const amount = parseAmount(
-                parsedTokenAmount.amount,
-                parsedTokenAmount.decimals,
-              )
-              amountsForChain.set(token.address, amount)
-            }
-          } catch (error) {
-            console.warn(
-              `Error fetching token balance for ${token.address} on Solana:`,
-              error,
-            )
+      const [
+        solanaBalanceResponse,
+        tokenAccountsResponse,
+        tokenAccounts22Response,
+      ] = await Promise.all([
+        rpc.getBalance(address as Address).send(),
+        rpc
+          .getTokenAccountsByOwner(
+            address as Address,
+            { programId: TOKEN_PROGRAM_ADDRESS },
+            { encoding: "jsonParsed" },
+          )
+          .send(),
+        rpc
+          .getTokenAccountsByOwner(
+            address as Address,
+            { programId: TOKEN_2022_PROGRAM_ADDRESS },
+            { encoding: "jsonParsed" },
+          )
+          .send(),
+      ])
+
+      const solanaNative = tokensOfChain.native
+      if (solanaNative && solanaBalanceResponse.value > 0) {
+        const amount = parseAmount(
+          solanaBalanceResponse.value,
+          solanaNative.decimals,
+        )
+        amountsForChain.set(solanaNative.address, amount)
+      }
+
+      const combined = [
+        ...tokenAccountsResponse.value,
+        ...tokenAccounts22Response.value,
+      ]
+      for (const tokenAccount of combined) {
+        if (tokenAccount.account.data.program === "spl-token") {
+          const { mint, tokenAmount } = tokenAccount.account.data.parsed.info
+
+          if (tokensOfChain.get(mint) === undefined) {
+            console.debug("Token not in tokensOfChain", mint, tokenAmount)
             continue
           }
-        }
-      } else {
-        const url = `https://api.g.alchemy.com/data/v1/${config.alchemyConfig.clientApiKey}/assets/tokens/balances/by-address`
-        try {
-          const response = await fetch(url, {
-            method: "POST",
-            headers: {
-              Accept: "application/json",
-            },
-            body: JSON.stringify({
-              addresses: [
-                {
-                  address,
-                  networks: ["solana-mainnet"],
-                },
-              ],
-              includeNativeTokens: true,
-            }),
-          })
-          if (!response.ok) {
-            console.error("Failed to fetch data from alchemy", response)
-            return amountsForChain
-          }
-          const parsedAlchemyResult = AlchemyPortfolioResponseSchema.safeParse(
-            await response.json(),
-          )
-          if (!parsedAlchemyResult.success) {
-            console.error(
-              "Error parsing data from alchemy",
-              parsedAlchemyResult.error,
-            )
-            return amountsForChain
-          }
-          for (const token of parsedAlchemyResult.data.data.tokens) {
-            if (!token.tokenBalance) {
-              continue
-            }
-            const tokenOfChain = token.tokenAddress
-              ? tokensOfChain.get(token.tokenAddress)
-              : tokensOfChain.native
-            if (tokenOfChain) {
-              const balance = parseAmountBytes(
-                token.tokenBalance,
-                tokenOfChain.decimals,
-              )
-              if (!balance.isZero()) {
-                amountsForChain.set(tokenOfChain.address, balance)
-              }
-            }
-          }
-        } catch (error) {
-          console.error(error)
+
+          mintToProgramMap.set(mint, tokenAccount.account.owner)
+
+          const amount = parseAmount(tokenAmount.amount, tokenAmount.decimals)
+          amountsForChain.set(mint, amount)
         }
       }
       return amountsForChain
@@ -239,30 +188,14 @@ export const getSolanaProvider = (
       return compileTransaction(tx)
     },
 
-    getTokenProgramForMint: async (source, mint) => {
-      const response = await rpc
-        .getTokenAccountsByOwner(
-          source,
-          {
-            mint,
-          },
-          { encoding: "base64" },
+    getTokenProgramForMint: (source, mint) => {
+      const program = mintToProgramMap.get(mint)
+      if (!program) {
+        throw new Error(
+          `No token program found for mint ${mint} owned by ${source}`,
         )
-        .send()
-
-      for (const account of response.value) {
-        const { owner, lamports } = account.account
-        if (
-          lamports > 0 &&
-          (owner === TOKEN_PROGRAM_ADDRESS ||
-            owner === TOKEN_2022_PROGRAM_ADDRESS)
-        ) {
-          return owner
-        }
       }
-      throw new Error(
-        `No token program found for mint ${mint} owned by ${source}`,
-      )
+      return program
     },
 
     getBaseFee: async (tx) => {
