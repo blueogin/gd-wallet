@@ -24,6 +24,7 @@ export const ETHEREUM: Chain = {
   family: "EVM",
   name: "Ethereum",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) => `https://etherscan.io/tx/${txHash}`,
 }
 
 export const OPTIMISM: Chain = {
@@ -31,6 +32,8 @@ export const OPTIMISM: Chain = {
   family: "EVM",
   name: "Optimism",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) =>
+    `https://optimistic.etherscan.io/tx/${txHash}`,
 }
 
 export const XDC: Chain = {
@@ -38,6 +41,7 @@ export const XDC: Chain = {
   family: "EVM",
   name: "XDC",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) => `https://xdcscan.com/tx/${txHash}`,
 }
 
 export const BNB: Chain = {
@@ -45,6 +49,7 @@ export const BNB: Chain = {
   family: "EVM",
   name: "BNB",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) => `https://bscscan.com/tx/${txHash}`,
 }
 
 export const FUSE: Chain = {
@@ -52,6 +57,7 @@ export const FUSE: Chain = {
   family: "EVM",
   name: "Fuse",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) => `https://explorer.fuse.io/tx/${txHash}`,
 }
 
 export const POLYGON: Chain = {
@@ -59,6 +65,7 @@ export const POLYGON: Chain = {
   family: "EVM",
   name: "Polygon",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) => `https://polygonscan.com/tx/${txHash}`,
 }
 
 export const BASE: Chain = {
@@ -66,6 +73,7 @@ export const BASE: Chain = {
   family: "EVM",
   name: "Base",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) => `https://basescan.org/tx/${txHash}`,
 }
 
 export const CELO: Chain = {
@@ -73,6 +81,7 @@ export const CELO: Chain = {
   family: "EVM",
   name: "Celo",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) => `https://celoscan.io/tx/${txHash}`,
 }
 
 export const HOLESKY: Chain = {
@@ -80,6 +89,8 @@ export const HOLESKY: Chain = {
   family: "EVM",
   name: "Holesky",
   isTestnet: true,
+  toExplorerUrl: (txHash: string) =>
+    `https://holesky.etherscan.io/tx/${txHash}`,
 }
 
 export const SEPOLIA: Chain = {
@@ -87,6 +98,8 @@ export const SEPOLIA: Chain = {
   family: "EVM",
   name: "Sepolia",
   isTestnet: true,
+  toExplorerUrl: (txHash: string) =>
+    `https://sepolia.etherscan.io/tx/${txHash}`,
 }
 
 export const DOGE: Chain = {
@@ -94,6 +107,8 @@ export const DOGE: Chain = {
   family: "DOGE",
   name: "Doge",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) =>
+    `https://blockexplorer.one/dogecoin/mainnet/tx/${txHash}`,
 }
 
 export const DOGE_TESTNET: Chain = {
@@ -101,6 +116,8 @@ export const DOGE_TESTNET: Chain = {
   family: "DOGE_TESTNET",
   name: "Doge Testnet",
   isTestnet: true,
+  toExplorerUrl: (txHash: string) =>
+    `https://blockexplorer.one/dogecoin/testnet/tx/${txHash}`,
 }
 
 export const BITCOIN: Chain = {
@@ -108,6 +125,7 @@ export const BITCOIN: Chain = {
   family: "BTC",
   name: "Bitcoin",
   isTestnet: false,
+  toExplorerUrl: (txHash: string) => `https://mempool.space/tx/${txHash}`,
 }
 
 export const BITCOIN_TESTNET: Chain = {
@@ -115,6 +133,8 @@ export const BITCOIN_TESTNET: Chain = {
   family: "BTC_TESTNET",
   name: "Bitcoin Testnet",
   isTestnet: true,
+  toExplorerUrl: (txHash: string) =>
+    `https://mempool.space/testnet/tx/${txHash}`,
 }
 
 export const SOLANA: Chain = {
@@ -122,6 +142,7 @@ export const SOLANA: Chain = {
   family: "SOLANA",
   name: "Solana",
   isTestnet: true,
+  toExplorerUrl: (txHash: string) => `https://explorer.solana.com/tx/${txHash}`,
 }
 
 export const SOLANA_DEVNET: Chain = {
@@ -129,6 +150,8 @@ export const SOLANA_DEVNET: Chain = {
   family: "SOLANA_DEVNET",
   name: "Solana Devnet",
   isTestnet: true,
+  toExplorerUrl: (txHash: string) =>
+    `https://explorer.solana.com/tx/${txHash}?cluster=devnet`,
 }
 
 export const ALL = Object.freeze(

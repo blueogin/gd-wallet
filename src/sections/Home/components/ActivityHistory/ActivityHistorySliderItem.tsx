@@ -5,6 +5,7 @@ import useSWRImmutable from "swr/immutable"
 import { formatUnits } from "ethers-utils"
 
 import { ActivityHistoryItem } from "./ActivityHistoryItem"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { CopyButtonBW } from "@/components/Form/Button/Button"
 import { Questionmark } from "@/components/Icons"
@@ -39,7 +40,6 @@ export async function getTransactionGasPrice([txHash, chainId]: [
 
 export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
   const [copiedFrom, onClipboardCopyFrom] = useClipboardCopy(sliderItem.from)
-
   const [copiedTxHash, onClipboardCopyTxHash] = useClipboardCopy(
     sliderItem.txHash,
   )
@@ -66,6 +66,8 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
   const displayedGasFee =
     sliderItem.gas ??
     (fetchedGas && formatUnits(fetchedGas, sliderItem.nativeToken?.decimals))
+
+  const chain = AVAILABLE_CHAINS.get(sliderItem.chainId)
 
   return (
     <div className="divide-y divide-gray-2 px-1 text-sm">
@@ -124,9 +126,14 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
         </SliderRow>
       ) : null}
       <SliderRow label="TxHash">
-        <div className="break-all w-44 text-xs">
+        <a
+          className="break-all w-44 text-xs"
+          href={chain?.toExplorerUrl(sliderItem.txHash)}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {truncateString(sliderItem.txHash, 20, 20)}
-        </div>
+        </a>
         <div className="h-8 w-8">
           <CopyButtonBW
             onClick={onClipboardCopyTxHash}

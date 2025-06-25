@@ -29,6 +29,7 @@ export type Chain = {
   name: string
   logoUrl?: string
   isTestnet: boolean
+  toExplorerUrl: (txHash: string) => string
 }
 
 export type ChainProvider = {
