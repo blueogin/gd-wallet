@@ -31,6 +31,7 @@ export type HomeTranslations = {
   activity: string
   allTokens: string
   noActivity: string
+  comingSoon: string
 }
 
 export type GoodDollarTranslations = {

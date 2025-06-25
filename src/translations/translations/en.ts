@@ -31,6 +31,7 @@ const en: TypedTranslations = {
     activity: "Activity",
     allTokens: "All",
     noActivity: "No activity found...",
+    comingSoon: "Coming soon...",
   },
   gooddollar: {
     title: "GoodDollar",

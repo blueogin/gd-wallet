@@ -31,6 +31,7 @@ const da: TypedTranslations = {
     activity: "Aktivitet",
     allTokens: "Alle",
     noActivity: "Ingen aktivitet fundet...",
+    comingSoon: "Kommer snart...",
   },
   gooddollar: {
     title: "GoodDollar",

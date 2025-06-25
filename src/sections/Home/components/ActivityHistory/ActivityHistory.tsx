@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useCallback, useMemo, useState } from "react"
 
 import { CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
@@ -11,8 +12,16 @@ import { SliderItem } from "./ActivityHistorySliderItem"
 import { ChainSelectorSliderRow } from "./ChainSelectorSliderRow"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
-import { AVAILABLE_CHAINS_IDS, getChainName } from "@/chain/chains"
+import {
+  CELO_CHAIN_ID,
+  SOLANA_CHAIN_ID,
+  SOLANA_DEVNET_CHAIN_ID,
+} from "@/chain/chain-ids"
+import {
+  AVAILABLE_CHAINS,
+  AVAILABLE_CHAINS_IDS,
+  getChainName,
+} from "@/chain/chains"
 import { ArrowDown } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
@@ -21,6 +30,11 @@ import { useLedger } from "@/hooks/useLedger"
 import { Tx, TxDirection } from "@/hooks/useLedger/types"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+
+const unsupportedChains: Readonly<number[]> = [
+  SOLANA_CHAIN_ID,
+  SOLANA_DEVNET_CHAIN_ID,
+] as const
 
 export const ActivityHistory = () => {
   const [selectedChainId, setSelectedChainId] = useState<number | null>(null)
@@ -133,8 +147,10 @@ export const ActivityHistory = () => {
     //Undefined is used to represent all chains
     return [
       null,
-      ...AVAILABLE_CHAINS_IDS.filter((chainId) =>
-        normalizedTransactions.some((e) => e.chainId === chainId),
+      ...AVAILABLE_CHAINS_IDS.filter(
+        (chainId) =>
+          unsupportedChains.includes(chainId) ||
+          normalizedTransactions.some((e) => e.chainId === chainId),
       ),
     ]
   }, [normalizedTransactions])
@@ -152,6 +168,30 @@ export const ActivityHistory = () => {
       </div>
     )
   }
+
+  // Temporary solution for unsupported chains while waiting for Alchemy and Tatum to support Solana
+  const [scanTextExternal, scanLinkExternal] = useMemo(() => {
+    if (
+      selectedChainId &&
+      addresses &&
+      unsupportedChains.includes(selectedChainId)
+    ) {
+      const chain = AVAILABLE_CHAINS.get(selectedChainId)
+      switch (chain?.family) {
+        case "SOLANA":
+          return [
+            "solscan.io",
+            `https://solscan.io/account/${addresses.get(chain.family)}`,
+          ]
+        case "SOLANA_DEVNET":
+          return [
+            "explorer.solana.com (DEVNET)",
+            `https://explorer.solana.com/address/${addresses.get(chain.family)}?cluster=devnet`,
+          ]
+      }
+    }
+    return [null, null]
+  }, [addresses, selectedChainId])
 
   return (
     <div className="h-full">
@@ -178,8 +218,20 @@ export const ActivityHistory = () => {
         <div style={{ marginTop: "20%" }}>
           <LoadingSpinner />
         </div>
-      ) : multiChainLedger?.length > 0 ? (
+      ) : normalizedTransactionFilteredBySelectedChain.length > 0 ? (
         <ActivityList />
+      ) : scanLinkExternal && scanTextExternal ? (
+        <div className="text-center py-4 text-white">
+          <div className="mb-2">{translations.home.comingSoon}</div>
+          <Link
+            prefetch={false}
+            href={scanLinkExternal}
+            target="_blank"
+            className="text-white underline font-bold"
+          >
+            {scanTextExternal}
+          </Link>
+        </div>
       ) : (
         <div className="text-white text-center">
           {translations.home.noActivity}
