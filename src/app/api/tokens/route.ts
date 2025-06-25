@@ -5,6 +5,7 @@ import { NextResponse } from "next/server"
 import { modifyLiFiResponse } from "./lifitUtils"
 import { config } from "@/config"
 import { lifiChainsStore } from "@/stores/lifiChainsStore"
+import { updateCache } from "../storage/vercelStorage"
 
 export const dynamic = "force-static"
 export const revalidate = 3600
@@ -31,6 +32,8 @@ export async function GET() {
     }
     const lifiParsedResponse = (await liFiAPIResponse.json()) as TokensResponse
     const res = await modifyLiFiResponse(lifiParsedResponse)
+
+    updateCache(lifiParsedResponse, config.env === "development" || config.env === "test")
 
     return NextResponse.json(res, {
       headers: {

@@ -49,3 +49,5 @@ yarn-error.log*
 # Nix
 .direnv/
 .devenv/
+.env*.local
+src/app/api/storage/local_cache.json
