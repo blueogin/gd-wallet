@@ -38,6 +38,7 @@ export const SVMDialogDetails = ({
   const [baseFeeLamports, setBaseFeeLamports] = useState<bigint>()
   const [computeUnits, setComputeUnits] = useState<bigint>()
   const [ataFeeLamports, setAtaFeeLamports] = useState<bigint>()
+  const [refreshCounter, setRefreshCounter] = useState(0)
 
   useEffect(() => {
     setIsValid(false)
@@ -59,6 +60,7 @@ export const SVMDialogDetails = ({
             const amountLamports = lamports(
               parseUnits(amount, selectedToken.decimals),
             )
+
             if (isNativeToken(selectedToken.address)) {
               setAtaFeeLamports(BigInt(0))
               return chainProvider.createSendSolTransaction(
@@ -87,6 +89,15 @@ export const SVMDialogDetails = ({
             )
           }
 
+          //Solana transactions has to be submitted within ~90seconds of their creation (as they refer a blockhash), so we need to ensure its freshness
+          const timeout = setTimeout(() => {
+            setBaseFeeLamports(undefined)
+            setComputeUnits(undefined)
+            setAtaFeeLamports(undefined)
+            setIsValid(false)
+            setRefreshCounter((prev) => prev + 1)
+          }, 60_000)
+
           createTransaction().then(async (tx) => {
             const baseFeeLamports = await chainProvider.getBaseFee(tx)
             setBaseFeeLamports(baseFeeLamports)
@@ -104,7 +115,7 @@ export const SVMDialogDetails = ({
             setIsValid(true)
             setSubmitTransaction(signAndBroadcastTransaction)
           })
-          return
+          return () => clearTimeout(timeout)
         default:
           console.error(
             "Fatal error: unsupported chain type",
@@ -113,6 +124,7 @@ export const SVMDialogDetails = ({
       }
     }
   }, [
+    refreshCounter,
     selectedToken,
     sessionSnap,
     toAddress,
