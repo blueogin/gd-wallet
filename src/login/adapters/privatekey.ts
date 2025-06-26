@@ -17,6 +17,8 @@ import { dogeNetwork, dogeTestNetwork } from "./bitcoinNetworks"
 import { config } from "@/config"
 import { DerivationPaths } from "@/utils/derivationPaths"
 
+const ED25519_ALGORITHM_IDENTIFIER = Object.freeze({ name: "Ed25519" })
+
 const ECPair = ECPairFactory(ecc)
 export const validator = (
   pubkey: Buffer,
@@ -72,14 +74,12 @@ const solanaSigner = async (
   return getTransactionEncoder().encode(signedTx)
 }
 
-const hasED25519Support = async () => {
+const hasEd25519Support = async () => {
   try {
     await crypto.subtle.importKey(
       "raw",
       new Uint8Array(Array(32).fill(0)),
-      {
-        name: "ED25519",
-      },
+      ED25519_ALGORITHM_IDENTIFIER,
       false,
       [],
     )
@@ -98,8 +98,9 @@ const createKeyPairSignerWithFallback = async (privateKey: Buffer) => {
   secretKey.set(privateKey)
   secretKey.set(publicKey, 32)
 
-  const shouldPolyfill = !(await hasED25519Support())
+  const shouldPolyfill = !(await hasEd25519Support())
   if (shouldPolyfill) {
+    console.log("Polyfilling ed25519 support for Solana")
     const { install } = await import("@solana/webcrypto-ed25519-polyfill")
     install()
   }
