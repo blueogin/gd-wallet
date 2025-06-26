@@ -141,7 +141,7 @@ export const SOLANA: Chain = {
   id: SOLANA_CHAIN_ID,
   family: "SOLANA",
   name: "Solana",
-  isTestnet: true,
+  isTestnet: false,
   toExplorerUrl: (txHash: string) => `https://explorer.solana.com/tx/${txHash}`,
 }
 

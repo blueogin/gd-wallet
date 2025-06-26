@@ -104,9 +104,10 @@ export const getSolanaProvider = (
           }
 
           mintToProgramMap.set(mint, tokenAccount.account.owner)
-
           const amount = parseAmount(tokenAmount.amount, tokenAmount.decimals)
-          amountsForChain.set(mint, amount)
+          if (amount.gt(FixedNumber.fromValue(0))) {
+            amountsForChain.set(mint, amount)
+          }
         }
       }
       return amountsForChain

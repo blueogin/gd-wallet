@@ -109,6 +109,11 @@ export default function RouteSlider() {
         throw new Error(translations.swap.errors.targetChainNotSupported)
       }
 
+      // TODO : Can not swap from Solana to other chains currently
+      if (originChain.family === "SOLANA" && targetChain.family !== "SOLANA") {
+        throw new Error(translations.swap.errors.targetChainNotSupported)
+      }
+
       const amountWei = parseUnits(fromAmount.toString(), origin.decimals)
       try {
         const { routes } = await getRoutes({
