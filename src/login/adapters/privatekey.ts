@@ -1,10 +1,11 @@
 import * as ecc from "@bitcoin-js/tiny-secp256k1-asmjs"
 import * as bitcoin from "bitcoinjs-lib"
 import ECPairFactory, { ECPairInterface } from "ecpair"
+import { derivePath, getPublicKey } from "ed25519-hd-key"
 import { Wallet } from "ethers/wallet"
 import {
   ReadonlyUint8Array,
-  createKeyPairSignerFromPrivateKeyBytes,
+  createKeyPairSignerFromBytes,
   getTransactionDecoder,
   getTransactionEncoder,
   signTransaction,
@@ -71,16 +72,38 @@ const solanaSigner = async (
   return getTransactionEncoder().encode(signedTx)
 }
 
-//TODO Issues with Firefox
-const createKeyPairSignerWithPolyfillFallback = async (privateKey: Buffer) => {
+const hasED25519Support = async () => {
   try {
-    return await createKeyPairSignerFromPrivateKeyBytes(privateKey)
-  } catch {
-    console.log("installing polyfill for ed25519")
+    await crypto.subtle.importKey(
+      "raw",
+      new Uint8Array(Array(32).fill(0)),
+      {
+        name: "ED25519",
+      },
+      false,
+      [],
+    )
+    return true
+  } catch (error) {
+    if (error instanceof Error && error.name === "NotSupportedError") {
+      return false
+    }
+    throw error
+  }
+}
+
+const createKeyPairSignerWithFallback = async (privateKey: Buffer) => {
+  const secretKey = new Uint8Array(64)
+  const publicKey = getPublicKey(privateKey, false)
+  secretKey.set(privateKey)
+  secretKey.set(publicKey, 32)
+
+  const shouldPolyfill = !(await hasED25519Support())
+  if (shouldPolyfill) {
     const { install } = await import("@solana/webcrypto-ed25519-polyfill")
     install()
-    return createKeyPairSignerFromPrivateKeyBytes(privateKey)
   }
+  return await createKeyPairSignerFromBytes(secretKey)
 }
 
 export const getPrivateKeySession = async (
@@ -119,13 +142,11 @@ export const getPrivateKeySession = async (
     throw new Error("Could not derive DOGE private key")
   }
 
-  const solanaPrivKey = root.derive(DerivationPaths["SOLANA"]).privateKey
-  if (!solanaPrivKey) {
-    throw new Error("Could not derive Solana private key")
-  }
+  //Use ED25519 HD Key to derive Solana private key
+  const solanaPrivKey = derivePath(DerivationPaths["SOLANA"], masterSeed).key
 
   const solanaKeyPairSigner =
-    await createKeyPairSignerWithPolyfillFallback(solanaPrivKey)
+    await createKeyPairSignerWithFallback(solanaPrivKey)
 
   const signer: ISigner = {
     EVM: evmWallet,
@@ -194,15 +215,12 @@ export const getPrivateKeySession = async (
     }
   }
 
-  const solanaTestPrivKey = root.derive(
+  const solanaTestPrivKey = derivePath(
     DerivationPaths["SOLANA_DEVNET"],
-  ).privateKey
-  if (!solanaTestPrivKey) {
-    throw new Error("Could not derive Solana Devnet private key")
-  }
-
+    masterSeed,
+  ).key
   const solanaDevnetKeyPairSigner =
-    await createKeyPairSignerWithPolyfillFallback(solanaTestPrivKey)
+    await createKeyPairSignerWithFallback(solanaTestPrivKey)
   signer.SOLANA_DEVNET = {
     address: solanaDevnetKeyPairSigner.address,
     signTransaction: async (tx) =>

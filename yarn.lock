@@ -6242,7 +6242,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cipher-base@npm:^1.0.1":
+"cipher-base@npm:^1.0.1, cipher-base@npm:^1.0.3":
   version: 1.0.6
   resolution: "cipher-base@npm:1.0.6"
   dependencies:
@@ -6468,6 +6468,20 @@ __metadata:
     ripemd160: "npm:^2.0.1"
     sha.js: "npm:^2.4.0"
   checksum: 10c0/d402e60e65e70e5083cb57af96d89567954d0669e90550d7cec58b56d49c4b193d35c43cec8338bc72358198b8cbf2f0cac14775b651e99238e1cf411490f915
+  languageName: node
+  linkType: hard
+
+"create-hmac@npm:1.1.7":
+  version: 1.1.7
+  resolution: "create-hmac@npm:1.1.7"
+  dependencies:
+    cipher-base: "npm:^1.0.3"
+    create-hash: "npm:^1.1.0"
+    inherits: "npm:^2.0.1"
+    ripemd160: "npm:^2.0.0"
+    safe-buffer: "npm:^5.0.1"
+    sha.js: "npm:^2.4.8"
+  checksum: 10c0/24332bab51011652a9a0a6d160eed1e8caa091b802335324ae056b0dcb5acbc9fcf173cf10d128eba8548c3ce98dfa4eadaa01bd02f44a34414baee26b651835
   languageName: node
   linkType: hard
 
@@ -6861,6 +6875,16 @@ __metadata:
     typeforce: "npm:^1.18.0"
     wif: "npm:^2.0.6"
   checksum: 10c0/206a3c9af725416e6e91515278259319d88c880cf067c4e4d275fee5e746064cc5bc6279bdb2f87a9218ef25dd82921422d05e0952d4b41c8e91c070c504aa70
+  languageName: node
+  linkType: hard
+
+"ed25519-hd-key@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "ed25519-hd-key@npm:1.3.0"
+  dependencies:
+    create-hmac: "npm:1.1.7"
+    tweetnacl: "npm:1.0.3"
+  checksum: 10c0/8fb2fa9a9cb90bfbd0261b1f14f2f6367c98c51d0d5b9045df6e95634372493c59fc162dd1c584f569717fc18c23067a570edc3f48506d644c81eb8fde90c1b2
   languageName: node
   linkType: hard
 
@@ -8264,9 +8288,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gill@npm:^0.10.1":
-  version: 0.10.1
-  resolution: "gill@npm:0.10.1"
+"gill@npm:^0.10.2":
+  version: 0.10.2
+  resolution: "gill@npm:0.10.2"
   dependencies:
     "@solana-program/address-lookup-table": "npm:^0.7.0"
     "@solana-program/compute-budget": "npm:^0.8.0"
@@ -8278,7 +8302,7 @@ __metadata:
     "@solana/transaction-confirmation": "npm:^2.1.1"
   peerDependencies:
     typescript: ">=5"
-  checksum: 10c0/acf2c947ed30787a0fb98f88fe67acd756a4e1677562f52a40d782690e581f1c9ec25d177dd214816db6272c99f90fdefec7dc2062ff7dde029292f3b242656a
+  checksum: 10c0/2fd91d4a2910f2d2b6804b6efa2a3c577ddfdc59000e22068160518a9a8d5479d676f59ecf3d86b71e3912d648ef9b2780e8a45d949efc83afb1c4c34bad269d
   languageName: node
   linkType: hard
 
@@ -8400,6 +8424,7 @@ __metadata:
     autoprefixer: "npm:^10.4.21"
     bitcoinjs-lib: "npm:^6.1.7"
     ecpair: "npm:^v2.1.0"
+    ed25519-hd-key: "npm:^1.3.0"
     eslint: "npm:^9.29.0"
     eslint-config-next: "npm:^15.3.4"
     eslint-config-prettier: "npm:^10.1.5"
@@ -8407,7 +8432,7 @@ __metadata:
     eslint-plugin-valtio: "npm:^0.8.0"
     ethers: "npm:^6.14.3"
     ethers-multicall-provider: "npm:^6.5.0"
-    gill: "npm:^0.10.1"
+    gill: "npm:^0.10.2"
     hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.7"
     itertools: "npm:^2.4.1"
@@ -12116,7 +12141,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ripemd160@npm:^2.0.1, ripemd160@npm:^2.0.2":
+"ripemd160@npm:^2.0.0, ripemd160@npm:^2.0.1, ripemd160@npm:^2.0.2":
   version: 2.0.2
   resolution: "ripemd160@npm:2.0.2"
   dependencies:
@@ -12408,7 +12433,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sha.js@npm:^2.4.0":
+"sha.js@npm:^2.4.0, sha.js@npm:^2.4.8":
   version: 2.4.11
   resolution: "sha.js@npm:2.4.11"
   dependencies:
@@ -13517,6 +13542,13 @@ __metadata:
   version: 2.8.1
   resolution: "tslib@npm:2.8.1"
   checksum: 10c0/9c4759110a19c53f992d9aae23aac5ced636e99887b51b9e61def52611732872ff7668757d4e4c61f19691e36f4da981cd9485e869b4a7408d689f6bf1f14e62
+  languageName: node
+  linkType: hard
+
+"tweetnacl@npm:1.0.3":
+  version: 1.0.3
+  resolution: "tweetnacl@npm:1.0.3"
+  checksum: 10c0/069d9df51e8ad4a89fbe6f9806c68e06c65be3c7d42f0701cc43dba5f0d6064686b238bbff206c5addef8854e3ce00c643bff59432ea2f2c639feab0ee1a93f9
   languageName: node
   linkType: hard
 
