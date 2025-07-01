@@ -21,6 +21,18 @@ type NewsStreamConfig = {
   tag?: string
 }
 
+type VercelConfig = {
+  storage: {
+    baseUrl: string
+  }
+}
+
+export const newVercelConfig: VercelConfig = {
+  storage: {
+    baseUrl: process.env.BLOB_STORAGE_VERCEL_URL as string
+  }
+}
+
 export const newsStreamConfig: NewsStreamConfig = {
   origin: process.env.GOODDOLLAR_FEED_ORIGIN ?? "GoodDollar",
   context: process.env.GOODDOLLAR_FEED_CTX as string,

@@ -1,42 +1,116 @@
 import { Token, TokensResponse } from "@lifi/sdk"
-
 import { BNB_CHAIN_ID, CELO_CHAIN_ID, DOGE_CHAIN_ID } from "@/chain/chain-ids"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { CELO_ADDRESS, DOGE_NATIVE_ADDRESS, ZERO_ADDRESS } from "@/ethers-utils"
+import { TokensResponseWithTimestamps } from "./route"
+import { getFileFromStorage } from "../storage/vercelStorage"
 import { getGoodDollarPrice } from "@/app/api/tokens/onChainGoodDollarPrice"
 import { BLACKLIST_TOKENS } from "./blacklistTokens"
 import { FALLBACK_TOKENS } from "./fallbackTokens"
 
+export const MS_IN_AN_HOUR = 3_600_000
+export const MS_IN_A_DAY = 24 * MS_IN_AN_HOUR
+
 export const modifyLiFiResponse = async (
-  tokensFromLifi: TokensResponse,
-): Promise<TokensResponse> => {
-  const res: TokensResponse = { tokens: {} }
-  removeNotAvailableChains(tokensFromLifi, res)
-  applyBlacklist(res)
-  await addFallbackTokens(tokensFromLifi, res)
+  tokensFromLifi: TokensResponse
+): Promise<TokensResponseWithTimestamps> => {
+
+  const tokensInCache = await getFileFromStorage<TokensResponseWithTimestamps>()
+  const merged = mergeChainsWithCache(tokensInCache, tokensFromLifi)
+  const withOnlyAvailableChains = removeNotAvailableChains(merged)
+  const withFallbackTokens = await addFallbackTokens(withOnlyAvailableChains)
+  const withoutBlacklistedTokens = applyBlacklist(withFallbackTokens)
+  const withoutStalePrice = stripPricesForOldChains(withoutBlacklistedTokens, tokensInCache)
+
+  return withoutStalePrice
+}
+
+function mergeChainsWithCache(cachedTokens: TokensResponseWithTimestamps | null, freshData: TokensResponse): TokensResponseWithTimestamps {
+  const now = Date.now()
+  const res: TokensResponseWithTimestamps = { tokens: {}, chainUpdateTimestampMS: {} }
+
+  if (!cachedTokens) {
+    for (const chainIdStr in freshData.tokens) {
+      const chainId = parseInt(chainIdStr);
+      res.tokens[chainId] = [...freshData.tokens[chainId]];
+      res.chainUpdateTimestampMS[chainId] = now;
+    }
+    return res;
+  }
+
+  const allChainIds = new Set([
+    ...Array.from(Object.keys(freshData.tokens)),
+    ...Array.from(Object.keys(cachedTokens.tokens)),
+  ]);
+
+  for (const chainId of allChainIds) {
+    const parsedID = parseInt(chainId)
+    const chainFoundInFreshData = freshData.tokens[parsedID]
+
+    if (chainFoundInFreshData) {
+      res.tokens[parsedID] = freshData.tokens[parsedID]
+      if (res.chainUpdateTimestampMS)
+        res.chainUpdateTimestampMS[parsedID] = now
+    } else {
+      res.tokens[parsedID] = cachedTokens.tokens[parsedID]
+      if (res.chainUpdateTimestampMS && cachedTokens.chainUpdateTimestampMS)
+        res.chainUpdateTimestampMS[parsedID] = cachedTokens.chainUpdateTimestampMS[parsedID]
+    }
+  }
+
+  return res
+}
+
+function stripPricesForOldChains(tokens: TokensResponseWithTimestamps, cachedTokens: TokensResponseWithTimestamps | null): TokensResponseWithTimestamps {
+  const now = Date.now()
+  const res: TokensResponseWithTimestamps = { tokens: {}, chainUpdateTimestampMS: tokens.chainUpdateTimestampMS }
+
+  if (!cachedTokens) return tokens
+
+  for (const chainId in tokens.tokens) {
+    const parsedId = parseInt(chainId)
+    const tokensForChain = tokens.tokens[parsedId] ?? []
+
+    if (cachedTokens.chainUpdateTimestampMS && cachedTokens.chainUpdateTimestampMS[parsedId]) {
+      if (now - cachedTokens.chainUpdateTimestampMS[parsedId] > MS_IN_A_DAY) {
+        for (const token of tokensForChain) {
+          token.priceUSD = ''
+        }
+      }
+    }
+
+    res.tokens[parsedId] = tokensForChain
+  }
+
   return res
 }
 
 function removeNotAvailableChains(
-  tokensFromLifi: TokensResponse,
-  res: TokensResponse,
+  merged: TokensResponseWithTimestamps
 ) {
-  for (const chainId in tokensFromLifi.tokens) {
+  const res: TokensResponseWithTimestamps = { tokens: {}, chainUpdateTimestampMS: merged.chainUpdateTimestampMS }
+
+  for (const chainId in merged.tokens) {
     const parsedChainId = parseInt(chainId)
     if (!AVAILABLE_CHAINS.get(parsedChainId)) {
       continue
     }
 
-    res.tokens[chainId] = tokensFromLifi.tokens[chainId]
+    res.tokens[chainId] = merged.tokens[chainId]
   }
+
+  return res
 }
 
-function applyBlacklist(res: TokensResponse) {
-  for (const chainId in res.tokens) {
+function applyBlacklist(withOnlyAvailableChains: TokensResponseWithTimestamps) {
+  const res: TokensResponseWithTimestamps = { tokens: {}, chainUpdateTimestampMS: withOnlyAvailableChains.chainUpdateTimestampMS }
+
+  for (const chainId in withOnlyAvailableChains.tokens) {
     const parsedChainId = parseInt(chainId)
     const chainBlacklist = BLACKLIST_TOKENS.get(parsedChainId)
+
     if (chainBlacklist) {
-      res.tokens[parsedChainId] = res.tokens[parsedChainId].filter(
+      res.tokens[parsedChainId] = withOnlyAvailableChains.tokens[parsedChainId].filter(
         (token: Token) => {
           const isBlacklisted =
             chainBlacklist.has(token.address) ||
@@ -45,19 +119,28 @@ function applyBlacklist(res: TokensResponse) {
           return !isBlacklisted
         },
       )
+    } else {
+      res.tokens[parsedChainId] = [...withOnlyAvailableChains.tokens[parsedChainId]]
     }
   }
+
+  return res
 }
 
 async function addFallbackTokens(
-  tokensFromLifi: TokensResponse,
-  res: TokensResponse,
+  withoutBlacklistedTokens: TokensResponseWithTimestamps,
 ) {
+  
+  const res: TokensResponseWithTimestamps = {
+    tokens: withoutBlacklistedTokens.tokens,
+    chainUpdateTimestampMS: withoutBlacklistedTokens.chainUpdateTimestampMS
+  }
+
   for (const [chainId, fallbackTokensForChain] of FALLBACK_TOKENS.entries()) {
     if (!AVAILABLE_CHAINS.get(chainId)) {
       continue
     }
-    const existingTokens = res.tokens[chainId] ?? []
+    const existingTokens = withoutBlacklistedTokens.tokens[chainId] ?? []
 
     const existingAddresses = new Set(
       existingTokens.map((t) => t.address.toLowerCase()),
@@ -71,11 +154,11 @@ async function addFallbackTokens(
         const newToken: Token = {
           ...(fallbackTokenData as Token),
           address: fallbackAddress,
-          chainId: chainId,
+          chainId: chainId
         }
         const priceUSD = await getPriceUSDForFallbackToken(
           newToken,
-          tokensFromLifi,
+          withoutBlacklistedTokens
         )
         if (priceUSD) {
           newToken.priceUSD = priceUSD
@@ -86,11 +169,13 @@ async function addFallbackTokens(
 
     res.tokens[chainId] = existingTokens
   }
+
+  return res
 }
 
 const getPriceUSDForFallbackToken = async (
   token: Token,
-  tokensLifi: TokensResponse, // used for the prices
+  tokensLifi: TokensResponse,
 ): Promise<string | undefined> => {
   try {
     if (token.symbol === "G$") {
@@ -119,7 +204,7 @@ const getDOGEPriceFromBNB = (tokensLifi: TokensResponse): string => {
   let priceUSD: string | undefined = undefined
   const binancePeggedDogeAddress = "0xbA2aE424d960c26247Dd6c32edC70B295c744C43"
   for (const token of tokensLifi.tokens[BNB_CHAIN_ID]) {
-    if (token.address === binancePeggedDogeAddress) {
+    if (token.address.toLowerCase() === binancePeggedDogeAddress.toLowerCase()) {
       priceUSD = token.priceUSD
     }
   }

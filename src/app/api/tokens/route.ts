@@ -10,7 +10,9 @@ import { updateCache } from "../storage/vercelStorage"
 export const dynamic = "force-static"
 export const revalidate = 3600
 
-export type ClientResponse = TokensResponse
+export type TokensResponseWithTimestamps = TokensResponse & {
+  chainUpdateTimestampMS: { [chainId: number]: number }
+}
 
 export async function GET() {
   try {
@@ -33,11 +35,13 @@ export async function GET() {
     const lifiParsedResponse = (await liFiAPIResponse.json()) as TokensResponse
     const res = await modifyLiFiResponse(lifiParsedResponse)
 
-    updateCache(lifiParsedResponse, config.env === "development" || config.env === "test")
+    updateCache(res)
 
-    return NextResponse.json(res, {
+    return NextResponse.json({
+      tokens: res.tokens
+    }, {
       headers: {
-        "Cache-Control": `public, max-age=${revalidate}`,
+        "Cache-Control": `public, max-age=${revalidate}`
       },
     })
   } catch (e: unknown) {

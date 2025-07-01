@@ -26,14 +26,14 @@ export type BroadcastRequest = {
 
 export type BroadcastOptions =
   | {
-      type: 0
-      gasPrice: bigint
-    }
+    type: 0
+    gasPrice: bigint
+  }
   | {
-      type: 2
-      maxFeePerGas: bigint
-      maxPriorityFeePerGas: bigint
-    }
+    type: 2
+    maxFeePerGas: bigint
+    maxPriorityFeePerGas: bigint
+  }
 
 export type BroadcastResult = {
   txResponse: TransactionResponse
@@ -42,3 +42,6 @@ export type BroadcastResult = {
 
 export type RpcUrls = Record<string, string>
 export type GasFeeOverrides = Record<number, BroadcastOptions>
+export type VercelStorage = {
+  baseUrl: string
+}

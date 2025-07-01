@@ -1,17 +1,19 @@
+import { newVercelConfig } from "@/configServerless";
+import { config } from "../../../../config";
 import { put, PutBlobResult } from "@vercel/blob";
 import { promises as fs } from 'fs';
 
+const LOCAL_JSON_PATH = '/src/app/api/storage/local_cache.json'
+
 export const updateCache = async <T>(
-  data: T,
-  useLocal: boolean
+  data: T
 ): Promise<PutBlobResult | undefined> => {
   if (!isSerializable(data)) throw new Error("Data is not serializable")
-
-  if (useLocal) {
-    await saveDataToLocalFile(data)
-  } else {
+  if (config.env === "production") {
     return await saveDataToBlob('chains', data)
-  } 
+  } else {
+    await saveDataToLocalFile(data)
+  }
 }
 
 const saveDataToBlob = async <T>(
@@ -27,15 +29,37 @@ const saveDataToBlob = async <T>(
 const saveDataToLocalFile = async <T>(
   data: T
 ): Promise<void> => {
-  const path = process.cwd() + '/src/app/api/storage/local_cache.json'
+  const path = process.cwd() + LOCAL_JSON_PATH
   const options = { flag: 'w' }
   const dataToWrite = JSON.stringify(data)
 
   await fs.writeFile(path, dataToWrite, options)
 }
 
+export const getFileFromStorage = async <T>(): Promise<T | null> => {
+  try {
+    if (config.env === "production") {
+      const fullUrl = `${newVercelConfig.storage.baseUrl}chains`
+      const response = await fetch(fullUrl)
+      if (response.status !== 200) throw new Error("Something went wrong while fetching storage file")
+      return await response.json() as T
+    } else {
+      const path = process.cwd() + LOCAL_JSON_PATH
+      const file = await fs.readFile(path, 'utf8')
+
+      if (file.trim() === '')
+        return null
+
+      return JSON.parse(file) as T
+    }
+  } catch (e: unknown) {
+    console.error(e)
+    return null
+  }
+}
+
 const isSerializable = <T>(obj: T): boolean => {
-  if(
+  if (
     obj == undefined ||
     obj == null ||
     typeof obj === 'boolean' ||

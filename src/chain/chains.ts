@@ -187,6 +187,7 @@ export const AVAILABLE_CHAINS_IDS = Array.from(AVAILABLE_CHAINS.keys()).sort()
 
 export const getChainName = (chainId: number): string => {
   const chain = AVAILABLE_CHAINS.get(chainId)
+  
   if (!chain) {
     throw new Error(`Chain ID '${chainId}' is not supported`)
   }

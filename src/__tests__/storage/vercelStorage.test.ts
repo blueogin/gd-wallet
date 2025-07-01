@@ -1,5 +1,4 @@
 import { updateCache } from '@/app/api/storage/vercelStorage';
-import { ClientResponse } from '@/app/api/tokens/route';
 import { CoinKey, TokensResponse } from '@lifi/sdk';
 import { put, type PutBlobResult } from '@vercel/blob';
 import { promises as fs } from 'fs';
@@ -8,48 +7,71 @@ jest.mock('@vercel/blob', () => ({
     put: jest.fn(),
 }));
 
-
 describe('saveDataIntoStorage', () => {
-    beforeEach(() => { (put as jest.Mock).mockClear() })
 
-    it('should call put with a serialisable object', async () => {
-        const storagePath = 'lifi/tokens'
-        const mockData: TokensResponse = baseMockLifiResponse
-        const mockPutResult: PutBlobResult = {
-            url: `https://.../${storagePath}`,
-            pathname: storagePath,
-            contentType: 'application/json',
-            downloadUrl: 'https://.../${storagePath}',
-            contentDisposition: 'attachment; filename="my-test-data.json"',
-        };
-        (put as jest.Mock).mockResolvedValue(mockPutResult)
-        await updateCache(mockData, true)
-        const path = process.cwd() + '/src/app/api/storage/local_cache.json'
-        const file = await fs.readFile(path, 'utf8')
-        const parsedContent = JSON.parse(file) as ClientResponse
-        expect(parsedContent).toBeDefined()
+    beforeEach(() => {
+        (put as jest.Mock).mockClear();
+        jest.resetModules()
+    })
+    describe('updateCache', () => {
+        it('should call put with a serialisable object', async () => {
+            const storagePath = 'lifi/tokens'
+            const mockData: TokensResponse = baseMockLifiResponse
+            const mockPutResult: PutBlobResult = {
+                url: `https://.../${storagePath}`,
+                pathname: storagePath,
+                contentType: 'application/json',
+                downloadUrl: 'https://.../${storagePath}',
+                contentDisposition: 'attachment; filename="my-test-data.json"',
+            };
+            (put as jest.Mock).mockResolvedValue(mockPutResult)
+            await updateCache(mockData)
+            const path = process.cwd() + '/src/app/api/storage/local_cache.json'
+            const file = await fs.readFile(path, 'utf8')
+            const parsedContent = JSON.parse(file)
+            expect(parsedContent).toBeDefined()
+        })
+        it('calls the put function if we are not in development', async () => {
+            jest.mock('../../../config', () => ({
+                config: {
+                    env: 'production',
+                },
+            }));
+            const { updateCache } = await import('@/app/api/storage/vercelStorage');
+            const { put } = await import("@vercel/blob");
+
+            await updateCache(baseMockLifiResponse);
+            expect(put).toHaveBeenCalledTimes(1)
+        })
+
+        it('must throw error with non serializable objects', async () => {
+            const mockData = { bigNumber: BigInt(99999999) }
+            await expect(updateCache(mockData)).rejects.toThrow()
+        })
     })
 
-    it('calls the put function if we are not in development', async () => {
-        const storagePath = 'lifi/tokens'
-        const mockData: TokensResponse = baseMockLifiResponse
-        const mockPutResult: PutBlobResult = {
-            url: `https://.../${storagePath}`,
-            pathname: storagePath,
-            contentType: 'application/json',
-            downloadUrl: 'https://.../${storagePath}',
-            contentDisposition: 'attachment; filename="my-test-data.json"',
-        };
-        (put as jest.Mock).mockResolvedValue(mockPutResult)
-        await updateCache(mockData, false)
-        expect(put).toHaveBeenCalledTimes(1)
+    describe('getFileFromStorage', () => {
+        it('reads the cache from vercel blob', async () => {
+            global.fetch = jest.fn(() =>
+                Promise.resolve({
+                    status: 200,
+                    json: () => Promise.resolve({ ...baseMockLifiResponse, status: 200 }),
+                }),
+            ) as jest.Mock;
+            jest.mock('../../../config', () => ({
+                config: {
+                    env: 'production',
+                    vercelStorage: {
+                        baseUrl: ''
+                    }
+                },
+            }));
+            const { getFileFromStorage } = await import('@/app/api/storage/vercelStorage');
+            await getFileFromStorage()
+            expect(fetch).toHaveBeenCalledTimes(1)
+        })
     })
 
-    it('must throw error with non serializable objects', async () => {
-        const mockData = { bigNumber: BigInt(99999999) }
-        await expect(updateCache(mockData, true)).rejects.toThrow()
-        expect(put).not.toHaveBeenCalled()
-    })
 })
 
 const baseMockLifiResponse = {

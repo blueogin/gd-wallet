@@ -1,4 +1,4 @@
-import { GasFeeOverrides, RpcUrls } from "ethers-utils"
+import { GasFeeOverrides, RpcUrls, VercelStorage } from "ethers-utils"
 import { setCustomRpcUrls, setGasFeeOverrides } from "ethers-utils/config"
 import { ClaimConfig } from "gooddollar"
 
