@@ -11,7 +11,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "@amplitude/analytics-browser": "^2.17.10",
+    "@amplitude/analytics-browser": "^2.18.0",
     "@bitcoin-js/tiny-secp256k1-asmjs": "^2.2.3",
     "@gooddollar/goodprotocol": "^2.0.32",
     "@hcaptcha/react-hcaptcha": "^1.12.0",

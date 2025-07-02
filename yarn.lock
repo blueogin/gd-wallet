@@ -58,17 +58,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-browser@npm:^2.17.10":
-  version: 2.17.10
-  resolution: "@amplitude/analytics-browser@npm:2.17.10"
+"@amplitude/analytics-browser@npm:^2.18.0":
+  version: 2.18.0
+  resolution: "@amplitude/analytics-browser@npm:2.18.0"
   dependencies:
-    "@amplitude/analytics-core": "npm:^2.12.3"
+    "@amplitude/analytics-core": "npm:^2.15.0"
     "@amplitude/analytics-remote-config": "npm:^0.4.0"
-    "@amplitude/plugin-autocapture-browser": "npm:^1.2.9"
-    "@amplitude/plugin-network-capture-browser": "npm:^1.1.9"
-    "@amplitude/plugin-page-view-tracking-browser": "npm:^2.3.30"
+    "@amplitude/plugin-autocapture-browser": "npm:^1.5.0"
+    "@amplitude/plugin-network-capture-browser": "npm:^1.3.0"
+    "@amplitude/plugin-page-view-tracking-browser": "npm:^2.3.33"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/ffbeb94a397566a63f9625f27fd35a0bdc1e116daefbec80bab96794aba07726e7eb23eac0952f806452ad6be4e93f1b1a170af2d18cfed9eab86c23e586e884
+  checksum: 10c0/f7f75027c68a3afc9bbf1c942728d3ccaaa7aa38326c5bb08eef37891729a67c28e71f6939f3c0c348b1fa0a9a1ff470d87622ade7e305ad853978434db7904d
   languageName: node
   linkType: hard
 
@@ -84,15 +84,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-client-common@npm:^2.3.24":
-  version: 2.3.24
-  resolution: "@amplitude/analytics-client-common@npm:2.3.24"
+"@amplitude/analytics-client-common@npm:^2.3.27":
+  version: 2.3.27
+  resolution: "@amplitude/analytics-client-common@npm:2.3.27"
   dependencies:
     "@amplitude/analytics-connector": "npm:^1.4.8"
-    "@amplitude/analytics-core": "npm:^2.12.3"
+    "@amplitude/analytics-core": "npm:^2.15.0"
     "@amplitude/analytics-types": "npm:^2.9.2"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/baaa2aab6ab7dc30fc0a4e6a585ba59b2698e4f933dd89ff81832d7ca347adeec4c7ed520d3c32ab25903293d24646c8a1ff7417ade953c591aca1e6eb265076
+  checksum: 10c0/e65d28242df02ad7cbd10518f97e491e3fa25ae5ce9ae0d54e0c6bbffd3f412d8be8a1a7e06b5a4660451d9a486dd0e12e84945b93dc6084318aa2c6008545b4
   languageName: node
   linkType: hard
 
@@ -113,13 +113,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/analytics-core@npm:^2.12.3":
-  version: 2.12.3
-  resolution: "@amplitude/analytics-core@npm:2.12.3"
+"@amplitude/analytics-core@npm:^2.15.0":
+  version: 2.15.0
+  resolution: "@amplitude/analytics-core@npm:2.15.0"
   dependencies:
     "@amplitude/analytics-connector": "npm:^1.6.4"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/f5875fee7fe0bb65ac9674fd48e617efccfcebbe089e2c9805a6d7ac126b0d28e65a7455ddd8fa3a78c889a4a11471d784b8dbef6865a52bbb0b406e01d471eb
+  checksum: 10c0/42ad9dc734ae0bc9c7c9df1b157db80c951a52382462589516005af8576110d39d9d891e50dd3a80789b46350813430e8aef255ebea96dc922f2692bb9be4300
   languageName: node
   linkType: hard
 
@@ -142,36 +142,36 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@amplitude/plugin-autocapture-browser@npm:^1.2.9":
-  version: 1.2.9
-  resolution: "@amplitude/plugin-autocapture-browser@npm:1.2.9"
+"@amplitude/plugin-autocapture-browser@npm:^1.5.0":
+  version: 1.5.0
+  resolution: "@amplitude/plugin-autocapture-browser@npm:1.5.0"
   dependencies:
-    "@amplitude/analytics-core": "npm:^2.12.3"
+    "@amplitude/analytics-core": "npm:^2.15.0"
     rxjs: "npm:^7.8.1"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/80afb1de10cab2bbee33547a82e5b9ee2e8fcee4fe87b176c2ad6b95505eb7d48b8a973c2dca9f03c74a0c0f0920c84425e777110567316a4b4bd3b7afe1ad0b
+  checksum: 10c0/9ca18ef50649ddeda88eaa523809b17f260dab3eec867b45e73dcee0bdaa56bc5e54fb0f4e9b3b30e88753e314a03bff724e0c927687955d7b339d4824a2cf15
   languageName: node
   linkType: hard
 
-"@amplitude/plugin-network-capture-browser@npm:^1.1.9":
-  version: 1.1.9
-  resolution: "@amplitude/plugin-network-capture-browser@npm:1.1.9"
+"@amplitude/plugin-network-capture-browser@npm:^1.3.0":
+  version: 1.3.0
+  resolution: "@amplitude/plugin-network-capture-browser@npm:1.3.0"
   dependencies:
-    "@amplitude/analytics-core": "npm:^2.12.3"
+    "@amplitude/analytics-core": "npm:^2.15.0"
     rxjs: "npm:^7.8.1"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/02bb649575cefbc3038ad811da233919f97e4ef6cfafd2970cd11a8367e67cb7b6f5506c8e08e9951061028bd204e8db6e1081faf5527d61c44d424139a889b9
+  checksum: 10c0/cffa28ee28e4a37d6424962e38d040663c27662780973c1009a7d2c8c4246fc1569acc413110d7faae56de7b3ef616697b66fbe03b9a26817177c2b59005f0ac
   languageName: node
   linkType: hard
 
-"@amplitude/plugin-page-view-tracking-browser@npm:^2.3.30":
-  version: 2.3.30
-  resolution: "@amplitude/plugin-page-view-tracking-browser@npm:2.3.30"
+"@amplitude/plugin-page-view-tracking-browser@npm:^2.3.33":
+  version: 2.3.33
+  resolution: "@amplitude/plugin-page-view-tracking-browser@npm:2.3.33"
   dependencies:
-    "@amplitude/analytics-client-common": "npm:^2.3.24"
+    "@amplitude/analytics-client-common": "npm:^2.3.27"
     "@amplitude/analytics-types": "npm:^2.9.2"
     tslib: "npm:^2.4.1"
-  checksum: 10c0/119bc36ee9d775076439d8469c6fcb321bb4cbdc5d65092653621475b0232ba81de58462825de1d820d851c346189e4637d488d78dd50ab71eadde7acaac9ee6
+  checksum: 10c0/df14dd2dcd3cb2ead70b089b6922ee1f150dcb0fc0f601b5a95cd68c0fd4ce44c86ab7b2cd33166f83fc25f673cd8f28e04d1fbecbda77b17806b2454e7d30da
   languageName: node
   linkType: hard
 
@@ -8457,7 +8457,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "goodwallet-v2@workspace:."
   dependencies:
-    "@amplitude/analytics-browser": "npm:^2.17.10"
+    "@amplitude/analytics-browser": "npm:^2.18.0"
     "@bitcoin-js/tiny-secp256k1-asmjs": "npm:^2.2.3"
     "@gooddollar/goodprotocol": "npm:^2.0.32"
     "@hcaptcha/react-hcaptcha": "npm:^1.12.0"
