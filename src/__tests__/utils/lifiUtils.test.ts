@@ -3,7 +3,6 @@
  */
 import { ChainId, CoinKey, TokensResponse } from "@lifi/sdk"
 
-import { modifyLiFiResponse } from "@/app/api/tokens/lifitUtils"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getFileFromStorage } from "@/app/api/storage/vercelStorage"
 import { TokensResponseWithTimestamps } from "@/app/api/tokens/route"
@@ -12,6 +11,7 @@ import { FALLBACK_TOKENS } from "@/app/api/tokens/fallbackTokens"
 import { lifiChainsStore } from "@/stores/lifiChainsStore"
 import { getGoodDollarPrice } from "../../app/api/tokens/onChainGoodDollarPrice"
 import { config } from "@/config"
+import { modifyLiFiResponse } from "@/app/api/tokens/lifiUtils"
 
 jest.useFakeTimers()
 

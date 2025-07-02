@@ -7,15 +7,68 @@ import { getFileFromStorage } from "../storage/vercelStorage"
 import { getGoodDollarPrice } from "@/app/api/tokens/onChainGoodDollarPrice"
 import { BLACKLIST_TOKENS } from "./blacklistTokens"
 import { FALLBACK_TOKENS } from "./fallbackTokens"
+import { lifiChainsStore } from "@/stores/lifiChainsStore"
+import { config } from "@/config"
 
 export const MS_IN_AN_HOUR = 3_600_000
 export const MS_IN_A_DAY = 24 * MS_IN_AN_HOUR
+const RETRY_DELAY_IN_MS = 1000
+
+export const getTokensFromLiFi = async (): Promise<TokensResponse | undefined> => {
+  try {
+    const supportedChains = await lifiChainsStore.chainsIds
+    const c = config.lifiConfig
+    const intersection = supportedChains.filter((chainId) =>
+      (c.chainIds as number[]).includes(chainId),
+    )
+
+    const params = new URLSearchParams()
+    params.set("chains", intersection.join(","))
+    params.set("chainTypes", c.chainTypes.join(","))
+    const url = c.apiUrl + "/tokens?" + params.toString()
+
+    const liFiAPIResponse = await fetchWithRetry(url, RETRY_DELAY_IN_MS)
+    if (!liFiAPIResponse) {
+      throw Error(
+        `lifi API were unreachable`,
+      )
+    }
+    return (await liFiAPIResponse.json()) as TokensResponse
+  } catch (e: unknown) {
+    console.warn(e)
+  }
+  return undefined
+}
+
+const fetchWithRetry = async (
+  url: string,
+  delayInMs: number,
+  attempts = 5
+): Promise<Response | undefined> => {
+  if (attempts === 0)
+    return undefined
+
+  const response: Response = await fetch(url)
+  if (response.status === 200)
+    return response
+
+  await new Promise(resolve => setTimeout(resolve, delayInMs))
+  return fetchWithRetry(url, delayInMs, attempts - 1)
+}
+
+export const getTokensFromCache = async (): Promise<TokensResponseWithTimestamps | null> => {
+  const res = await getFileFromStorage<TokensResponseWithTimestamps>()
+  if (res == null)
+    console.error(`Cache was found null in getTokensFromCache`)
+
+  return res
+}
 
 export const modifyLiFiResponse = async (
   tokensFromLifi: TokensResponse
 ): Promise<TokensResponseWithTimestamps> => {
 
-  const tokensInCache = await getFileFromStorage<TokensResponseWithTimestamps>()
+  const tokensInCache = await getTokensFromCache()
   const merged = mergeChainsWithCache(tokensInCache, tokensFromLifi)
   const withOnlyAvailableChains = removeNotAvailableChains(merged)
   const withFallbackTokens = await addFallbackTokens(withOnlyAvailableChains)
@@ -130,7 +183,7 @@ function applyBlacklist(withOnlyAvailableChains: TokensResponseWithTimestamps) {
 async function addFallbackTokens(
   withoutBlacklistedTokens: TokensResponseWithTimestamps,
 ) {
-  
+
   const res: TokensResponseWithTimestamps = {
     tokens: withoutBlacklistedTokens.tokens,
     chainUpdateTimestampMS: withoutBlacklistedTokens.chainUpdateTimestampMS

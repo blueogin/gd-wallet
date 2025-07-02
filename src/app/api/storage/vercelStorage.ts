@@ -32,7 +32,6 @@ const saveDataToLocalFile = async <T>(
   const path = process.cwd() + LOCAL_JSON_PATH
   const options = { flag: 'w' }
   const dataToWrite = JSON.stringify(data)
-
   await fs.writeFile(path, dataToWrite, options)
 }
 
