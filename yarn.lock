@@ -113,6 +113,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@amplitude/analytics-core@npm:^1.2.7":
+  version: 1.2.7
+  resolution: "@amplitude/analytics-core@npm:1.2.7"
+  dependencies:
+    "@amplitude/analytics-types": "npm:^1.3.5"
+    tslib: "npm:^2.4.1"
+  checksum: 10c0/3956d66e2ab39c872eb17fe06508fb100abb4544ad1d6644c56f3e126b32eceb1ac9cd9c6b818c76a8ff6f04695bc312124ceb392b328a61d0b2eb55c7e779ea
+  languageName: node
+  linkType: hard
+
 "@amplitude/analytics-core@npm:^2.15.0":
   version: 2.15.0
   resolution: "@amplitude/analytics-core@npm:2.15.0"
@@ -120,6 +130,17 @@ __metadata:
     "@amplitude/analytics-connector": "npm:^1.6.4"
     tslib: "npm:^2.4.1"
   checksum: 10c0/42ad9dc734ae0bc9c7c9df1b157db80c951a52382462589516005af8576110d39d9d891e50dd3a80789b46350813430e8aef255ebea96dc922f2692bb9be4300
+  languageName: node
+  linkType: hard
+
+"@amplitude/analytics-node@npm:^1.3.8":
+  version: 1.3.8
+  resolution: "@amplitude/analytics-node@npm:1.3.8"
+  dependencies:
+    "@amplitude/analytics-core": "npm:^1.2.7"
+    "@amplitude/analytics-types": "npm:^1.3.5"
+    tslib: "npm:^2.4.1"
+  checksum: 10c0/10cc3c2d4c051a054c56044774e3383d9ed9c53b4125cc7fb13a796a8040020d33b588df379e3f00ad8a80f80dfb2f3dc0cb54dd885bc390388c42864ee85b44
   languageName: node
   linkType: hard
 
@@ -139,6 +160,13 @@ __metadata:
   version: 2.9.2
   resolution: "@amplitude/analytics-types@npm:2.9.2"
   checksum: 10c0/60903d283e63783da5188aba5f4051eee218a93bcb1de54bbb8874d78df422a36c76dca65e6e5792a8902c65e58fb19256170d84a2d5840586f77f4371176120
+  languageName: node
+  linkType: hard
+
+"@amplitude/analytics-types@npm:^1.3.5":
+  version: 1.3.5
+  resolution: "@amplitude/analytics-types@npm:1.3.5"
+  checksum: 10c0/a85fe99d513bce82db8206c2f71750e710c105000e475c2870fdb2408a6db4d1dfba0fc56c7a7a1a4a56541b56576fa779d94a179464af1ae4fb0f396130a0c8
   languageName: node
   linkType: hard
 
@@ -8467,6 +8495,7 @@ __metadata:
   resolution: "goodwallet-v2@workspace:."
   dependencies:
     "@amplitude/analytics-browser": "npm:^2.18.0"
+    "@amplitude/analytics-node": "npm:^1.3.8"
     "@bitcoin-js/tiny-secp256k1-asmjs": "npm:^2.2.3"
     "@gooddollar/goodprotocol": "npm:^2.0.32"
     "@hcaptcha/react-hcaptcha": "npm:^1.12.0"

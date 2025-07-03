@@ -9,6 +9,8 @@ import { BLACKLIST_TOKENS } from "./blacklistTokens"
 import { FALLBACK_TOKENS } from "./fallbackTokens"
 import { lifiChainsStore } from "@/stores/lifiChainsStore"
 import { config } from "@/config"
+import { AnalyticsEventTypes, ChainStats } from "@/analytics/types"
+import { capture } from "../tracking/amplitude"
 
 export const MS_IN_AN_HOUR = 3_600_000
 export const MS_IN_A_DAY = 24 * MS_IN_AN_HOUR
@@ -33,12 +35,17 @@ export const getTokensFromLiFi = async (): Promise<TokensResponse | undefined> =
         `lifi API were unreachable`,
       )
     }
-    return (await liFiAPIResponse.json()) as TokensResponse
+
+    const parsedData = await liFiAPIResponse.json()
+
+    return (parsedData) as TokensResponse
   } catch (e: unknown) {
     console.warn(e)
   }
   return undefined
 }
+
+
 
 const fetchWithRetry = async (
   url: string,
@@ -68,15 +75,33 @@ export const modifyLiFiResponse = async (
   tokensFromLifi: TokensResponse
 ): Promise<TokensResponseWithTimestamps> => {
 
+  const statsBefore = extractTokensStats(tokensFromLifi)
   const tokensInCache = await getTokensFromCache()
   const merged = mergeChainsWithCache(tokensInCache, tokensFromLifi)
   const withOnlyAvailableChains = removeNotAvailableChains(merged)
   const withFallbackTokens = await addFallbackTokens(withOnlyAvailableChains)
   const withoutBlacklistedTokens = applyBlacklist(withFallbackTokens)
   const withoutStalePrice = stripPricesForOldChains(withoutBlacklistedTokens, tokensInCache)
+  const statsAfter = extractTokensStats(withoutStalePrice)
+
+  capture({
+    type: AnalyticsEventTypes.TokensSavedPerChain,
+    chainsBefore: statsBefore,
+    chainsAfter: statsAfter
+  })
 
   return withoutStalePrice
 }
+
+const extractTokensStats = (data: TokensResponse): ChainStats[] => {
+  const res: ChainStats[] = []
+  for (const chainId in data.tokens) {
+    const parsedId = parseInt(chainId)
+    res.push({ chainId: parsedId, numberOfTokens: data.tokens[chainId].length })
+  }
+  return res
+}
+
 
 function mergeChainsWithCache(cachedTokens: TokensResponseWithTimestamps | null, freshData: TokensResponse): TokensResponseWithTimestamps {
   const now = Date.now()

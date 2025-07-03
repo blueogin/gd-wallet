@@ -27,6 +27,10 @@ type VercelConfig = {
   }
 }
 
+export const amplitudeConfig = {
+  apiKey: process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY as string,
+}
+
 export const newVercelConfig: VercelConfig = {
   storage: {
     baseUrl: process.env.BLOB_STORAGE_VERCEL_URL as string

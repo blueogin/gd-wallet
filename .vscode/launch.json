@@ -33,7 +33,7 @@
         "--inspect-brk",
         "${workspaceRoot}/node_modules/.bin/jest",
         "--runInBand",
-        "-t should contains all fallback chains/tokens"
+        "-t testing Chain_Disappeared_From_LiFi custom event"
       ],
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen"

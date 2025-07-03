@@ -2,19 +2,24 @@ import { newVercelConfig } from "@/configServerless";
 import { config } from "../../../../config";
 import { put, PutBlobResult } from "@vercel/blob";
 import { promises as fs } from 'fs';
+import { capture } from "../tracking/amplitude";
+import { AnalyticsEventTypes } from "@/analytics/types";
 
 const LOCAL_JSON_PATH = '/src/app/api/storage/local_cache.json'
 
-export const updateCache = async <T>(
-  data: T
-): Promise<PutBlobResult | undefined> => {
-  if (!isSerializable(data)) throw new Error("Data is not serializable")
-  if (config.env === "production") {
-    return await saveDataToBlob('chains', data)
-  } else {
-    await saveDataToLocalFile(data)
+  export const updateCache = async <T>(
+    data: T
+  ): Promise<PutBlobResult | undefined> => {
+    if (!isSerializable(data)) throw new Error("Data is not serializable")
+
+    if (config.env === "production") {
+      return await saveDataToBlob('chains', data)
+    } else {
+      await saveDataToLocalFile(data)
+    }
+
+    capture({ type: AnalyticsEventTypes.TokensCacheUpdated })
   }
-}
 
 const saveDataToBlob = async <T>(
   storagePath: string,
