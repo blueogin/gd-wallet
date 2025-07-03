@@ -3,13 +3,7 @@ import * as bitcoin from "bitcoinjs-lib"
 import ECPairFactory, { ECPairInterface } from "ecpair"
 import { derivePath, getPublicKey } from "ed25519-hd-key"
 import { Wallet } from "ethers/wallet"
-import {
-  ReadonlyUint8Array,
-  createKeyPairSignerFromBytes,
-  getTransactionDecoder,
-  getTransactionEncoder,
-  signTransaction,
-} from "gill"
+import { createKeyPairSignerFromBytes } from "gill"
 import HDKey from "hdkey"
 
 import type { ISigner, ISignerSession } from "../types"
@@ -26,14 +20,27 @@ export const validator = (
   signature: Buffer,
 ): boolean => ECPair.fromPublicKey(pubkey).verify(msghash, signature)
 
-export const getPrivateKey = (chainType: keyof ISigner, masterSeed: string) => {
-  const root = HDKey.fromMasterSeed(Buffer.from(masterSeed))
-  const childkey = root.derive(DerivationPaths[chainType])
-  const { privateKey } = childkey
-  if (!privateKey) {
-    throw new Error("Private key not found")
+export const getPrivateKeyHex = (
+  chainType: keyof ISigner,
+  masterSeed: string,
+): string => {
+  return getPrivateKey(chainType, masterSeed).toString("hex")
+}
+
+const getPrivateKey = (chainType: keyof ISigner, masterSeed: string):Buffer<ArrayBufferLike> => {
+  switch (chainType) {
+    case "SOLANA":
+    case "SOLANA_DEVNET":
+      return derivePath(DerivationPaths[chainType], masterSeed).key
+    default:
+      const root = HDKey.fromMasterSeed(Buffer.from(masterSeed))
+      const childkey = root.derive(DerivationPaths[chainType])
+      const { privateKey } = childkey
+      if (!privateKey) {
+        throw new Error(`Private key for ${chainType} could not be derived`)
+      }
+      return privateKey
   }
-  return privateKey.toString("hex")
 }
 
 const getBitcoinAddress = async (
@@ -63,18 +70,7 @@ const bitcoinSigner = async (keyPair: ECPairInterface, psbt: bitcoin.Psbt) => {
   return psbt.extractTransaction(true).toHex()
 }
 
-const solanaSigner = async (
-  keyPair: CryptoKeyPair,
-  serializedTransaction: ReadonlyUint8Array,
-) => {
-  const deserializedTransaction = getTransactionDecoder().decode(
-    serializedTransaction,
-  )
-  const signedTx = await signTransaction([keyPair], deserializedTransaction)
-  return getTransactionEncoder().encode(signedTx)
-}
-
-const hasEd25519Support = async () => {
+const hasEd25519Support = (async () => {
   try {
     await crypto.subtle.importKey(
       "raw",
@@ -90,7 +86,7 @@ const hasEd25519Support = async () => {
     }
     throw error
   }
-}
+})()
 
 const createKeyPairSignerWithFallback = async (privateKey: Buffer) => {
   const secretKey = new Uint8Array(64)
@@ -98,7 +94,7 @@ const createKeyPairSignerWithFallback = async (privateKey: Buffer) => {
   secretKey.set(privateKey)
   secretKey.set(publicKey, 32)
 
-  const shouldPolyfill = !(await hasEd25519Support())
+  const shouldPolyfill = !(await hasEd25519Support)
   if (shouldPolyfill) {
     console.log("Polyfilling ed25519 support for Solana")
     const { install } = await import("@solana/webcrypto-ed25519-polyfill")
@@ -114,38 +110,20 @@ export const getPrivateKeySession = async (
   userName?: string,
   profileImage?: string,
 ): Promise<ISignerSession> => {
-  const root = HDKey.fromMasterSeed(Buffer.from(masterSeed))
-
-  const evmPrivateKey = root
-    .derive(DerivationPaths["EVM"])
-    .privateKey?.toString("hex")
-  if (!evmPrivateKey) {
-    throw new Error("Could not derive EVM private key")
-  }
-
-  const evmWallet = new Wallet(evmPrivateKey)
-  const btcPrivKey = root.derive(DerivationPaths["BTC"]).privateKey
-  if (!btcPrivKey) {
-    throw new Error("Could not derive BTC private key")
-  }
+  const evmPrivateKey = getPrivateKey("EVM", masterSeed)
+  const evmWallet = new Wallet(evmPrivateKey.toString("hex"))
+  const btcPrivKey = getPrivateKey("BTC", masterSeed)
   const btcKeyPair = ECPair.fromPrivateKey(btcPrivKey, {
     network: bitcoin.networks.bitcoin,
   })
 
-  const dogePrivKey = root.derive(DerivationPaths["DOGE"]).privateKey
-  if (!dogePrivKey) {
-    throw new Error("Could not derive Doge private key")
-  }
+  const dogePrivKey = getPrivateKey("DOGE", masterSeed)
   const dogeKeyPair = ECPair.fromPrivateKey(dogePrivKey, {
     network: dogeNetwork,
   })
-  if (!dogeKeyPair) {
-    throw new Error("Could not derive DOGE private key")
-  }
 
   //Use ED25519 HD Key to derive Solana private key
-  const solanaPrivKey = derivePath(DerivationPaths["SOLANA"], masterSeed).key
-
+  const solanaPrivKey = getPrivateKey("SOLANA", masterSeed)
   const solanaKeyPairSigner =
     await createKeyPairSignerWithFallback(solanaPrivKey)
 
@@ -163,21 +141,11 @@ export const getPrivateKeySession = async (
       address: await getBitcoinAddress(dogeKeyPair, dogeNetwork, "p2pkh"),
       signPsbt: async (psbt: bitcoin.Psbt) => bitcoinSigner(dogeKeyPair, psbt),
     },
-    SOLANA: {
-      address: solanaKeyPairSigner.address,
-      signTransaction: async (tx) =>
-        solanaSigner(solanaKeyPairSigner.keyPair, tx),
-    },
+    SOLANA: solanaKeyPairSigner,
   }
 
   if (config.includeTestnetTokens) {
-    const btcTestnetPrivKey = root.derive(
-      DerivationPaths["BTC_TESTNET"],
-    ).privateKey
-    if (!btcTestnetPrivKey) {
-      throw new Error("Could not derive BTC Testnet private key")
-    }
-
+    const btcTestnetPrivKey = getPrivateKey("BTC_TESTNET", masterSeed)
     const btcTestnetKeyPair = ECPair.fromPrivateKey(btcTestnetPrivKey, {
       network: bitcoin.networks.testnet,
     })
@@ -192,18 +160,10 @@ export const getPrivateKeySession = async (
         bitcoinSigner(btcTestnetKeyPair, psbt),
     }
 
-    const dogeTestPrivKey = root.derive(
-      DerivationPaths["DOGE_TESTNET"],
-    ).privateKey
-    if (!dogeTestPrivKey) {
-      throw new Error("Could not derive Doge Testnet private key")
-    }
+    const dogeTestPrivKey = getPrivateKey("DOGE_TESTNET", masterSeed)
     const dogeTestKeyPair = ECPair.fromPrivateKey(dogeTestPrivKey, {
       network: dogeTestNetwork,
     })
-    if (!dogeTestKeyPair) {
-      throw new Error("Could not derive DOGE_TESTNET private key")
-    }
 
     signer.DOGE_TESTNET = {
       address: await getBitcoinAddress(
@@ -214,18 +174,11 @@ export const getPrivateKeySession = async (
       signPsbt: async (psbt: bitcoin.Psbt) =>
         bitcoinSigner(dogeTestKeyPair, psbt),
     }
-  }
 
-  const solanaTestPrivKey = derivePath(
-    DerivationPaths["SOLANA_DEVNET"],
-    masterSeed,
-  ).key
-  const solanaDevnetKeyPairSigner =
-    await createKeyPairSignerWithFallback(solanaTestPrivKey)
-  signer.SOLANA_DEVNET = {
-    address: solanaDevnetKeyPairSigner.address,
-    signTransaction: async (tx) =>
-      solanaSigner(solanaDevnetKeyPairSigner.keyPair, tx),
+    const solanaTestPrivKey = getPrivateKey("SOLANA_DEVNET", masterSeed)
+    const solanaTestKeyPairSigner =
+      await createKeyPairSignerWithFallback(solanaTestPrivKey)
+    signer.SOLANA_DEVNET = solanaTestKeyPairSigner
   }
 
   return {

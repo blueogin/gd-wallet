@@ -1,11 +1,5 @@
 import { formatUnits, parseUnits } from "ethers"
-import {
-  address,
-  assertTransactionIsFullySigned,
-  getTransactionDecoder,
-  getTransactionEncoder,
-  lamports,
-} from "gill"
+import { address, assertTransactionIsFullySigned, lamports } from "gill"
 import { useEffect, useMemo, useState } from "react"
 import { useSnapshot } from "valtio"
 
@@ -106,11 +100,13 @@ export const SVMDialogDetails = ({
             setComputeUnits(computeUnits)
 
             const signAndBroadcastTransaction = async () => {
-              const encodedTx = getTransactionEncoder().encode(tx)
-              const signedTx = await signer.signTransaction(encodedTx)
-              const decodedSignedTx = getTransactionDecoder().decode(signedTx)
-              assertTransactionIsFullySigned(decodedSignedTx)
-              await chainProvider.broadcastTransaction(decodedSignedTx)
+              const [signatures] = await signer.signTransactions([tx])
+              const signedTx = Object.freeze({
+                ...tx,
+                signatures,
+              })
+              assertTransactionIsFullySigned(signedTx)
+              await chainProvider.broadcastTransaction(signedTx)
             }
             setIsValid(true)
             setSubmitTransaction(signAndBroadcastTransaction)

@@ -18,7 +18,7 @@ import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { truncateString } from "@/components/Utils/format"
 import VersionTag from "@/components/VersionTag/VersionTag"
 import { ISigner, useSessionContext } from "@/login"
-import { getPrivateKey } from "@/login/adapters/privatekey"
+import { getPrivateKeyHex } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
 import { openDialog } from "@/ui/dialog/dialogStore"
 import { useNotifications } from "@/ui/notifications/useNotifications"
@@ -47,7 +47,7 @@ export default function OptionsView() {
     })
 
     if (status === "accepted") {
-      const privateKey = getPrivateKey(selectedChainType, session.masterSeed)
+      const privateKey = getPrivateKeyHex(selectedChainType, session.masterSeed)
       navigator.clipboard.writeText(privateKey)
       captureEvent({ type: AnalyticsEventTypes.PrivateKeyCopied })
       setSelectedChainType(undefined)
