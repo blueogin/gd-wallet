@@ -44,7 +44,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@adraffy/ens-normalize@npm:^1.10.1":
+"@adraffy/ens-normalize@npm:^1.10.1, @adraffy/ens-normalize@npm:^1.11.0":
   version: 1.11.0
   resolution: "@adraffy/ens-normalize@npm:1.11.0"
   checksum: 10c0/5111d0f1a273468cb5661ed3cf46ee58de8f32f84e2ebc2365652e66c1ead82649df94c736804e2b9cfa831d30ef24e1cc3575d970dbda583416d3a98d8870a6
@@ -643,19 +643,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@bigmi/core@npm:^0.3.1":
-  version: 0.3.1
-  resolution: "@bigmi/core@npm:0.3.1"
+"@bigmi/core@npm:^0.4.0":
+  version: 0.4.0
+  resolution: "@bigmi/core@npm:0.4.0"
   dependencies:
     "@noble/hashes": "npm:^1.8.0"
     bech32: "npm:^2.0.0"
     bitcoinjs-lib: "npm:^7.0.0-rc.0"
     bs58: "npm:^6.0.0"
     eventemitter3: "npm:^5.0.1"
-    zustand: "npm:^5.0.5"
+    zustand: "npm:^5.0.6"
   peerDependencies:
     bs58: ^6.0.0
-  checksum: 10c0/7a04b0c9fe4fc1f72ad9ddec320f0f18def2d7d2e9febd4874a2382e48790326cc222720ca1da8a7161e1699f8d27e4f87ba21ad1e906167d1532019007a0f44
+  checksum: 10c0/7a04ff81734d2042a97401a02453da4e6dcf80b209c3ff4e6916d59cebf7b1311f58f30ae7b5f739c0634585a1cc89cca4137be9481829d12df866a64595bcc5
   languageName: node
   linkType: hard
 
@@ -1593,35 +1593,35 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@lifi/sdk@npm:^3.7.7":
-  version: 3.7.7
-  resolution: "@lifi/sdk@npm:3.7.7"
+"@lifi/sdk@npm:^3.7.11":
+  version: 3.7.11
+  resolution: "@lifi/sdk@npm:3.7.11"
   dependencies:
-    "@bigmi/core": "npm:^0.3.1"
-    "@lifi/types": "npm:^17.16.0"
-    "@mysten/sui": "npm:^1.30.1"
-    "@mysten/wallet-standard": "npm:^0.15.2"
-    "@noble/curves": "npm:^1.9.1"
-    "@solana/wallet-adapter-base": "npm:^0.9.26"
+    "@bigmi/core": "npm:^0.4.0"
+    "@lifi/types": "npm:^17.19.1"
+    "@mysten/sui": "npm:^1.35.0"
+    "@mysten/wallet-standard": "npm:^0.16.4"
+    "@noble/curves": "npm:^1.9.2"
+    "@solana/wallet-adapter-base": "npm:^0.9.27"
     "@solana/web3.js": "npm:^1.98.2"
     bech32: "npm:^2.0.0"
     bitcoinjs-lib: "npm:^7.0.0-rc.0"
     bs58: "npm:^6.0.0"
-    viem: "npm:^2.30.5"
+    viem: "npm:^2.31.6"
   peerDependencies:
     "@solana/wallet-adapter-base": ^0.9.0
     "@solana/web3.js": ^1.98.0
     viem: ^2.21.0
-  checksum: 10c0/dbb85d794fe0c8c8eda7a2bb0e9b4e8c88abe18e2fa2078d67f9bc807409e85b57389f58b78449d368253f12fef422d61d2c09254df4e698039787cee6f08f3c
+  checksum: 10c0/b1cc626e5bd871f4bbbce36a65f01cbcd5e2937e6e0fcfa36205bbf00ea0e15f64f90e5d665048f86d2c580b948e42d3b58e7e8aea2a4f52b5507b740ac1e1ff
   languageName: node
   linkType: hard
 
-"@lifi/types@npm:^17.16.0":
-  version: 17.16.0
-  resolution: "@lifi/types@npm:17.16.0"
+"@lifi/types@npm:^17.19.1":
+  version: 17.19.1
+  resolution: "@lifi/types@npm:17.19.1"
   dependencies:
-    viem: "npm:^2.24.3"
-  checksum: 10c0/99ce5a46171bdf8a3f5aa5837414d22ad1f0e00a1fd387a8d99ab221b450ced9ce119549e4a542c6c1cec9aec67a82d3fe034629e578d6e27b72811a7e9ae64f
+    viem: "npm:^2.31.6"
+  checksum: 10c0/3f73da28d16931b5324b21c99fcb67ff7f90f198edfeebff32a94cbdbf61d0d538785b73ffdff116fdc95e9a4b6285113ec7bff19487922a17b92cd317c0886b
   languageName: node
   linkType: hard
 
@@ -1660,52 +1660,52 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mysten/bcs@npm:1.6.1":
-  version: 1.6.1
-  resolution: "@mysten/bcs@npm:1.6.1"
+"@mysten/bcs@npm:1.6.3":
+  version: 1.6.3
+  resolution: "@mysten/bcs@npm:1.6.3"
   dependencies:
-    "@mysten/utils": "npm:0.0.0"
-    "@scure/base": "npm:^1.2.4"
-  checksum: 10c0/df3f36376f5854608b92e1de41e8571f7ef0c8b4c7d7d7e5f70e5e761da916dc4e2e9db87984685582f3276c3e947f19a306e71d08e67fed68d75a739ef6680c
+    "@mysten/utils": "npm:0.1.0"
+    "@scure/base": "npm:^1.2.6"
+  checksum: 10c0/51ccce153f43de2a3b3c1be61052bee2cf0256589214ca7bc7f39f2171e8664c31e140dbec1c913eb5282811f6468e45d5a4fc95db94a53c25b3e6fee899d438
   languageName: node
   linkType: hard
 
-"@mysten/sui@npm:1.30.2, @mysten/sui@npm:^1.30.1":
-  version: 1.30.2
-  resolution: "@mysten/sui@npm:1.30.2"
+"@mysten/sui@npm:1.35.0, @mysten/sui@npm:^1.35.0":
+  version: 1.35.0
+  resolution: "@mysten/sui@npm:1.35.0"
   dependencies:
     "@graphql-typed-document-node/core": "npm:^3.2.0"
-    "@mysten/bcs": "npm:1.6.1"
-    "@mysten/utils": "npm:0.0.0"
-    "@noble/curves": "npm:^1.8.1"
-    "@noble/hashes": "npm:^1.7.1"
-    "@scure/base": "npm:^1.2.4"
-    "@scure/bip32": "npm:^1.6.2"
-    "@scure/bip39": "npm:^1.5.4"
+    "@mysten/bcs": "npm:1.6.3"
+    "@mysten/utils": "npm:0.1.0"
+    "@noble/curves": "npm:^1.9.1"
+    "@noble/hashes": "npm:^1.8.0"
+    "@scure/base": "npm:^1.2.6"
+    "@scure/bip32": "npm:^1.7.0"
+    "@scure/bip39": "npm:^1.6.0"
     gql.tada: "npm:^1.8.2"
-    graphql: "npm:^16.9.0"
+    graphql: "npm:^16.11.0"
     poseidon-lite: "npm:^0.2.0"
     valibot: "npm:^0.36.0"
-  checksum: 10c0/852db1a4e9aa59c681b3970fbda7bd2f7539c0363aaae47392191971acd7584a8dcd7caf052d2c66f93740c91400cfede50511ccda19663419024e3b962fba18
+  checksum: 10c0/4c5a19b156669b6ef2fbbba05532c163490c30c1b5970edebebeffbcf397b45b8c49e2732acba7f39f7b4d8837b054f9eb39896ff6c1cdeb794c8640b8ca4401
   languageName: node
   linkType: hard
 
-"@mysten/utils@npm:0.0.0":
-  version: 0.0.0
-  resolution: "@mysten/utils@npm:0.0.0"
+"@mysten/utils@npm:0.1.0":
+  version: 0.1.0
+  resolution: "@mysten/utils@npm:0.1.0"
   dependencies:
-    "@scure/base": "npm:^1.2.4"
-  checksum: 10c0/d67b38fd35f771d28ac530f1214f4bcb39f8b5b4e7c6a6d972cc68d73e8f8a1c35611167d61252b2d7f5a170f5779aee017e5f83f125d06e4ac2136d4e3afac0
+    "@scure/base": "npm:^1.2.6"
+  checksum: 10c0/8717872edde456599f7f1bbeb4cdd9cbf985cdb2391cafedd8c12d1b015da2610a6e77fefa256f332236cc6239cf4fee2a5e3f9dba9c14a49f119ebc9a070942
   languageName: node
   linkType: hard
 
-"@mysten/wallet-standard@npm:^0.15.2":
-  version: 0.15.3
-  resolution: "@mysten/wallet-standard@npm:0.15.3"
+"@mysten/wallet-standard@npm:^0.16.4":
+  version: 0.16.4
+  resolution: "@mysten/wallet-standard@npm:0.16.4"
   dependencies:
-    "@mysten/sui": "npm:1.30.2"
-    "@wallet-standard/core": "npm:1.1.0"
-  checksum: 10c0/92c04914d45b24a829183b1da37e942bded2f97d43f58817ff5a46ad41de485492236613a7520173e938f0b09435bef93f7131737660749dcb31b15fe4a00cb9
+    "@mysten/sui": "npm:1.35.0"
+    "@wallet-standard/core": "npm:1.1.1"
+  checksum: 10c0/2fdef6be2816c5f69481de312092391e5610f7768df44fc1dd7cbf038bc365f608059430d85c5cc24477b6106255978d9e68c791c71772618d94afe89c450883
   languageName: node
   linkType: hard
 
@@ -1846,7 +1846,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noble/curves@npm:1.9.1, @noble/curves@npm:^1.4.2, @noble/curves@npm:^1.6.0, @noble/curves@npm:^1.8.1, @noble/curves@npm:^1.9.1, @noble/curves@npm:~1.9.0":
+"@noble/curves@npm:1.9.1, @noble/curves@npm:^1.4.2, @noble/curves@npm:^1.6.0, @noble/curves@npm:^1.9.1, @noble/curves@npm:~1.9.0":
   version: 1.9.1
   resolution: "@noble/curves@npm:1.9.1"
   dependencies:
@@ -1855,7 +1855,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noble/curves@npm:1.9.2":
+"@noble/curves@npm:1.9.2, @noble/curves@npm:^1.9.2":
   version: 1.9.2
   resolution: "@noble/curves@npm:1.9.2"
   dependencies:
@@ -1892,7 +1892,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noble/hashes@npm:1.8.0, @noble/hashes@npm:^1.2.0, @noble/hashes@npm:^1.4.0, @noble/hashes@npm:^1.5.0, @noble/hashes@npm:^1.7.1, @noble/hashes@npm:^1.8.0, @noble/hashes@npm:~1.8.0":
+"@noble/hashes@npm:1.8.0, @noble/hashes@npm:^1.2.0, @noble/hashes@npm:^1.4.0, @noble/hashes@npm:^1.5.0, @noble/hashes@npm:^1.8.0, @noble/hashes@npm:~1.8.0":
   version: 1.8.0
   resolution: "@noble/hashes@npm:1.8.0"
   checksum: 10c0/06a0b52c81a6fa7f04d67762e08b2c476a00285858150caeaaff4037356dd5e119f45b2a530f638b77a5eeca013168ec1b655db41bae3236cb2e9d511484fc77
@@ -2619,7 +2619,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@scure/base@npm:1.2.6, @scure/base@npm:^1.2.4, @scure/base@npm:~1.2.5":
+"@scure/base@npm:1.2.6, @scure/base@npm:^1.2.6, @scure/base@npm:~1.2.5":
   version: 1.2.6
   resolution: "@scure/base@npm:1.2.6"
   checksum: 10c0/49bd5293371c4e062cb6ba689c8fe3ea3981b7bb9c000400dc4eafa29f56814cdcdd27c04311c2fec34de26bc373c593a1d6ca6d754398a488d587943b7c128a
@@ -2644,7 +2644,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@scure/bip32@npm:1.7.0, @scure/bip32@npm:^1.5.0, @scure/bip32@npm:^1.6.2":
+"@scure/bip32@npm:1.7.0, @scure/bip32@npm:^1.5.0, @scure/bip32@npm:^1.7.0":
   version: 1.7.0
   resolution: "@scure/bip32@npm:1.7.0"
   dependencies:
@@ -2665,7 +2665,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@scure/bip39@npm:1.6.0, @scure/bip39@npm:^1.4.0, @scure/bip39@npm:^1.5.4":
+"@scure/bip39@npm:1.6.0, @scure/bip39@npm:^1.4.0, @scure/bip39@npm:^1.6.0":
   version: 1.6.0
   resolution: "@scure/bip39@npm:1.6.0"
   dependencies:
@@ -3570,9 +3570,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@solana/wallet-adapter-base@npm:^0.9.26":
-  version: 0.9.26
-  resolution: "@solana/wallet-adapter-base@npm:0.9.26"
+"@solana/wallet-adapter-base@npm:^0.9.27":
+  version: 0.9.27
+  resolution: "@solana/wallet-adapter-base@npm:0.9.27"
   dependencies:
     "@solana/wallet-standard-features": "npm:^1.3.0"
     "@wallet-standard/base": "npm:^1.1.0"
@@ -3580,7 +3580,7 @@ __metadata:
     eventemitter3: "npm:^5.0.1"
   peerDependencies:
     "@solana/web3.js": ^1.98.0
-  checksum: 10c0/9b3fb0bdecaf6a738d17bd8106af750d506fdc0c7d21f26c8281f29cdf652dd53a0953f09a6091a1284d4cfbdb3e2d8cca5ce1eafbbc9edeac01b42ad9dd1efe
+  checksum: 10c0/b9df73f96f068bafb6cd021f61ab839303093f144a9c73a4a4f7a8de929038207153bb15e4e7fefa703ba37938049adc01311a724a83214a1e30c9b58ce4590b
   languageName: node
   linkType: hard
 
@@ -5053,20 +5053,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@wallet-standard/core@npm:1.1.0":
-  version: 1.1.0
-  resolution: "@wallet-standard/core@npm:1.1.0"
+"@wallet-standard/core@npm:1.1.1":
+  version: 1.1.1
+  resolution: "@wallet-standard/core@npm:1.1.1"
   dependencies:
     "@wallet-standard/app": "npm:^1.1.0"
     "@wallet-standard/base": "npm:^1.1.0"
-    "@wallet-standard/errors": "npm:^0.1.0"
+    "@wallet-standard/errors": "npm:^0.1.1"
     "@wallet-standard/features": "npm:^1.1.0"
     "@wallet-standard/wallet": "npm:^1.1.0"
-  checksum: 10c0/c0ede0ee89ca71a4b730b92e9fad91c68f41c8bce227c0d8289e41844274bfe527fc93a3351662d8faaffce0012b8e1ee08007faf33d7ff6239058e34b12f2a7
+  checksum: 10c0/fb0398869de6858df1ce0e1abe4f9fb59c52f98eae5a493d908c5b961a59d4ce94b2fe937e4395408ab1dbd3de921710d7441addc5ce14366c4747fc77286cf8
   languageName: node
   linkType: hard
 
-"@wallet-standard/errors@npm:^0.1.0":
+"@wallet-standard/errors@npm:^0.1.1":
   version: 0.1.1
   resolution: "@wallet-standard/errors@npm:0.1.1"
   dependencies:
@@ -5346,7 +5346,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"abitype@npm:1.0.8, abitype@npm:^1.0.6":
+"abitype@npm:1.0.8, abitype@npm:^1.0.6, abitype@npm:^1.0.8":
   version: 1.0.8
   resolution: "abitype@npm:1.0.8"
   peerDependencies:
@@ -8526,7 +8526,7 @@ __metadata:
     "@gooddollar/goodprotocol": "npm:^2.0.32"
     "@hcaptcha/react-hcaptcha": "npm:^1.12.0"
     "@json-rpc-tools/utils": "npm:^1.7.6"
-    "@lifi/sdk": "npm:^3.7.7"
+    "@lifi/sdk": "npm:^3.7.11"
     "@lottiefiles/react-lottie-player": "npm:^3.6.0"
     "@next/bundle-analyzer": "npm:^15.3.5"
     "@react-hookz/web": "npm:^25.1.1"
@@ -8627,7 +8627,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graphql@npm:^15.5.0 || ^16.0.0 || ^17.0.0, graphql@npm:^16.9.0":
+"graphql@npm:^15.5.0 || ^16.0.0 || ^17.0.0, graphql@npm:^16.11.0":
   version: 16.11.0
   resolution: "graphql@npm:16.11.0"
   checksum: 10c0/124da7860a2292e9acf2fed0c71fc0f6a9b9ca865d390d112bdd563c1f474357141501c12891f4164fe984315764736ad67f705219c62f7580681d431a85db88
@@ -11256,6 +11256,27 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/15370d76f7e5fe1b06c5b9986bc709a8c433e4242660900b3d1adb2a56c8f762a2010a9166bdb95bdf531806cde7891911456c7ec8ba135fc232a5d5037ac673
+  languageName: node
+  linkType: hard
+
+"ox@npm:0.8.1":
+  version: 0.8.1
+  resolution: "ox@npm:0.8.1"
+  dependencies:
+    "@adraffy/ens-normalize": "npm:^1.11.0"
+    "@noble/ciphers": "npm:^1.3.0"
+    "@noble/curves": "npm:^1.9.1"
+    "@noble/hashes": "npm:^1.8.0"
+    "@scure/bip32": "npm:^1.7.0"
+    "@scure/bip39": "npm:^1.6.0"
+    abitype: "npm:^1.0.8"
+    eventemitter3: "npm:5.0.1"
+  peerDependencies:
+    typescript: ">=5.4.0"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/3d04df384a35c94b21a29d867ee3735acf9a975d46ffb0a26cc438b92f1e4952b2b3cddb74b4213e88d2988e82687db9b85c1018c5d4b24737b1c3d7cb7c809e
   languageName: node
   linkType: hard
 
@@ -14317,24 +14338,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"viem@npm:^2.24.3, viem@npm:^2.30.5":
-  version: 2.30.6
-  resolution: "viem@npm:2.30.6"
+"viem@npm:^2.31.6":
+  version: 2.31.7
+  resolution: "viem@npm:2.31.7"
   dependencies:
-    "@noble/curves": "npm:1.9.1"
+    "@noble/curves": "npm:1.9.2"
     "@noble/hashes": "npm:1.8.0"
     "@scure/bip32": "npm:1.7.0"
     "@scure/bip39": "npm:1.6.0"
     abitype: "npm:1.0.8"
     isows: "npm:1.0.7"
-    ox: "npm:0.7.1"
+    ox: "npm:0.8.1"
     ws: "npm:8.18.2"
   peerDependencies:
     typescript: ">=5.0.4"
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/9b4b85c953363fc97dbba7d46a5fd0e5a81df16f83e82899d6092f5406b0efa2ad51aba1c4c2f084ae6421c0f1be598491473573523ef07a7d12d5fc3a087d7a
+  checksum: 10c0/b75d83e2af264bb4274dad6f6382db035d3231d1e1ae1d8ff9874d0368754f632124f486a76e6bf0a22236608f53292a55c3a57675e742b7c2f89e54fee60c8c
   languageName: node
   linkType: hard
 
@@ -14799,9 +14820,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"zustand@npm:^5.0.5":
-  version: 5.0.5
-  resolution: "zustand@npm:5.0.5"
+"zustand@npm:^5.0.6":
+  version: 5.0.6
+  resolution: "zustand@npm:5.0.6"
   peerDependencies:
     "@types/react": ">=18.0.0"
     immer: ">=9.0.6"
@@ -14816,6 +14837,6 @@ __metadata:
       optional: true
     use-sync-external-store:
       optional: true
-  checksum: 10c0/76228022ad589c8ef29227f184d8852277509f88c80afd537de0506a6ded2e7ecc01d21bb79f426867560e4d59553c526e88d01abc46bd32b133d97ff337e19b
+  checksum: 10c0/28e0c83978173741fe0d1f8c8d51b2708d6ad3d49968585c179a6ece45b7b149e489f89af9764b56dced842efe2914d89d5ba2d3890e026a4e4b072308fcd11c
   languageName: node
   linkType: hard
