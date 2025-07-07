@@ -11,11 +11,11 @@ import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
   BroadcastOptions,
-  EVMSigner,
   encodeMethodCall,
   getProvider,
   sendTx,
 } from "@/ethers-utils"
+import { EVMSigner } from "@/login/types"
 
 const LAST_TOPPED_UTC_MS_KEY = (chainId: number) =>
   `goodDollarFaucetLastToppedUtcMs_${chainId}`

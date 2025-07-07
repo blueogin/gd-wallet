@@ -115,9 +115,3 @@ export async function approveEIP155Request(
       throw new Error(getSdkError("INVALID_METHOD").message)
   }
 }
-
-export function rejectEIP155Request(request: RequestEventArgs) {
-  const { id } = request
-
-  return formatJsonRpcError(id, getSdkError("USER_REJECTED").message)
-}

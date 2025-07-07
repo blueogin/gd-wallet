@@ -37,7 +37,7 @@ export default function WalletConnectView() {
 
   useEffect(() => {
     if (session) {
-      initializeWalletConnect(session.signer.EVM)
+      initializeWalletConnect(session.signer)
     }
   }, [session, initializeWalletConnect])
 

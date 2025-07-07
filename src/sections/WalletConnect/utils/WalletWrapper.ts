@@ -7,7 +7,7 @@ import {
   defineProperties,
 } from "ethers"
 
-import { EVMSigner } from "ethers-utils"
+import { EVMSigner } from "@/login"
 
 export class WalletWrapper extends AbstractSigner {
   readonly address!: string

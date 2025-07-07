@@ -8,8 +8,8 @@ import { subscribeKey } from "valtio/utils"
 import { type Account, type Hex, type TransactionSerializable } from "viem"
 import { toAccount } from "viem/accounts"
 
-import { EVMSigner } from "@/ethers-utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
+import { EVMSigner } from "@/login/types"
 
 type ViemState = {
   account: Account | undefined

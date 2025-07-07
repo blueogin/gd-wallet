@@ -1,5 +1,8 @@
 import { isAddress, isHexString, toUtf8String } from "ethers"
 
+import { SOLANA_DEVNET, SOLANA_MAINNET } from "../data/SolanaData"
+import { SOLANA_CHAIN_ID, SOLANA_DEVNET_CHAIN_ID } from "@/chain/chain-ids"
+
 /**
  * Converts hex to utf8 string if it is valid bytes
  */
@@ -35,4 +38,20 @@ export function getSignTypedDataParamsData(params: string[]) {
   }
 
   return data
+}
+
+export function getInternalChainId(chainId: string) {
+  const family = chainId.split(":")[0]
+  switch (family) {
+    case "eip155":
+      return Number(chainId.split(":")[1])
+    case "solana":
+      switch (chainId) {
+        case SOLANA_MAINNET:
+          return SOLANA_CHAIN_ID
+        case SOLANA_DEVNET:
+          return SOLANA_DEVNET_CHAIN_ID
+      }
+  }
+  throw new Error(`Unsupported chainId: ${chainId}`)
 }

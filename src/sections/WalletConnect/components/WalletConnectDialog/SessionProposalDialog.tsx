@@ -1,18 +1,48 @@
-import { type SignClientTypes } from "@walletconnect/types"
+import { ProposalTypes, type SignClientTypes } from "@walletconnect/types"
 import { MdError } from "react-icons/md"
 
 import { useTranslation } from "translations"
 
+import { getInternalChainId } from "../../utils/HelperUtils"
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import styles from "./WalletConnectDialog.module.css"
 import { getIcon } from "./utils"
-import { AVAILABLE_EVM_CHAINS } from "@/chain/chains"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
-import { useSessionContext } from "@/login"
+import { truncateString } from "@/components/Utils/format"
+import { Addresses, useSessionContext } from "@/login"
 import Typography from "@/ui/typography/Typography"
 
 export type Props = {
   sessionProposal: SignClientTypes.EventArguments["session_proposal"]
+}
+
+export const extractChainIds = (
+  nameSpace:
+    | ProposalTypes.OptionalNamespaces
+    | ProposalTypes.RequiredNamespaces,
+) =>
+  Object.entries(nameSpace)
+    .flatMap(([, required]) => {
+      if (!required.chains) {
+        return undefined
+      }
+      return required.chains.map((chain) => {
+        try {
+          return getInternalChainId(chain)
+        } catch {
+          return undefined
+        }
+      })
+    })
+    .filter((c) => c !== undefined)
+
+const getTruncatedAddressForChainId = (
+  chainId: number,
+  addresses: Addresses | undefined,
+) => {
+  const chain = AVAILABLE_CHAINS.get(chainId)
+  return truncateString(chain && addresses?.get(chain.family))
 }
 
 export const SessionProposalDialog = ({ sessionProposal }: Props) => {
@@ -21,20 +51,14 @@ export const SessionProposalDialog = ({ sessionProposal }: Props) => {
   const icon = getIcon(url, icons)
 
   const { addresses } = useSessionContext()
-  const evmAddress = addresses?.get("EVM")
-  const trimmedEvmAddress =
-    evmAddress?.slice(0, 6) + "..." + evmAddress?.slice(-4)
 
-  const eip155 = sessionProposal.params.requiredNamespaces.eip155 as {
-    methods: string[]
-    chains: string[]
-    events: string[]
-  }
-
-  const listOfChainIds =
-    eip155?.chains.map((chain) => {
-      return Number(chain.split(":")[1])
-    }) ?? []
+  const requiredChainIds: number[] = extractChainIds(
+    sessionProposal.params.requiredNamespaces,
+  )
+  const optionalChainIds: number[] = extractChainIds(
+    sessionProposal.params.optionalNamespaces,
+  )
+  const listOfChainIds = [...requiredChainIds, ...optionalChainIds]
 
   return (
     <div className={styles.sessionProposalContent}>
@@ -58,10 +82,12 @@ export const SessionProposalDialog = ({ sessionProposal }: Props) => {
 
           {listOfChainIds.map((chainId) => (
             <div className={styles.accountsRow} key={chainId}>
-              <Typography style="14-400">{trimmedEvmAddress}</Typography>
               <Typography style="14-400">
-                {AVAILABLE_EVM_CHAINS.get(chainId)?.name ?? chainId}
-                {AVAILABLE_EVM_CHAINS.has(chainId) ? (
+                {getTruncatedAddressForChainId(chainId, addresses)}
+              </Typography>
+              <Typography style="14-400">
+                {AVAILABLE_CHAINS.get(chainId)?.name ?? chainId}
+                {AVAILABLE_CHAINS.has(chainId) ? (
                   <ChainIcon chainId={chainId} />
                 ) : (
                   <MdError size={20} color={"red"} />

@@ -1,14 +1,6 @@
-import { Signer } from "ethers"
 import type { AddressLike } from "ethers/address"
 import type { Contract } from "ethers/contract"
 import type { TransactionReceipt, TransactionResponse } from "ethers/providers"
-
-export type EVMSigner = Pick<
-  Signer,
-  "signTransaction" | "signMessage" | "signTypedData"
-> & {
-  address: string
-}
 
 export type ContractFactory = (chainId: number) => Promise<Contract>
 
@@ -26,14 +18,14 @@ export type BroadcastRequest = {
 
 export type BroadcastOptions =
   | {
-    type: 0
-    gasPrice: bigint
-  }
+      type: 0
+      gasPrice: bigint
+    }
   | {
-    type: 2
-    maxFeePerGas: bigint
-    maxPriorityFeePerGas: bigint
-  }
+      type: 2
+      maxFeePerGas: bigint
+      maxPriorityFeePerGas: bigint
+    }
 
 export type BroadcastResult = {
   txResponse: TransactionResponse

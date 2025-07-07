@@ -1,10 +1,13 @@
 import { type SignClientTypes } from "@walletconnect/types"
+import { getBase58Encoder, getUtf8Decoder } from "gill"
 import { useMemo } from "react"
 import { useSnapshot } from "valtio"
 
 import { EIP155_SIGNING_METHODS } from "../../data/EIP155Data"
+import { SOLANA_SIGNING_METHODS } from "../../data/SolanaData"
 import { walletConnectState } from "../../store/walletConnectStore"
 import {
+  getInternalChainId,
   getSignParamsMessage,
   getSignTypedDataParamsData,
 } from "../../utils/HelperUtils"
@@ -39,10 +42,18 @@ export const SessionRequestDialog = ({ sessionRequest }: Props) => {
 
   const icon = getIcon(url, icons)
 
+  const internalChainId = getInternalChainId(chainId)
+
   const formattedMessage = useMemo(() => {
     const data = sessionRequest.params.request.params
+    const method = sessionRequest.params.request.method
+    if (method === SOLANA_SIGNING_METHODS.SOLANA_SIGN_MESSAGE) {
+      const base58EncodedMessage = getBase58Encoder().encode(data.message)
+      return getUtf8Decoder().decode(base58EncodedMessage)
+    }
+
     if (data instanceof Array) {
-      switch (sessionRequest.params.request.method) {
+      switch (method) {
         case EIP155_SIGNING_METHODS.PERSONAL_SIGN:
         case EIP155_SIGNING_METHODS.ETH_SIGN:
           return getSignParamsMessage(data)
@@ -81,7 +92,7 @@ export const SessionRequestDialog = ({ sessionRequest }: Props) => {
       <div className={styles.sessionRequestDetailsRow}>
         <Typography style="16-600">Blockchain</Typography>
         <Typography style="14-400" color="--color-light-grey">
-          {getChainName(Number(chainId?.split(":")[1]))}
+          {getChainName(internalChainId)}
         </Typography>
       </div>
 

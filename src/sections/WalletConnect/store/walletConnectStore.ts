@@ -3,20 +3,19 @@ import { Core } from "@walletconnect/core"
 import { SessionTypes } from "@walletconnect/types"
 import { proxy, ref } from "valtio"
 
-import { EVMSigner } from "ethers-utils"
-
 import { setupListeners } from "../requests/RequestHandler"
+import { ISigner } from "@/login"
 
 export const INITIALIZE_WALLET_CONNECT_KEY = "INITIALIZE_WALLET_CONNECT"
 
 type WalletConnectState = {
   walletConnectInstance: WalletKit | "initializing" | undefined
   sessions: SessionTypes.Struct[]
-  initializeWalletConnect: (signer: EVMSigner) => Promise<void>
+  initializeWalletConnect: (signer: ISigner) => Promise<void>
   refreshSessions: () => void
 }
 
-const initializeWalletConnect = async (signer: EVMSigner) => {
+const initializeWalletConnect = async (signer: ISigner) => {
   if (!walletConnectState.walletConnectInstance) {
     walletConnectState.walletConnectInstance = "initializing"
     if (typeof window !== "undefined") {

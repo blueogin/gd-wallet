@@ -95,7 +95,7 @@ export default function WalletSection({
       })
 
       if (sessionStorage.getItem(INITIALIZE_WALLET_CONNECT_KEY) === "true") {
-        initializeWalletConnect(signer.EVM)
+        initializeWalletConnect(signer)
       }
 
       Sentry.setUser({ id: evmAddress })

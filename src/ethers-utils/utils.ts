@@ -15,7 +15,6 @@ import type {
   BroadcastOptions,
   BroadcastRequest,
   BroadcastResult,
-  EVMSigner,
   EncodedMethod,
 } from "./types"
 import {
@@ -23,6 +22,7 @@ import {
   setDivviMarked,
   submitReferral,
 } from "@/gooddollar/methods/divvi"
+import { EVMSigner } from "@/login/types"
 
 export { formatUnits }
 
