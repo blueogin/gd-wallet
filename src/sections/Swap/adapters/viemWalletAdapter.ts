@@ -3,17 +3,10 @@ import {
   type TypedDataDomain,
   type TypedDataField,
 } from "ethers"
-import { proxy } from "valtio"
-import { subscribeKey } from "valtio/utils"
-import { type Account, type Hex, type TransactionSerializable } from "viem"
+import { type Hex, type TransactionSerializable } from "viem"
 import { toAccount } from "viem/accounts"
 
-import { sessionState } from "@/login/context/SessionContext/storage"
 import { EVMSigner } from "@/login/types"
-
-type ViemState = {
-  account: Account | undefined
-}
 
 /** Copied from ThirdWeb's sdk
  * https://github.com/thirdweb-dev/js/blob/main/packages/thirdweb/src/adapters/ethers6.ts#L496
@@ -48,10 +41,7 @@ const alignTxToEthers = (tx: TransactionSerializable) => {
   } as TransactionRequest
 }
 
-const initializeViemAccount = (signer: EVMSigner | undefined) => {
-  if (!signer) {
-    return undefined
-  }
+export const getViemAccount = (signer: EVMSigner) => {
   return toAccount({
     address: signer.address as Hex,
     async signMessage({ message }) {
@@ -77,11 +67,3 @@ const initializeViemAccount = (signer: EVMSigner | undefined) => {
     },
   })
 }
-
-export const viemState = proxy<ViemState>({
-  account: initializeViemAccount(sessionState.session?.signer.EVM),
-})
-
-subscribeKey(sessionState, "session", (session) => {
-  viemState.account = initializeViemAccount(session?.signer.EVM)
-})

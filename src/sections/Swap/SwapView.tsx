@@ -13,12 +13,24 @@ import RouteSlider from "./components/RouteSlider/RouteSlider"
 import lifi from "./lifi.svg"
 import { lifiState } from "./lifiStore"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
+import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import Typography from "@/ui/typography/Typography"
 
 export default function SwapView() {
   const swapTranslations = useTranslation().translations.swap
   setBottomSheetProps({ title: swapTranslations.title })
-  useSnapshot(lifiState)
+  const { isInitialized, error } = useSnapshot(lifiState)
+  if (!isInitialized) {
+    return error ? (
+      <div className={styles.wrapper}>
+        <Typography color="--color-red" style="14-600">
+          {error}
+        </Typography>
+      </div>
+    ) : (
+      <LoadingSpinner />
+    )
+  }
 
   return (
     <div className={styles.wrapper}>
