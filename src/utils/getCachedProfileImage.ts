@@ -12,8 +12,6 @@ export async function getCachedProfileImage(
     if (ts && Date.now() - new Date(ts).getTime() < CACHE_MAX_AGE) {
       return URL.createObjectURL(await cachedResponse.blob())
     }
-    // Remove stale entry
-    await cache.delete(absoluteUrl)
   }
 
   // Fetch fresh
