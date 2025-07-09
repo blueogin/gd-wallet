@@ -33,8 +33,8 @@ export const amplitudeConfig = {
 
 export const newVercelConfig: VercelConfig = {
   storage: {
-    baseUrl: process.env.BLOB_STORAGE_VERCEL_URL as string
-  }
+    baseUrl: process.env.BLOB_STORAGE_VERCEL_URL as string,
+  },
 }
 
 export const newsStreamConfig: NewsStreamConfig = {

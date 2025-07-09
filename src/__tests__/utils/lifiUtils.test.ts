@@ -3,20 +3,20 @@
  */
 import { ChainId, CoinKey, TokensResponse } from "@lifi/sdk"
 
-import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { getGoodDollarPrice } from "../../app/api/tokens/onChainGoodDollarPrice"
 import { getFileFromStorage } from "@/app/api/storage/vercelStorage"
-import { TokensResponseWithTimestamps } from "@/app/api/tokens/route"
 import { BLACKLIST_TOKENS } from "@/app/api/tokens/blacklistTokens"
 import { FALLBACK_TOKENS } from "@/app/api/tokens/fallbackTokens"
-import { lifiChainsStore } from "@/stores/lifiChainsStore"
-import { getGoodDollarPrice } from "../../app/api/tokens/onChainGoodDollarPrice"
-import { config } from "@/config"
 import { modifyLiFiResponse } from "@/app/api/tokens/lifiUtils"
+import { TokensResponseWithTimestamps } from "@/app/api/tokens/route"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { config } from "@/config"
+import { lifiChainsStore } from "@/stores/lifiChainsStore"
 
 jest.useFakeTimers()
 
 jest.mock("../../app/api/tokens/onChainGoodDollarPrice", () => ({
-  getGoodDollarPrice: jest.fn()
+  getGoodDollarPrice: jest.fn(),
 }))
 
 jest.mock("../../app/api/tokens/blacklistTokens", () => ({
@@ -36,7 +36,7 @@ jest.mock("../../app/api/tokens/blacklistTokens", () => ({
 }))
 
 jest.mock("../../app/api/storage/vercelStorage", () => ({
-  getFileFromStorage: jest.fn()
+  getFileFromStorage: jest.fn(),
 }))
 
 describe("lifiUtils", () => {
@@ -44,14 +44,12 @@ describe("lifiUtils", () => {
   let mockStorageResponse: TokensResponse
 
   beforeEach(() => {
-    (getFileFromStorage as jest.Mock).mockClear();
+    ;(getFileFromStorage as jest.Mock).mockClear()
 
-    mockLifiResponse = JSON.parse(JSON.stringify(baseMockLifiResponse));
-    mockStorageResponse = JSON.parse(JSON.stringify(baseStorageResponse));
-
-    (getFileFromStorage as jest.Mock).mockResolvedValue(mockStorageResponse);
-    (getGoodDollarPrice as jest.Mock).mockResolvedValue(0.000001)
-
+    mockLifiResponse = JSON.parse(JSON.stringify(baseMockLifiResponse))
+    mockStorageResponse = JSON.parse(JSON.stringify(baseStorageResponse))
+    ;(getFileFromStorage as jest.Mock).mockResolvedValue(mockStorageResponse)
+    ;(getGoodDollarPrice as jest.Mock).mockResolvedValue(0.000001)
   })
 
   describe("filterChainsUsingAvailableChains", () => {
@@ -89,7 +87,8 @@ describe("lifiUtils", () => {
           `lifi getTokens request http error code: ${liFiAPIResponse.status}`,
         )
       }
-      const lifiParsedResponse = (await liFiAPIResponse.json()) as TokensResponse
+      const lifiParsedResponse =
+        (await liFiAPIResponse.json()) as TokensResponse
       const res = await modifyLiFiResponse(lifiParsedResponse)
       const symbols: Map<number, Map<string, boolean>> = new Map()
 
@@ -103,13 +102,11 @@ describe("lifiUtils", () => {
       }
 
       for (const [chainId, tokens] of FALLBACK_TOKENS) {
-        tokens.forEach(t => {
+        tokens.forEach((t) => {
           const chain = symbols.get(chainId)
-          if (chain)
-            expect(chain.has(t.symbol)).toBeTruthy()
+          if (chain) expect(chain.has(t.symbol)).toBeTruthy()
         })
       }
-
     })
   })
   describe("testing updatePrices", () => {
@@ -120,7 +117,7 @@ describe("lifiUtils", () => {
       const chainWithStripedPrices = res.tokens[10]
       expect(chainWithStripedPrices.length).toBeGreaterThan(0)
       expect(chainWithStripedPrices[0]).toBeDefined()
-      expect(chainWithStripedPrices[0].priceUSD).toBe('')
+      expect(chainWithStripedPrices[0].priceUSD).toBe("")
     })
     it("if a chain was dropped from LiFi, include the cached version to return to the client", async () => {
       const MOCK_CURRENT_TIME = 1750716000000
@@ -129,7 +126,7 @@ describe("lifiUtils", () => {
       const chainToCheck = res.tokens[10]
       expect(chainToCheck).toBeDefined()
       if (res.chainUpdateTimestampMS)
-        expect(res.chainUpdateTimestampMS[10]).toBe(1750000000000)  // the time MUST not be updated
+        expect(res.chainUpdateTimestampMS[10]).toBe(1750000000000) // the time MUST not be updated
     })
   })
 })
@@ -138,14 +135,15 @@ const baseMockLifiResponse: TokensResponse = {
   tokens: {
     "1": [
       {
-        "chainId": 1,
-        "address": "0x0000000000000000000000000000000000000000",
-        "symbol": "ETH",
-        "name": "ETH",
-        "decimals": 18,
-        "priceUSD": "2263.25873",
-        "coinKey": CoinKey.ETH,
-        "logoURI": "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png"
+        chainId: 1,
+        address: "0x0000000000000000000000000000000000000000",
+        symbol: "ETH",
+        name: "ETH",
+        decimals: 18,
+        priceUSD: "2263.25873",
+        coinKey: CoinKey.ETH,
+        logoURI:
+          "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
       },
       {
         chainId: 1,
@@ -172,14 +170,14 @@ const baseMockLifiResponse: TokensResponse = {
     ],
     "42220": [
       {
-        "chainId": 42220,
-        "address": "0x471EcE3750Da237f93B8E339c536989b8978a438",
-        "symbol": "CELO",
-        "name": "Celo native asset",
-        "decimals": 18,
-        "priceUSD": "0.26194201",
-        "coinKey": CoinKey.CELO,
-        "logoURI": "https://s2.coinmarketcap.com/static/img/coins/64x64/5567.png"
+        chainId: 42220,
+        address: "0x471EcE3750Da237f93B8E339c536989b8978a438",
+        symbol: "CELO",
+        name: "Celo native asset",
+        decimals: 18,
+        priceUSD: "0.26194201",
+        coinKey: CoinKey.CELO,
+        logoURI: "https://s2.coinmarketcap.com/static/img/coins/64x64/5567.png",
       },
       {
         chainId: 42220,
@@ -202,7 +200,7 @@ const baseMockLifiResponse: TokensResponse = {
         coinKey: CoinKey.USDCe,
         logoURI:
           "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png",
-      }
+      },
     ],
     "137": [
       {
@@ -226,7 +224,7 @@ const baseMockLifiResponse: TokensResponse = {
         coinKey: CoinKey.USDCe,
         logoURI:
           "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png",
-      }
+      },
     ],
     "56": [
       {
@@ -249,7 +247,7 @@ const baseStorageResponse: TokensResponseWithTimestamps = {
     "42220": 1750629600000,
     "137": 1750629600000,
     "56": 1750629600000,
-    "10": 1750000000000
+    "10": 1750000000000,
   },
   tokens: {
     "1": [
@@ -311,7 +309,7 @@ const baseStorageResponse: TokensResponseWithTimestamps = {
         coinKey: CoinKey.USDCe,
         logoURI:
           "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48/logo.png",
-      }
+      },
     ],
     "56": [
       {
@@ -339,6 +337,6 @@ const baseStorageResponse: TokensResponseWithTimestamps = {
         logoURI:
           "https://static.debank.com/image/bsc_token/logo_url/0xba2ae424d960c26247dd6c32edc70b295c744c43/5fb1f729987d700cd736b6990e164b50.png",
       },
-    ]
+    ],
   },
 }

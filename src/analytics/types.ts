@@ -42,11 +42,11 @@ export enum AnalyticsEventTypes {
   TokenBalanceError = "Token_Balance_Error",
   CurrencySelected = "Currency_Selected",
   TokensCacheUpdated = "Tokens_Cache_Update",
-  TokensSavedPerChain = "Tokens_Saved_Per_Chain_LiFi"
+  TokensSavedPerChain = "Tokens_Saved_Per_Chain_LiFi",
 }
 
 export type ChainStats = {
-  chainId: number,
+  chainId: number
   numberOfTokens: number
 }
 
@@ -216,7 +216,7 @@ export type AnalyticsEvent =
       type: AnalyticsEventTypes.TokensCacheUpdated
     }
   | {
-    type: AnalyticsEventTypes.TokensSavedPerChain,
-    chainsBefore: ChainStats[]
-    chainsAfter: ChainStats[]
-  }
+      type: AnalyticsEventTypes.TokensSavedPerChain
+      chainsBefore: ChainStats[]
+      chainsAfter: ChainStats[]
+    }

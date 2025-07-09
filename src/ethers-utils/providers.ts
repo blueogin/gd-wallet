@@ -10,7 +10,7 @@ export const getProvider = memoize((chainId: number): AbstractProvider => {
 
   const chain = String(chainId)
   const rpcUrl = rpcUrls[chain]
-  
+
   if (!rpcUrl) {
     throw new Error(`Chain ID '${chainId}' is not supported`)
   }

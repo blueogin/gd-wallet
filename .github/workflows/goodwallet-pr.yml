@@ -48,6 +48,11 @@ jobs:
         with:
           cmd: lint
 
+      - name: Run formatting
+        uses: borales/actions-yarn@v4
+        with: 
+          cmd: format:check
+
       - name: Run Build
         env:
           NODE_OPTIONS: --max_old_space_size=4096

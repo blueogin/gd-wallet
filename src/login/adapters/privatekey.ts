@@ -27,7 +27,10 @@ export const getPrivateKeyHex = (
   return getPrivateKey(chainType, masterSeed).toString("hex")
 }
 
-const getPrivateKey = (chainType: keyof ISigner, masterSeed: string):Buffer<ArrayBufferLike> => {
+const getPrivateKey = (
+  chainType: keyof ISigner,
+  masterSeed: string,
+): Buffer<ArrayBufferLike> => {
   switch (chainType) {
     case "SOLANA":
     case "SOLANA_DEVNET":
