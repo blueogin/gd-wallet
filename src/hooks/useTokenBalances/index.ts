@@ -20,6 +20,7 @@ export function useTokenBalances(): {
   error: Error | undefined
   mutateBalancesForChain: (chainId: number) => void
 } {
+
   const {
     tokens,
     isLoading: isTokensLoading,

@@ -4,6 +4,7 @@ import { proxy } from "valtio"
 import { proxyMap, subscribeKey } from "valtio/utils"
 
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
+import { focusStore } from "./focusStore"
 import { tokensStore } from "./tokensStore"
 import { getChainProvider } from "@/chain/provider/provider"
 import { sessionState } from "@/login/context/SessionContext/storage"
@@ -16,12 +17,14 @@ type AmountsStore = {
   amounts: Map<number, NormalizedAddressMap<string, FixedNumber>>
   isLoading: boolean
   isValidating: boolean
+  lastRefreshAllTimestamp: number
 }
 
 export const amountsStore = proxy<AmountsStore>({
   amounts: proxyMap(),
   isLoading: true,
   isValidating: false,
+  lastRefreshAllTimestamp: 0,
 })
 
 export type TokensOfChain = NonNullable<ReturnType<Tokens["get"]>>
@@ -45,11 +48,13 @@ export const refreshAmounts = async (
   chainId: number | "all",
 ) => {
   amountsStore.isValidating = true
+
   try {
     if (!tokens || !addresses) {
       amountsStore.amounts.clear()
       return
     }
+
     if (chainId === "all") {
       const promises = imap(
         tokens.entries(),
@@ -90,7 +95,19 @@ subscribeKey(sessionState, "addresses", (addresses) => {
   refreshAmounts(tokensStore.tokens, addresses, "all")
 })
 
-setInterval(
-  () => refreshAmounts(tokensStore.tokens, sessionState.addresses, "all"),
-  AMOUNTS_REFRESH_INTERVAL_MS,
-)
+setInterval(() => {
+  const now = Date.now()
+
+  if (!focusStore.isWalletInFocus) {
+    return
+  }
+
+  if (
+    now - amountsStore.lastRefreshAllTimestamp <
+    AMOUNTS_REFRESH_INTERVAL_MS
+  ) {
+    return
+  }
+  refreshAmounts(tokensStore.tokens, sessionState.addresses, "all")
+  amountsStore.lastRefreshAllTimestamp = now
+}, 10_000)
