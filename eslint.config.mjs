@@ -9,12 +9,16 @@ const compat = new FlatCompat({
  
 const eslintConfig = [
   ...compat.config({
-    extends: ['next', 'plugin:react/recommended', 'plugin:@typescript-eslint/strict', 'plugin:valtio/recommended', 'prettier'],
+    plugins: ['compat'],
+    extends: ['next', 'plugin:react/recommended', 'plugin:@typescript-eslint/strict', 'plugin:valtio/recommended', 'prettier', 'plugin:compat/recommended'],
     rules: {
       "@next/next/no-html-link-for-pages": "off",
       "react/react-in-jsx-scope": "off",
       "jest/valid-expect": 0
     },
+    env: {
+      browser: true
+    }
   }),
 ]
  
