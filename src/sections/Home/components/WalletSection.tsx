@@ -31,6 +31,10 @@ import {
 } from "@/sections/WalletConnect/store/walletConnectStore"
 import { isDeltaMobile, isPasskeyEnabled } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+import {
+  getAppKitSessionValues,
+  getUriFromStorage,
+} from "@/utils/reownAppKitWrapper"
 
 export default function WalletSection({
   children,
@@ -38,6 +42,7 @@ export default function WalletSection({
   children: React.ReactNode
 }) {
   const { locale, translations } = useTranslation()
+
   const homeTranslations = translations.home
   const {
     signer,
@@ -93,8 +98,14 @@ export default function WalletSection({
         isDeltaMobile: isDeltaMobile(),
         isPasskeyEnabled: isPasskeyEnabled(),
       })
+      const wcUri = getUriFromStorage()
+      const request = getAppKitSessionValues()
 
-      if (sessionStorage.getItem(INITIALIZE_WALLET_CONNECT_KEY) === "true") {
+      if (
+        sessionStorage.getItem(INITIALIZE_WALLET_CONNECT_KEY) === "true" ||
+        wcUri ||
+        request
+      ) {
         initializeWalletConnect(signer)
       }
 

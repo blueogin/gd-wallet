@@ -20,6 +20,10 @@ import { captureEvent } from "@/analytics/useAnalytics"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { ISigner } from "@/login/types"
+import {
+  getAppKitSessionValues,
+  getUriFromStorage,
+} from "@/utils/reownAppKitWrapper"
 
 const getSupportedNamespaces = (signer: ISigner) => {
   const solanaChains: string[] = []
@@ -123,6 +127,7 @@ export const setupListeners = (
       methods,
       response: status === "accepted" ? "accepted" : "rejected",
     })
+    closeWindowAfterWCRequestFullfilled()
   }
 
   const supportedMethods = new Map<string, "eip155" | "solana">()
@@ -198,12 +203,14 @@ export const setupListeners = (
           response,
         })
       }
+
       captureEvent({
         type: AnalyticsEventTypes.WalletConnectSessionRequest,
         method: request.method,
         chainId,
         response: responseStatus,
       })
+      closeWindowAfterWCRequestFullfilled()
     }
   }
 
@@ -260,6 +267,7 @@ export const setupListeners = (
         id: authRequest.id,
         auths: signedAuths,
       })
+
       refreshSessions()
     } else {
       await walletConnectInstance.engine.signClient.rejectSessionAuthenticate({
@@ -271,11 +279,27 @@ export const setupListeners = (
       type: AnalyticsEventTypes.WalletConnectSessionAuthenticate,
       response: status === "accepted" ? "accepted" : "rejected",
     })
+    closeWindowAfterWCRequestFullfilled()
+  }
+
+  const closeWindowAfterWCRequestFullfilled = () => {
+    const uri = getUriFromStorage()
+    const request = getAppKitSessionValues()
+
+    if (uri || request) {
+      if (window.opener && walletConnectInstance?.metadata) {
+        window.opener.location.href = walletConnectInstance.metadata.url
+      }
+      window.close()
+    }
   }
 
   const onPing = async () =>
     //requestEvent: SignClientTypes.EventArguments["session_ping"],
     {}
+  //requestEvent: SignClientTypes.EventArguments["session_ping"],
+  {
+  }
 
   const onDelete = async () =>
     //requestEvent: SignClientTypes.EventArguments["session_delete"],
@@ -285,6 +309,13 @@ export const setupListeners = (
         type: AnalyticsEventTypes.WalletConnectSessionDeleted,
       })
     }
+  //requestEvent: SignClientTypes.EventArguments["session_delete"],
+  {
+    refreshSessions()
+    captureEvent({
+      type: AnalyticsEventTypes.WalletConnectSessionDeleted,
+    })
+  }
 
   walletConnectInstance.on("session_proposal", onSessionProposal)
   walletConnectInstance.on("session_request", onSessionRequest)
