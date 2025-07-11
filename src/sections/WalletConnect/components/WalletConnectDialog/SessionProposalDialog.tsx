@@ -7,7 +7,7 @@ import { getInternalChainId } from "../../utils/HelperUtils"
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import styles from "./WalletConnectDialog.module.css"
 import { getIcon } from "./utils"
-import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { AVAILABLE_CHAINS, AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { truncateString } from "@/components/Utils/format"
 import { Addresses, useSessionContext } from "@/login"
@@ -57,7 +57,8 @@ export const SessionProposalDialog = ({ sessionProposal }: Props) => {
   )
   const optionalChainIds: number[] = extractChainIds(
     sessionProposal.params.optionalNamespaces,
-  )
+  ).filter((chainId) => AVAILABLE_CHAINS_IDS.includes(chainId))
+
   const listOfChainIds = [...requiredChainIds, ...optionalChainIds]
 
   return (

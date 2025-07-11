@@ -1,42 +1,25 @@
 export const WC_URI_CODE_STORAGE_KEY = "WALLET_CONNECT_URI"
-export const WC_QUERY_PARAM_REQUEST_ID_SESSION_STORAGE_KEY =
-  "WALLET_CONNECT_REQUEST_ID"
 
-export type RequestIdInSessionStorage = {
-  requestId: string
-  sessionTopic: string
-}
+let uriFromStorage =
+  typeof sessionStorage === "undefined"
+    ? null
+    : sessionStorage.getItem(WC_URI_CODE_STORAGE_KEY)
 
-export const setUriInStorage = (value: string) => {
+export const setWCUri = (value: string | null) => {
+  uriFromStorage = value
   if (typeof sessionStorage !== "undefined") {
-    sessionStorage.setItem(WC_URI_CODE_STORAGE_KEY, JSON.stringify(value))
+    if (value) {
+      sessionStorage.setItem(WC_URI_CODE_STORAGE_KEY, value)
+    } else {
+      sessionStorage.removeItem(WC_URI_CODE_STORAGE_KEY)
+    }
   }
 }
 
-export const setAppKitSessionInfo = (value: RequestIdInSessionStorage) => {
-  if (typeof sessionStorage !== "undefined") {
-    sessionStorage.setItem(
-      WC_QUERY_PARAM_REQUEST_ID_SESSION_STORAGE_KEY,
-      JSON.stringify(value),
-    )
-  }
-}
+export const getWCUri = () => uriFromStorage
 
-export const getUriFromStorage = (): string | null => {
-  if (typeof sessionStorage === "undefined") {
-    return null
-  }
-  const value = sessionStorage.getItem(WC_URI_CODE_STORAGE_KEY)
-  return value
+let closeAfterAction = !!uriFromStorage
+export const setCloseAfterWCAction = (value: boolean) => {
+  closeAfterAction = value
 }
-
-export const getAppKitSessionValues = (): RequestIdInSessionStorage | null => {
-  if (typeof sessionStorage === "undefined") {
-    return null
-  }
-  const value = sessionStorage.getItem(
-    WC_QUERY_PARAM_REQUEST_ID_SESSION_STORAGE_KEY,
-  )
-  if (!value) return null
-  return JSON.parse(value) as RequestIdInSessionStorage
-}
+export const getCloseAfterWCAction = () => closeAfterAction

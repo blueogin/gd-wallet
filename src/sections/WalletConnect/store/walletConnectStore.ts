@@ -5,7 +5,7 @@ import { proxy, ref } from "valtio"
 
 import { setupListeners } from "../requests/RequestHandler"
 import { ISigner } from "@/login"
-import { getUriFromStorage } from "@/utils/reownAppKitWrapper"
+import { getWCUri } from "@/utils/reownAppKitWrapper"
 
 export const INITIALIZE_WALLET_CONNECT_KEY = "INITIALIZE_WALLET_CONNECT"
 
@@ -38,7 +38,7 @@ const initializeWalletConnect = async (signer: ISigner) => {
       },
     })
     setupListeners(signer, wallet, refreshSessions)
-    const wcUri = getUriFromStorage()
+    const wcUri = getWCUri()
 
     if (wcUri) {
       wallet.pair({ uri: wcUri })

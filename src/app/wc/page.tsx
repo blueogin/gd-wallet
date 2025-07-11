@@ -5,12 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useEffect } from "react"
 
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
-import { SupportedLocales, localeKey } from "@/translations"
-import {
-  RequestIdInSessionStorage,
-  setAppKitSessionInfo,
-  setUriInStorage,
-} from "@/utils/reownAppKitWrapper"
+import { INITIALIZE_WALLET_CONNECT_KEY } from "@/sections/WalletConnect/store/walletConnectStore"
+import { SupportedLocales } from "@/translations"
+import { setCloseAfterWCAction, setWCUri } from "@/utils/reownAppKitWrapper"
 
 const defaultLocale: SupportedLocales = "en"
 
@@ -20,24 +17,21 @@ function Redirect() {
 
   useMountEffect(() => {
     const uri = searchParams.get("uri")
+    setWCUri(uri)
+
     const requestId = searchParams.get("requestId")
     const sessionTopic = searchParams.get("sessionTopic")
-
-    if (uri) {
-      setUriInStorage(uri)
-    }
-    if (requestId && sessionTopic) {
-      const request: RequestIdInSessionStorage = {
-        requestId: requestId,
-        sessionTopic: sessionTopic,
+    if (uri || requestId || sessionTopic) {
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem(INITIALIZE_WALLET_CONNECT_KEY, "true")
       }
-      setAppKitSessionInfo(request)
+      setCloseAfterWCAction(true)
     }
   })
 
   useEffect(() => {
-    const locale = window.sessionStorage.getItem(localeKey) ?? defaultLocale
-    router.replace(`/${locale}`, { scroll: false })
+    //FIXME fix with Locale if logged in before
+    router.replace(`/${defaultLocale}`, { scroll: false })
   }, [router])
 
   return (

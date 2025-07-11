@@ -20,10 +20,7 @@ import { captureEvent } from "@/analytics/useAnalytics"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { ISigner } from "@/login/types"
-import {
-  getAppKitSessionValues,
-  getUriFromStorage,
-} from "@/utils/reownAppKitWrapper"
+import { getCloseAfterWCAction } from "@/utils/reownAppKitWrapper"
 
 const getSupportedNamespaces = (signer: ISigner) => {
   const solanaChains: string[] = []
@@ -283,10 +280,7 @@ export const setupListeners = (
   }
 
   const closeWindowAfterWCRequestFullfilled = () => {
-    const uri = getUriFromStorage()
-    const request = getAppKitSessionValues()
-
-    if (uri || request) {
+    if (getCloseAfterWCAction()) {
       if (window.opener && walletConnectInstance?.metadata) {
         window.opener.location.href = walletConnectInstance.metadata.url
       }
