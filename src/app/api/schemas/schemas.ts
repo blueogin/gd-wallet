@@ -4,7 +4,8 @@ import { z } from "zod"
 const coercedNumber = z.preprocess((val) => {
   //Doge + DogeTestnet returns as string in whole units :/
   if (typeof val === "string") {
-    return Number(parseUnits(val, 8))
+    const decimalString = Number(val).toFixed(8)
+    return Number(parseUnits(decimalString, 8))
   }
   return val
 }, z.number())
