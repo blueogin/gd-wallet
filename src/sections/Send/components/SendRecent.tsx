@@ -1,16 +1,17 @@
 import { uniqBy } from "lodash"
-import { useMemo } from "react"
+import { useEffect, useMemo } from "react"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 import useSWRImmutable from "swr/immutable"
+import { useSnapshot } from "valtio"
 
 import styles from "../SendView.module.css"
 import { useSelectedTokens } from "../hooks/transaction"
-import { AVAILABLE_CHAINS, AVAILABLE_CHAINS_IDS } from "@/chain/chains"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { truncateString } from "@/components/Utils/format"
-import { useLedger } from "@/hooks/useLedger"
 import { useSessionContext } from "@/login"
+import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
@@ -22,18 +23,20 @@ export const SendRecent = (props: {
   const sendTranslations = useTranslation().translations.send
 
   const { selectedToken } = useSelectedTokens()
+  const { isLoading, refreshHistory } = useSnapshot(activityHistoryStore)
+  const perChain = useSnapshot(activityHistoryStore).perChain
 
-  const { isLoading: isLoadingLedger, multiChainLedger } = useLedger(
-    addresses,
-    AVAILABLE_CHAINS_IDS,
-  )
+  useEffect(() => {
+    if (addresses) refreshHistory(addresses)
+  }, [addresses, refreshHistory])
 
   const recentTransfers = useMemo(() => {
     if (!selectedToken) return []
     const chain = AVAILABLE_CHAINS.get(selectedToken?.chainId)
     const address = chain && addresses?.get(chain.family)
     if (!address) return []
-    const transfers = multiChainLedger
+    const combined = Array.from(perChain.values()).flat()
+    const transfers = combined
       .filter((e) =>
         chain.family === "EVM"
           ? e.method && ["Transferred", "Sent"].includes(e.method)
@@ -41,10 +44,10 @@ export const SendRecent = (props: {
       )
       .filter((e) => e.from.toLowerCase() === address.toLowerCase())
     return uniqBy(transfers, "to").slice(0, 5)
-  }, [multiChainLedger, selectedToken, addresses])
+  }, [perChain, selectedToken, addresses])
 
   const { data: historyItems, isLoading: isLoadingHistoryItems } =
-    useSWRImmutable(recentTransfers, (transfers) => {
+    useSWRImmutable(!isLoading && recentTransfers, (transfers) => {
       return Promise.all(
         transfers.map(async (item) => ({
           address: item.to,
@@ -53,7 +56,8 @@ export const SendRecent = (props: {
       )
     })
 
-  if (isLoadingLedger || isLoadingHistoryItems) return <LoadingSpinner />
+  if ((isLoading && recentTransfers.length === 0) || isLoadingHistoryItems)
+    return <LoadingSpinner />
 
   return (
     <GradBox align="start" fullWidth borderColor="--color-dark-grey">

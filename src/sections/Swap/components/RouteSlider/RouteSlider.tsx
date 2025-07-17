@@ -27,11 +27,11 @@ import {
   getProvider,
   isNativeToken,
 } from "@/ethers-utils"
-import { addPropagatingTx } from "@/hooks/useLedger"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import { lifiChainsStore } from "@/stores/lifiChainsStore"
+import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import { useTranslation } from "@/translations/hooks/useTranslation"
 import {
   createNotification,
@@ -69,7 +69,7 @@ export default function RouteSlider() {
     balances,
     tokens,
   } = useTokenBalances()
-
+  const { addPropagatingTx } = useSnapshot(activityHistoryStore)
   const {
     data: routes,
     isValidating,
@@ -334,7 +334,14 @@ export default function RouteSlider() {
         reason: error instanceof Error ? error.message : "unknown",
       })
     }
-  }, [selectedRoute, translations, gotoHome, captureEvent, mutateBalances])
+  }, [
+    selectedRoute,
+    translations,
+    gotoHome,
+    captureEvent,
+    mutateBalances,
+    addPropagatingTx,
+  ])
 
   return (
     <>

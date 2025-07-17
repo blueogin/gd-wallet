@@ -13,9 +13,9 @@ import {
   formatValue,
   truncateString,
 } from "@/components/Utils/format"
-import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { sessionState } from "@/login/context/SessionContext/storage"
+import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
 
@@ -27,6 +27,7 @@ export const BTCDialogDetails = ({
   const sendTranslations = translations.send
 
   const formSnap = useFormSnapshot()
+  const { addPropagatingTx } = useSnapshot(activityHistoryStore)
   const { toAddress, amount } = formSnap
 
   const { selectedToken } = useSelectedTokens()
@@ -115,6 +116,7 @@ export const BTCDialogDetails = ({
     setTotalFee,
     setSubmitTransaction,
     setIsValid,
+    addPropagatingTx,
   ])
 
   return (

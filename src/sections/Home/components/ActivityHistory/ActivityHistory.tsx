@@ -2,7 +2,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { useCallback, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import { useSnapshot } from "valtio"
 
 import { CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
 import { useTranslation } from "translations"
@@ -26,10 +27,10 @@ import { ArrowDown } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
-import { useLedger } from "@/hooks/useLedger"
 import { Tx, TxDirection } from "@/hooks/useLedger/types"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 
 const unsupportedChains: Readonly<number[]> = [
   SOLANA_CHAIN_ID,
@@ -45,13 +46,15 @@ export const ActivityHistory = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [isChainSelectorOpen, setIsChainSelectorOpen] = useState(false)
   const [item, setItem] = useState<ActivityHistoryItem>()
-
-  const { multiChainLedger, isLoading } = useLedger(
-    addresses,
-    AVAILABLE_CHAINS_IDS,
-  )
-
+  const { isLoading, refreshHistory } = useSnapshot(activityHistoryStore)
+  const perChain = useSnapshot(activityHistoryStore).perChain
   const { tokens, prices } = useTokenBalances()
+
+  useEffect(() => {
+    if (addresses) {
+      refreshHistory(addresses)
+    }
+  }, [addresses, refreshHistory])
 
   const onExpandItem = useCallback(
     (item: ActivityHistoryItem) => () => {
@@ -134,8 +137,12 @@ export const ActivityHistory = () => {
   )
 
   const normalizedTransactions = useMemo(() => {
-    return mapTxListToActivityHistoryItemList(multiChainLedger)
-  }, [multiChainLedger, mapTxListToActivityHistoryItemList])
+    return Array.from(perChain.values())
+      .flatMap((transactionsPerChain) =>
+        mapTxListToActivityHistoryItemList(transactionsPerChain),
+      )
+      .sort((a, b) => b.timeStamp.getTime() - a.timeStamp.getTime())
+  }, [perChain, mapTxListToActivityHistoryItemList])
 
   const normalizedTransactionFilteredBySelectedChain = useMemo(() => {
     return normalizedTransactions
@@ -214,7 +221,8 @@ export const ActivityHistory = () => {
         </div>
       </div>
 
-      {isLoading ? (
+      {isLoading &&
+      normalizedTransactionFilteredBySelectedChain.length === 0 ? (
         <div style={{ marginTop: "20%" }}>
           <LoadingSpinner />
         </div>

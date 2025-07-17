@@ -6,17 +6,11 @@ import * as multicall from "../EVM/multicall"
 import type { EVMProvider } from "./types"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
-import {
-  BASE_CHAIN_ID,
-  ETHEREUM_CHAIN_ID,
-  OPTIMISM_CHAIN_ID,
-  POLYGON_CHAIN_ID,
-} from "@/chain/chain-ids"
+import { ETHEREUM_CHAIN_ID } from "@/chain/chain-ids"
 import { EVM_FAMILY } from "@/chain/types"
 import { config } from "@/config"
 import { getProvider, parseAmount, parseAmountBytes } from "@/ethers-utils"
-import { getAllAlchemyTransactions } from "@/hooks/useLedger/alchemyEVMHandler"
-import { getAllScanTransactions } from "@/hooks/useLedger/scanEVMHandler"
+import { Tx } from "@/hooks/useLedger/types"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 
 const alchemySupportedChainIds = config.alchemyConfig.chainIds as number[]
@@ -87,18 +81,22 @@ export const getEVMProvider = (): EVMProvider => {
       }
       return amountsForChain
     },
-
+    // call this from the client, move the switch server side
     getTransactions: async (chainId, address) => {
-      switch (chainId) {
-        case ETHEREUM_CHAIN_ID:
-        case POLYGON_CHAIN_ID:
-        case BASE_CHAIN_ID:
-        case OPTIMISM_CHAIN_ID:
-          // TODO: BNB is not working properly atm
-          return getAllAlchemyTransactions(chainId, address)
-        default:
-          return getAllScanTransactions(chainId, address)
+      try {
+        const res = await fetch(
+          `/api/chains/EVM/addresses/${address}/history?chainId=${chainId}`,
+        )
+        if (res.status === 200) {
+          const resParsed = (await res.json()) as Tx[]
+          return resParsed
+        } else {
+          return []
+        }
+      } catch (error) {
+        console.error(error)
       }
+      return []
     },
   }
 }

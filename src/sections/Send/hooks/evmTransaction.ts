@@ -3,6 +3,7 @@ import { formatUnits, parseUnits } from "ethers/utils"
 import { useCallback } from "react"
 import { SWRConfiguration, SWRResponse } from "swr"
 import { default as useSWRImmutable } from "swr/immutable"
+import { useSnapshot } from "valtio"
 
 import {
   BroadcastOptions,
@@ -22,9 +23,9 @@ import {
   useAmountUnits,
   useSelectedTokens,
 } from "./transaction"
-import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useSessionContext } from "@/login"
+import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
 export const DEFAULT_ERC20_GAS_LIMIT = BigInt(400_000)
@@ -255,6 +256,7 @@ export const useSubmitTransaction = () => {
   const { data: broadcastRequest } = useBroadcastRequest()
   const { data: broadcastOptions } = useBroadcastOptions()
   const { data: gasLimit } = useGasLimit()
+  const { addPropagatingTx } = useSnapshot(activityHistoryStore)
 
   const isTransactionValid = useIsTransactionValid()
 
@@ -286,13 +288,12 @@ export const useSubmitTransaction = () => {
         gasUsed && selectedNativeToken
           ? formatUnits(gasUsed, selectedNativeToken.decimals)
           : NaN.toString()
-
       addPropagatingTx({
         hash: txResponse.hash,
         chainId: chainId,
         method: "Sent",
         from: signer.EVM.address,
-        to: txResponse.to ?? "0x0",
+        to: txResponse.to ? txResponse.to.toLowerCase() : "0x0",
         tokenAddress: address,
         amount: amount,
         timestamp: new Date().getTime() / 1000,
@@ -309,6 +310,7 @@ export const useSubmitTransaction = () => {
     broadcastOptions,
     gasLimit,
     selectedNativeToken,
+    addPropagatingTx,
   ])
 }
 

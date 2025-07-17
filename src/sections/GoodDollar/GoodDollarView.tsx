@@ -48,11 +48,11 @@ import {
   refreshUbiStore,
 } from "@/gooddollar/stores/ubiStore"
 import { ChainId, GOODDOLLAR_NETS } from "@/gooddollar/types"
-import { addPropagatingTx } from "@/hooks/useLedger"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import { openDialog } from "@/ui/dialog/dialogStore"
 import { useNotifications } from "@/ui/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
@@ -353,6 +353,7 @@ export default function GoodDollarView() {
   }, [evmAddress, identities, captureEvent])
 
   const goHome = useRouteTransition(`/${locale}`)
+  const addPropagatingTx = useSnapshot(activityHistoryStore).addPropagatingTx
 
   const onClaim = () => {
     const ongoingClaims = new Map<ChainId, Promise<void>>()

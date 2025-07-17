@@ -78,13 +78,13 @@ export const Tabs = ({ children, activeTab }: TabsProps) => {
             tabPage === "home"
               ? homeTranslations[tabId]
               : legalTranslations[tabId]
-
+          // TODO: add pulsating CSS effect to this tab
           return (
             <button
               key={tabId}
-              className={`relative flex-1 font-extrabold py-2 ${
-                activeTabId === tabId ? "text-base" : "text-gray-4"
-              }`}
+              className={`
+                relative flex-1 font-extrabold py-2 ${activeTabId === tabId ? "text-base" : "text-gray-4"}
+                `}
               onClick={(e) => {
                 if (disabled) return
                 if (activeTabId !== tabId) {
