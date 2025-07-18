@@ -1901,7 +1901,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noble/ed25519@npm:^2.2.3":
+"@noble/ed25519@npm:^2.3.0":
   version: 2.3.0
   resolution: "@noble/ed25519@npm:2.3.0"
   checksum: 10c0/5ecbb66bdf4f1376002711e6ee4acb0db1d5dc62bd1543d45135b772e5296d72db0d03228d3b1da5c662240520369d5d8d4846e128a50bc789b316d0a228a6c1
@@ -3654,14 +3654,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@solana/webcrypto-ed25519-polyfill@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "@solana/webcrypto-ed25519-polyfill@npm:2.1.1"
+"@solana/webcrypto-ed25519-polyfill@npm:^2.3.0":
+  version: 2.3.0
+  resolution: "@solana/webcrypto-ed25519-polyfill@npm:2.3.0"
   dependencies:
-    "@noble/ed25519": "npm:^2.2.3"
+    "@noble/ed25519": "npm:^2.3.0"
   peerDependencies:
     typescript: ">=5.3.3"
-  checksum: 10c0/67e63f87f9e533bb266eba7baf15275dfa16be56b98260bb5f5afef450a5a3261847fa06911befc26688b031d47cff390de3b599665de96470a46a4bdbc35621
+  checksum: 10c0/c172a4949a2d65702993dd47c68504932a2988e8bfb194a8c60bbce1b41accd81515accaf4e7704311579964c3b23fa68190b809e38855491b3aee8f6d244c04
   languageName: node
   linkType: hard
 
@@ -8629,7 +8629,7 @@ __metadata:
     "@react-hookz/web": "npm:^25.1.1"
     "@reown/walletkit": "npm:^1.2.8"
     "@sentry/nextjs": "npm:^9.35.0"
-    "@solana/webcrypto-ed25519-polyfill": "npm:^2.1.1"
+    "@solana/webcrypto-ed25519-polyfill": "npm:^2.3.0"
     "@testing-library/dom": "npm:^10.4.0"
     "@testing-library/jest-dom": "npm:^6.6.3"
     "@testing-library/react": "npm:^16.3.0"
