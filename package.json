@@ -19,7 +19,7 @@
     "@gooddollar/goodprotocol": "^2.0.32",
     "@hcaptcha/react-hcaptcha": "^1.12.0",
     "@json-rpc-tools/utils": "^1.7.6",
-    "@lifi/sdk": "^3.7.11",
+    "@lifi/sdk": "^3.8.1",
     "@lottiefiles/react-lottie-player": "^3.6.0",
     "@react-hookz/web": "^25.1.1",
     "@reown/walletkit": "^1.2.8",
