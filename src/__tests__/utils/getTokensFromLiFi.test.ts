@@ -1,4 +1,4 @@
-import { init, track } from "@amplitude/analytics-node"
+import { init } from "@amplitude/analytics-node"
 import { CoinKey, TokensResponse } from "@lifi/sdk"
 
 import {
@@ -19,6 +19,10 @@ jest.mock("@amplitude/analytics-node", () => ({
   track: jest.fn(),
 }))
 
+jest.mock("../../app/api/tracking/amplitude", () => ({
+  capture: jest.fn(),
+}))
+
 jest.mock("../../app/api/storage/vercelStorage", () => ({
   getFileFromStorage: jest.fn(),
   updateCache: jest.fn(),
@@ -37,7 +41,6 @@ describe("testing getTokensFromLiFi", () => {
     mockCacheResponse = JSON.parse(JSON.stringify(baseCacheContent))
     ;(global.fetch as jest.Mock)?.mockClear()
     ;(init as jest.Mock).mockClear()
-    ;(track as jest.Mock).mockClear()
     ;(getFileFromStorage as jest.Mock).mockResolvedValue(mockCacheResponse)
   })
   it("LiFi returns the tokens as intended", async () => {
@@ -79,7 +82,7 @@ describe("testing getTokensFromLiFi", () => {
       status: 400,
     })
     const result = await getTokensFromLiFi()
-    expect(result).toBeUndefined()
+    expect(result).toBeNull()
   }, 10000)
 })
 

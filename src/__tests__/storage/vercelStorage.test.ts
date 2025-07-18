@@ -1,6 +1,6 @@
 import { CoinKey, TokensResponse } from "@lifi/sdk"
 import { type PutBlobResult, put } from "@vercel/blob"
-import { promises as fs } from "fs"
+import { existsSync, promises as fs } from "fs"
 
 import { capture } from "../../app/api/tracking/amplitude"
 import { updateCache } from "@/app/api/storage/vercelStorage"
@@ -13,12 +13,23 @@ jest.mock("../../app/api/tracking/amplitude", () => ({
   capture: jest.fn(),
 }))
 
+jest.mock("@amplitude/analytics-node", () => ({
+  init: jest.fn(),
+  track: jest.fn(),
+}))
+
 describe("saveDataIntoStorage", () => {
   beforeEach(() => {
     ;(put as jest.Mock).mockClear()
     ;(capture as jest.Mock).mockClear()
     ;(capture as jest.Mock).mockResolvedValue(() => {})
     jest.resetModules()
+  })
+  afterEach(() => {
+    const path = process.cwd() + "/src/app/api/storage/local_cache.json"
+    if (existsSync(path)) {
+      fs.unlink(path)
+    }
   })
   describe("updateCache", () => {
     it("should call put with a serialisable object", async () => {

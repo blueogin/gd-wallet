@@ -4,10 +4,13 @@
 import { ChainId, CoinKey, TokensResponse } from "@lifi/sdk"
 
 import { getGoodDollarPrice } from "../../app/api/tokens/onChainGoodDollarPrice"
-import { getFileFromStorage } from "@/app/api/storage/vercelStorage"
+import {
+  getFileFromStorage,
+  updateCache,
+} from "@/app/api/storage/vercelStorage"
 import { BLACKLIST_TOKENS } from "@/app/api/tokens/blacklistTokens"
 import { FALLBACK_TOKENS } from "@/app/api/tokens/fallbackTokens"
-import { modifyLiFiResponse } from "@/app/api/tokens/lifiUtils"
+import { getTokensResponse } from "@/app/api/tokens/lifiUtils"
 import { TokensResponseWithTimestamps } from "@/app/api/tokens/route"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { config } from "@/config"
@@ -36,12 +39,23 @@ jest.mock("../../app/api/tokens/blacklistTokens", () => ({
 }))
 
 jest.mock("../../app/api/storage/vercelStorage", () => ({
+  ...jest.requireActual("../../app/api/storage/vercelStorage"),
   getFileFromStorage: jest.fn(),
+  updateCache: jest.fn(),
+}))
+
+jest.mock("@amplitude/analytics-node", () => ({
+  init: jest.fn(),
+  track: jest.fn(),
+}))
+
+jest.mock("../../app/api/tracking/amplitude", () => ({
+  capture: jest.fn(),
 }))
 
 describe("lifiUtils", () => {
   let mockLifiResponse: TokensResponse
-  let mockStorageResponse: TokensResponse
+  let mockStorageResponse: TokensResponseWithTimestamps
 
   beforeEach(() => {
     ;(getFileFromStorage as jest.Mock).mockClear()
@@ -50,17 +64,18 @@ describe("lifiUtils", () => {
     mockStorageResponse = JSON.parse(JSON.stringify(baseStorageResponse))
     ;(getFileFromStorage as jest.Mock).mockResolvedValue(mockStorageResponse)
     ;(getGoodDollarPrice as jest.Mock).mockResolvedValue(0.000001)
+    ;(updateCache as jest.Mock).mockResolvedValue(() => {})
   })
 
   describe("filterChainsUsingAvailableChains", () => {
     it("should filter out all chains that are not available", async () => {
-      const res = await modifyLiFiResponse(mockLifiResponse)
+      const res = await getTokensResponse(mockLifiResponse, mockStorageResponse)
       for (const chainId in res.tokens) {
         expect(AVAILABLE_CHAINS.get(parseInt(chainId))).toBeDefined()
       }
     })
     it("should not contain any blacklisted tokens", async () => {
-      const res = await modifyLiFiResponse(mockLifiResponse)
+      const res = await getTokensResponse(mockLifiResponse, mockStorageResponse)
       for (const chainId in res.tokens) {
         const parsedId = parseInt(chainId)
         const tokensInChain = res.tokens[chainId]
@@ -89,7 +104,10 @@ describe("lifiUtils", () => {
       }
       const lifiParsedResponse =
         (await liFiAPIResponse.json()) as TokensResponse
-      const res = await modifyLiFiResponse(lifiParsedResponse)
+      const res = await getTokensResponse(
+        lifiParsedResponse,
+        mockStorageResponse,
+      )
       const symbols: Map<number, Map<string, boolean>> = new Map()
 
       for (const chainId in res.tokens) {
@@ -113,7 +131,7 @@ describe("lifiUtils", () => {
     it("the price of chains not being updated in the last 24H should be removed", async () => {
       const MOCK_CURRENT_TIME = 1750716000000
       jest.setSystemTime(new Date(MOCK_CURRENT_TIME))
-      const res = await modifyLiFiResponse(mockLifiResponse)
+      const res = await getTokensResponse(mockLifiResponse, mockStorageResponse)
       const chainWithStripedPrices = res.tokens[10]
       expect(chainWithStripedPrices.length).toBeGreaterThan(0)
       expect(chainWithStripedPrices[0]).toBeDefined()
@@ -122,7 +140,7 @@ describe("lifiUtils", () => {
     it("if a chain was dropped from LiFi, include the cached version to return to the client", async () => {
       const MOCK_CURRENT_TIME = 1750716000000
       jest.setSystemTime(new Date(MOCK_CURRENT_TIME))
-      const res = await modifyLiFiResponse(mockLifiResponse)
+      const res = await getTokensResponse(mockLifiResponse, mockStorageResponse)
       const chainToCheck = res.tokens[10]
       expect(chainToCheck).toBeDefined()
       if (res.chainUpdateTimestampMS)

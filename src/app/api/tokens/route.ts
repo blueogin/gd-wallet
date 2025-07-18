@@ -2,15 +2,14 @@
 import { type TokensResponse } from "@lifi/sdk"
 import { NextResponse } from "next/server"
 
-import { updateCache } from "../storage/vercelStorage"
 import {
   getTokensFromCache,
   getTokensFromLiFi,
-  modifyLiFiResponse,
+  getTokensResponse,
 } from "./lifiUtils"
 
 export const dynamic = "force-static"
-export const revalidate = 3600
+export const revalidate = 3600 // 1 hour
 
 export type TokensResponseWithTimestamps = TokensResponse & {
   chainUpdateTimestampMS: { [chainId: number]: number }
@@ -24,17 +23,13 @@ const headers = {
 
 export async function GET() {
   try {
-    const lifiTokens = await getTokensFromLiFi()
-    if (lifiTokens == undefined) {
-      const cachedLifiTokens = await getTokensFromCache()
-      if (!cachedLifiTokens) throw new Error(`Failed to retrieve tokens`)
-
-      return NextResponse.json({ tokens: cachedLifiTokens.tokens }, headers)
+    const tokensFromLifi = await getTokensFromLiFi()
+    const tokensFromCache = await getTokensFromCache()
+    if (!tokensFromLifi && !tokensFromCache) {
+      throw new Error(`Failed to retrieve tokens`)
     }
 
-    const res = await modifyLiFiResponse(lifiTokens)
-    updateCache(res)
-
+    const res = await getTokensResponse(tokensFromLifi, tokensFromCache)
     return NextResponse.json(
       {
         tokens: res.tokens,
