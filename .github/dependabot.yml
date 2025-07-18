@@ -52,6 +52,9 @@ updates:
       jest-deps:
         patterns:
           - "jest*"
+      amplitude-deps:
+        patterns: 
+          - "@amplitude/*"
       
       
 
