@@ -38,7 +38,7 @@
     "itertools": "^2.4.1",
     "jsqr": "^1.4.0",
     "lodash": "^4.17.21",
-    "next": "^15.4.1",
+    "next": "^15.4.2",
     "pino-pretty": "^13.0.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.1.0",
@@ -52,7 +52,7 @@
     "zod": "^4.0.5"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^15.4.1",
+    "@next/bundle-analyzer": "^15.4.2",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.0",
@@ -68,7 +68,7 @@
     "@typescript-eslint/parser": "^8.37.0",
     "autoprefixer": "^10.4.21",
     "eslint": "^9.31.0",
-    "eslint-config-next": "^15.4.1",
+    "eslint-config-next": "^15.4.2",
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-compat": "^6.0.2",
     "eslint-plugin-react": "^7.37.5",
