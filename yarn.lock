@@ -4987,12 +4987,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vercel/next@npm:4.10.1":
-  version: 4.10.1
-  resolution: "@vercel/next@npm:4.10.1"
+"@vercel/next@npm:4.10.2":
+  version: 4.10.2
+  resolution: "@vercel/next@npm:4.10.2"
   dependencies:
     "@vercel/nft": "npm:0.29.2"
-  checksum: 10c0/337569070dba96ea280309ac0d0b7082ea06a5c0c77b168ec2cce68ef5a34390652ee26e268f47a53404f590ece270509859ef9e7a0a5d377868b38cd8a5406d
+  checksum: 10c0/1f1f74c70de1721782bd4b24e48e06a360a2825507173801dc1f50974e49f6f78a5b3fd957ee10bfa4dda9da7ddcb581c4e4feba556d1fadcd35c809e3158076
   languageName: node
   linkType: hard
 
@@ -8767,7 +8767,7 @@ __metadata:
     type-fest: "npm:^4.40.1"
     typescript: "npm:^5.8.3"
     valtio: "npm:^2.1.5"
-    vercel: "npm:^44.4.3"
+    vercel: "npm:^44.5.0"
     zod: "npm:^4.0.5"
   languageName: unknown
   linkType: soft
@@ -14503,16 +14503,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"vercel@npm:^44.4.3":
-  version: 44.4.3
-  resolution: "vercel@npm:44.4.3"
+"vercel@npm:^44.5.0":
+  version: 44.5.0
+  resolution: "vercel@npm:44.5.0"
   dependencies:
     "@vercel/blob": "npm:1.0.2"
     "@vercel/build-utils": "npm:10.6.7"
     "@vercel/fun": "npm:1.1.6"
     "@vercel/go": "npm:3.2.2"
     "@vercel/hydrogen": "npm:1.2.3"
-    "@vercel/next": "npm:4.10.1"
+    "@vercel/next": "npm:4.10.2"
     "@vercel/node": "npm:5.3.6"
     "@vercel/python": "npm:4.7.4"
     "@vercel/redwood": "npm:2.3.4"
@@ -14524,7 +14524,7 @@ __metadata:
   bin:
     vc: dist/vc.js
     vercel: dist/vc.js
-  checksum: 10c0/cbe61addbba4e9d68603de498d20891f502fab9df71de23f617d0370fb894eb65863c7840b799c9772638ac485bc24f521c7b283723527fa31899dfd2cd726bf
+  checksum: 10c0/cb720e122e3cb82c9a4ce1a5f4b2cf50387f951a57c2f3ef801955fcce2608d97b2697f6acf24d5ae9ba563c3e2e51fce84422e9d59aec249cb917c7a3fcf664
   languageName: node
   linkType: hard
 
