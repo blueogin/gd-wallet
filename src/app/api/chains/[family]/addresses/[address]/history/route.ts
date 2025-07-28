@@ -1,56 +1,72 @@
-// /api/chains/{family}/addresses/{address}/transactions
+// /api/chains/{family}/addresses/{address}/history
 import { NextRequest, NextResponse } from "next/server"
 
+import { getEVMHistory } from "./evmHistory"
+import { getUTXOHistory } from "./utxoHistory"
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"
 import {
-  BASE_CHAIN_ID,
-  ETHEREUM_CHAIN_ID,
-  OPTIMISM_CHAIN_ID,
-  POLYGON_CHAIN_ID,
-} from "@/chain/chain-ids"
-import { SUPPORTED_FAMILIES } from "@/chain/provider/Solana/types"
-import { getAllAlchemyTransactions } from "@/hooks/useLedger/alchemyEVMHandler"
-import { getAllScanTransactions } from "@/hooks/useLedger/scanEVMHandler"
-import { Tx } from "@/hooks/useLedger/types"
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+  ChainFamily,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+  EVM_FAMILY,
+} from "@/chain/types"
 
 export async function GET(
   request: NextRequest,
   {
     params,
   }: {
-    params: Promise<{ family: SUPPORTED_FAMILIES; address: string }>
+    params: Promise<{ family: ChainFamily; address: string }>
   },
 ) {
   try {
     const searchParams = request.nextUrl.searchParams
     const chainId = searchParams.get("chainId")
     const { family, address } = await params
-    throwIfQueryParamIsNull({ address, family, chainId })
-    const parsedChainId = parseInt(chainId as string)
 
-    const transactions: Tx[] = await getTransactions(parsedChainId, address)
-    const sortedTransactions = transactions.sort(
-      (a, b) => b.timestamp - a.timestamp,
-    )
-    return NextResponse.json(sortedTransactions)
-  } catch (e: unknown) {
-    console.error(e)
+    throwIfQueryParamIsNull({ address, family })
+
+    if (!ChainFamily.includes(family)) {
+      throw new Error(`${family} is not suppported`)
+    }
+
+    const parsedChainId = chainId ? parseInt(chainId) : null
+    const history = await getHistory(family, parsedChainId, address)
+
+    return NextResponse.json(history, { status: 200 })
+  } catch (error: unknown) {
+    const errorMessage =
+      error instanceof Error ? error.message : "An unknown error occurred"
+
     return NextResponse.json(
-      { message: "Failed to process request", error: e },
+      {
+        message: "Failed to process request",
+        error: errorMessage,
+      },
       { status: 500 },
     )
   }
 }
 
-const getTransactions = async (chainId: number, address: string) => {
-  switch (chainId) {
-    case ETHEREUM_CHAIN_ID:
-    case POLYGON_CHAIN_ID:
-    case BASE_CHAIN_ID:
-    case OPTIMISM_CHAIN_ID:
-      // TODO: BNB is not working properly atm
-      return await getAllAlchemyTransactions(chainId, address)
+const getHistory = async (
+  family: ChainFamily,
+  chainId: number | null,
+  address: string,
+) => {
+  switch (family) {
+    case EVM_FAMILY:
+      if (chainId === null) {
+        throw new Error("ChainId cannot be null for EVMs")
+      }
+      return await getEVMHistory(chainId, address)
+    case BITCOIN_FAMILY:
+    case BITCOIN_TESTNET_FAMILY:
+    case DOGE_FAMILY:
+    case DOGE_TESTNET_FAMILY:
+      return await getUTXOHistory(address, family)
     default:
-      return await getAllScanTransactions(chainId, address)
+      throw new Error("Family not supported")
   }
 }

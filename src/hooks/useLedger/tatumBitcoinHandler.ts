@@ -53,7 +53,7 @@ export const getAllBitcoinTransactions = async (
   //Fetch history (20 credits)
   const txs: Tx[] = []
 
-  res = await fetch(`/api/chains/${family}/addresses/${address}/transactions`, {
+  res = await fetch(`/api/chains/${family}/addresses/${address}/history`, {
     method: "GET",
     headers: {
       Accept: "application/json",
