@@ -58,7 +58,7 @@ export default function Page() {
         />
       )}
 
-      <div className="flex justify-center items-center mt-16">
+      <div className="flex justify-center items-center mt-12">
         <div className="flex flex-col items-center justify-center gap-2">
           <div className="relative w-40 h-48">
             <Image
@@ -83,7 +83,7 @@ export default function Page() {
           </div>
         </div>
       </div>
-      <div className="fixed bottom-5 inset-x-0 flex justify-center px-4">
+      <div className="fixed m-5 inset-x-0 flex justify-center px-4">
         <div className="w-5/6 max-w-md">
           <SecondaryButton
             onClick={() => {
