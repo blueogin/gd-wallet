@@ -149,19 +149,19 @@ export default function WalletSection({
             isLoadingValue={isValidating}
           />
           <div className={styles.buttonsContainer}>
-            <Link href={`/${locale}/send`} scroll={false}>
+            <Link href={`/${locale}/send`} scroll={false} prefetch={false}>
               <RoundButton
                 buttonType={RoundButtonType.Send}
                 text={homeTranslations.send}
               />
             </Link>
-            <Link href={`/${locale}/receive`} scroll={false}>
+            <Link href={`/${locale}/receive`} scroll={false} prefetch={false}>
               <RoundButton
                 buttonType={RoundButtonType.Receive}
                 text={homeTranslations.receive}
               />
             </Link>
-            <Link href={`/${locale}/swap`} scroll={false}>
+            <Link href={`/${locale}/swap`} scroll={false} prefetch={false}>
               <RoundButton
                 buttonType={RoundButtonType.Swap}
                 text={homeTranslations.swap}
@@ -174,6 +174,7 @@ export default function WalletSection({
                 fill={canClaim}
               />
             </Link>
+
             {!config.moonPayConfig.hideMoonPayButton && (
               <Link href={`/${locale}/moonpay`} scroll={false} prefetch={false}>
                 <RoundButton
@@ -182,7 +183,11 @@ export default function WalletSection({
                 />
               </Link>
             )}
-            <Link href={`/${locale}/walletconnect`} scroll={false}>
+            <Link
+              href={`/${locale}/walletconnect`}
+              scroll={false}
+              prefetch={false}
+            >
               <RoundButton
                 buttonType={RoundButtonType.WalletConnect}
                 text={homeTranslations.walletConnect}
