@@ -20,6 +20,7 @@ export type LoginTranslations = {
 }
 
 export type HomeTranslations = {
+  fund: string
   send: string
   receive: string
   swap: string
@@ -227,8 +228,13 @@ export type OnboardingTranslations = {
     description: string
   }[]
 }
+export type FundTranslations = {
+  mainDisclaimer: string
+  continueButtonText: string
+}
 
 export type TypedTranslations = {
+  fund: FundTranslations
   login: LoginTranslations
   home: HomeTranslations
   gooddollar: GoodDollarTranslations

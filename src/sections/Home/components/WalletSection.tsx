@@ -20,6 +20,7 @@ import {
 } from "@/components/Form/RoundButton/RoundButton"
 import { BottomSheet } from "@/components/Snippet/BottomSheet/BottomSheet"
 import { useBottomSheetSnapshot } from "@/components/Snippet/BottomSheet/bottomSheetStore"
+import { config } from "@/config"
 import { claimUBIStore } from "@/gooddollar/stores/ubiStore"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -173,6 +174,14 @@ export default function WalletSection({
                 fill={canClaim}
               />
             </Link>
+            {!config.moonPayConfig.hideMoonPayButton && (
+              <Link href={`/${locale}/moonpay`} scroll={false} prefetch={false}>
+                <RoundButton
+                  buttonType={RoundButtonType.Fund}
+                  text={homeTranslations.fund}
+                />
+              </Link>
+            )}
             <Link href={`/${locale}/walletconnect`} scroll={false}>
               <RoundButton
                 buttonType={RoundButtonType.WalletConnect}

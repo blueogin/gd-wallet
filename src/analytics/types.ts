@@ -43,6 +43,8 @@ export enum AnalyticsEventTypes {
   CurrencySelected = "Currency_Selected",
   TokensCacheUpdated = "Tokens_Cache_Update",
   TokensSavedPerChain = "Tokens_Saved_Per_Chain_LiFi",
+  MoonPayTransactionCreated = "MoonPay_Transaction_Created",
+  MoonPayTransactionCompleted = "MoonPay_Transaction_Completed",
 }
 
 export type ChainStats = {
@@ -219,4 +221,20 @@ export type AnalyticsEvent =
       type: AnalyticsEventTypes.TokensSavedPerChain
       chainsBefore: ChainStats[]
       chainsAfter: ChainStats[]
+    }
+  | {
+      type: AnalyticsEventTypes.MoonPayTransactionCompleted
+      baseCurrency: string
+      baseCurrencyAmount: number
+      cryptoPurchased: string
+      cryptoPurchasedAmount: number
+      moonPayFeeAmount: number
+      networkFeeAmount: number
+      id: string
+    }
+  | {
+      type: AnalyticsEventTypes.MoonPayTransactionCreated
+      baseCurrency: string
+      baseCurrencyAmount: number
+      id: string
     }

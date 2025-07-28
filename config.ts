@@ -21,6 +21,16 @@ import type { TorusConfig } from "@/login/torus"
 
 const env = process.env.NODE_ENV
 
+type MoonPayConfig = {
+  apiKey: string
+  hideMoonPayButton: boolean
+}
+
+const moonPayConfig: MoonPayConfig = {
+  apiKey: process.env.NEXT_PUBLIC_MOONPAY_PUBLIC_KEY as string,
+  hideMoonPayButton: process.env.NEXT_PUBLIC_HIDE_MOONPAY_BUTTON === "true",
+}
+
 const sentryConfig = {
   // Omitting NEXT_PUBLIC_SENTRY_DSN will disable Sentry silently
   dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
@@ -185,6 +195,7 @@ const amplitudeConfig = {
 }
 
 export const config = Object.freeze({
+  moonPayConfig,
   env,
   includeTestnetTokens,
   enabledLoginOptions,

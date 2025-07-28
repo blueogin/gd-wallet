@@ -1,6 +1,10 @@
 import { TypedTranslations } from "../types"
 
 const da: TypedTranslations = {
+  fund: {
+    mainDisclaimer: "Du vil nu blive omdirigeret til vores betroede udbyder.",
+    continueButtonText: "fortsæt",
+  },
   login: {
     signinText: "Log ind for at benytte din GoodWallet",
     etoro: "Log ind med eToro",
@@ -20,6 +24,7 @@ const da: TypedTranslations = {
     },
   },
   home: {
+    fund: "Fund",
     send: "Send",
     receive: "Modtag",
     swap: "Swap",

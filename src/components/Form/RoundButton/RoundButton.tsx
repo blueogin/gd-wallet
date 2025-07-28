@@ -7,6 +7,7 @@ import { FiLink2, FiPlusCircle } from "react-icons/fi"
 import { Swap as SwapIcon } from "../../Icons"
 import ReceiveIcon from "./arrow-down-alt.svg"
 import SendIcon from "./arrow-up-alt.svg"
+import FundIcon from "./cash.svg"
 import ClaimIcon from "./claim.svg"
 import WalletConnectIcon from "./wallet-connect.svg"
 
@@ -18,6 +19,7 @@ export type RoundButtonProps = {
 }
 
 export const enum RoundButtonType {
+  Fund,
   Send,
   Receive,
   GoodDollar,
@@ -27,6 +29,10 @@ export const enum RoundButtonType {
 
 interface ButtonStyles {
   icon?: ComponentProps<typeof Image>["src"]
+}
+
+const fundStyle: ButtonStyles = {
+  icon: FundIcon,
 }
 
 const sendStyle: ButtonStyles = {
@@ -50,6 +56,7 @@ const walletConnectStyle: ButtonStyles = {
 }
 
 const buttonStyles: Record<RoundButtonType, ButtonStyles> = {
+  [RoundButtonType.Fund]: fundStyle,
   [RoundButtonType.Send]: sendStyle,
   [RoundButtonType.Receive]: receiveStyle,
   [RoundButtonType.GoodDollar]: goodDollarStyle,

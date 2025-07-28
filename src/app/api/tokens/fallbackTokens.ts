@@ -214,6 +214,16 @@ const sepoliaFallbackTokens = new NormalizedAddressMap("EVM", [
         "https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/assets/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2/logo.png",
     },
   ],
+  [
+    "0x699cFE8997d647D03325Ef4bfD039d5bB0984A17",
+    {
+      symbol: "MPT",
+      decimals: 18,
+      name: "MoonPay Token",
+      logoURI:
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbx8UcJhmp9gc40I33eD1NvxU2qBYidXZxBQ&s",
+    },
+  ],
 ])
 
 const bitcoinFallbackTokens = new NormalizedAddressMap("BTC", [

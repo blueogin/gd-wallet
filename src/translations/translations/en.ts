@@ -1,6 +1,11 @@
 import { TypedTranslations } from "../types"
 
 const en: TypedTranslations = {
+  fund: {
+    mainDisclaimer:
+      "You will now be redirected to our trusted provider to complete your purchase securely.",
+    continueButtonText: "Continue",
+  },
   login: {
     signinText: "To start using your wallet please sign in",
     etoro: "Sign in with eToro",
@@ -20,6 +25,7 @@ const en: TypedTranslations = {
     },
   },
   home: {
+    fund: "Fund",
     send: "Send",
     receive: "Receive",
     swap: "Swap",
