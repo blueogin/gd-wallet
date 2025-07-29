@@ -29,9 +29,6 @@ updates:
         patterns:
           - "lodash"
           - "@types/lodash"
-      sentry-deps:
-        patterns: 
-          - "@sentry/nextjs"
       prettier-deps:
         patterns:
           - "prettier"
@@ -44,17 +41,30 @@ updates:
         patterns:
           - "@walletconnect/*"
           - "@reown/walletkit"
+          - "@json-rpc-tools/utils"
       bitcoin-deps:
         patterns:
           - "bitcoinjs-lib"
           - "@bitcoin-js/tiny-secp256k1-asmjs"
           - "ecpair"
-      jest-deps:
+      solana-deps: 
         patterns:
-          - "jest*"
-      amplitude-deps:
+          - "gill"
+          - "ed25519-hd-key"
+          - "@solana/*"
+      tracking-deps:
         patterns: 
           - "@amplitude/*"
+          - "@sentry/nextjs"
+      moonpay-deps:
+        patterns:
+          - "@moonpay/*"
+      test-deps: 
+        patterns: 
+          - "@testing-library/*"
+          - "jest"
+          - "@types/jest"
+          - "jest-environment-jsdom"
       
       
 

@@ -21,9 +21,9 @@
     "@json-rpc-tools/utils": "^1.7.6",
     "@lifi/sdk": "^3.8.1",
     "@lottiefiles/react-lottie-player": "^3.6.0",
-    "@moonpay/moonpay-js": "^0.7.0",
+    "@moonpay/moonpay-js": "^0.7.4",
     "@moonpay/moonpay-node": "^0.2.11",
-    "@moonpay/moonpay-react": "^1.10.0",
+    "@moonpay/moonpay-react": "^1.10.4",
     "@react-hookz/web": "^25.1.1",
     "@reown/walletkit": "^1.2.8",
     "@sentry/nextjs": "^9.40.0",
@@ -51,8 +51,8 @@
     "react-jazzicon": "^1.0.4",
     "swr": "^2.3.4",
     "valtio": "^2.1.5",
-    "vercel": "^44.5.0",
-    "zod": "^4.0.5"
+    "vercel": "^44.6.4",
+    "zod": "^4.0.11"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^15.4.4",
@@ -64,7 +64,7 @@
     "@types/hdkey": "^2.1.0",
     "@types/jest": "^30.0.0",
     "@types/lodash": "^4.17.20",
-    "@types/node": "^24.0.15",
+    "@types/node": "^24.1.0",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@typescript-eslint/eslint-plugin": "^8.37.0",
@@ -86,7 +86,7 @@
     "type-fest": "^4.40.1",
     "typescript": "^5.8.3"
   },
-  "packageManager": "yarn@4.9.1",
+  "packageManager": "yarn@4.9.2",
   "browserslist": [
     ">0.2%",
     "not dead",
