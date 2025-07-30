@@ -1,4 +1,4 @@
-import { GasFeeOverrides, RpcUrls, VercelStorage } from "ethers-utils"
+import { GasFeeOverrides, RpcUrls } from "ethers-utils"
 import { setCustomRpcUrls, setGasFeeOverrides } from "ethers-utils/config"
 import { ClaimConfig } from "gooddollar"
 
@@ -194,7 +194,19 @@ const amplitudeConfig = {
   apiKey: process.env.NEXT_PUBLIC_AMPLITUDE_API_KEY,
 }
 
+type VercelConfig = {
+  commitSha: string | undefined
+}
+
+/**
+ * Please note: VERCEL_GIT_COMMIT_SHA will be undefined whne working locally
+ */
+const vercelConfig: VercelConfig = {
+  commitSha: process.env.NEXT_PUBLIC_COMMIT_SHA,
+}
+
 export const config = Object.freeze({
+  vercelConfig,
   moonPayConfig,
   env,
   includeTestnetTokens,

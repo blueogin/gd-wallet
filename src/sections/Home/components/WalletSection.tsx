@@ -30,6 +30,7 @@ import {
   INITIALIZE_WALLET_CONNECT_KEY,
   walletConnectState,
 } from "@/sections/WalletConnect/store/walletConnectStore"
+import { pwaVersionStore } from "@/stores/versioningStore"
 import { isDeltaMobile, isPasskeyEnabled } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 
@@ -63,11 +64,28 @@ export default function WalletSection({
   const isBottomSheetOpen = useSelectedLayoutSegment() === "(bottomsheet)"
   const { identifyUser, captureEvent, updateNetWorth } = useAnalytics()
   const onCloseBottomSheet = useRouteTransition(`/${locale}`)
+  const versionSnap = useSnapshot(pwaVersionStore)
 
   const claimSnap = useSnapshot(claimUBIStore)
   const canClaim = Object.values(claimSnap).some(
     (claims) => claims.status === "can_claim",
   )
+
+  useEffect(() => {
+    if (versionSnap.remoteVersion) {
+      const clientVersion = config.vercelConfig.commitSha
+      if (clientVersion == undefined) {
+        console.log("Client version not found")
+        return
+      }
+
+      if (clientVersion !== pwaVersionStore.remoteVersion) {
+        if (confirm(homeTranslations.pwaConfirmAlert)) {
+          window.location.reload()
+        }
+      }
+    }
+  }, [versionSnap.remoteVersion, homeTranslations])
 
   useDebouncedEffect(
     () => {
@@ -94,6 +112,7 @@ export default function WalletSection({
         authProvider: authProvider ?? "None",
         isDeltaMobile: isDeltaMobile(),
         isPasskeyEnabled: isPasskeyEnabled(),
+        versionHash: config.vercelConfig.commitSha ?? "",
       })
       if (sessionStorage.getItem(INITIALIZE_WALLET_CONNECT_KEY) === "true") {
         initializeWalletConnect(signer)

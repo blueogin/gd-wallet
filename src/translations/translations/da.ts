@@ -24,6 +24,7 @@ const da: TypedTranslations = {
     },
   },
   home: {
+    pwaConfirmAlert: "En ny version er tilgængelig, opdater?",
     fund: "Fund",
     send: "Send",
     receive: "Modtag",

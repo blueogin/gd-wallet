@@ -25,6 +25,7 @@ const en: TypedTranslations = {
     },
   },
   home: {
+    pwaConfirmAlert: "A new version is available, refresh?",
     fund: "Fund",
     send: "Send",
     receive: "Receive",

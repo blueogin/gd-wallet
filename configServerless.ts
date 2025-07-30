@@ -33,6 +33,7 @@ type VercelConfig = {
   storage: {
     baseUrl: string
   }
+  currentCommitGitSha: string
 }
 
 export const amplitudeConfig = {
@@ -43,6 +44,7 @@ export const newVercelConfig: VercelConfig = {
   storage: {
     baseUrl: process.env.BLOB_STORAGE_VERCEL_URL as string,
   },
+  currentCommitGitSha: process.env.VERCEL_GIT_COMMIT_SHA as string,
 }
 
 export const newsStreamConfig: NewsStreamConfig = {
