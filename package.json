@@ -52,7 +52,7 @@
     "swr": "^2.3.4",
     "valtio": "^2.1.5",
     "vercel": "^44.6.4",
-    "zod": "^4.0.11"
+    "zod": "^4.0.14"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^15.4.4",
