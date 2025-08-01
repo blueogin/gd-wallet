@@ -16,6 +16,8 @@ jobs:
 
     permissions:
       contents: "read"
+      pull-requests: write
+      issues: write
 
     steps:
       - name: Checkout
@@ -59,4 +61,15 @@ jobs:
         uses: borales/actions-yarn@v4
         with:
           cmd: build
+
+      - name: Analyze bundle sizes
+        if: github.event_name == 'pull_request'
+        uses: transferwise/actions-next-bundle-analyzer@v2
+        with:
+          # Optional, specifies where to look for .next folder. Defaults to cwd.
+          working-directory: ./apps/wallet
+          comment-strategy: 'always'
+          create-issue: true
+    # Optional, defaults to `github.token`.
+          github-token: ${{ secrets.GITHUB_TOKEN }}
         
