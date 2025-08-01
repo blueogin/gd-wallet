@@ -52,10 +52,8 @@ jobs:
           cmd: build
 
       - name: Analyze bundle sizes
-        if: github.event_name == 'pull_request'
         uses: transferwise/actions-next-bundle-analyzer@v2
         with:
-          # Optional, specifies where to look for .next folder. Defaults to cwd.
           comment-strategy: 'always'
           create-issue: true
     # Optional, defaults to `github.token`.
