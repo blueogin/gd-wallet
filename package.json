@@ -93,5 +93,11 @@
     "not iOS <= 11",
     "not ie <= 11",
     "not op_mini all"
-  ]
+  ],
+  "nextBundleAnalysis": {
+    "budget": null,
+    "budgetPercentIncreaseRed": 20,
+    "minimumChangeThreshold": 0,
+    "showDetails": true
+  }
 }
