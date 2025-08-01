@@ -50,12 +50,3 @@ jobs:
         uses: borales/actions-yarn@v4
         with:
           cmd: build
-
-      - name: Analyze bundle sizes
-        uses: transferwise/actions-next-bundle-analyzer@v2
-        with:
-          comment-strategy: 'always'
-          create-issue: true
-    # Optional, defaults to `github.token`.
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-        
