@@ -33,18 +33,6 @@ jobs:
         with:
           cmd: install
 
-      - name: Restore next build
-        uses: actions/cache@v3
-        id: restore-build-cache
-        env:
-          cache-name: cache-next-build
-        with:
-          # if you use a custom build directory, replace all instances of `.next` in this file with your build directory
-          # ex: if your app builds to `dist`, replace `.next` with `dist`
-          path: apps/wallet/.next/cache
-          # change this if you prefer a more strict cache
-          key: ${{ runner.os }}-build-${{ env.cache-name }}
-
       - name: Run Lint
         uses: borales/actions-yarn@v4
         with:
@@ -67,7 +55,6 @@ jobs:
         uses: transferwise/actions-next-bundle-analyzer@v2
         with:
           # Optional, specifies where to look for .next folder. Defaults to cwd.
-          working-directory: ./apps/wallet
           comment-strategy: 'always'
           create-issue: true
     # Optional, defaults to `github.token`.
