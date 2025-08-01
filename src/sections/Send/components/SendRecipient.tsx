@@ -1,11 +1,11 @@
 import { useDebouncedEffect } from "@react-hookz/web"
 import { useEffect, useState } from "react"
 import {
-  FaCircleCheck,
-  FaCircleExclamation,
-  FaCircleNotch,
-} from "react-icons/fa6"
-import { MdOutlineQrCodeScanner } from "react-icons/md"
+  BsArrowRepeat,
+  BsCheckCircleFill,
+  BsExclamationCircleFill,
+  BsQrCodeScan,
+} from "react-icons/bs"
 
 import styles from "../SendView.module.css"
 import { setToAddress, setToEns, useFormSnapshot } from "../hooks/form"
@@ -124,19 +124,19 @@ export const SendRecipient = (props: { inert?: boolean }) => {
                       onClick={() => setAddressLike(undefined)}
                     />
                     {isValidatingAddress ? (
-                      <FaCircleNotch
+                      <BsArrowRepeat
                         fill="blue"
                         style={{ animation: "spin 1s linear infinite" }}
                         size={18}
                       />
                     ) : toAddress ? (
-                      <FaCircleCheck size={18} fill="cyan" />
+                      <BsCheckCircleFill size={18} fill="cyan" />
                     ) : (
-                      <FaCircleExclamation size={18} fill="red" />
+                      <BsExclamationCircleFill size={18} fill="red" />
                     )}
                   </div>
                 ) : (
-                  <MdOutlineQrCodeScanner
+                  <BsQrCodeScan
                     size={24}
                     cursor={"pointer"}
                     onClick={() => setShowQrScanner(true)}

@@ -1,11 +1,11 @@
 "use client"
 
 import {
-  FaCircleCheck,
-  FaCircleExclamation,
-  FaCircleNotch,
-  FaRegCircleXmark,
-} from "react-icons/fa6"
+  BsArrowRepeat,
+  BsCheckCircleFill,
+  BsExclamationCircleFill,
+  BsXCircle,
+} from "react-icons/bs"
 
 import styles from "./styles.module.css"
 import { useNotifications } from "./useNotifications"
@@ -25,7 +25,7 @@ export const Notifications = () => {
           ].join(" ")}
         >
           {notification.status === "pending" && (
-            <FaCircleNotch
+            <BsArrowRepeat
               fill="blue"
               className={[
                 styles.notificationIcon,
@@ -35,13 +35,13 @@ export const Notifications = () => {
           )}
 
           {notification.status === "success" && (
-            <FaCircleCheck
+            <BsCheckCircleFill
               className={[styles.notificationIcon].join(" ")}
               fill="cyan"
             />
           )}
           {notification.status === "error" && (
-            <FaCircleExclamation
+            <BsExclamationCircleFill
               className={[styles.notificationIcon].join(" ")}
               fill="red"
             />
@@ -56,7 +56,7 @@ export const Notifications = () => {
               onClick={() => removeNotification({ id: notification.id })}
               aria-label="Close notification"
             >
-              <FaRegCircleXmark className={styles.notificationIcon} />
+              <BsXCircle className={styles.notificationIcon} />
             </button>
           ) : null}
 

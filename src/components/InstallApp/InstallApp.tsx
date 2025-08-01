@@ -2,8 +2,7 @@
 
 import { useLocalStorageValue, useTimeoutEffect } from "@react-hookz/web"
 import { useState } from "react"
-import { FaRegCircleXmark } from "react-icons/fa6"
-import { MdOutlineAddBox, MdOutlineIosShare } from "react-icons/md"
+import { BsBoxArrowUp, BsCCircle, BsPlusSquare } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -78,20 +77,16 @@ export default function InstallApp() {
         maxWidth: contentSizes["--max-content-width"],
       }}
     >
-      <FaRegCircleXmark
+      <BsCCircle
         style={{ position: "absolute", top: 10, right: 10, cursor: "pointer" }}
         onClick={() => {
           setShowBookInstruct(false)
         }}
       />
       Click the share icon
-      <MdOutlineIosShare
-        size={24}
-        color="lightblue"
-        style={{ marginInline: 4 }}
-      />
+      <BsPlusSquare size={24} color="lightblue" style={{ marginInline: 4 }} />
       and then Add to Home Screen
-      <MdOutlineAddBox size={24} style={{ marginInline: 4 }} />
+      <BsBoxArrowUp size={24} style={{ marginInline: 4 }} />
     </div>
   )
 }

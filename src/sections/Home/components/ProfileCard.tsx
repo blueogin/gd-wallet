@@ -2,8 +2,7 @@
 
 import Image from "next/image"
 import { useEffect, useState } from "react"
-import { IoMdCheckmark } from "react-icons/io"
-import { IoCopyOutline } from "react-icons/io5"
+import { BsCheckLg, BsCopy } from "react-icons/bs"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 
 import { ChainSelectorSliderRow } from "./ActivityHistory/ChainSelectorSliderRow"
@@ -132,7 +131,7 @@ export const ProfileCard = ({
           </div>
 
           <div className="absolute top-5 right-5 justify-center">
-            <IoCopyOutline
+            <BsCopy
               size={138}
               color={"rgb(26, 133, 255)"}
               className={copyButtonStyle.btn}
@@ -183,7 +182,7 @@ export const ProfileCard = ({
                 <span className="font-medium">{currency}</span>
               </div>
               {selectedCurrency === currency && (
-                <IoMdCheckmark size={32} color={"white"} />
+                <BsCheckLg size={32} color={"white"} />
               )}
             </div>
           ))}

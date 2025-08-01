@@ -2,7 +2,7 @@
 
 import { useWindowSize } from "@react-hookz/web"
 import { useEffect } from "react"
-import { MdClose } from "react-icons/md"
+import { BsXLg } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
@@ -59,7 +59,7 @@ export default function PromoView() {
       <div className="cursor-pointer rounded-full fixed right-4 top-4">
         {isDeltaMobile() && (
           <div className="cursor-pointer rounded-full fixed right-4 top-4">
-            <MdClose
+            <BsXLg
               size={25}
               onClick={() =>
                 postMessageToReactNative({ type: "EXIT_GOODWALLET_APP" })

@@ -1,7 +1,7 @@
 "use client"
 
 import { useDebouncedEffect } from "@react-hookz/web"
-import * as Sentry from "@sentry/nextjs"
+import { setUser } from "@sentry/nextjs"
 import Link from "next/link"
 import { useSelectedLayoutSegment } from "next/navigation"
 import { RefObject, useEffect, useRef } from "react"
@@ -118,7 +118,7 @@ export default function WalletSection({
         initializeWalletConnect(signer)
       }
 
-      Sentry.setUser({ id: evmAddress })
+      setUser({ id: evmAddress })
 
       postMessageToReactNative({
         type: "LOGIN",

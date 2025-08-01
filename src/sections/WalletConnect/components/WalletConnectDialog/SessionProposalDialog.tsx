@@ -1,5 +1,5 @@
 import { ProposalTypes, type SignClientTypes } from "@walletconnect/types"
-import { MdError } from "react-icons/md"
+import { BsExclamationCircleFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -91,7 +91,7 @@ export const SessionProposalDialog = ({ sessionProposal }: Props) => {
                 {AVAILABLE_CHAINS.has(chainId) ? (
                   <ChainIcon chainId={chainId} />
                 ) : (
-                  <MdError size={20} color={"red"} />
+                  <BsExclamationCircleFill size={20} color={"red"} />
                 )}
               </Typography>
             </div>

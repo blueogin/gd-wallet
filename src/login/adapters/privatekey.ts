@@ -1,5 +1,5 @@
 import * as ecc from "@bitcoin-js/tiny-secp256k1-asmjs"
-import * as bitcoin from "bitcoinjs-lib"
+import { type Psbt, networks, payments } from "bitcoinjs-lib"
 import ECPairFactory, { ECPairInterface } from "ecpair"
 import { derivePath, getPublicKey } from "ed25519-hd-key"
 import { Wallet } from "ethers/wallet"
@@ -48,12 +48,12 @@ const getPrivateKey = (
 
 const getBitcoinAddress = async (
   keyPair: ECPairInterface,
-  network: bitcoin.networks.Network,
+  network: networks.Network,
   type: "p2wpkh" | "p2pkh",
 ) => {
   //P2WPKH -> "Native Segwit"
   //P2PKH -> "Legacy"
-  const { address } = bitcoin.payments[type]({
+  const { address } = payments[type]({
     pubkey: keyPair.publicKey,
     network,
   })
@@ -63,7 +63,7 @@ const getBitcoinAddress = async (
   return address
 }
 
-const bitcoinSigner = async (keyPair: ECPairInterface, psbt: bitcoin.Psbt) => {
+const bitcoinSigner = async (keyPair: ECPairInterface, psbt: Psbt) => {
   await psbt.signAllInputsAsync(keyPair)
   const isValid = psbt.validateSignaturesOfAllInputs(validator)
   if (!isValid) {
@@ -117,7 +117,7 @@ export const getPrivateKeySession = async (
   const evmWallet = new Wallet(evmPrivateKey.toString("hex"))
   const btcPrivKey = getPrivateKey("BTC", masterSeed)
   const btcKeyPair = ECPair.fromPrivateKey(btcPrivKey, {
-    network: bitcoin.networks.bitcoin,
+    network: networks.bitcoin,
   })
 
   const dogePrivKey = getPrivateKey("DOGE", masterSeed)
@@ -133,16 +133,12 @@ export const getPrivateKeySession = async (
   const signer: ISigner = {
     EVM: evmWallet,
     BTC: {
-      address: await getBitcoinAddress(
-        btcKeyPair,
-        bitcoin.networks.bitcoin,
-        "p2wpkh",
-      ),
-      signPsbt: async (psbt: bitcoin.Psbt) => bitcoinSigner(btcKeyPair, psbt),
+      address: await getBitcoinAddress(btcKeyPair, networks.bitcoin, "p2wpkh"),
+      signPsbt: async (psbt: Psbt) => bitcoinSigner(btcKeyPair, psbt),
     },
     DOGE: {
       address: await getBitcoinAddress(dogeKeyPair, dogeNetwork, "p2pkh"),
-      signPsbt: async (psbt: bitcoin.Psbt) => bitcoinSigner(dogeKeyPair, psbt),
+      signPsbt: async (psbt: Psbt) => bitcoinSigner(dogeKeyPair, psbt),
     },
     SOLANA: solanaKeyPairSigner,
   }
@@ -150,17 +146,16 @@ export const getPrivateKeySession = async (
   if (config.includeTestnetTokens) {
     const btcTestnetPrivKey = getPrivateKey("BTC_TESTNET", masterSeed)
     const btcTestnetKeyPair = ECPair.fromPrivateKey(btcTestnetPrivKey, {
-      network: bitcoin.networks.testnet,
+      network: networks.testnet,
     })
 
     signer.BTC_TESTNET = {
       address: await getBitcoinAddress(
         btcTestnetKeyPair,
-        bitcoin.networks.testnet,
+        networks.testnet,
         "p2wpkh",
       ),
-      signPsbt: async (psbt: bitcoin.Psbt) =>
-        bitcoinSigner(btcTestnetKeyPair, psbt),
+      signPsbt: async (psbt: Psbt) => bitcoinSigner(btcTestnetKeyPair, psbt),
     }
 
     const dogeTestPrivKey = getPrivateKey("DOGE_TESTNET", masterSeed)
@@ -174,8 +169,7 @@ export const getPrivateKeySession = async (
         dogeTestNetwork,
         "p2pkh",
       ),
-      signPsbt: async (psbt: bitcoin.Psbt) =>
-        bitcoinSigner(dogeTestKeyPair, psbt),
+      signPsbt: async (psbt: Psbt) => bitcoinSigner(dogeTestKeyPair, psbt),
     }
 
     const solanaTestPrivKey = getPrivateKey("SOLANA_DEVNET", masterSeed)

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { MdOutlineQrCodeScanner } from "react-icons/md"
+import { BsQrCodeScan } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -151,7 +151,7 @@ export default function QrScanner({ onScan, openCamera = false }: Props) {
         }}
         className={style.openCammeraButton}
       >
-        <MdOutlineQrCodeScanner size={32} />
+        <BsQrCodeScan size={32} />
         <Typography style="16-600">
           {translations.walletConnect.scanQrCode}
         </Typography>

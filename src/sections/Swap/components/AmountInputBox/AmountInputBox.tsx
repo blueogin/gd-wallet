@@ -3,7 +3,7 @@
 import { useDebouncedEffect } from "@react-hookz/web"
 import Image from "next/image"
 import React, { useEffect, useMemo, useState } from "react"
-import { IoMdCloseCircle } from "react-icons/io"
+import { BsXCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { swapState, updateSwapAmount } from "../../swapStore"
@@ -95,7 +95,7 @@ export default function AmountInputBox() {
               }}
             >
               {uiAmount ? (
-                <IoMdCloseCircle
+                <BsXCircleFill
                   size={20}
                   color="grey"
                   onClick={() => setUiAmount(0)}

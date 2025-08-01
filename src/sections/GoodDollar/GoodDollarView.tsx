@@ -2,7 +2,7 @@
 
 import { Player } from "@lottiefiles/react-lottie-player"
 import { useTimeoutEffect } from "@react-hookz/web"
-import { ethers, formatUnits } from "ethers"
+import { formatUnits, parseUnits } from "ethers"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
@@ -272,8 +272,7 @@ export default function GoodDollarView() {
         const nativeToken = tokens.getNativeBy({ chainId: claim.chainId })
         if (nativeBalance && nativeToken) {
           sufficientGas =
-            maxGasCost <=
-            ethers.parseUnits(nativeBalance.amount, nativeToken.decimals)
+            maxGasCost <= parseUnits(nativeBalance.amount, nativeToken.decimals)
         }
       }
       return {

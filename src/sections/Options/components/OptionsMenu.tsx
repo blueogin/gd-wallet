@@ -1,6 +1,6 @@
 "use client"
 
-import * as Sentry from "@sentry/nextjs"
+import { close } from "@sentry/nextjs"
 import React from "react"
 import { useCallback } from "react"
 
@@ -44,7 +44,7 @@ export default function OptionsMenu() {
     if (!_logout) {
       throw new Error("logout function is not defined")
     }
-    await Sentry.close()
+    await close()
     _logout()
     captureEvent({ type: AnalyticsEventTypes.LoggedOut })
     logoutAnalytics()

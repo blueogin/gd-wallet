@@ -1,4 +1,5 @@
-import * as bitcoin from "bitcoinjs-lib"
+import { Psbt, address, networks } from "bitcoinjs-lib"
+import { toOutputScript } from "bitcoinjs-lib/src/address"
 import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 
 import {
@@ -22,9 +23,9 @@ const DUST_AMOUNT = 296
 const getNetwork = (family: SUPPORTED_FAMILIES) => {
   switch (family) {
     case BITCOIN_FAMILY:
-      return bitcoin.networks.bitcoin
+      return networks.bitcoin
     case BITCOIN_TESTNET_FAMILY:
-      return bitcoin.networks.testnet
+      return networks.testnet
     case DOGE_FAMILY:
       return dogeNetwork
     case DOGE_TESTNET_FAMILY:
@@ -69,7 +70,7 @@ export const getBitcoinProvider = (
     getNameForAddress: async () => Promise.resolve(null),
     isValidAddress: (address) => {
       try {
-        return bitcoin.address.toOutputScript(address, network) !== null
+        return toOutputScript(address, network) !== null
       } catch {
         return false
       }
@@ -138,7 +139,7 @@ export const getBitcoinProvider = (
       amountSats,
       feePerByteSats,
     ) => {
-      const psbt = new bitcoin.Psbt({ network })
+      const psbt = new Psbt({ network })
 
       const indicativeNetworkFeeSats =
         calculateTransactionSizeBytes(2, 2) * feePerByteSats
@@ -188,7 +189,7 @@ export const getBitcoinProvider = (
             })
             break
           case "segwit":
-            const witnessUtxoScript = bitcoin.address.toOutputScript(
+            const witnessUtxoScript = address.toOutputScript(
               utxo.address,
               network,
             )

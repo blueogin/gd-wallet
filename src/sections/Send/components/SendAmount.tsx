@@ -1,8 +1,7 @@
 import { useMountEffect } from "@react-hookz/web"
 import Image from "next/image"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { FaCaretDown } from "react-icons/fa6"
-import { IoWalletOutline } from "react-icons/io5"
+import { BsCaretDownFill, BsWallet2 } from "react-icons/bs"
 
 import styles from "../SendView.module.css"
 import { setAmount, setTokenId, useFormSnapshot } from "../hooks/form"
@@ -86,7 +85,7 @@ export const SendAmount = (props: { inert?: boolean }) => {
       <div className={styles.sendAmountTokenInfo}>
         <Typography style="16-600">
           {selectedToken?.symbol ?? sendTranslations.selectToken}
-          <FaCaretDown color="white" />
+          <BsCaretDownFill color="white" />
         </Typography>
         {selectedToken?.chainId ? (
           <Typography style="14-400" color="--color-grey">
@@ -218,7 +217,7 @@ export const SendAmount = (props: { inert?: boolean }) => {
                 </Typography>
               ) : (
                 <>
-                  <IoWalletOutline style={{ marginRight: 4 }} />{" "}
+                  <BsWallet2 style={{ marginRight: 4 }} />{" "}
                   <Typography
                     style="12-400"
                     color="--color-light-grey"

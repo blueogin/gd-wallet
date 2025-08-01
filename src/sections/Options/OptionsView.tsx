@@ -2,9 +2,12 @@
 
 import Image from "next/image"
 import { useCallback, useState } from "react"
-import { BsThreeDots } from "react-icons/bs"
-import { FaCaretDown } from "react-icons/fa6"
-import { MdContentCopy, MdOutlineWarningAmber } from "react-icons/md"
+import {
+  BsCaretDownFill,
+  BsCopy,
+  BsExclamationTriangle,
+  BsThreeDots,
+} from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -128,7 +131,9 @@ export default function OptionsView() {
         className={styles.dropdownButton}
         onClick={() => setExpanded((prev) => !prev)}
       >
-        <FaCaretDown style={{ transform: expanded ? "rotate(180deg)" : "" }} />
+        <BsCaretDownFill
+          style={{ transform: expanded ? "rotate(180deg)" : "" }}
+        />
       </button>
     </div>
   )
@@ -153,7 +158,7 @@ export default function OptionsView() {
             className="flex justify-start gap-x-6 py-3"
             onClick={handleCopyPublicKey}
           >
-            <MdContentCopy size={24} />
+            <BsCopy size={24} />
             <p>{optionsTranslations.copyPublic}</p>
           </div>
 
@@ -162,7 +167,7 @@ export default function OptionsView() {
               className="flex justify-start gap-x-6 py-3"
               onClick={handleCopyPrivateKey}
             >
-              <MdOutlineWarningAmber size={24} />
+              <BsExclamationTriangle size={24} />
               <p>{optionsTranslations.copyPrivate}</p>
             </div>
           ) : null}

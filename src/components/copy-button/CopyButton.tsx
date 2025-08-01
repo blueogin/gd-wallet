@@ -1,7 +1,7 @@
 "use client"
 
 import React from "react"
-import { IoCopyOutline } from "react-icons/io5"
+import { BsCopy } from "react-icons/bs"
 
 import styles from "./CopyButton.module.css"
 
@@ -21,7 +21,7 @@ export default function CopyButton(props: {
   }
 
   return (
-    <IoCopyOutline
+    <BsCopy
       onClick={handleCopy}
       size={138}
       aria-disabled={disabled}

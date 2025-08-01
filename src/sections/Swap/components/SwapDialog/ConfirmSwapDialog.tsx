@@ -2,7 +2,7 @@
 
 import { Route } from "@lifi/sdk"
 import { useEffect } from "react"
-import { FaRegCircleXmark } from "react-icons/fa6"
+import { BsXCircle } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { RouteBox } from "../RouteBox/RouteBox"
@@ -37,7 +37,7 @@ export const ConfirmSwapDialog = () => {
         ].join(" ")}
         onClick={(e) => e.stopPropagation()}
       >
-        <FaRegCircleXmark
+        <BsXCircle
           className={styles.closeBtn}
           onClick={() => updateSwapDialogStatus("rejected")}
         />

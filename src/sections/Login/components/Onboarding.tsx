@@ -1,7 +1,6 @@
 import Image, { StaticImageData } from "next/image"
 import React, { useRef, useState } from "react"
-import { GoDotFill } from "react-icons/go"
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io"
+import { BsChevronLeft, BsChevronRight, BsCircleFill } from "react-icons/bs"
 
 import slide1 from "../slider-icons/slide1.svg"
 import slide2 from "../slider-icons/slide2.svg"
@@ -73,12 +72,12 @@ export const Onboarding = (props: { close: () => void }) => {
             }}
             className={styles.arrowButton}
           >
-            <IoIosArrowBack color={currentSlide === 0 ? "grey" : "white"} />
+            <BsChevronLeft color={currentSlide === 0 ? "grey" : "white"} />
           </button>
 
           <div className={styles.dots}>
             {slides.map((_, index) => (
-              <GoDotFill
+              <BsCircleFill
                 key={index}
                 onClick={() => {
                   setCurrentSlide(index)
@@ -102,7 +101,7 @@ export const Onboarding = (props: { close: () => void }) => {
             className={styles.arrowButton}
             disabled={currentSlide === slides.length - 1}
           >
-            <IoIosArrowForward
+            <BsChevronRight
               color={currentSlide === slides.length - 1 ? "grey" : "white"}
             />
           </button>

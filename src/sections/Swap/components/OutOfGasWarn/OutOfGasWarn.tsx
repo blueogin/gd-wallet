@@ -1,5 +1,5 @@
 import { useMemo } from "react"
-import { MdOutlineLocalGasStation } from "react-icons/md"
+import { BsFuelPump } from "react-icons/bs"
 
 import styles from "./OutOfGasWarn.module.css"
 import { getChainName } from "@/chain/chains"
@@ -36,7 +36,7 @@ export const OutOfGasWarn = (props: {
   return (
     <div className={styles.gasBox}>
       <Typography style="14-600" color="--color-red" align="left">
-        <MdOutlineLocalGasStation size={20} color={colors["--color-red"]} />
+        <BsFuelPump size={20} color={colors["--color-red"]} />
         {title}
       </Typography>
 

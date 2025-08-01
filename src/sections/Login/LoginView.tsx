@@ -3,7 +3,7 @@
 import { useLocalStorageValue } from "@react-hookz/web"
 import Link from "next/link"
 import { useMemo, useState } from "react"
-import { MdClose } from "react-icons/md"
+import { BsXLg } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -94,7 +94,7 @@ export default function LoginView() {
     <div className="h-dvh overflow-y-hidden">
       {isDeltaMobile() && (
         <div className="cursor-pointer rounded-full fixed right-4 top-4">
-          <MdClose
+          <BsXLg
             size={25}
             onClick={() =>
               postMessageToReactNative({ type: "EXIT_GOODWALLET_APP" })

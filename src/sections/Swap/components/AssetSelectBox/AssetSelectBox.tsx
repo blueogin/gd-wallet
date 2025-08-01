@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useSearchParams } from "next/navigation"
 import React, { useEffect, useState } from "react"
-import { TbHandClick } from "react-icons/tb"
+import { BsHandIndex } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { TokensDrawer } from "../TokensDrawer/TokensDrawer"
@@ -73,7 +73,7 @@ export default function AssetSelectBox() {
               height={32}
             />
           ) : (
-            <TbHandClick size={32} />
+            <BsHandIndex size={32} />
           )}
 
           {swapSnap.origin ? (
@@ -126,7 +126,7 @@ export default function AssetSelectBox() {
               height={32}
             />
           ) : (
-            <TbHandClick size={32} />
+            <BsHandIndex size={32} />
           )}
 
           {swapSnap.target ? (

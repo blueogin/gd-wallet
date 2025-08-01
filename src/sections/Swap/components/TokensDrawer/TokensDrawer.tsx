@@ -3,8 +3,7 @@
 import { useDebouncedEffect } from "@react-hookz/web"
 import Image from "next/image"
 import React, { useCallback, useMemo, useRef, useState } from "react"
-import { IoMdCheckmark, IoMdCloseCircle } from "react-icons/io"
-import { MdSearch } from "react-icons/md"
+import { BsCheckLg, BsSearch, BsXCircleFill } from "react-icons/bs"
 
 import styles from "./TokensDrawer.module.css"
 import { getChainName } from "@/chain/chains"
@@ -151,7 +150,7 @@ export const TokensDrawer = (props: {
       </div>
 
       <div className={styles.searchBox}>
-        <MdSearch size={18} className={styles.searchIcon} />
+        <BsSearch size={18} className={styles.searchIcon} />
         <input
           title="Search field"
           className={styles.searchInput}
@@ -161,7 +160,7 @@ export const TokensDrawer = (props: {
           onChange={(e) => setSearch(e.currentTarget.value)}
         />
         {search ? (
-          <IoMdCloseCircle
+          <BsXCircleFill
             className={styles.clearIcon}
             size={20}
             onClick={() => setSearch("")}
@@ -210,7 +209,7 @@ export const TokensDrawer = (props: {
 
             {token.address === props.selectedToken?.address &&
             token.chainId === props.selectedToken?.chainId ? (
-              <IoMdCheckmark size={32} />
+              <BsCheckLg size={32} />
             ) : null}
           </div>
         ))}

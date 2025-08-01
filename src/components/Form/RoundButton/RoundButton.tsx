@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import React, { ComponentProps } from "react"
-import { FiLink2, FiPlusCircle } from "react-icons/fi"
+import { BsLink45Deg, BsPlusCircle } from "react-icons/bs"
 
 import { Swap as SwapIcon } from "../../Icons"
 import ReceiveIcon from "./arrow-down-alt.svg"
@@ -96,7 +96,7 @@ export const RoundButton = ({
           </div>
 
           {fill && buttonType === RoundButtonType.WalletConnect ? (
-            <FiLink2
+            <BsLink45Deg
               className="absolute bottom-0 right-0 text-white bg-[#1884FF] rounded"
               stroke="white"
               strokeWidth={3}
@@ -108,10 +108,10 @@ export const RoundButton = ({
             />
           ) : null}
           {fill && buttonType === RoundButtonType.GoodDollar ? (
-            <FiPlusCircle
+            <BsPlusCircle
               className="absolute bottom-0 right-0 text-white bg-[#1884FF] rounded"
               stroke="white"
-              strokeWidth={3}
+              strokeWidth={2}
               size={20}
               style={{
                 borderRadius: "50%",

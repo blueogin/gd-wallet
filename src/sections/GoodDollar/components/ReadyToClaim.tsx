@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { IoWarning } from "react-icons/io5"
+import { BsExclamationTriangleFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -67,7 +67,7 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
               {`G$ ${getChainName(item.chainId)}`}
             </span>
             {!item.sufficientGas && (
-              <IoWarning
+              <BsExclamationTriangleFill
                 style={{ cursor: "pointer" }}
                 onClick={() => {
                   setDrawerOpen(true)
@@ -102,7 +102,7 @@ export const ReadyToClaim = ({ claimableAmounts }: ReadyToClaimProps) => {
               {`G$ ${getChainName(item.chainId)}!`}
             </span>
             {!item.sufficientGas && (
-              <IoWarning
+              <BsExclamationTriangleFill
                 style={{ cursor: "pointer" }}
                 onClick={() => {
                   setDrawerOpen(true)

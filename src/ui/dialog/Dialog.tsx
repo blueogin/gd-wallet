@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useEffect } from "react"
-import { FaRegCircleXmark } from "react-icons/fa6"
+import { BsXCircle } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { dialogStore, updateStatus } from "./dialogStore"
@@ -35,7 +35,7 @@ export const Dialog = () => {
         ].join(" ")}
         onClick={(e) => e.stopPropagation()}
       >
-        <FaRegCircleXmark
+        <BsXCircle
           className={styles.closeBtn}
           onClick={() => updateStatus("rejected")}
         />

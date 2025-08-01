@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { ChangeEventHandler } from "react"
-import { MdCancel, MdCheckCircle } from "react-icons/md"
+import { BsCheckCircleFill, BsXCircleFill } from "react-icons/bs"
 
 export type InputProps = {
   label: string
@@ -106,9 +106,9 @@ export function Input({
             <span className="ml-auto pl-2">
               {!isLoadingValidation &&
                 (isValid ? (
-                  <MdCheckCircle size={25} className="text-green-600" />
+                  <BsCheckCircleFill size={25} className="text-green-600" />
                 ) : (
-                  <MdCancel size={25} className="text-red-600" />
+                  <BsXCircleFill size={25} className="text-red-600" />
                 ))}
             </span>
           )}

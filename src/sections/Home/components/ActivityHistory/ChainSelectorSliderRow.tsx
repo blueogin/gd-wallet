@@ -1,4 +1,4 @@
-import { MdCheck } from "react-icons/md"
+import { BsCheckLg } from "react-icons/bs"
 
 import { getChainName } from "@/chain/chains"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
@@ -23,7 +23,7 @@ export const ChainSelectorSliderRow = ({
         <p>{chainName}</p>
       </div>
       <div className="flex flex-wrap gap-x-2 items-center">
-        {selected && <MdCheck size={32} />}
+        {selected && <BsCheckLg size={32} />}
       </div>
     </div>
   )

@@ -1,7 +1,7 @@
 "use client"
 
 import { ComponentProps, FC } from "react"
-import { FaFacebook, FaGoogle, FaSms } from "react-icons/fa"
+import { BsChatTextFill, BsFacebook, BsGoogle } from "react-icons/bs"
 
 import { localeKey, useTranslation } from "translations"
 
@@ -52,7 +52,7 @@ export const GoogleLoginButton: FC<ComponentProps<typeof PrimaryButton>> = (
         onTriggerLogin()
       }}
     >
-      <FaGoogle /> &nbsp; {translations.login.google}
+      <BsGoogle /> &nbsp; {translations.login.google}
     </PrimaryButton>
   )
 }
@@ -75,7 +75,7 @@ export const FacebookLoginButton: FC<ComponentProps<typeof PrimaryButton>> = (
         onTriggerLogin()
       }}
     >
-      <FaFacebook /> &nbsp; {translations.login.facebook}
+      <BsFacebook /> &nbsp; {translations.login.facebook}
     </PrimaryButton>
   )
 }
@@ -102,7 +102,7 @@ export const PwdlessLoginButton: FC<ComponentProps<typeof PrimaryButton>> = (
                 launchCaptcha()
               }}
             >
-              <FaSms /> &nbsp; {translations.login.pwdless}
+              <BsChatTextFill /> &nbsp; {translations.login.pwdless}
             </PrimaryButton>
           )
         }}

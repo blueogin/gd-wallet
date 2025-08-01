@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { MdCheck } from "react-icons/md"
+import { BsCheckLg } from "react-icons/bs"
 
 import type { TokenItem } from "./types"
 import { Questionmark } from "@/components/Icons"
@@ -46,7 +46,7 @@ export const TokenItemView = ({
         {/* right side */}
         <div className="text-right">
           <div className="flex flex-col items-right">
-            {isSelected && <MdCheck size={32} />}
+            {isSelected && <BsCheckLg size={32} />}
             <h4>
               {amount && symbol && <>{formatTokenValue(amount, symbol)}</>}
             </h4>

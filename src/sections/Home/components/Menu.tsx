@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { useCallback } from "react"
-import { MdClose, MdSettings } from "react-icons/md"
+import { BsGearFill, BsXLg } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -18,12 +18,12 @@ const MenuBeforeScroll: React.FC<Props> = ({ returnToDelta }: Props) => {
   const { locale } = useTranslation()
   return (
     <div className="flex justify-between items-center h-[72px] px-4">
-      <Link href={`/${locale}/options`} scroll={false}>
-        <MdSettings size={25} />
+      <Link href={`/${locale}/options`} scroll={false} prefetch={false}>
+        <BsGearFill size={25} />
       </Link>
       <Logo className="items-center justify-center pt-[3px] m-auto" />
       <div className="w-[25px]">
-        {isDeltaMobile() ? <MdClose size={25} onClick={returnToDelta} /> : null}
+        {isDeltaMobile() ? <BsXLg size={25} onClick={returnToDelta} /> : null}
       </div>
     </div>
   )

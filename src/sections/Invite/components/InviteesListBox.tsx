@@ -1,7 +1,11 @@
 "use client"
 
 import React from "react"
-import { MdCheckCircle, MdInfo, MdTimelapse } from "react-icons/md"
+import {
+  BsCheckCircleFill,
+  BsClockHistory,
+  BsInfoCircleFill,
+} from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -35,15 +39,15 @@ export default function InviteesListBox(props: {
             {truncateString(address, 6, 6)}
           </Typography>
           {pendingInvitees?.includes(address) ? (
-            <MdTimelapse size={25} />
+            <BsClockHistory size={25} />
           ) : (
-            <MdCheckCircle size={25} />
+            <BsCheckCircleFill size={25} />
           )}
         </div>
       ))}
 
       <div style={{ display: "flex", gap: 8 }}>
-        <MdInfo size={36} style={{ minWidth: 24 }} />
+        <BsInfoCircleFill size={36} style={{ minWidth: 24 }} />
         <Typography style="14-400" color="--color-dark-grey">
           {inviteTranslations.friendReminder}
         </Typography>

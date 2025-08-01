@@ -4,10 +4,10 @@ import { useDebouncedEffect } from "@react-hookz/web"
 import Link from "next/link"
 import React, { useEffect, useState } from "react"
 import {
-  FaCircleCheck,
-  FaCircleExclamation,
-  FaCircleNotch,
-} from "react-icons/fa6"
+  BsArrowRepeat,
+  BsCheckCircleFill,
+  BsExclamationCircleFill,
+} from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
@@ -116,15 +116,15 @@ export default function InvCodeBox(props: {
         {inviteCodeInputValue && (
           <div className={styles.validationIconContainer}>
             {isValidating ? (
-              <FaCircleNotch
+              <BsArrowRepeat
                 fill="blue"
                 className={styles.spinningIcon}
                 size={18}
               />
             ) : isValidInviteCode ? (
-              <FaCircleCheck size={18} fill="cyan" />
+              <BsCheckCircleFill size={18} fill="cyan" />
             ) : (
-              <FaCircleExclamation size={18} fill="red" />
+              <BsExclamationCircleFill size={18} fill="red" />
             )}
           </div>
         )}

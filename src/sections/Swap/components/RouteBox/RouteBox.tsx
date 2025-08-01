@@ -1,13 +1,17 @@
 "use client"
 
 import { Route } from "@lifi/sdk"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import React, { useState } from "react"
-import { FaArrowRight } from "react-icons/fa"
-import { FaCircleCheck, FaMoneyBills } from "react-icons/fa6"
-import { GiStarGate } from "react-icons/gi"
-import { IoMdTime } from "react-icons/io"
-import { MdExpandCircleDown, MdOutlineLocalGasStation } from "react-icons/md"
+import {
+  BsArrowDownCircle,
+  BsArrowRight,
+  BsCashStack,
+  BsCheckCircleFill,
+  BsClock,
+  BsFuelPump,
+} from "react-icons/bs"
 
 import { formatUnits } from "ethers-utils"
 
@@ -45,6 +49,10 @@ export const RouteBox = (props: {
 
   if (!route) return null
 
+  const GiStarGate = dynamic(() =>
+    import("react-icons/gi").then((mod) => mod.GiStarGate),
+  )
+
   return (
     <div
       className={styles.routeBox}
@@ -58,13 +66,13 @@ export const RouteBox = (props: {
       <div className={styles.boxHeader}>
         {route.tags?.includes("RECOMMENDED") ? (
           <Typography style="14-600" color="--color-blue">
-            Recommended <FaCircleCheck size="14" />
+            Recommended <BsCheckCircleFill size="14" />
           </Typography>
         ) : (
           <Typography style="14-600">Alternative</Typography>
         )}
 
-        <MdExpandCircleDown
+        <BsArrowDownCircle
           size={24}
           onClick={(e) => {
             e.stopPropagation()
@@ -147,7 +155,7 @@ export const RouteBox = (props: {
                       stripIfInteger: true,
                     },
                   )}
-                  <FaArrowRight />
+                  <BsArrowRight />
                   {formatValue(
                     formatUnits(
                       step.estimate.toAmount,
@@ -170,17 +178,17 @@ export const RouteBox = (props: {
 
       <div className={styles.boxFooter}>
         <div className={styles.footerItem}>
-          <MdOutlineLocalGasStation size={20} color="grey" />
+          <BsFuelPump size={20} color="grey" />
           <Typography style="14-600">
             {convertUsdValue(Number(route.gasCostUSD))}
           </Typography>
         </div>
         <div className={styles.footerItem}>
-          <FaMoneyBills size={20} color="grey" />
+          <BsCashStack size={20} color="grey" />
           <Typography style="14-600">{convertUsdValue(totalFee)}</Typography>
         </div>
         <div className={styles.footerItem}>
-          <IoMdTime size={20} color="grey" />
+          <BsClock size={20} color="grey" />
           <Typography style="14-600">{totalFormattedTime}</Typography>
         </div>
       </div>

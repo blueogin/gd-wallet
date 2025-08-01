@@ -1,6 +1,6 @@
 import Image, { StaticImageData } from "next/image"
 import { BsGlobe } from "react-icons/bs"
-import { IoIosCheckmarkCircle } from "react-icons/io"
+import { BsCheckCircleFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -42,7 +42,7 @@ export const SessionsHeader = (props: {
         {props.status ?? (
           <>
             {translations.walletConnect.connectedStatus}
-            <IoIosCheckmarkCircle />
+            <BsCheckCircleFill />
           </>
         )}
       </Typography>

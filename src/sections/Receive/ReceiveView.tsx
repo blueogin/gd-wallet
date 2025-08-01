@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { FaCaretDown } from "react-icons/fa6"
+import { BsCaretDownFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -57,7 +57,7 @@ export default function ReceiveView() {
         >
           <ChainIcon chainId={currentChain} />
           <Typography style="16-400">{getChainName(currentChain)}</Typography>
-          <FaCaretDown
+          <BsCaretDownFill
             style={{ transform: isBottomSliderOpen ? "rotate(180deg)" : "" }}
           />
         </div>

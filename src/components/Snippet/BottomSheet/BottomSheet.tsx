@@ -1,5 +1,5 @@
 import React, { FC, useEffect, useState } from "react"
-import { MdArrowBack, MdClose } from "react-icons/md"
+import { BsArrowLeft, BsXLg } from "react-icons/bs"
 
 import Typography from "../../../ui/typography/Typography"
 import styles from "./BottomSheet.module.css"
@@ -58,7 +58,7 @@ export const BottomSheet: FC<BottomSheetProps> = ({
           <div className={styles.bottomSheetHeader}>
             {onBack && (
               <div className={styles.bottomSheetBackButton} onClick={onBack}>
-                <MdArrowBack size={25} />
+                <BsArrowLeft size={25} />
               </div>
             )}
 
@@ -72,7 +72,7 @@ export const BottomSheet: FC<BottomSheetProps> = ({
             </div>
 
             <div className={styles.bottomSheetCloseButton} onClick={onClose}>
-              <MdClose size={25} />
+              <BsXLg size={25} />
             </div>
           </div>
 

@@ -3,7 +3,7 @@
 import { formatUnits } from "ethers"
 import Image from "next/image"
 import React, { useState } from "react"
-import { MdInfo } from "react-icons/md"
+import { BsInfoCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
@@ -101,7 +101,7 @@ export default function InviteView() {
           style={{ display: "flex", gap: 4 }}
         >
           <Typography style="14-400" color="--color-blue">
-            <MdInfo size={16} color="rgb(26, 133, 255)" />
+            <BsInfoCircleFill size={16} color="rgb(26, 133, 255)" />
             {inviteTranslations.how}
           </Typography>
         </div>

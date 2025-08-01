@@ -1,4 +1,4 @@
-import { MdError } from "react-icons/md"
+import { BsExclamationCircleFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 
@@ -14,7 +14,7 @@ export const ErrorDialog = ({ errorText }: Props) => {
   return (
     <>
       <div className="flex items-center gap-2">
-        <MdError size={32} color="red" />
+        <BsExclamationCircleFill size={32} color="red" />
         <Typography style="24-600" color="--color-red" align="center">
           {translations.walletConnect.errorTitle}
         </Typography>
