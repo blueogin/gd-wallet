@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-GoodWallet V2 is a multi-chain cryptocurrency wallet built on Next.js 14. It supports multiple chains, token management with Alchemy, cross-chain swaps with Li.Fi, and integrates WalletConnect v2. It aims to provide a secure, user-friendly wallet experience with GoodDollar (G$) UBI claims.
+GoodWallet V2 is a multi-chain cryptocurrency wallet built on Next.js 15. It supports multiple chains, token management with Alchemy, cross-chain swaps with Li.Fi, and integrates WalletConnect v2. It aims to provide a secure, user-friendly wallet experience with GoodDollar (G$) UBI claims.
 
 ## 2. Core Features
 
@@ -19,7 +19,7 @@ GoodWallet V2 is a multi-chain cryptocurrency wallet built on Next.js 14. It sup
 
 ## 3. Technical Stack
 
-- **Frontend**: Next.js 14+ App Router, TypeScript
+- **Frontend**: Next.js 15+ App Router, TypeScript
 - **Blockchain**: Ethers.js, Alchemy, custom RPCs
 - **State Management**: Valtio, SWR
 - **Styling**: Tailwind CSS, CSS Modules
@@ -55,7 +55,7 @@ GoodWallet V2 is a multi-chain cryptocurrency wallet built on Next.js 14. It sup
 
 ## 8. Requirements & Running
 
-- Node.js 20.x
+- Node.js 22.x
 - Yarn 4.x
 - Properly configured `.env` files for your environment
 

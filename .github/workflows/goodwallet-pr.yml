@@ -18,35 +18,34 @@ jobs:
       contents: "read"
       pull-requests: write
       issues: write
-      actions: read
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Run install
-        uses: borales/actions-yarn@v4
+        uses: borales/actions-yarn@v5
         with:
           cmd: install
 
       - name: Run Lint
-        uses: borales/actions-yarn@v4
+        uses: borales/actions-yarn@v5
         with:
           cmd: lint
 
       - name: Run formatting
-        uses: borales/actions-yarn@v4
+        uses: borales/actions-yarn@v5
         with: 
           cmd: format:check
 
       - name: Run Build
         env:
           NODE_OPTIONS: --max_old_space_size=4096
-        uses: borales/actions-yarn@v4
+        uses: borales/actions-yarn@v5
         with:
           cmd: build
