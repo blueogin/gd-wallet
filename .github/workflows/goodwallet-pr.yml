@@ -44,8 +44,24 @@ jobs:
           cmd: format:check
 
       - name: Run Build
+        id: build_step
         env:
           NODE_OPTIONS: --max_old_space_size=4096
-        uses: borales/actions-yarn@v5
+        run: |
+          SUMMARY=$(yarn build | grep -E 'Route \(app\)|ƒ|●|○|First Load JS')
+          echo "summary<<EOF" >> $GITHUB_OUTPUT
+          echo "$SUMMARY" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: Create comment with build size
+        if: github.event_name == 'pull_request'
+        uses: peter-evans/create-or-update-comment@v4
         with:
-          cmd: build
+          issue-number: ${{ github.event.pull_request.number }}
+          body: |
+            ### Build report
+            ```
+            ${{ steps.build_step.outputs.summary }}
+            ```
+          comment-id: "build-summary-${{ github.event.pull_request.number }}"
+          edit-mode: replace
