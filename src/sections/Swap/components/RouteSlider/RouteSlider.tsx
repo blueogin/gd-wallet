@@ -1,7 +1,7 @@
 "use client"
 
 import { Route, executeRoute, getRoutes } from "@lifi/sdk"
-import { type FeeData, formatUnits, parseUnits } from "ethers"
+import { formatUnits, parseUnits } from "ethers"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
@@ -15,18 +15,12 @@ import { openSwapDialog } from "../SwapDialog/swapDialogStore"
 import styles from "./RouteSlider.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { BITCOIN_CHAIN_ID, CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
-import {
-  BITCOIN_NATIVE_ADDRESS,
-  CELO_ADDRESS,
-  ZERO_ADDRESS,
-  getProvider,
-  isNativeToken,
-} from "@/ethers-utils"
+import { CELO_ADDRESS, ZERO_ADDRESS, isNativeToken } from "@/ethers-utils"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { sessionState } from "@/login/context/SessionContext/storage"
@@ -39,16 +33,37 @@ import {
 } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
 
+const GAS_LIMIT_MULTIPLIER = BigInt(2) // to account for gas estimation inaccuracies from LiFi
+
+const calculateRequiredGasPerChain = (route: Route) => {
+  const requiredGasPerChainId = new Map<number, bigint>()
+
+  for (const step of route.steps) {
+    step.estimate.gasCosts?.forEach((gasCost) => {
+      const chainId = gasCost.token.chainId
+      const gasPrice = BigInt(gasCost.price)
+
+      const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
+      const newGasForChain =
+        gasForChain + BigInt(gasCost.limit) * GAS_LIMIT_MULTIPLIER * gasPrice
+      requiredGasPerChainId.set(chainId, newGasForChain)
+    })
+    step.estimate.feeCosts?.forEach((feeCost) => {
+      const chainId = feeCost.token.chainId
+
+      const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
+      const newGasForChain = gasForChain + BigInt(feeCost.amount)
+      requiredGasPerChainId.set(chainId, newGasForChain)
+    })
+  }
+  return requiredGasPerChainId
+}
+
 //lifi doesn't allow the zero address for addressing CELO
 const convertAddress = (chainId: number, tokenAddress: string) => {
   if (chainId === CELO_CHAIN_ID && tokenAddress === ZERO_ADDRESS) {
     return CELO_ADDRESS
   }
-
-  if (chainId === BITCOIN_CHAIN_ID && tokenAddress === BITCOIN_NATIVE_ADDRESS) {
-    return "bitcoin"
-  }
-
   return tokenAddress
 }
 
@@ -99,7 +114,11 @@ export default function RouteSlider() {
 
       const originChain = AVAILABLE_CHAINS.get(origin.chainId)
       const fromAddress = originChain && addresses.get(originChain.family)
-      if (!fromAddress || originChain.family === "BTC") {
+      if (
+        !fromAddress ||
+        originChain.family === "BTC" ||
+        originChain.family === "DOGE"
+      ) {
         throw new Error(translations.swap.errors.originChainNotSupported)
       }
 
@@ -109,10 +128,10 @@ export default function RouteSlider() {
         throw new Error(translations.swap.errors.targetChainNotSupported)
       }
 
-      const amountWei = parseUnits(fromAmount.toString(), origin.decimals)
+      const amountUnits = parseUnits(fromAmount.toString(), origin.decimals)
       try {
         const { routes } = await getRoutes({
-          fromAmount: amountWei.toString(),
+          fromAmount: amountUnits.toString(),
           fromChainId: origin.chainId,
           fromTokenAddress: convertAddress(origin.chainId, origin.address),
           toChainId: target.chainId,
@@ -158,45 +177,12 @@ export default function RouteSlider() {
     setSelectedRoute(routes?.[0])
   }, [isValidating, routes, selectedRoute])
 
-  const { data: feeData } = useSWRImmutable(
-    selectedRoute && [selectedRoute.fromChainId, "getFeeData"],
-    ([chainId]) => getProvider(chainId).getFeeData(),
-    {
-      refreshInterval: 30000,
-      refreshWhenHidden: false,
-    },
-  )
-
-  const calculateRequiredGasPerChain = (feeData: FeeData, route: Route) => {
-    const requiredGasPerChainId = new Map<number, bigint>()
-
-    for (const step of route.steps) {
-      step.estimate.gasCosts?.forEach((gasCost) => {
-        const chainId = gasCost.token.chainId
-        const gasPrice =
-          feeData.maxFeePerGas ?? feeData.gasPrice ?? BigInt(gasCost.price)
-
-        const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
-        const newGasForChain = gasForChain + BigInt(gasCost.limit) * gasPrice
-        requiredGasPerChainId.set(chainId, newGasForChain)
-      })
-      step.estimate.feeCosts?.forEach((feeCost) => {
-        const chainId = feeCost.token.chainId
-
-        const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
-        const newGasForChain = gasForChain + BigInt(feeCost.amount)
-        requiredGasPerChainId.set(chainId, newGasForChain)
-      })
-    }
-    return requiredGasPerChainId
-  }
-
   const requiredGasForSelectedRoute = useMemo(() => {
-    if (!selectedRoute || !feeData) {
+    if (!selectedRoute) {
       return new Map<number, bigint>()
     }
-    return calculateRequiredGasPerChain(feeData, selectedRoute)
-  }, [feeData, selectedRoute])
+    return calculateRequiredGasPerChain(selectedRoute)
+  }, [selectedRoute])
 
   const hasSufficientGasForSelectedRoute = useMemo(() => {
     if (!selectedRoute) {

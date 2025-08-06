@@ -1,7 +1,6 @@
 "use client"
 
 import { Route } from "@lifi/sdk"
-import dynamic from "next/dynamic"
 import Image from "next/image"
 import React, { useState } from "react"
 import {
@@ -48,10 +47,6 @@ export const RouteBox = (props: {
   }, [route.steps])
 
   if (!route) return null
-
-  const GiStarGate = dynamic(() =>
-    import("react-icons/gi").then((mod) => mod.GiStarGate),
-  )
 
   return (
     <div
@@ -125,9 +120,8 @@ export const RouteBox = (props: {
           {route.steps.map((step) => (
             <div key={step.id} className={styles.hopBox}>
               <div className={styles.hopIcon}>
-                <GiStarGate size={16} />
                 <Image
-                  src={route.steps[0].toolDetails.logoURI ?? Questionmark}
+                  src={step.toolDetails.logoURI ?? Questionmark}
                   loader={({ src }) => src}
                   style={{ borderRadius: "50%" }}
                   unoptimized
