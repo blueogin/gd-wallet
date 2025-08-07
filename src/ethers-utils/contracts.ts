@@ -1,19 +1,19 @@
 import type { InterfaceAbi } from "ethers/abi"
 import type { Contract } from "ethers/contract"
 import type { Provider } from "ethers/providers"
-import { memoize } from "lodash"
 
 import { getProvider } from "./providers"
 
 const contractsCache = new WeakMap<Provider, WeakMap<Contract, Contract>>()
 
-export const getContract = memoize(
-  async (address: string, abi: InterfaceAbi): Promise<Contract> => {
-    const { Contract } = await import("ethers/contract")
-
-    return new Contract(address, abi)
-  },
-)
+export const getContract = async (
+  address: string,
+  abi: InterfaceAbi,
+): Promise<Contract> => {
+  const { Contract } = await import("ethers/contract")
+  const contract = new Contract(address, abi)
+  return contract
+}
 
 export const getConnectedContract = async (
   chainId: number,

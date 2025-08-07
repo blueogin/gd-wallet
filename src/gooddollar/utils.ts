@@ -1,12 +1,7 @@
 import type { BigNumberish } from "ethers/utils"
 import { formatUnits, parseUnits } from "ethers/utils"
-import { memoize } from "lodash"
 
 import { getG$Decimals, getGoodServerUrl } from "./config"
-
-export const g$Api = () => withBackend(getGoodServerUrl())
-
-export const g$AccountApi = (jwt: string) => withJWT(getGoodServerUrl(), jwt)
 
 export const formatG$ = (amount: BigNumberish, chainId?: number): string =>
   formatUnits(amount, chainId ? getG$Decimals(chainId) : 2)
@@ -17,9 +12,6 @@ export const parseG$ = (value: string, chainId: number): BigNumberish =>
 type FetchFn = (input: string, init?: RequestInit) => ReturnType<typeof fetch>
 
 const acceptsJson = { Accept: "application/json" }
-
-const withJWTCacheKey = (backend: string, token: string) =>
-  `${backend}:${token}`
 
 const responseToJson = async (response: Response) => {
   const { status } = response
@@ -46,23 +38,15 @@ const responseToJson = async (response: Response) => {
   return json
 }
 
-const createFetchWithBackend =
-  (backend: string) => (input: string, init?: RequestInit) =>
-    fetch(backend + input, init)
+const createFetchWithBackend = (backend: string) => {
+  return (input: string, init?: RequestInit) => {
+    return fetch(backend + input, init)
+  }
+}
 
-const withBackend = memoize(createFetchWithBackend)
+export const g$Api = () => withBackend(getGoodServerUrl())
 
-const withJWT = memoize(
-  (backend: string, token: string) => (input: string, init?: RequestInit) =>
-    fetch(backend + input, {
-      ...(init ?? {}),
-      headers: {
-        ...(init?.headers ?? {}),
-        Authorization: `Bearer ${token}`,
-      },
-    }),
-  withJWTCacheKey,
-)
+const withBackend = createFetchWithBackend
 
 export const fetchJson = async (url: string, fetchFn: FetchFn = fetch) =>
   fetchFn(url, { headers: acceptsJson }).then(responseToJson)
@@ -80,6 +64,3 @@ export const postJson = async (
       "Content-type": "application/json",
     },
   }).then(responseToJson)
-
-export const deleteJson = async (url: string, fetchFn: FetchFn = fetch) =>
-  fetchFn(url, { method: "DELETE", headers: acceptsJson }).then(responseToJson)

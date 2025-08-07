@@ -1,6 +1,5 @@
 "use client"
 
-import { filter, join } from "lodash"
 import Image from "next/image"
 import React, { type MouseEvent, useCallback } from "react"
 
@@ -64,13 +63,7 @@ export const Carousel = ({
   onItemClick,
 }: CarouselProps) => (
   <div
-    className={join(
-      filter([
-        "snap-x flex flex-row gap-4 overflow-x-auto no-scrollbar",
-        className,
-      ]),
-      " ",
-    )}
+    className={`snap-x flex flex-row gap-4 overflow-x-auto no-scrollbar ${className}`}
   >
     {carouselItems.map((item) => (
       <CarouselItem item={item} key={item.header} onClick={onItemClick} />

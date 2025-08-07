@@ -1,4 +1,3 @@
-import { uniqBy } from "lodash"
 import { useEffect, useMemo } from "react"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 import useSWRImmutable from "swr/immutable"
@@ -10,6 +9,7 @@ import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { truncateString } from "@/components/Utils/format"
+import { Tx } from "@/hooks/useLedger/types"
 import { useSessionContext } from "@/login"
 import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import { useTranslation } from "@/translations"
@@ -30,6 +30,22 @@ export const SendRecent = (props: {
     if (addresses) refreshHistory(addresses)
   }, [addresses, refreshHistory])
 
+  const uniqByTo = (transactions: Tx[], limit: number) => {
+    const res: Tx[] = []
+
+    for (const transaction of transactions) {
+      if (!res.find((t) => t.to === transaction.to)) {
+        res.push(transaction)
+      }
+
+      if (res.length === limit) {
+        return res
+      }
+    }
+
+    return res
+  }
+
   const recentTransfers = useMemo(() => {
     if (!selectedToken) return []
     const chain = AVAILABLE_CHAINS.get(selectedToken?.chainId)
@@ -43,7 +59,7 @@ export const SendRecent = (props: {
           : true,
       )
       .filter((e) => e.from.toLowerCase() === address.toLowerCase())
-    return uniqBy(transfers, "to").slice(0, 5)
+    return uniqByTo(transfers, 5)
   }, [perChain, selectedToken, addresses])
 
   const { data: historyItems, isLoading: isLoadingHistoryItems } =

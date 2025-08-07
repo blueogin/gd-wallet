@@ -1,22 +1,20 @@
-import { assign, isEmpty } from "lodash"
-
 import { GasFeeOverrides, RpcUrls } from "./types"
 
 export const rpcUrls: Partial<RpcUrls> = {}
 export const gasOverrides: Partial<GasFeeOverrides> = {}
 
 export const setCustomRpcUrls = (urls: Partial<RpcUrls>) => {
-  if (!isEmpty(rpcUrls)) {
+  if (Object.keys(rpcUrls).length !== 0) {
     throw new Error("RPC urls already configured.")
   }
 
-  assign(rpcUrls, urls)
+  Object.assign(rpcUrls, urls)
 }
 
 export const setGasFeeOverrides = (overrides: Partial<GasFeeOverrides>) => {
-  if (!isEmpty(gasOverrides)) {
+  if (Object.keys(gasOverrides).length !== 0) {
     throw new Error("Gas overrides already configured.")
   }
 
-  assign(gasOverrides, overrides)
+  Object.assign(gasOverrides, overrides)
 }

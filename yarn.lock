@@ -4658,13 +4658,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/lodash@npm:^4.17.20":
-  version: 4.17.20
-  resolution: "@types/lodash@npm:4.17.20"
-  checksum: 10c0/98cdd0faae22cbb8079a01a3bb65aa8f8c41143367486c1cbf5adc83f16c9272a2a5d2c1f541f61d0d73da543c16ee1d21cf2ef86cb93cd0cc0ac3bced6dd88f
-  languageName: node
-  linkType: hard
-
 "@types/mysql@npm:2.15.26":
   version: 2.15.26
   resolution: "@types/mysql@npm:2.15.26"
@@ -9227,7 +9220,6 @@ __metadata:
     "@types/async-retry": "npm:^1.4.9"
     "@types/hdkey": "npm:^2.1.0"
     "@types/jest": "npm:^30.0.0"
-    "@types/lodash": "npm:^4.17.20"
     "@types/node": "npm:^24.1.0"
     "@types/react": "npm:^19.1.9"
     "@types/react-dom": "npm:^19.1.7"
@@ -9255,7 +9247,6 @@ __metadata:
     jest-environment-jsdom: "npm:^30.0.4"
     jsqr: "npm:^1.4.0"
     lint-staged: "npm:^16.1.2"
-    lodash: "npm:^4.17.21"
     next: "npm:^15.4.5"
     pino-pretty: "npm:^13.0.0"
     postcss: "npm:^8.5.6"

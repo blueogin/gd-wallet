@@ -333,6 +333,7 @@ export default function GoodDollarView() {
       .find((wl) => !wl.isWhitelisted)
 
     const primaryWl = identities[PRIMARY_CHAIN]
+
     if (
       !primaryWl.isLoading &&
       !primaryWl.isError &&

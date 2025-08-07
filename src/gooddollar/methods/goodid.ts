@@ -1,14 +1,12 @@
-import { forIn, mapValues, memoize, pickBy, template } from "lodash"
-
-import { getContractsVersion, getGoodIDUrl } from "../config"
-import { deleteJson, fetchJson, g$AccountApi, g$Api, postJson } from "../utils"
+import { getGoodIDUrl } from "../config"
+import { fetchJson, g$Api } from "../utils"
 import { type EVMSigner } from "@/login"
 
-const FV_IDENTIFIER_MSG2 = template(
-  `Sign this message to request verifying your account <%= address %> and to create your own secret unique identifier for your anonymized record.
+const FV_IDENTIFIER_MSG2 = (address: string) => {
+  return `Sign this message to request verifying your account ${address} and to create your own secret unique identifier for your anonymized record.
 You can use this identifier in the future to delete this anonymized record.
-WARNING: do not sign this message unless you trust the website/application requesting this signature.`,
-)
+WARNING: do not sign this message unless you trust the website/application requesting this signature.`
+}
 
 const getDefaultRedirectUrl = (): string => {
   const url = new URL(window.location.href)
@@ -24,23 +22,20 @@ export const generateGoodIDLink = async (
   redirectUrl?: string,
 ): Promise<string> => {
   const url = new URL(getGoodIDUrl())
-  const addQueryParam = (value: string, name: string) =>
-    url.searchParams.append(name, value)
-
   const address = signer.address
+  const goodIdSig = await signer.signMessage(FV_IDENTIFIER_MSG2(address))
 
-  const goodIdSig = await signer.signMessage(FV_IDENTIFIER_MSG2({ address }))
+  const queryParams: URLSearchParams = new URLSearchParams()
+  if (chainId) queryParams.set("chain", chainId.toString())
 
-  const queryParams = {
-    account: address,
-    chain: chainId,
-    fvsig: goodIdSig,
-    firstname: firstName,
-    rdu: redirectUrl ?? getDefaultRedirectUrl(),
-    isDelta: true,
-  }
+  queryParams.set("account", address)
+  queryParams.set("fvsig", goodIdSig)
+  queryParams.set("firstname", firstName)
+  queryParams.set("rdu", redirectUrl ?? getDefaultRedirectUrl())
+  queryParams.set("isDelta", "true")
 
-  forIn(mapValues(pickBy(queryParams), String), addQueryParam)
+  url.search = queryParams.toString()
+
   return url.toString()
 }
 
@@ -67,35 +62,7 @@ export const parseGoodIDRedirectUrl = (
   return true
 }
 
-export const removeGoodIDPersonalData = async (
-  signer: EVMSigner,
-  address: string,
-): Promise<void> => {
-  const goodIdSig = await signer.signMessage(FV_IDENTIFIER_MSG2({ address }))
-
-  const { token } = await postJson(
-    "/auth/fv2",
-    {
-      fvsig: goodIdSig,
-      account: address,
-    },
-    g$Api(),
-  )
-
-  const { success, error } = await deleteJson(
-    `/verify/face/${encodeURIComponent(goodIdSig)}`,
-    g$AccountApi(token),
-  )
-
-  if (!success) {
-    throw new Error("Failed to remove GoodID personal data: " + error)
-  }
-}
-
-const getAddressCacheKey = (address: string) =>
-  `${address}_${getContractsVersion()}`
-
-export const syncWhitelist = memoize(async (address: string) => {
+export const syncWhitelist = async (address: string) => {
   try {
     const res = await fetchJson(`/syncWhitelist/${address}`, g$Api())
     return res?.whitelisted
@@ -104,7 +71,6 @@ export const syncWhitelist = memoize(async (address: string) => {
       console.log(`Failed to sync whitelist for ${address}: ${e.message}`)
     }
 
-    syncWhitelist.cache.delete(getAddressCacheKey(address))
     return false
   }
-}, getAddressCacheKey)
+}

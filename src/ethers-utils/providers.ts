@@ -1,11 +1,16 @@
 import { type AbstractProvider, JsonRpcProvider } from "ethers/providers"
-import { isEmpty, memoize } from "lodash"
 
 import { rpcUrls } from "./config"
 
-export const getProvider = memoize((chainId: number): AbstractProvider => {
-  if (isEmpty(rpcUrls)) {
+const cache: Map<number, AbstractProvider> = new Map()
+export const getProvider = (chainId: number): AbstractProvider => {
+  if (Object.entries(rpcUrls).length === 0) {
     throw new Error(`No RPC-URLs configured`)
+  }
+
+  const cachedElement = cache.get(chainId)
+  if (cachedElement) {
+    return cachedElement
   }
 
   const chain = String(chainId)
@@ -14,5 +19,8 @@ export const getProvider = memoize((chainId: number): AbstractProvider => {
   if (!rpcUrl) {
     throw new Error(`Chain ID '${chainId}' is not supported`)
   }
-  return new JsonRpcProvider(rpcUrl, chainId, { staticNetwork: true })
-})
+
+  const provider = new JsonRpcProvider(rpcUrl, chainId, { staticNetwork: true })
+  cache.set(chainId, provider)
+  return provider
+}
