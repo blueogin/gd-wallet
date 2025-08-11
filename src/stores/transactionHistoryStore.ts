@@ -6,45 +6,49 @@ import { getChainProvider } from "@/chain/provider/provider"
 import { Tx } from "@/hooks/useLedger/types"
 import { Addresses } from "@/login"
 
-const AMOUNTS_REFRESH_INTERVAL_MS = 1000 * 60 * 10 // 10 minutes
-const propagatingListStore = proxy<{ [key: string]: Tx }>({})
+const REFRESH_INTERVAL_MS = 1000 * 60 * 10 // 10 minutes
+const internalTxs = new Map<number, Tx[]>()
+let lastRefreshAllTimestamp = 0
 
 type ActivityHistoryStore = {
   perChain: Map<number, Tx[]>
   isLoading: boolean
-  lastRefreshAllTimestamp: number
   refreshHistory: (addresses: Addresses | undefined) => Promise<void>
   addPropagatingTx: (tx: Tx) => void
 }
 
+const combineTxs = (a: Tx[], b: Tx[]) => {
+  const filteredA = a.filter(
+    (tx) => !b.some((bTx) => bTx.hash.toLowerCase() === tx.hash.toLowerCase()),
+  )
+  const combined = filteredA.concat(b)
+  return combined.sort((tx1, tx2) => tx2.timestamp - tx1.timestamp)
+}
+
 const addPropagatingTx = (tx: Tx) => {
-  if (propagatingListStore[tx.hash + tx.chainId]) {
+  const internalTxsForChain = internalTxs.get(tx.chainId) || []
+  const combinedInternalTxsForChain = combineTxs(internalTxsForChain, [tx])
+  //If same length, no new internal txs added
+  if (internalTxsForChain.length === combinedInternalTxsForChain.length) {
     return
   }
-
-  propagatingListStore[tx.hash + tx.chainId] = tx
-  const chainHistory = activityHistoryStore.perChain.get(tx.chainId) ?? []
-  if (chainHistory.find((t) => t.hash === tx.hash)) {
-    return
-  }
-
-  const newChainHistory = chainHistory
-    .concat(tx)
-    .sort((a, b) => b.timestamp - a.timestamp)
-  activityHistoryStore.perChain.set(tx.chainId, newChainHistory)
+  internalTxs.set(tx.chainId, combinedInternalTxsForChain)
+  const externalTxsForChain =
+    activityHistoryStore.perChain.get(tx.chainId) || []
+  const combinedTxsForChain = combineTxs(
+    combinedInternalTxsForChain,
+    externalTxsForChain,
+  )
+  activityHistoryStore.perChain.set(tx.chainId, combinedTxsForChain)
 }
 
 const refreshHistory = async (addresses: Addresses | undefined) => {
   const now = Date.now()
-  if (
-    !addresses ||
-    now - activityHistoryStore.lastRefreshAllTimestamp <
-      AMOUNTS_REFRESH_INTERVAL_MS
-  ) {
+  if (!addresses || now - lastRefreshAllTimestamp < REFRESH_INTERVAL_MS) {
     return
   }
 
-  activityHistoryStore.lastRefreshAllTimestamp = now
+  lastRefreshAllTimestamp = now
   activityHistoryStore.isLoading = true
 
   try {
@@ -72,29 +76,19 @@ const refreshHistorySingleChain = async (
   if (!address) {
     throw new Error(`Address not found for provider: ${provider.family}`)
   }
-  const history = await provider.getTransactions(chainId, address)
-  addTransactionsFromPropagatingStore(history)
-  activityHistoryStore.perChain.set(chainId, history)
-}
-const addTransactionsFromPropagatingStore = (history: Tx[]) => {
-  const existingHashes = new Set(history.map((t) => t.hash))
-  const idsToDelete: string[] = []
+  const externalTxsForChain = await provider.getTransactions(chainId, address)
+  const internalTxsForChain = internalTxs.get(chainId) || []
 
-  for (const id in propagatingListStore) {
-    const transaction = propagatingListStore[id]
-    if (existingHashes.has(transaction.hash)) {
-      idsToDelete.push(id)
-    } else {
-      history.push(transaction)
-    }
-  }
-  idsToDelete.map((id) => Reflect.deleteProperty(propagatingListStore, id))
+  const combinedTxsForChain = combineTxs(
+    internalTxsForChain,
+    externalTxsForChain,
+  )
+  activityHistoryStore.perChain.set(chainId, combinedTxsForChain)
 }
 
 export const activityHistoryStore = proxy<ActivityHistoryStore>({
   perChain: proxyMap(),
   isLoading: false,
-  lastRefreshAllTimestamp: 0,
   refreshHistory: refreshHistory,
   addPropagatingTx: addPropagatingTx,
 })
