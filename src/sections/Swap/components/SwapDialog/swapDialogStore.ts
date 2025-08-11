@@ -1,4 +1,4 @@
-import { Route } from "@lifi/sdk"
+import type { Route } from "@lifi/sdk"
 import { proxy, ref, subscribe } from "valtio"
 
 type SwapDialog = {

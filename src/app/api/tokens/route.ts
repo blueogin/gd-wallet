@@ -1,5 +1,5 @@
 // /api/tokens
-import { type TokensResponse } from "@lifi/sdk"
+import type { TokensResponse } from "@lifi/sdk"
 import { NextResponse } from "next/server"
 
 import {

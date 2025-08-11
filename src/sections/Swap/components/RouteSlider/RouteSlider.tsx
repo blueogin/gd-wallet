@@ -1,6 +1,6 @@
 "use client"
 
-import { Route, executeRoute, getRoutes } from "@lifi/sdk"
+import type { Route } from "@lifi/sdk"
 import { formatUnits, parseUnits } from "ethers"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
@@ -130,6 +130,7 @@ export default function RouteSlider() {
 
       const amountUnits = parseUnits(fromAmount.toString(), origin.decimals)
       try {
+        const { getRoutes } = await import("@lifi/sdk")
         const { routes } = await getRoutes({
           fromAmount: amountUnits.toString(),
           fromChainId: origin.chainId,
@@ -250,6 +251,7 @@ export default function RouteSlider() {
     })
 
     try {
+      const { executeRoute } = await import("@lifi/sdk")
       const routeExtendedPromise = executeRoute(selectedRoute, {
         acceptExchangeRateUpdateHook: async ({
           toToken,

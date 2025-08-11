@@ -1,6 +1,6 @@
 "use client"
 
-import { Route } from "@lifi/sdk"
+import type { Route } from "@lifi/sdk"
 import { useEffect } from "react"
 import { BsXCircle } from "react-icons/bs"
 import { useSnapshot } from "valtio"

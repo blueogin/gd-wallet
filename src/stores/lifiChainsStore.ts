@@ -1,4 +1,4 @@
-import { ChainsResponse } from "@lifi/sdk"
+import type { ChainsResponse } from "@lifi/sdk"
 import asyncRetry from "async-retry"
 import { proxy } from "valtio"
 

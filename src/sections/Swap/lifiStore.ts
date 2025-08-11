@@ -1,4 +1,4 @@
-import { EVM, Solana, createConfig } from "@lifi/sdk"
+// LiFi SDK will be dynamically imported to reduce initial bundle size
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 import { createWalletClient, http } from "viem"
@@ -42,6 +42,9 @@ const initializeLifi = async (signer: ISigner | undefined) => {
     return
   }
   try {
+    // Dynamically import LiFi SDK to reduce initial bundle size
+    const { EVM, Solana, createConfig } = await import("@lifi/sdk")
+
     const account = getViemAccount(signer.EVM)
     const client = createWalletClient({
       account,

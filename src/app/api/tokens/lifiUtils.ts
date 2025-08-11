@@ -1,4 +1,4 @@
-import { Token, TokensResponse } from "@lifi/sdk"
+import type { Token, TokensResponse } from "@lifi/sdk"
 
 import { getFileFromStorage, updateCache } from "../storage/vercelStorage"
 import { capture } from "../tracking/amplitude"

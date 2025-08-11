@@ -1,4 +1,4 @@
-import { RouteExtended } from "@lifi/sdk"
+import type { RouteExtended } from "@lifi/sdk"
 import { formatUnits } from "ethers"
 
 import { Tx, TxDirection } from "@/hooks/useLedger/types"

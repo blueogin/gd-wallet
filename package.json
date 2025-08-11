@@ -15,11 +15,11 @@
   "dependencies": {
     "@amplitude/analytics-browser": "^2.21.1",
     "@amplitude/analytics-node": "^1.4.2",
-    "@bitcoin-js/tiny-secp256k1-asmjs": "^2.2.3",
+    "@bitcoinerlab/secp256k1": "^1.2.0",
     "@gooddollar/goodprotocol": "^2.0.32",
     "@hcaptcha/react-hcaptcha": "^1.12.0",
     "@json-rpc-tools/utils": "^1.7.6",
-    "@lifi/sdk": "^3.8.1",
+    "@lifi/sdk": "^3.9.0",
     "@lottiefiles/react-lottie-player": "^3.6.0",
     "@moonpay/moonpay-js": "^0.7.4",
     "@moonpay/moonpay-node": "^0.2.11",

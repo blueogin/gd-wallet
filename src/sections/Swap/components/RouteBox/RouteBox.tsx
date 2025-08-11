@@ -1,6 +1,6 @@
 "use client"
 
-import { Route } from "@lifi/sdk"
+import type { Route } from "@lifi/sdk"
 import Image from "next/image"
 import React, { useState } from "react"
 import {

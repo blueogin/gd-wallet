@@ -1,4 +1,4 @@
-import * as ecc from "@bitcoin-js/tiny-secp256k1-asmjs"
+import * as ecc from "@bitcoinerlab/secp256k1"
 import { type Psbt, networks, payments } from "bitcoinjs-lib"
 import ECPairFactory, { ECPairInterface } from "ecpair"
 import { derivePath, getPublicKey } from "ed25519-hd-key"
