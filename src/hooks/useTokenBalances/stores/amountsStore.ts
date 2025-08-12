@@ -47,14 +47,14 @@ export const refreshAmounts = async (
   addresses: Addresses | undefined,
   chainId: number | "all",
 ) => {
-  amountsStore.isValidating = true
+  if (!tokens || !addresses) {
+    amountsStore.amounts.clear()
+    amountsStore.isLoading = true
+    return
+  }
 
   try {
-    if (!tokens || !addresses) {
-      amountsStore.amounts.clear()
-      return
-    }
-
+    amountsStore.isValidating = true
     if (chainId === "all") {
       const promises = imap(
         tokens.entries(),

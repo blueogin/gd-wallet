@@ -37,8 +37,17 @@ const en: TypedTranslations = {
     news: "News",
     activity: "Activity",
     allTokens: "All",
-    noActivity: "No activity found...",
     comingSoon: "Coming soon...",
+    noTokens: {
+      title: "No Tokens Yet",
+      description:
+        "Your list of tokens will appear here once you've added funds by claiming GoodDollar, receiving crypto, or buying crypto directly.",
+    },
+    noActivity: {
+      title: "No Activity Yet",
+      description:
+        "After you send, receive, swap, or claim tokens, a complete history of your transactions will be displayed here.",
+    },
   },
   gooddollar: {
     title: "GoodDollar",

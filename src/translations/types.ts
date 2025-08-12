@@ -31,9 +31,16 @@ export type HomeTranslations = {
   news: string
   activity: string
   allTokens: string
-  noActivity: string
   comingSoon: string
   pwaConfirmAlert: string
+  noTokens: {
+    title: string
+    description: string
+  }
+  noActivity: {
+    title: string
+    description: string
+  }
 }
 
 export type GoodDollarTranslations = {

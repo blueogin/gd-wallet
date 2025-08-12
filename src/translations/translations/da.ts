@@ -36,8 +36,17 @@ const da: TypedTranslations = {
     news: "Nyheder",
     activity: "Aktivitet",
     allTokens: "Alle",
-    noActivity: "Ingen aktivitet fundet...",
     comingSoon: "Kommer snart...",
+    noTokens: {
+      title: "Ingen Tokens Endnu",
+      description:
+        "Din liste over tokens vil vises her, når du har tilføjet midler ved at kræve GoodDollar, modtage krypto, eller købe krypto direkte.",
+    },
+    noActivity: {
+      title: "Ingen Aktivitet Endnu",
+      description:
+        "Efter du sender, modtager, bytter eller kræver tokens, vil en komplet historik over dine transaktioner blive vist her.",
+    },
   },
   gooddollar: {
     title: "GoodDollar",

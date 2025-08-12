@@ -30,7 +30,9 @@ import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { Tx, TxDirection } from "@/hooks/useLedger/types"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
+import slide3 from "@/sections/Login/slider-icons/slide3.svg"
 import { activityHistoryStore } from "@/stores/transactionHistoryStore"
+import Typography from "@/ui/typography/Typography"
 
 const unsupportedChains: Readonly<number[]> = [
   SOLANA_CHAIN_ID,
@@ -241,8 +243,14 @@ export const ActivityHistory = () => {
           </Link>
         </div>
       ) : (
-        <div className="text-white text-center">
-          {translations.home.noActivity}
+        <div className="flex flex-col items-center justify-center min-h-[300px] gap-4 mt-[5%] filter grayscale">
+          <Image src={slide3} alt={translations.home.noActivity.title} />
+          <Typography align="center" style="20-600" color="--color-dark-grey">
+            {translations.home.noActivity.title}
+          </Typography>
+          <Typography align="center" style="14-400" color="--color-dark-grey">
+            {translations.home.noActivity.description}
+          </Typography>
         </div>
       )}
 
