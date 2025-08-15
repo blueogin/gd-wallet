@@ -27,11 +27,11 @@ function Redirect() {
   // Redirect to locale from query params, if present, otherwise go to default locale
   useEffect(() => {
     if (locale !== undefined) {
-      router.replace(`/${locale}`, { scroll: false })
+      router.replace(`/${locale}?${searchParams}`, { scroll: false })
     } else {
-      router.replace(`/${defaultLocale}`, { scroll: false })
+      router.replace(`/${defaultLocale}?${searchParams}`, { scroll: false })
     }
-  }, [locale, router])
+  }, [searchParams, locale, router])
 
   return (
     <div className="h-screen">

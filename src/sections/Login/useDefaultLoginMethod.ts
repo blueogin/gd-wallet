@@ -22,7 +22,10 @@ export const useDefaultLoginMethod = () => {
 
   const setDefaultLoginMethod = (newValue?: string) => {
     let transformedValue = newValue?.toLowerCase()
-    if (transformedValue === "pwdless") {
+    if (
+      transformedValue === "pwdless" ||
+      transformedValue === "auth0-pwdless-sms"
+    ) {
       transformedValue = "pwless"
     }
     if (transformedValue === "master_seed") {
