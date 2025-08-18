@@ -41,11 +41,15 @@ const calculateRequiredGasPerChain = (route: Route) => {
   for (const step of route.steps) {
     step.estimate.gasCosts?.forEach((gasCost) => {
       const chainId = gasCost.token.chainId
-      const gasPrice = BigInt(gasCost.price)
-
       const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
+
+      //LiFi reports inconsistent numbers for their gas, use the largest approach :
+      const gasAmountAlt1 = BigInt(gasCost.amount)
+      const gasAmountAlt2 =
+        BigInt(gasCost.limit) * GAS_LIMIT_MULTIPLIER * BigInt(gasCost.price)
       const newGasForChain =
-        gasForChain + BigInt(gasCost.limit) * GAS_LIMIT_MULTIPLIER * gasPrice
+        gasForChain +
+        (gasAmountAlt1 < gasAmountAlt2 ? gasAmountAlt2 : gasAmountAlt1)
       requiredGasPerChainId.set(chainId, newGasForChain)
     })
     step.estimate.feeCosts?.forEach((feeCost) => {
@@ -319,7 +323,7 @@ export default function RouteSlider() {
         fromTokenSymbol: selectedRoute.fromToken.symbol,
         toTokenSymbol: selectedRoute.toToken.symbol,
         amount: formattedAmount,
-        reason: error instanceof Error ? error.message : "unknown",
+        reason: JSON.stringify(error),
       })
     }
   }, [
