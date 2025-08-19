@@ -1,6 +1,7 @@
 "use client"
 
 import { useDebouncedEffect } from "@react-hookz/web"
+import { formatUnits, parseUnits } from "ethers"
 import Image from "next/image"
 import React, { useEffect, useMemo, useState } from "react"
 import { BsXCircleFill } from "react-icons/bs"
@@ -22,28 +23,46 @@ export default function AmountInputBox() {
   const swapSnap = useSnapshot(swapState)
   const origin = swapSnap.origin
   const fromAmount = swapSnap.fromAmount
-  const [uiAmount, setUiAmount] = useState(fromAmount)
+  const [uiAmount, setUiAmount] = useState<string>("0")
 
   const { balances, prices } = useTokenBalances()
 
-  useDebouncedEffect(() => updateSwapAmount(uiAmount), [uiAmount], 500)
-
+  useDebouncedEffect(
+    () => {
+      let amountUnits = BigInt(0)
+      try {
+        if (origin) {
+          amountUnits = parseUnits(uiAmount, origin.decimals)
+        }
+      } finally {
+        updateSwapAmount(amountUnits)
+      }
+    },
+    [origin, uiAmount],
+    500,
+  )
   //If fromAmount is set from the outside, we need to set the ui-amount accordingly
-  useEffect(() => setUiAmount(fromAmount), [fromAmount])
+  useEffect(() => {
+    if (origin) {
+      setUiAmount(formatUnits(fromAmount, origin.decimals))
+    }
+  }, [origin, fromAmount])
 
   const maxAmount = useMemo(() => {
     if (!balances || !origin) {
-      return 0
+      return BigInt(0)
     }
     const chain = balances.byChain.get(origin.chainId)
-    const amount = chain?.get(origin.address)?.amount
-    return Number(amount || 0)
+    return parseUnits(
+      chain?.get(origin.address)?.amount ?? "0",
+      origin.decimals,
+    )
   }, [balances, origin])
 
   const totalValue = useMemo(
     () =>
       origin && prices && uiAmount
-        ? Number(prices.getBy(origin)) * uiAmount
+        ? Number(prices.getBy(origin)) * Number(uiAmount)
         : 0,
     [origin, uiAmount, prices],
   )
@@ -75,8 +94,16 @@ export default function AmountInputBox() {
               // max={maxAmount}
               value={uiAmount}
               onChange={(e) => {
-                if (e.currentTarget.valueAsNumber > maxAmount) return
-                setUiAmount(e.currentTarget.valueAsNumber)
+                try {
+                  const valueAsBigint = parseUnits(
+                    e.currentTarget.value,
+                    origin.decimals,
+                  )
+                  if (valueAsBigint > maxAmount) return
+                  setUiAmount(e.currentTarget.value)
+                } catch {
+                  setUiAmount("0")
+                }
               }}
             />
 
@@ -98,7 +125,7 @@ export default function AmountInputBox() {
                 <BsXCircleFill
                   size={20}
                   color="grey"
-                  onClick={() => setUiAmount(0)}
+                  onClick={() => setUiAmount("0")}
                 />
               ) : null}
               <button
@@ -106,7 +133,7 @@ export default function AmountInputBox() {
                 className={styles.maxBtn}
                 onClick={() => {
                   if (!maxAmount) return
-                  setUiAmount(Number(maxAmount.toFixed(origin.decimals)))
+                  setUiAmount(formatUnits(maxAmount, origin.decimals))
                 }}
               >
                 <Typography style="12-600" color="--color-blue">
@@ -116,7 +143,12 @@ export default function AmountInputBox() {
             </div>
 
             <Typography style="14-400" color="--color-grey" noWrap={true}>
-              {maxAmount ? formatTokenValue(maxAmount, origin.symbol) : null}
+              {maxAmount
+                ? formatTokenValue(
+                    formatUnits(maxAmount, origin.decimals),
+                    origin.symbol,
+                  )
+                : null}
             </Typography>
           </div>
         </div>

@@ -101,7 +101,7 @@ export default function RouteSlider() {
       if (origin === target) {
         throw new Error(translations.swap.errors.originEqualsTarget)
       }
-      if (isNaN(fromAmount) || fromAmount <= 0) {
+      if (fromAmount <= 0) {
         throw new Error(translations.swap.errors.invalidAmount)
       }
 
@@ -132,11 +132,10 @@ export default function RouteSlider() {
         throw new Error(translations.swap.errors.targetChainNotSupported)
       }
 
-      const amountUnits = parseUnits(fromAmount.toString(), origin.decimals)
       try {
         const { getRoutes } = await import("@lifi/sdk")
         const { routes } = await getRoutes({
-          fromAmount: amountUnits.toString(),
+          fromAmount: fromAmount.toString(),
           fromChainId: origin.chainId,
           fromTokenAddress: convertAddress(origin.chainId, origin.address),
           toChainId: target.chainId,
@@ -323,7 +322,10 @@ export default function RouteSlider() {
         fromTokenSymbol: selectedRoute.fromToken.symbol,
         toTokenSymbol: selectedRoute.toToken.symbol,
         amount: formattedAmount,
-        reason: JSON.stringify(error),
+        reason:
+          error instanceof Error
+            ? `${error.name} : ${error.message} `
+            : String(error),
       })
     }
   }, [
