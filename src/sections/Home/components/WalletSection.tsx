@@ -33,6 +33,7 @@ import {
 import { pwaVersionStore } from "@/stores/versioningStore"
 import { isDeltaMobile, isPasskeyEnabled } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+import { isPwa } from "@/utils/pwa"
 
 export default function WalletSection({
   children,
@@ -113,6 +114,7 @@ export default function WalletSection({
         isDeltaMobile: isDeltaMobile(),
         isPasskeyEnabled: isPasskeyEnabled(),
         versionHash: config.vercelConfig.commitSha ?? "",
+        isPwa: isPwa(),
       })
       if (sessionStorage.getItem(INITIALIZE_WALLET_CONNECT_KEY) === "true") {
         initializeWalletConnect(signer)

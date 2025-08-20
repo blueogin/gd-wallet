@@ -20,3 +20,9 @@ window.addEventListener("beforeinstallprompt", (event) => {
 window.addEventListener("appinstalled", () => {
   captureEvent({ type: AnalyticsEventTypes.AppInstalled })
 })
+
+export const isPwa = () =>
+  ["fullscreen", "standalone", "minimal-ui"].some(
+    (displayMode) =>
+      window.matchMedia("(display-mode: " + displayMode + ")").matches,
+  )

@@ -60,6 +60,7 @@ export type AnalyticsEvent =
       isDeltaMobile: boolean
       isPasskeyEnabled: boolean
       versionHash: string
+      isPwa: boolean
     }
   | {
       type: AnalyticsEventTypes.LoggedOut
