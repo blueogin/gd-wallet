@@ -51,3 +51,4 @@ yarn-error.log*
 .devenv/
 .env*.local
 src/app/api/storage/local_cache.json
+data

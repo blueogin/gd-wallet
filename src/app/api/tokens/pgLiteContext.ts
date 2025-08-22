@@ -1,0 +1,63 @@
+import { inArray, sql } from "drizzle-orm"
+
+import { tokensTable } from "../database/schema"
+import { SelectTokens, StorageContext, UpsertTokens } from "./types"
+import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
+
+let pglite: ReturnType<typeof import("drizzle-orm/pglite").drizzle> | undefined
+const getDB = async () => {
+  if (!pglite) {
+    const { drizzle } = await import("drizzle-orm/pglite")
+    pglite = drizzle("./data/local.db")
+  }
+  return pglite
+}
+
+export const pgLiteContext: StorageContext = {
+  async getAll(): Promise<SelectTokens> {
+    const db = await getDB()
+    const result = await db
+      .select()
+      .from(tokensTable)
+      .where(inArray(tokensTable.chainId, AVAILABLE_CHAINS_IDS))
+
+    //Arrange into byChainId struct, before returning
+    const selectedTokens: SelectTokens = {}
+    result.forEach((token) => {
+      const { chainId } = token
+      if (!selectedTokens[chainId]) {
+        selectedTokens[chainId] = [token]
+      } else {
+        selectedTokens[chainId].push(token)
+      }
+    })
+    return selectedTokens
+  },
+
+  async upsert(newTokens: UpsertTokens) {
+    /**
+     * Postgres limits the number of query params to 65535, so we process each chain separately
+     * instead of one big array
+     */
+    const db = await getDB()
+    await Promise.all(
+      Object.values(newTokens).map(async (tokens) => {
+        if (!tokens || tokens.length === 0) {
+          return
+        }
+
+        return db
+          .insert(tokensTable)
+          .values(tokens)
+          .onConflictDoUpdate({
+            target: [tokensTable.chainId, tokensTable.address],
+            set: {
+              priceUSD: sql`excluded."priceUSD"`,
+              logoURI: sql`excluded."logoURI"`,
+              updatedAt: sql`excluded."updatedAt"`,
+            },
+          })
+      }),
+    )
+  },
+}

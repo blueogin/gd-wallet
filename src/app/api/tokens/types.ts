@@ -1,0 +1,12 @@
+import { tokensTable } from "../database/schema"
+
+export type UpsertToken = typeof tokensTable.$inferInsert
+export type UpsertTokens = { [chainId: string]: Array<UpsertToken> }
+
+export type SelectToken = typeof tokensTable.$inferSelect
+export type SelectTokens = { [chainId: string]: Array<SelectToken> }
+
+export type StorageContext = {
+  upsert: (tokens: UpsertTokens) => Promise<unknown>
+  getAll: () => Promise<SelectTokens>
+}

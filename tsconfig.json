@@ -66,7 +66,7 @@
     ".next/types/**/*.ts",
     "config.ts",
     "configServerless.ts"
-, "src/__tests__/utils/lifiUtils.test.js"  ],
+, "src/__tests__/utils/lifiUtils.test.js", "drizzle.config.ts"  ],
   "exclude": [
     "node_modules"
   ]

@@ -221,8 +221,7 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.TokensSavedPerChain
-      chainsBefore: ChainStats[]
-      chainsAfter: ChainStats[]
+      amountOfTokens: number
     }
   | {
       type: AnalyticsEventTypes.MoonPayTransactionCompleted
