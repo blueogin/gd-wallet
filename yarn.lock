@@ -2095,26 +2095,26 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@moonpay/moonpay-js@npm:^0.7.4":
-  version: 0.7.4
-  resolution: "@moonpay/moonpay-js@npm:0.7.4"
-  checksum: 10c0/861ebd7dbc5a44a7f0632b2e6e91fc3ec66b142edbad2c67e8f5b1d75562b0663e7ff6a878379591f1e996c6e0711211b7d240f10b98cc818e924ce3961e2f64
+"@moonpay/moonpay-js@npm:^0.7.5":
+  version: 0.7.5
+  resolution: "@moonpay/moonpay-js@npm:0.7.5"
+  checksum: 10c0/03ecbcafcbefaabcabe5e5fd741f3f4b217871f6ee813a7a7210986ab69e214d2d4d6b8d73925ce11360b1e25f407be4c880542ae249db8e05e943df4ff81554
   languageName: node
   linkType: hard
 
-"@moonpay/moonpay-node@npm:^0.2.11":
-  version: 0.2.11
-  resolution: "@moonpay/moonpay-node@npm:0.2.11"
-  checksum: 10c0/e85a3366a8ddcb1b73d3c359adf22af97705c3fabcd6781c87c67cff30f90189ed6e1d85778ffc44a1a2b99e81e0a0c1af5094fa83c5b87b0bc7d3fb0379d3d1
+"@moonpay/moonpay-node@npm:^0.2.12":
+  version: 0.2.12
+  resolution: "@moonpay/moonpay-node@npm:0.2.12"
+  checksum: 10c0/e399cd273761846f68918631178a67474864e01880e339fec51ae1360e48485419b7eecea355052c8a205ecddf97e4d1466529b24852cd97571af93956b60b5c
   languageName: node
   linkType: hard
 
-"@moonpay/moonpay-react@npm:^1.10.4":
-  version: 1.10.4
-  resolution: "@moonpay/moonpay-react@npm:1.10.4"
+"@moonpay/moonpay-react@npm:^1.10.5":
+  version: 1.10.5
+  resolution: "@moonpay/moonpay-react@npm:1.10.5"
   peerDependencies:
     react: ">=16"
-  checksum: 10c0/9fdea9b1988adadb32c38ac9cfe52ec81529966e53aa4cd37a915340e52fcc84d5f1049252c1803e65689bd35fc8c1fe1154144eb065312c1e39b3a956e2ab3f
+  checksum: 10c0/513069d461ddd807e6e7b630be413917fec8ff5e0d5d3499bde82f9ec1a49d15f9e2aea3350343449d4b9f2a69c74c41c2e320e627b17bc993dae14535dea78c
   languageName: node
   linkType: hard
 
@@ -9896,9 +9896,9 @@ __metadata:
     "@json-rpc-tools/utils": "npm:^1.7.6"
     "@lifi/sdk": "npm:^3.9.0"
     "@lottiefiles/react-lottie-player": "npm:^3.6.0"
-    "@moonpay/moonpay-js": "npm:^0.7.4"
-    "@moonpay/moonpay-node": "npm:^0.2.11"
-    "@moonpay/moonpay-react": "npm:^1.10.4"
+    "@moonpay/moonpay-js": "npm:^0.7.5"
+    "@moonpay/moonpay-node": "npm:^0.2.12"
+    "@moonpay/moonpay-react": "npm:^1.10.5"
     "@next/bundle-analyzer": "npm:^15.4.6"
     "@react-hookz/web": "npm:^25.1.1"
     "@reown/walletkit": "npm:^1.2.8"
