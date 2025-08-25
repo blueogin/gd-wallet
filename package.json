@@ -13,8 +13,8 @@
     "postinstall": "husky"
   },
   "dependencies": {
-    "@amplitude/analytics-browser": "^2.23.0",
-    "@amplitude/analytics-node": "^1.5.3",
+    "@amplitude/analytics-browser": "^2.23.1",
+    "@amplitude/analytics-node": "^1.5.4",
     "@bitcoinerlab/secp256k1": "^1.2.0",
     "@electric-sql/pglite": "^0.3.7",
     "@gooddollar/goodprotocol": "^2.0.32",
