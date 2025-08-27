@@ -23,6 +23,10 @@ export const ChainFamily = [
 ] as const
 export type ChainFamily = (typeof ChainFamily)[number]
 
+export function isSupportedFamily(family: string): family is ChainFamily {
+  return ChainFamily.includes(family as ChainFamily)
+}
+
 export type Chain = {
   id: number
   family: ChainFamily

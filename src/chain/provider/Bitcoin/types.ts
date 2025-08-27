@@ -10,11 +10,23 @@ import {
   DOGE_TESTNET_FAMILY,
 } from "@/chain/types"
 
+export const SUPPORTED_FAMILIES_VALUES = {
+  BITCOIN: BITCOIN_FAMILY,
+  BITCOIN_TESTNET: BITCOIN_TESTNET_FAMILY,
+  DOGE: DOGE_FAMILY,
+  DOGE_TESTNET: DOGE_TESTNET_FAMILY,
+} as const
+
 export type SUPPORTED_FAMILIES =
-  | typeof BITCOIN_FAMILY
-  | typeof BITCOIN_TESTNET_FAMILY
-  | typeof DOGE_FAMILY
-  | typeof DOGE_TESTNET_FAMILY
+  (typeof SUPPORTED_FAMILIES_VALUES)[keyof typeof SUPPORTED_FAMILIES_VALUES]
+
+export function isSupportedFamily(
+  family: string,
+): family is SUPPORTED_FAMILIES {
+  return Object.values(SUPPORTED_FAMILIES_VALUES).includes(
+    family as SUPPORTED_FAMILIES,
+  )
+}
 
 export type BitcoinProvider = ChainProvider & {
   family: SUPPORTED_FAMILIES

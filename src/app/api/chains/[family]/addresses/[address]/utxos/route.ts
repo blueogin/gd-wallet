@@ -3,7 +3,7 @@ import { NextRequest } from "next/server"
 
 import { unspentUTXOsSchema } from "@/app/api/schemas/schemas"
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"
-import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
+import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"
 import { tatumConfig } from "@/configServerless"
 
 export async function GET(
@@ -11,13 +11,17 @@ export async function GET(
   {
     params,
   }: {
-    params: Promise<{ family: SUPPORTED_FAMILIES; address: string }>
+    params: Promise<{ family: string; address: string }>
   },
 ) {
   try {
     const { family, address } = await params
     const searchParams = request.nextUrl.searchParams
     const totalValueBtc = searchParams.get("totalValueBtc")
+
+    if (!isSupportedFamily(family)) {
+      throw new Error("Family not supported")
+    }
 
     throwIfQueryParamIsNull({ family, address, totalValueBtc })
 

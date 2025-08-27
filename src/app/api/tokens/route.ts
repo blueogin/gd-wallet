@@ -39,7 +39,6 @@ export async function GET() {
       (total, tokensPerChain) => (total += tokensPerChain.length),
       0,
     )
-    console.log("served tokens", amountOfTokens)
 
     capture({
       type: AnalyticsEventTypes.TokensSavedPerChain,

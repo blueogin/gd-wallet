@@ -4,6 +4,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { getEVMHistory } from "./evmHistory"
 import { getUTXOHistory } from "./utxoHistory"
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"
+import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
@@ -18,13 +19,17 @@ export async function GET(
   {
     params,
   }: {
-    params: Promise<{ family: ChainFamily; address: string }>
+    params: Promise<{ family: string; address: string }>
   },
 ) {
   try {
     const searchParams = request.nextUrl.searchParams
     const chainId = searchParams.get("chainId")
     const { family, address } = await params
+
+    if (!isSupportedFamily(family)) {
+      throw new Error("Family not supported")
+    }
 
     throwIfQueryParamIsNull({ address, family })
 

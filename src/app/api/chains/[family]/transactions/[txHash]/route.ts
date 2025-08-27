@@ -1,18 +1,24 @@
 // /api/chains/{family}/transactions/[txHash]
+import { NextRequest } from "next/server"
+
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"
-import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
+import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"
 import { tatumConfig } from "@/configServerless"
 
 export async function GET(
-  request: Request,
+  request: NextRequest,
   {
     params,
   }: {
-    params: Promise<{ family: SUPPORTED_FAMILIES; txHash: string }>
+    params: Promise<{ family: string; txHash: string }>
   },
 ) {
   try {
     const { family, txHash } = await params
+
+    if (!isSupportedFamily(family)) {
+      throw new Error("Family is not supported")
+    }
 
     throwIfQueryParamIsNull({ txHash, family })
 

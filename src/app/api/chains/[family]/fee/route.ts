@@ -1,21 +1,27 @@
 // /api/chains/{family}/addresses/{address}/balance
+import { NextRequest } from "next/server"
+
 import { networkFeeSchema } from "@/app/api/schemas/schemas"
 import { getChainName } from "@/app/api/utils/tatumUtils"
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"
-import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
+import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"
 import { tatumConfig } from "@/configServerless"
 
 export async function GET(
-  request: Request,
+  request: NextRequest,
   {
     params,
   }: {
-    params: Promise<{ family: SUPPORTED_FAMILIES }>
+    params: Promise<{ family: string }>
   },
 ) {
   try {
     const { family } = await params
     throwIfQueryParamIsNull({ family })
+
+    if (!isSupportedFamily(family)) {
+      throw new Error("Family not supported")
+    }
 
     const config = tatumConfig[family]
     if (!config.apiKey) {
