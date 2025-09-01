@@ -3,17 +3,29 @@ import { inArray, sql } from "drizzle-orm"
 import { tokensTable } from "../database/schema"
 import { SelectTokens, StorageContext, UpsertTokens } from "./types"
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
+import { dbConfig } from "@/configServerless"
 
-let pglite: ReturnType<typeof import("drizzle-orm/pglite").drizzle> | undefined
+let dbInstance:
+  | ReturnType<typeof import("drizzle-orm/neon-http").drizzle>
+  | ReturnType<typeof import("drizzle-orm/pglite").drizzle>
+  | undefined
+
 const getDB = async () => {
-  if (!pglite) {
-    const { drizzle } = await import("drizzle-orm/pglite")
-    pglite = drizzle("./data/local.db")
+  if (!dbInstance) {
+    if (dbConfig.url.startsWith("postgres://")) {
+      const { drizzle } = await import("drizzle-orm/neon-http")
+      dbInstance = drizzle(dbConfig.url)
+    } else if (dbConfig.url.startsWith("pglite://")) {
+      const { drizzle } = await import("drizzle-orm/pglite")
+      dbInstance = drizzle(dbConfig.url.split("pglite://")[1])
+    } else {
+      throw new Error("Invalid database URL prefix.")
+    }
   }
-  return pglite
+  return dbInstance
 }
 
-export const pgLiteContext: StorageContext = {
+export const dbContext: StorageContext = {
   async getAll(): Promise<SelectTokens> {
     const db = await getDB()
     const result = await db
@@ -33,7 +45,6 @@ export const pgLiteContext: StorageContext = {
     })
     return selectedTokens
   },
-
   async upsert(newTokens: UpsertTokens) {
     /**
      * Postgres limits the number of query params to 65535, so we process each chain separately

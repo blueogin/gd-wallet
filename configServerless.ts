@@ -30,9 +30,6 @@ type NewsStreamConfig = {
 }
 
 type VercelConfig = {
-  storage: {
-    baseUrl: string
-  }
   currentCommitGitSha: string
 }
 
@@ -41,9 +38,6 @@ export const amplitudeConfig = {
 }
 
 export const newVercelConfig: VercelConfig = {
-  storage: {
-    baseUrl: process.env.BLOB_STORAGE_VERCEL_URL as string,
-  },
   currentCommitGitSha: process.env.VERCEL_GIT_COMMIT_SHA as string,
 }
 
@@ -52,6 +46,14 @@ export const newsStreamConfig: NewsStreamConfig = {
   context: process.env.GOODDOLLAR_FEED_CTX as string,
   tag: process.env.GOODDOLLAR_FEED_TAG,
   apiKey: process.env.GOODDOLLAR_FEED_API_KEY ?? "",
+}
+
+type DbConfig = {
+  url: string
+}
+
+export const dbConfig: DbConfig = {
+  url: process.env.DATABASE_URL as string,
 }
 
 type TatumConfig = {

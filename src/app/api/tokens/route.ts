@@ -3,17 +3,15 @@ import type { TokensResponse } from "@lifi/sdk"
 import { NextResponse } from "next/server"
 
 import { capture } from "../tracking/amplitude"
+import { dbContext } from "./dbContext"
 import { getTokensFromLiFi } from "./lifiUtils"
-import { pgLiteContext } from "./pgLiteContext"
 import {
   addFallbackTokens,
   mutateApplyBlacklist,
   mutateRemoveUnavailableChains,
 } from "./tokenUtils"
 import type { StorageContext, UpsertTokens } from "./types"
-import { vercelCacheContext } from "./vercelCacheContext"
 import { AnalyticsEventTypes } from "@/analytics/types"
-import { config } from "@/config"
 
 export const dynamic = "force-static"
 export const revalidate = 3600 // 1 hour
@@ -24,17 +22,15 @@ const headers = {
   },
 }
 
-const context = config.env === "production" ? vercelCacheContext : pgLiteContext
-
 export async function GET() {
   try {
     try {
       //TODO move update to Chron Job
-      await updateTokens(context)
+      await updateTokens(dbContext)
     } catch (e) {
       console.log("Could not update tokens", e)
     }
-    const tokens = await getTokens(context)
+    const tokens = await getTokens(dbContext)
     const amountOfTokens = Object.values(tokens).reduce(
       (total, tokensPerChain) => (total += tokensPerChain.length),
       0,
