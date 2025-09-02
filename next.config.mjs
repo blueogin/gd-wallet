@@ -1,4 +1,7 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
+// Injected content via Sentry wizard below
+import withBundleAnalyzer from "@next/bundle-analyzer"
+import { withSentryConfig } from "@sentry/nextjs"
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -30,10 +33,6 @@ const nextConfig = {
     },
   ],
 }
-
-// Injected content via Sentry wizard below
-const withBundleAnalyzer = require("@next/bundle-analyzer")()
-const { withSentryConfig } = require("@sentry/nextjs")
 
 const nextConfigWithSentry = withSentryConfig(nextConfig, {
   // For all available options, see:
@@ -71,7 +70,8 @@ const nextConfigWithSentry = withSentryConfig(nextConfig, {
   automaticVercelMonitors: false,
 })
 
-module.exports =
-  process.env.ANALYZE === "true"
+const config = process.env.ANALYZE === "true"
     ? withBundleAnalyzer(nextConfigWithSentry)
     : nextConfigWithSentry
+
+export default config

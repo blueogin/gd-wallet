@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
-
 // prettier.config.js or .prettierrc.js
 // https://prettier.io/docs/en/options.html
 
