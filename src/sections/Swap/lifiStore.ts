@@ -1,4 +1,5 @@
 // LiFi SDK will be dynamically imported to reduce initial bundle size
+import type { SDKProvider as LifiProvider } from "@lifi/sdk"
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 import { createWalletClient, http } from "viem"
@@ -51,24 +52,31 @@ const initializeLifi = async (signer: ISigner | undefined) => {
       chain: mainnet,
       transport: http(config.rpcUrls[mainnet.id]),
     })
-    const solanaAdapter = new SolanaWallet(signer.SOLANA)
-    createConfig({
-      apiUrl: config.lifiConfig.apiUrl,
-      integrator: "goodwallet",
-      providers: [
-        EVM({
-          getWalletClient: async () => client,
-          switchChain: async (chainId) =>
-            createWalletClient({
-              account,
-              chain: chains.find((chain) => chain.id == chainId),
-              transport: http(config.rpcUrls[chainId]),
-            }),
-        }),
+
+    const providers: LifiProvider[] = [
+      EVM({
+        getWalletClient: async () => client,
+        switchChain: async (chainId) =>
+          createWalletClient({
+            account,
+            chain: chains.find((chain) => chain.id == chainId),
+            transport: http(config.rpcUrls[chainId]),
+          }),
+      }),
+    ]
+    if (signer.SOLANA) {
+      const solanaAdapter = new SolanaWallet(signer.SOLANA)
+      providers.push(
         Solana({
           getWalletAdapter: async () => solanaAdapter,
         }),
-      ],
+      )
+    }
+
+    createConfig({
+      apiUrl: config.lifiConfig.apiUrl,
+      integrator: "goodwallet",
+      providers,
     })
     lifiState.isInitialized = true
     lifiState.error = null

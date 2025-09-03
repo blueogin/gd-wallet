@@ -30,10 +30,15 @@ export default function Page() {
         config.includeTestnetTokens && signer.DOGE_TESTNET
           ? signer.DOGE_TESTNET.address
           : signer.DOGE.address
-      const solana =
-        config.includeTestnetTokens && signer.SOLANA_DEVNET
-          ? signer.SOLANA_DEVNET.address
-          : signer.SOLANA.address
+
+      let solana
+      if (signer.SOLANA) {
+        if (config.includeTestnetTokens && signer.SOLANA_DEVNET) {
+          solana = signer.SOLANA_DEVNET.address
+        } else {
+          solana = signer.SOLANA.address
+        }
+      }
 
       return JSON.stringify({
         eth: signer.EVM.address,
@@ -45,6 +50,7 @@ export default function Page() {
         sol: solana,
         doge: doge,
         btc: btc,
+        ...(solana ? { sol: solana } : {}),
       })
     }
   }, [signer])

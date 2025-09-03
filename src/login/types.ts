@@ -31,7 +31,7 @@ export type ISigner = {
   DOGE: BTCSigner
   DOGE_TESTNET?: BTCSigner
 
-  SOLANA: SVMSigner
+  SOLANA?: SVMSigner
   SOLANA_DEVNET?: SVMSigner
 }
 
