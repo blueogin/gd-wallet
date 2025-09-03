@@ -1,4 +1,4 @@
-name: Check Build
+name: Check build
 
 on:
   push:
@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
-      contents: "read"
-      pull-requests: write
-      issues: write
+      contents: read # for checkout repository
+      actions: read # for fetching base branch bundle stats
+      pull-requests: write # for comments
 
     steps:
       - name: Checkout
@@ -47,21 +47,59 @@ jobs:
         id: build_step
         env:
           NODE_OPTIONS: --max_old_space_size=4096
-        run: |
-          SUMMARY=$(yarn build | grep -E 'Route \(app\)|ƒ|●|○|First Load JS')
-          echo "summary<<EOF" >> $GITHUB_OUTPUT
-          echo "$SUMMARY" >> $GITHUB_OUTPUT
-          echo "EOF" >> $GITHUB_OUTPUT
+        run: yarn build
 
-      - name: Create comment with build size
-        if: github.event_name == 'pull_request'
-        uses: peter-evans/create-or-update-comment@v4
+      - name: Analyze bundle
+        run: npx -p nextjs-bundle-analysis report
+
+      - name: Upload bundle
+        uses: actions/upload-artifact@v4
         with:
-          issue-number: ${{ github.event.pull_request.number }}
-          body: |
-            ### Build report
-            ```
-            ${{ steps.build_step.outputs.summary }}
-            ```
-          comment-id: "build-summary-${{ github.event.pull_request.number }}"
+          name: bundle
+          path: .next/analyze/__bundle_analysis.json
+
+      - name: Download base branch bundle stats
+        id: download_artifact
+        uses: dawidd6/action-download-artifact@v2
+        if: success() && github.event.number
+        with:
+          workflow: goodwallet-pr.yml
+          branch: ${{ github.event.pull_request.base.ref }}
+          path: .next/analyze/base
+          if_no_artifact_found: ignore
+
+      - name: Compare with base branch bundle
+        if: success() && github.event.number && steps.download_artifact.outputs.found_artifact == 'true'
+        run: ls -laR .next/analyze/base && npx -p nextjs-bundle-analysis compare
+
+      - name: Get Comment Body
+        id: get-comment-body
+        if: success() && github.event.number && steps.download_artifact.outputs.found_artifact == 'true'
+        run: |
+          echo "body<<EOF" >> $GITHUB_OUTPUT
+          echo "$(cat .next/analyze/__bundle_analysis_comment.txt)" >> $GITHUB_OUTPUT
+          echo EOF >> $GITHUB_OUTPUT
+
+      - name: Find Comment
+        uses: peter-evans/find-comment@v2
+        if: success() && github.event.number && steps.download_artifact.outputs.found_artifact == 'true'
+        id: fc
+        with:
+          issue-number: ${{ github.event.number }}
+          body-includes: '<!-- __NEXTJS_BUNDLE -->'
+
+      - name: Create Comment
+        uses: peter-evans/create-or-update-comment@v4
+        if: success() && github.event.number && steps.download_artifact.outputs.found_artifact == 'true' && steps.fc.outputs.comment-id == 0
+        with:
+          issue-number: ${{ github.event.number }}
+          body: ${{ steps.get-comment-body.outputs.body }}
+
+      - name: Update Comment
+        uses: peter-evans/create-or-update-comment@v4
+        if: success() && github.event.number && steps.download_artifact.outputs.found_artifact == 'true' && steps.fc.outputs.comment-id != 0
+        with:
+          issue-number: ${{ github.event.number }}
+          body: ${{ steps.get-comment-body.outputs.body }}
+          comment-id: ${{ steps.fc.outputs.comment-id }}
           edit-mode: replace
