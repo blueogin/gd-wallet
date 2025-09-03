@@ -93,7 +93,11 @@ export function SendReview() {
           status: "success",
           autoClose: true,
         })
+
         mutateBalancesForChain(selectedToken.chainId)
+
+        resetFormData()
+        gotoHome()
       })
       .catch((error) => {
         captureEvent({
@@ -116,8 +120,6 @@ export function SendReview() {
       .finally(() => {
         setSubmitTransaction(async () => {})
       })
-    resetFormData()
-    gotoHome()
   }
 
   const chainProvider = selectedToken && getChainProvider(selectedToken.chainId)
