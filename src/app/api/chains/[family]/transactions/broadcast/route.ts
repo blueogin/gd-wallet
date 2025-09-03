@@ -55,6 +55,9 @@ export async function POST(
     return Response.json(parsedResp.data)
   } catch (e: unknown) {
     console.log(e)
-    return Response.json({ message: "Failed to process request", error: e })
+    return new Response("Internal server error", {
+      status: 500,
+      statusText: "Failed to process request",
+    })
   }
 }

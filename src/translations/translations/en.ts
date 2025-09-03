@@ -123,6 +123,8 @@ const en: TypedTranslations = {
     error: "Error",
     insufficientResourcesForNetworkCost: (unit, isEvm) =>
       `You do not have not enough ${unit} to cover ${isEvm ? "gas" : "network fee"} costs`,
+    lessThanMinimumAmount:
+      "Amount is less than minimum sendable amount on network",
     max: "MAX",
     maxFeePerGas: "Max fee per gas",
     maxGasFee: "Max gas fee",

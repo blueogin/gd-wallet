@@ -61,6 +61,13 @@ export const BTCDialogDetails = ({
           }
 
           const amountSats = parseUnits(amount, selectedToken.decimals)
+          if (amountSats < chainProvider.DUST_AMOUNT) {
+            console.warn(
+              `Transaction amount (${amountSats}) is below the dust threshold (${chainProvider.DUST_AMOUNT}). PSBT creation skipped.`,
+            )
+            return
+          }
+
           chainProvider
             .createSendToPSBT(
               signer.address,

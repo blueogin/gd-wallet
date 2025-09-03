@@ -18,7 +18,18 @@ import { getAllBitcoinTransactions } from "@/hooks/useLedger/tatumBitcoinHandler
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 import { dogeNetwork, dogeTestNetwork } from "@/login/adapters/bitcoinNetworks"
 
-const DUST_AMOUNT = 296
+const getDustAmount = (family: SUPPORTED_FAMILIES) => {
+  switch (family) {
+    case BITCOIN_FAMILY:
+    case BITCOIN_TESTNET_FAMILY:
+      return 546
+    case DOGE_FAMILY:
+    case DOGE_TESTNET_FAMILY:
+      return 1000000 // 0.01 Doge : https://github.com/dogecoin/dogecoin/blob/master/doc/fee-recommendation.md#dust-limits
+    default:
+      throw new Error(`Unsupported family: ${family}`)
+  }
+}
 
 const getNetwork = (family: SUPPORTED_FAMILIES) => {
   switch (family) {
@@ -65,7 +76,7 @@ export const getBitcoinProvider = (
 
   return {
     family,
-    DUST_AMOUNT,
+    DUST_AMOUNT: getDustAmount(family),
     getAddressForName: async () => Promise.resolve(null),
     getNameForAddress: async () => Promise.resolve(null),
     isValidAddress: (address) => {
@@ -139,6 +150,10 @@ export const getBitcoinProvider = (
       amountSats,
       feePerByteSats,
     ) => {
+      if (amountSats < BigInt(getDustAmount(family))) {
+        throw new Error("Amount less than Dust")
+      }
+
       const psbt = new Psbt({ network })
 
       const indicativeNetworkFeeSats =
@@ -226,7 +241,7 @@ export const getBitcoinProvider = (
       })
 
       //Else it's added as additional network Fee
-      if (changeSats > DUST_AMOUNT) {
+      if (changeSats > getDustAmount(family)) {
         psbt.addOutput({
           address: fromAddress,
           value: Number(changeSats),

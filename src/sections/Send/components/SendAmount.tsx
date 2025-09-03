@@ -27,15 +27,20 @@ export const SendAmount = (props: { inert?: boolean }) => {
 
   const isExceedingSelectedTokenLimits = useCallback(
     (inputValue: string) => {
-      if (!maxAmount || !minAmount || !isAmountSafe(inputValue)) return false
+      if (!maxAmount || !isAmountSafe(inputValue)) return false
       const parsedValue = parseAmount(inputValue)
-      return (
-        !parsedValue.isZero() &&
-        (parsedValue.gt(parseAmount(maxAmount)) ||
-          parsedValue.lt(parseAmount(minAmount)))
-      )
+      return !parsedValue.isZero() && parsedValue.gt(parseAmount(maxAmount))
     },
-    [maxAmount, minAmount],
+    [maxAmount],
+  )
+
+  const isLessThanSelectedTokenLimits = useCallback(
+    (inputValue: string) => {
+      if (!minAmount || !isAmountSafe(inputValue)) return false
+      const parsedValue = parseAmount(inputValue)
+      return !parsedValue.isZero() && parsedValue.lt(parseAmount(minAmount))
+    },
+    [minAmount],
   )
 
   const { selectedToken, selectedTokenBalance, selectedNativeToken } =
@@ -205,33 +210,35 @@ export const SendAmount = (props: { inert?: boolean }) => {
             </Typography>
           </div>
 
-          {props.inert ? null : (
-            <div className={styles.sendAmountFooter}>
-              {isExceedingSelectedTokenLimits(amount ?? "") ||
-              maxAmount === "0" ? (
-                <Typography style="12-400" color="--color-red" align="center">
-                  {sendTranslations.insufficientResourcesForNetworkCost(
-                    selectedNativeToken?.symbol ?? "",
-                    chainProvider?.family === "EVM",
-                  )}
+          <div className={styles.sendAmountFooter}>
+            {isExceedingSelectedTokenLimits(amount ?? "") ||
+            maxAmount === "0" ? (
+              <Typography style="12-400" color="--color-red" align="center">
+                {sendTranslations.insufficientResourcesForNetworkCost(
+                  selectedNativeToken?.symbol ?? "",
+                  chainProvider?.family === "EVM",
+                )}
+              </Typography>
+            ) : isLessThanSelectedTokenLimits(amount ?? "") ? (
+              <Typography style="12-400" color="--color-red" align="center">
+                {sendTranslations.lessThanMinimumAmount}
+              </Typography>
+            ) : props.inert ? null : (
+              <>
+                <BsWallet2 style={{ marginRight: 4 }} />{" "}
+                <Typography
+                  style="12-400"
+                  color="--color-light-grey"
+                  align="center"
+                >
+                  {maxAmount
+                    ? formatTokenValue(maxAmount, selectedToken.symbol)
+                    : null}{" "}
+                  {sendTranslations.availableFunds}
                 </Typography>
-              ) : (
-                <>
-                  <BsWallet2 style={{ marginRight: 4 }} />{" "}
-                  <Typography
-                    style="12-400"
-                    color="--color-light-grey"
-                    align="center"
-                  >
-                    {maxAmount
-                      ? formatTokenValue(maxAmount, selectedToken.symbol)
-                      : null}{" "}
-                    {sendTranslations.availableFunds}
-                  </Typography>
-                </>
-              )}
-            </div>
-          )}
+              </>
+            )}
+          </div>
         </div>
       ) : (
         tokenSelectorBtn

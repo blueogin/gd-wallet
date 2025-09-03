@@ -178,7 +178,19 @@ export const useAmountLimits = () => {
     return undefined
   }
 
-  const minAmount = parseAmount(1, selectedToken.decimals).toString()
+  let minUnits = 1
+  const chainUtils = getChainProvider(selectedToken.chainId)
+  switch (chainUtils.family) {
+    case BITCOIN_FAMILY:
+    case BITCOIN_TESTNET_FAMILY:
+    case DOGE_FAMILY:
+    case DOGE_TESTNET_FAMILY:
+      minUnits = chainUtils.DUST_AMOUNT
+      break
+    default:
+      minUnits = 1
+  }
+  const minAmount = parseAmount(minUnits, selectedToken.decimals).toString()
 
   const nativeTokenBalanceUnits = parseUnits(
     selectedNativeTokenBalance?.amount ?? "0",

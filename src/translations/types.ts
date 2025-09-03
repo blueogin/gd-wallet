@@ -161,6 +161,7 @@ export type SendTranslations = {
   confirmBtnLabel: string
   error: string
   insufficientResourcesForNetworkCost: (unit: string, isEvm: boolean) => string
+  lessThanMinimumAmount: string
   max: string
   maxFeePerGas: string
   maxGasFee: string

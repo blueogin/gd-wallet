@@ -123,6 +123,8 @@ const da: TypedTranslations = {
     error: "Fejl",
     insufficientResourcesForNetworkCost: (unit, isEvm) =>
       `Du har ikke nok ${unit} til at dække ${isEvm ? "gas " : "netværks"}omkostninger`,
+    lessThanMinimumAmount:
+      "Beløbet er mindre end det mindste sendbare beløb på netværket",
     max: "MAKS",
     maxFeePerGas: "Maks Omkostning Per Gas",
     maxGasFee: "Maks gas omkostninger",
