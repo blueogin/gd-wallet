@@ -3948,14 +3948,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@solana/webcrypto-ed25519-polyfill@npm:^2.3.0":
-  version: 2.3.0
-  resolution: "@solana/webcrypto-ed25519-polyfill@npm:2.3.0"
+"@solana/webcrypto-ed25519-polyfill@npm:^3.0.2":
+  version: 3.0.2
+  resolution: "@solana/webcrypto-ed25519-polyfill@npm:3.0.2"
   dependencies:
     "@noble/ed25519": "npm:^2.3.0"
   peerDependencies:
     typescript: ">=5.3.3"
-  checksum: 10c0/c172a4949a2d65702993dd47c68504932a2988e8bfb194a8c60bbce1b41accd81515accaf4e7704311579964c3b23fa68190b809e38855491b3aee8f6d244c04
+  checksum: 10c0/2b780fa3b89785a018844a56582f2f79af9f7d02f69586de53ca9599912608b94a8d4b344151bcd3fa1fa1ae5b01d0ea020119831029085ce07b1fbbfac4b375
   languageName: node
   linkType: hard
 
@@ -8068,9 +8068,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"gill@npm:^0.10.3":
-  version: 0.10.3
-  resolution: "gill@npm:0.10.3"
+"gill@npm:^0.11.0":
+  version: 0.11.0
+  resolution: "gill@npm:0.11.0"
   dependencies:
     "@solana-program/address-lookup-table": "npm:^0.7.0"
     "@solana-program/compute-budget": "npm:^0.8.0"
@@ -8082,7 +8082,7 @@ __metadata:
     "@solana/transaction-confirmation": "npm:^2.1.1"
   peerDependencies:
     typescript: ">=5"
-  checksum: 10c0/ad74a3bdf8f2365efc70cfd3bfe6995ac6eaf2e3ea9e36f2e77ff10d05252f9394db20b45d987f9df22a70a073b1efadcf6a7b8ccb5708e6db05e75580ffe14f
+  checksum: 10c0/41611926e43cb6218a9d7cae32ad77614819a18fc63e6a8264e335cee86ccede9a23208fd0a1d13ae83c1dbe648427140a49ff34953761d82c99ea041dbb4c3b
   languageName: node
   linkType: hard
 
@@ -8191,7 +8191,7 @@ __metadata:
     "@react-hookz/web": "npm:^25.1.1"
     "@reown/walletkit": "npm:^1.2.10"
     "@sentry/nextjs": "npm:^10.5.0"
-    "@solana/webcrypto-ed25519-polyfill": "npm:^2.3.0"
+    "@solana/webcrypto-ed25519-polyfill": "npm:^3.0.2"
     "@testing-library/dom": "npm:^10.4.0"
     "@testing-library/jest-dom": "npm:^6.6.3"
     "@testing-library/react": "npm:^16.3.0"
@@ -8221,7 +8221,7 @@ __metadata:
     eslint-plugin-valtio: "npm:^0.8.0"
     ethers: "npm:^6.14.3"
     ethers-multicall-provider: "npm:^6.5.0"
-    gill: "npm:^0.10.3"
+    gill: "npm:^0.11.0"
     hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.7"
     itertools: "npm:^2.4.1"
