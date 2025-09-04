@@ -3,7 +3,7 @@ import { inArray, sql } from "drizzle-orm"
 import { tokensTable } from "../database/schema"
 import { SelectTokens, StorageContext, UpsertTokens } from "./types"
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
-import { dbConfig } from "@/configServerless"
+import { tokensDBConfig } from "@/configServerless"
 
 let dbInstance:
   | ReturnType<typeof import("drizzle-orm/neon-http").drizzle>
@@ -12,12 +12,15 @@ let dbInstance:
 
 const getDB = async () => {
   if (!dbInstance) {
-    if (dbConfig.url.startsWith("postgres://")) {
+    if (
+      tokensDBConfig.url.startsWith("postgres://") ||
+      tokensDBConfig.url.startsWith("postgresql://")
+    ) {
       const { drizzle } = await import("drizzle-orm/neon-http")
-      dbInstance = drizzle(dbConfig.url)
-    } else if (dbConfig.url.startsWith("pglite://")) {
+      dbInstance = drizzle(tokensDBConfig.url)
+    } else if (tokensDBConfig.url.startsWith("pglite://")) {
       const { drizzle } = await import("drizzle-orm/pglite")
-      dbInstance = drizzle(dbConfig.url.split("pglite://")[1])
+      dbInstance = drizzle(tokensDBConfig.url.split("pglite://")[1])
     } else {
       throw new Error("Invalid database URL prefix.")
     }

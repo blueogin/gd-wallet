@@ -52,8 +52,8 @@ type DbConfig = {
   url: string
 }
 
-export const dbConfig: DbConfig = {
-  url: process.env.DATABASE_URL as string,
+export const tokensDBConfig: DbConfig = {
+  url: process.env.POSTGRES_TOKENS_DATABASE_URL as string,
 }
 
 type TatumConfig = {
