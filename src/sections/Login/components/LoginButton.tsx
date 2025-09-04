@@ -9,6 +9,7 @@ import { PrimaryButton } from "@/components/Form/Button/Button"
 import { config } from "@/config"
 import {
   Captcha,
+  useMPCLogin,
   usePKeyLogin,
   useTriggerTorusAggregateLogin,
   useTriggerTorusLogin,
@@ -22,10 +23,11 @@ const saveLocaleToSession = (locale: string) => {
 }
 export const EtoroLogin: FC<ComponentProps<typeof PrimaryButton>> = (props) => {
   const { translations } = useTranslation()
+  const login = useMPCLogin()
   return (
     <PrimaryButton
       {...props}
-      onClick={() => console.info("etoro login")}
+      onClick={login}
       className="flex rounded-full bg-gradient-to-r from-etoro-green-from to-etoro-green-to p-px"
       btnClassName="rounded-full px-6 w-full"
     >

@@ -43,7 +43,7 @@ export type ISignerSession = {
   authProvider?: string
   userName?: string
   profileImage?: string
-} & (IBrowserSession | IPrivateKeySession)
+} & (IBrowserSession | IPrivateKeySession | IMPCSession)
 
 type IBrowserSession = {
   type: "BROWSER"
@@ -52,4 +52,8 @@ type IBrowserSession = {
 type IPrivateKeySession = {
   type: "PRIVATE_KEY"
   masterSeed: string
+}
+
+type IMPCSession = {
+  type: "MPC"
 }
