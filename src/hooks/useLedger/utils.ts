@@ -1,7 +1,7 @@
-import { z } from "zod"
+import type { z } from "zod"
 
 import {
-  FourByteResponse,
+  type FourByteResponse,
   fourBytesResponseSchema,
 } from "@/schemas/api/ledger/TransactionsSchema"
 

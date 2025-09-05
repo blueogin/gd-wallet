@@ -1,6 +1,6 @@
-import { GD_DATASUFFIX, isDivviMarked } from "../methods/divvi"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { type EncodedMethod, estimateGasLimit } from "@/ethers-utils"
+import { GD_DATASUFFIX, isDivviMarked } from "../methods/divvi"
 
 export const loadingState = {
   isLoading: true,

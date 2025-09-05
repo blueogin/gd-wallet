@@ -1,8 +1,6 @@
-import { Interface } from "ethers"
-import { Contract, FixedNumber } from "ethers"
-import { chunked, imap, izip } from "itertools"
-
+import { Contract, type FixedNumber, Interface } from "ethers"
 import { getProvider, isNativeToken, parseAmountBytes } from "ethers-utils"
+import { chunked, imap, izip } from "itertools"
 
 import { XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { EVM_FAMILY } from "@/chain/types"

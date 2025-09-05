@@ -1,9 +1,8 @@
 import { BsExclamationCircleFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
-
-import styles from "./WalletConnectDialog.module.css"
 import Typography from "@/ui/typography/Typography"
+import styles from "./WalletConnectDialog.module.css"
 
 export type Props = {
   errorText: string

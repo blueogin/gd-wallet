@@ -1,4 +1,4 @@
-import { TypedTranslations } from "../types"
+import type { TypedTranslations } from "../types"
 
 const da: TypedTranslations = {
   fund: {

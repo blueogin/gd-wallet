@@ -47,12 +47,6 @@ updates:
       moonpay-deps:
         patterns:
           - "@moonpay/*"
-      test-deps: 
-        patterns: 
-          - "@testing-library/*"
-          - "jest"
-          - "@types/jest"
-          - "jest-environment-jsdom"
       
       
 

@@ -1,4 +1,5 @@
-import React, { FC, useEffect, useState } from "react"
+import type React from "react"
+import { type FC, useEffect, useState } from "react"
 import { BsArrowLeft, BsXLg } from "react-icons/bs"
 
 import Typography from "../../../ui/typography/Typography"

@@ -1,15 +1,14 @@
-import { FixedNumber } from "ethers"
+import type { FixedNumber } from "ethers"
 import { imap } from "itertools"
 import { proxy } from "valtio"
 import { proxyMap, subscribeKey } from "valtio/utils"
-
-import { NormalizedAddressMap } from "../NormalizedAddressMap"
-import { focusStore } from "./focusStore"
-import { tokensStore } from "./tokensStore"
 import { getChainProvider } from "@/chain/provider/provider"
 import { sessionState } from "@/login/context/SessionContext/storage"
-import { Addresses } from "@/login/types"
-import { Tokens } from "@/tokens/types"
+import type { Addresses } from "@/login/types"
+import type { Tokens } from "@/tokens/types"
+import type { NormalizedAddressMap } from "../NormalizedAddressMap"
+import { focusStore } from "./focusStore"
+import { tokensStore } from "./tokensStore"
 
 const AMOUNTS_REFRESH_INTERVAL_MS = 1000 * 60 * 3
 

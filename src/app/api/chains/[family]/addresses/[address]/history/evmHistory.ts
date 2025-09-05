@@ -9,7 +9,7 @@ import {
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { getAllAlchemyTransactions } from "@/hooks/useLedger/alchemyEVMHandler"
 import { getAllScanTransactions } from "@/hooks/useLedger/scanEVMHandler"
-import { Tx } from "@/hooks/useLedger/types"
+import type { Tx } from "@/hooks/useLedger/types"
 
 export const getEVMHistory = async (chainId: number, address: string) => {
   if (!AVAILABLE_CHAINS_IDS.includes(chainId)) {

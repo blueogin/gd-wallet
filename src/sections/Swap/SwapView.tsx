@@ -1,19 +1,17 @@
 "use client"
 
 import Image from "next/image"
-import { useSnapshot } from "valtio"
-
 import { useTranslation } from "translations"
-
-import styles from "./SwapView.module.css"
+import { useSnapshot } from "valtio"
+import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
+import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
+import Typography from "@/ui/typography/Typography"
 import AmountInputBox from "./components/AmountInputBox/AmountInputBox"
 import AssetSelectBox from "./components/AssetSelectBox/AssetSelectBox"
 import RouteSlider from "./components/RouteSlider/RouteSlider"
 import lifi from "./lifi.svg"
 import { lifiState } from "./lifiStore"
-import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
-import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
-import Typography from "@/ui/typography/Typography"
+import styles from "./SwapView.module.css"
 
 export default function SwapView() {
   const swapTranslations = useTranslation().translations.swap

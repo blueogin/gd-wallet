@@ -1,7 +1,7 @@
 import type { RouteExtended } from "@lifi/sdk"
 import { formatUnits } from "ethers"
 
-import { Tx, TxDirection } from "@/hooks/useLedger/types"
+import { type Tx, TxDirection } from "@/hooks/useLedger/types"
 
 export const getPropagatingTxs = (routeExtended: RouteExtended): Tx[] => {
   const propagatingTxs: Tx[] = []

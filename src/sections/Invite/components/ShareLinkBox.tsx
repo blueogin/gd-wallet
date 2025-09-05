@@ -3,21 +3,20 @@
 import React from "react"
 
 import { useTranslation } from "translations"
-
-import styles from "../InviteView.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import CopyButton from "@/components/copy-button/CopyButton"
 import PillButton from "@/components/pill-button/PillButton"
 import ShareButton from "@/components/share-button/ShareButton"
-import { EncodedMethod, estimateTypeAndFees, sendTx } from "@/ethers-utils"
-import { type User, refreshInviteStore } from "@/gooddollar/stores/inviteStore"
+import { type EncodedMethod, estimateTypeAndFees, sendTx } from "@/ethers-utils"
+import { refreshInviteStore, type User } from "@/gooddollar/stores/inviteStore"
 import { getTx } from "@/gooddollar/stores/utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import GradBox from "@/ui/grad-box/GradBox"
 import { createNotification } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
+import styles from "../InviteView.module.css"
 
 export default function ShareLinkBox(props: {
   user: User

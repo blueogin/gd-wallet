@@ -1,5 +1,5 @@
 // /api/chains/{family}/transactions/[txHash]
-import { NextRequest } from "next/server"
+import type { NextRequest } from "next/server"
 
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"
 import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"

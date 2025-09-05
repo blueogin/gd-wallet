@@ -4,24 +4,23 @@ import { useState } from "react"
 import { BsCaretDownFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
-
-import ShareButton from "../../components/share-button/ShareButton"
-import { ChainSelectorSliderRow } from "../Home/components/ActivityHistory/ChainSelectorSliderRow"
-import styles from "./ReceiveView.module.css"
-import { QRCodeWithLogo } from "./components/QRCodeWithLogo"
 import {
   AVAILABLE_CHAINS,
   AVAILABLE_CHAINS_IDS,
   getChainName,
 } from "@/chain/chains"
+import CopyButton from "@/components/copy-button/CopyButton"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { truncateString } from "@/components/Utils/format"
-import CopyButton from "@/components/copy-button/CopyButton"
 import { useSessionContext } from "@/login"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+import ShareButton from "../../components/share-button/ShareButton"
+import { ChainSelectorSliderRow } from "../Home/components/ActivityHistory/ChainSelectorSliderRow"
+import { QRCodeWithLogo } from "./components/QRCodeWithLogo"
+import styles from "./ReceiveView.module.css"
 
 const chainIds = AVAILABLE_CHAINS_IDS
 

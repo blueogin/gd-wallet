@@ -1,8 +1,7 @@
 import { formatJsonRpcResult } from "@json-rpc-tools/utils"
-import { SignClientTypes } from "@walletconnect/types"
+import type { SignClientTypes } from "@walletconnect/types"
 import { getSdkError } from "@walletconnect/utils"
 import {
-  type SignaturesMap,
   assertIsAddress,
   createSignableMessage,
   getBase58Decoder,
@@ -10,11 +9,11 @@ import {
   getBase64EncodedWireTransaction,
   getSignatureFromTransaction,
   getUtf8Decoder,
+  type SignaturesMap,
   transactionFromBase64,
 } from "gill"
-
+import type { SVMSigner } from "@/login"
 import { SOLANA_SIGNING_METHODS } from "../data/SolanaData"
-import { SVMSigner } from "@/login"
 
 export async function approveSolanaRequest(
   signer: SVMSigner,

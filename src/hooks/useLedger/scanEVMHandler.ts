@@ -1,26 +1,25 @@
 "use server"
 
-import { ZERO_ADDRESS, formatUnits, isSameAddress } from "ethers-utils"
-
-import { Tx, TxDirection } from "./types"
-import { fetchAndParse, fetchFunctionSignature } from "./utils"
+import { formatUnits, isSameAddress, ZERO_ADDRESS } from "ethers-utils"
 import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { ledgerConfig } from "@/configServerless"
 import {
-  FuseInternalItem,
-  FuseInternalTxResponse,
-  ScanErc20Item,
-  ScanErc20TxResponse,
-  ScanInternalItem,
-  ScanInternalTxResponse,
-  ScanNativeItem,
-  ScanNativeTxResponse,
-  TransactionType,
+  type FuseInternalItem,
+  type FuseInternalTxResponse,
   fuseInternalSchema,
+  type ScanErc20Item,
+  type ScanErc20TxResponse,
+  type ScanInternalItem,
+  type ScanInternalTxResponse,
+  type ScanNativeItem,
+  type ScanNativeTxResponse,
   scanERC20Schema,
   scanInternalSchema,
   scanNativeSchema,
+  TransactionType,
 } from "@/schemas/api/ledger/TransactionsSchema"
+import { type Tx, TxDirection } from "./types"
+import { fetchAndParse, fetchFunctionSignature } from "./utils"
 
 const transformTxList = async (
   scanTxList: (

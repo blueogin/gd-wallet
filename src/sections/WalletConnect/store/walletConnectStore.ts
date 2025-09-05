@@ -1,11 +1,10 @@
 import WalletKit from "@reown/walletkit"
 import { Core } from "@walletconnect/core"
-import { SessionTypes } from "@walletconnect/types"
+import type { SessionTypes } from "@walletconnect/types"
 import { proxy, ref } from "valtio"
-
-import { setupListeners } from "../requests/RequestHandler"
-import { ISigner } from "@/login"
+import type { ISigner } from "@/login"
 import { getWCUri } from "@/utils/reownAppKitWrapper"
+import { setupListeners } from "../requests/RequestHandler"
 
 export const INITIALIZE_WALLET_CONNECT_KEY = "INITIALIZE_WALLET_CONNECT"
 

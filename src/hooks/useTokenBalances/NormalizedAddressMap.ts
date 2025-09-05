@@ -1,5 +1,5 @@
+import type { ChainFamily } from "@/chain/types"
 import { normalizedAddress } from "./utils"
-import { ChainFamily } from "@/chain/types"
 
 export class NormalizedAddressMap<K extends string, V> extends Map<string, V> {
   constructor(

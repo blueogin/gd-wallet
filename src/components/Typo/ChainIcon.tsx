@@ -1,18 +1,4 @@
 import Image from "next/image"
-
-import XdcIcon from "../Icons/networks/XDC.svg"
-import AllIcon from "../Icons/networks/all.svg"
-import BaseIcon from "../Icons/networks/base.svg"
-import Bitcoin from "../Icons/networks/bitcoin.svg"
-import BNBIcon from "../Icons/networks/bnb.svg"
-import CeloIcon from "../Icons/networks/celo.png"
-import Doge from "../Icons/networks/doge.svg"
-import EthIcon from "../Icons/networks/eth.svg"
-import FuseIcon from "../Icons/networks/fuse.jpeg"
-import OptimismIcon from "../Icons/networks/optimism.svg"
-import PolygonIcon from "../Icons/networks/polygon.svg"
-import SolanaIcon from "../Icons/networks/solana.svg"
-import QuestionMarkIcon from "../Icons/questionmark.png"
 import {
   BASE_CHAIN_ID,
   BITCOIN_CHAIN_ID,
@@ -31,6 +17,19 @@ import {
   SOLANA_DEVNET_CHAIN_ID,
   XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
+import AllIcon from "../Icons/networks/all.svg"
+import BaseIcon from "../Icons/networks/base.svg"
+import Bitcoin from "../Icons/networks/bitcoin.svg"
+import BNBIcon from "../Icons/networks/bnb.svg"
+import CeloIcon from "../Icons/networks/celo.png"
+import Doge from "../Icons/networks/doge.svg"
+import EthIcon from "../Icons/networks/eth.svg"
+import FuseIcon from "../Icons/networks/fuse.jpeg"
+import OptimismIcon from "../Icons/networks/optimism.svg"
+import PolygonIcon from "../Icons/networks/polygon.svg"
+import SolanaIcon from "../Icons/networks/solana.svg"
+import XdcIcon from "../Icons/networks/XDC.svg"
+import QuestionMarkIcon from "../Icons/questionmark.png"
 
 export const getChainIcon = (chainId: number | null) => {
   if (chainId === null) {

@@ -1,7 +1,6 @@
 import { isAddress, isHexString, toUtf8String } from "ethers"
-
-import { SOLANA_DEVNET, SOLANA_MAINNET } from "../data/SolanaData"
 import { SOLANA_CHAIN_ID, SOLANA_DEVNET_CHAIN_ID } from "@/chain/chain-ids"
+import { SOLANA_DEVNET, SOLANA_MAINNET } from "../data/SolanaData"
 
 /**
  * Converts hex to utf8 string if it is valid bytes

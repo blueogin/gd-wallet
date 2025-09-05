@@ -1,17 +1,16 @@
-import { ProposalTypes, type SignClientTypes } from "@walletconnect/types"
+import type { ProposalTypes, SignClientTypes } from "@walletconnect/types"
 import { BsExclamationCircleFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
-
-import { getInternalChainId } from "../../utils/HelperUtils"
-import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
-import styles from "./WalletConnectDialog.module.css"
-import { getIcon } from "./utils"
 import { AVAILABLE_CHAINS, AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { truncateString } from "@/components/Utils/format"
-import { Addresses, useSessionContext } from "@/login"
+import { type Addresses, useSessionContext } from "@/login"
 import Typography from "@/ui/typography/Typography"
+import { getInternalChainId } from "../../utils/HelperUtils"
+import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
+import { getIcon } from "./utils"
+import styles from "./WalletConnectDialog.module.css"
 
 export type Props = {
   sessionProposal: SignClientTypes.EventArguments["session_proposal"]

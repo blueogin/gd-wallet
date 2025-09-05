@@ -1,16 +1,11 @@
 "use client"
 
+import { CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
 import Image from "next/image"
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { useSnapshot } from "valtio"
-
-import { CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
 import { useTranslation } from "translations"
-
-import { ActivityHistoryItem } from "./ActivityHistoryItem"
-import { SliderItem } from "./ActivityHistorySliderItem"
-import { ChainSelectorSliderRow } from "./ChainSelectorSliderRow"
+import { useSnapshot } from "valtio"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import {
@@ -27,12 +22,15 @@ import { ArrowDown } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { ChainIcon } from "@/components/Typo/ChainIcon"
-import { Tx, TxDirection } from "@/hooks/useLedger/types"
+import { type Tx, TxDirection } from "@/hooks/useLedger/types"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useSessionContext } from "@/login"
 import slide3 from "@/sections/Login/slider-icons/slide3.svg"
 import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import Typography from "@/ui/typography/Typography"
+import { ActivityHistoryItem } from "./ActivityHistoryItem"
+import { SliderItem } from "./ActivityHistorySliderItem"
+import { ChainSelectorSliderRow } from "./ChainSelectorSliderRow"
 
 const unsupportedChains: Readonly<number[]> = [
   SOLANA_CHAIN_ID,

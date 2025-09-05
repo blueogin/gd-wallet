@@ -1,5 +1,5 @@
 // /api/chains/{family}/addresses/[address]/utxos
-import { NextRequest } from "next/server"
+import type { NextRequest } from "next/server"
 
 import { unspentUTXOsSchema } from "@/app/api/schemas/schemas"
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"

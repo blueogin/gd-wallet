@@ -1,9 +1,8 @@
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
-
+import type { Prices } from "@/tokens/types"
 import { getPrices } from "../fetchers/prices"
 import { tokensStore } from "./tokensStore"
-import { Prices } from "@/tokens/types"
 
 type PricesStore = {
   prices: Prices | undefined

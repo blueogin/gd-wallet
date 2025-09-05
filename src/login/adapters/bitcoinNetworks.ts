@@ -1,4 +1,4 @@
-import { Network } from "bitcoinjs-lib"
+import type { Network } from "bitcoinjs-lib"
 
 export const dogeNetwork: Network = {
   messagePrefix: "\x19Dogecoin Signed Message:\n",

@@ -7,10 +7,8 @@
     "build": "next build",
     "start": "next start -p 80",
     "lint": "next lint",
-    "lint:check": "biome lint",
-    "lint:staged": "biome lint --no-errors-on-unmatched --staged",
-    "format:check": "biome format",
-    "format:staged": "biome format --no-errors-on-unmatched --write --staged",
+    "biome:verify:all": "biome check",
+    "biome:fix:staged": "biome check --write --no-errors-on-unmatched --staged",
     "postinstall": "husky"
   },
   "dependencies": {

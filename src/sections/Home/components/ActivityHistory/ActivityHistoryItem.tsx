@@ -1,10 +1,10 @@
 import Image from "next/image"
-import { JSX } from "react"
+import type { JSX } from "react"
 
 import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
-import { TokenInfo } from "@/tokens/types"
+import type { TokenInfo } from "@/tokens/types"
 
 export type ActivityHistoryItem = {
   chainId: number

@@ -13,12 +13,11 @@ import {
   polygon,
   xdc,
 } from "viem/chains"
-
-import { SolanaWallet } from "./adapters/solanaWalletAdapter"
-import { getViemAccount } from "./adapters/viemWalletAdapter"
 import { config } from "@/config"
 import { sessionState } from "@/login/context/SessionContext/storage"
-import { ISigner } from "@/login/types"
+import type { ISigner } from "@/login/types"
+import { SolanaWallet } from "./adapters/solanaWalletAdapter"
+import { getViemAccount } from "./adapters/viemWalletAdapter"
 
 type LifiState =
   | {

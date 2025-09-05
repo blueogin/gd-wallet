@@ -1,5 +1,5 @@
 import { MoonPay } from "@moonpay/moonpay-node"
-import { NextRequest, NextResponse } from "next/server"
+import { type NextRequest, NextResponse } from "next/server"
 
 import { moonPayConfig } from "@/configServerless"
 

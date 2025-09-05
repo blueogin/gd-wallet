@@ -1,8 +1,8 @@
-import { AddressLike } from "ethers/address"
+import type { AddressLike } from "ethers/address"
 
 import { gasOverrides } from "./config"
 import { getProvider } from "./providers"
-import { BroadcastOptions, BroadcastRequest } from "./types"
+import type { BroadcastOptions, BroadcastRequest } from "./types"
 
 const getMin = (a: bigint | undefined | null, b: bigint | undefined | null) => {
   if (a && b) {

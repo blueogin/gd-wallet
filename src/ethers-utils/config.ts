@@ -1,4 +1,4 @@
-import { GasFeeOverrides, RpcUrls } from "./types"
+import type { GasFeeOverrides, RpcUrls } from "./types"
 
 export const rpcUrls: Partial<RpcUrls> = {}
 export const gasOverrides: Partial<GasFeeOverrides> = {}

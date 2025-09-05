@@ -4,10 +4,9 @@ import Image from "next/image"
 import { useEffect } from "react"
 import { BsXCircle } from "react-icons/bs"
 import { useSnapshot } from "valtio"
-
+import Typography from "@/ui/typography/Typography"
 import { dialogStore, updateStatus } from "./dialogStore"
 import styles from "./styles.module.css"
-import Typography from "@/ui/typography/Typography"
 
 export const Dialog = () => {
   const dialogSnap = useSnapshot(dialogStore)

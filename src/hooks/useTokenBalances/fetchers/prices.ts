@@ -1,6 +1,6 @@
+import type { Prices } from "@/tokens/types"
 import * as lifi from "../sdks/lifi"
 import { toByChain } from "../utils"
-import type { Prices } from "@/tokens/types"
 
 type ChainId = number
 type Address = string

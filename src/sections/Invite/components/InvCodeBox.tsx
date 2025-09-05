@@ -8,18 +8,16 @@ import {
   BsCheckCircleFill,
   BsExclamationCircleFill,
 } from "react-icons/bs"
-import { useSnapshot } from "valtio"
-
 import { useTranslation } from "translations"
-
-import styles from "../InviteView.module.css"
+import { useSnapshot } from "valtio"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
-import { ZERO_ADDRESS, isSameAddress } from "@/ethers-utils"
+import { isSameAddress, ZERO_ADDRESS } from "@/ethers-utils"
 import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
 import type { User } from "@/gooddollar/stores/inviteStore"
 import { useSessionContext } from "@/login"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+import styles from "../InviteView.module.css"
 
 export default function InvCodeBox(props: {
   user: User

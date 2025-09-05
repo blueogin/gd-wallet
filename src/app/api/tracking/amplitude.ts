@@ -1,6 +1,6 @@
 import { init, track } from "@amplitude/analytics-node"
 
-import { AnalyticsEvent } from "@/analytics/types"
+import type { AnalyticsEvent } from "@/analytics/types"
 import { amplitudeConfig } from "@/configServerless"
 
 if (amplitudeConfig.apiKey) {

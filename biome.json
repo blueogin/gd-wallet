@@ -61,7 +61,7 @@
       },
       "style": {
         "useTemplate": "off",
-        "useImportType": "off"
+        "useImportType": "on"
       }
     },
     "domains": {

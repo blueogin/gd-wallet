@@ -2,10 +2,9 @@
 
 import Image from "next/image"
 import { BsCheckLg } from "react-icons/bs"
-
-import type { TokenItem } from "./types"
 import { Questionmark } from "@/components/Icons"
 import { formatTokenValue, formatUSDValue } from "@/components/Utils/format"
+import type { TokenItem } from "./types"
 
 type TokenItemViewProps = {
   token: TokenItem

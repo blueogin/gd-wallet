@@ -2,10 +2,9 @@
 
 import { useDebouncedEffect } from "@react-hookz/web"
 import Image from "next/image"
-import React, { useCallback, useMemo, useRef, useState } from "react"
+import type React from "react"
+import { useCallback, useMemo, useRef, useState } from "react"
 import { BsCheckLg, BsSearch, BsXCircleFill } from "react-icons/bs"
-
-import styles from "./TokensDrawer.module.css"
 import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
@@ -13,10 +12,11 @@ import { getChainIcon } from "@/components/Typo/ChainIcon"
 import { formatTokenValue } from "@/components/Utils/format"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useCurrency } from "@/stores/currencyStore"
-import { TokenIdentifier, TokenInfo } from "@/tokens/types"
+import type { TokenIdentifier, TokenInfo } from "@/tokens/types"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+import styles from "./TokensDrawer.module.css"
 
 export const TokensDrawer = (props: {
   isOpen: boolean

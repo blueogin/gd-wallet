@@ -1,10 +1,6 @@
+import type { TokenIdentifier, TokenInfo, Tokens } from "@/tokens/types"
 import * as lifi from "../sdks/lifi"
 import { isEqual, toByChain } from "../utils"
-import {
-  type TokenIdentifier,
-  type TokenInfo,
-  type Tokens,
-} from "@/tokens/types"
 
 export async function getTokens(): Promise<Tokens> {
   const tokensLifi = await lifi.getTokens()

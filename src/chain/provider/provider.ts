@@ -2,8 +2,8 @@ import { AVAILABLE_CHAINS } from "../chains"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
-  Chain,
-  ChainFamily,
+  type Chain,
+  type ChainFamily,
   DOGE_FAMILY,
   DOGE_TESTNET_FAMILY,
   EVM_FAMILY,
@@ -11,11 +11,11 @@ import {
   SOLANA_FAMILY,
 } from "../types"
 import { getBitcoinProvider } from "./Bitcoin/bitcoinProvider"
-import { BitcoinProvider } from "./Bitcoin/types"
+import type { BitcoinProvider } from "./Bitcoin/types"
 import { getEVMProvider } from "./EVM/evmProvider"
-import { EVMProvider } from "./EVM/types"
+import type { EVMProvider } from "./EVM/types"
 import { getSolanaProvider } from "./Solana/solanaProvider"
-import { SolanaProvider } from "./Solana/types"
+import type { SolanaProvider } from "./Solana/types"
 
 const evmChain: EVMProvider = getEVMProvider()
 

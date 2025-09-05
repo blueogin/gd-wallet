@@ -1,3 +1,4 @@
+import { config } from "@/config"
 import {
   BASE_CHAIN_ID,
   BITCOIN_CHAIN_ID,
@@ -17,7 +18,6 @@ import {
   XDC_CHAIN_ID,
 } from "./chain-ids"
 import type { Chain } from "./types"
-import { config } from "@/config"
 
 export const ETHEREUM: Chain = {
   id: ETHEREUM_CHAIN_ID,

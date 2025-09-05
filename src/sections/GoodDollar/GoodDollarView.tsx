@@ -3,28 +3,19 @@
 import { Player } from "@lottiefiles/react-lottie-player"
 import { useTimeoutEffect } from "@react-hookz/web"
 import { formatUnits, parseUnits } from "ethers"
-import { useCallback, useEffect, useMemo, useState } from "react"
-import useSWRImmutable from "swr/immutable"
-import { useSnapshot } from "valtio"
-
 import {
-  BroadcastOptions,
-  BroadcastRequest,
-  BroadcastResult,
+  type BroadcastOptions,
+  type BroadcastRequest,
+  type BroadcastResult,
   estimateTypeAndFees,
   sendTx,
 } from "ethers-utils"
 import { generateGoodIDLink, syncWhitelist } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
+import { useCallback, useEffect, useMemo, useState } from "react"
+import useSWRImmutable from "swr/immutable"
 import { useTranslation } from "translations"
-
-import { ClaimButton } from "./components/ClaimButton"
-import { ClaimFooter } from "./components/ClaimFooter"
-import { Claimed } from "./components/Claimed"
-import { ReadyToClaim } from "./components/ReadyToClaim"
-import { RequireWhitelist } from "./components/RequireWhitelist"
-import animationData from "./splash.json"
-import { collectBountyStore } from "./stores/collectBountyStore"
+import { useSnapshot } from "valtio"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
@@ -43,11 +34,11 @@ import {
   refresh as refreshOneTimeRewardStore,
 } from "@/gooddollar/stores/oneTimeRewardStore"
 import {
-  type UbiClaim,
   claimUBIStore,
   refreshUbiStore,
+  type UbiClaim,
 } from "@/gooddollar/stores/ubiStore"
-import { ChainId, GOODDOLLAR_NETS } from "@/gooddollar/types"
+import { type ChainId, GOODDOLLAR_NETS } from "@/gooddollar/types"
 import { TxDirection } from "@/hooks/useLedger/types"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -57,6 +48,13 @@ import { openDialog } from "@/ui/dialog/dialogStore"
 import { useNotifications } from "@/ui/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 import { isEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
+import { ClaimButton } from "./components/ClaimButton"
+import { Claimed } from "./components/Claimed"
+import { ClaimFooter } from "./components/ClaimFooter"
+import { ReadyToClaim } from "./components/ReadyToClaim"
+import { RequireWhitelist } from "./components/RequireWhitelist"
+import animationData from "./splash.json"
+import { collectBountyStore } from "./stores/collectBountyStore"
 
 export const formatOptions = { precision: 2, useLargeNumberFormat: true }
 

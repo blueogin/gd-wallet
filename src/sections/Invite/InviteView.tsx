@@ -4,15 +4,8 @@ import { formatUnits } from "ethers"
 import Image from "next/image"
 import { useState } from "react"
 import { BsInfoCircleFill } from "react-icons/bs"
-import { useSnapshot } from "valtio"
-
 import { useTranslation } from "translations"
-
-import styles from "./InviteView.module.css"
-import InvCodeBox from "./components/InvCodeBox"
-import InviteesListBox from "./components/InviteesListBox"
-import ShareLinkBox from "./components/ShareLinkBox"
-import TotalEarnedBox from "./components/TotalEarnedBox"
+import { useSnapshot } from "valtio"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { Celo, Gift } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
@@ -22,6 +15,11 @@ import { formatValue } from "@/components/Utils/format"
 import { identityStore } from "@/gooddollar/stores/identityStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
 import Typography from "@/ui/typography/Typography"
+import InvCodeBox from "./components/InvCodeBox"
+import InviteesListBox from "./components/InviteesListBox"
+import ShareLinkBox from "./components/ShareLinkBox"
+import TotalEarnedBox from "./components/TotalEarnedBox"
+import styles from "./InviteView.module.css"
 
 // https://docs.gooddollar.org/about-the-protocol/protocol-v3-documentation/core-contracts-and-api/invites#inviteejoined
 

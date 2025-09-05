@@ -2,7 +2,7 @@ import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
 import { sessionState } from "@/login/context/SessionContext/storage"
-import { TokenIdentifier, TokenInfo } from "@/tokens/types"
+import type { TokenIdentifier, TokenInfo } from "@/tokens/types"
 
 export type Token = TokenIdentifier & TokenInfo
 

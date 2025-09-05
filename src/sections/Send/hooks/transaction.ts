@@ -2,12 +2,6 @@ import { parseUnits } from "ethers/utils"
 import { useEffect } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
-
-import {
-  DEFAULT_ERC20_GAS_LIMIT,
-  DEFAULT_NATIVE_GAS_LIMIT,
-} from "./evmTransaction"
-import { useFormSnapshot } from "./form"
 import { getChainProvider } from "@/chain/provider/provider"
 import {
   BITCOIN_FAMILY,
@@ -16,17 +10,22 @@ import {
   DOGE_TESTNET_FAMILY,
 } from "@/chain/types"
 import {
-  BroadcastRequest,
-  ZERO_ADDRESS,
+  type BroadcastRequest,
   craftERC20TransferCalldata,
   estimateGasLimit,
   estimateTypeAndFees,
   isNativeToken,
   parseAmount,
+  ZERO_ADDRESS,
 } from "@/ethers-utils"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { sessionState } from "@/login/context/SessionContext/storage"
-import { TokenIdentifier } from "@/tokens/types"
+import type { TokenIdentifier } from "@/tokens/types"
+import {
+  DEFAULT_ERC20_GAS_LIMIT,
+  DEFAULT_NATIVE_GAS_LIMIT,
+} from "./evmTransaction"
+import { useFormSnapshot } from "./form"
 
 const getEVMGasLimit = async (
   from: string,

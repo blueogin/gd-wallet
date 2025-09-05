@@ -1,4 +1,9 @@
-import { EffectCallback, MutableRefObject, useEffect, useRef } from "react"
+import {
+  type EffectCallback,
+  type MutableRefObject,
+  useEffect,
+  useRef,
+} from "react"
 
 export const useEffectOnce: typeof useEffect = (effect: EffectCallback) => {
   const initializingRef = useRef(false)

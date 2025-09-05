@@ -1,8 +1,13 @@
-import { type BytesLike } from "ethers"
+import type { BytesLike } from "ethers"
 import type { Contract } from "ethers/contract"
 import type { TransactionRequest } from "ethers/providers"
-import { BigNumberish, FixedNumber, formatUnits } from "ethers/utils"
-
+import { type BigNumberish, FixedNumber, formatUnits } from "ethers/utils"
+import {
+  GD_DATASUFFIX,
+  setDivviMarked,
+  submitReferral,
+} from "@/gooddollar/methods/divvi"
+import type { EVMSigner } from "@/login/types"
 import {
   BITCOIN_NATIVE_ADDRESS,
   CELO_ADDRESS,
@@ -17,12 +22,6 @@ import type {
   BroadcastResult,
   EncodedMethod,
 } from "./types"
-import {
-  GD_DATASUFFIX,
-  setDivviMarked,
-  submitReferral,
-} from "@/gooddollar/methods/divvi"
-import { EVMSigner } from "@/login/types"
 
 export { formatUnits }
 

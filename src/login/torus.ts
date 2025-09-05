@@ -1,15 +1,15 @@
 import {
-  AggregateLoginParams,
+  type AggregateLoginParams,
   CustomAuth,
-  RedirectResult,
-  SingleLoginParams,
+  type RedirectResult,
+  type SingleLoginParams,
   TORUS_METHOD,
-  TorusAggregateLoginResponse,
-  TorusLoginResponse,
+  type TorusAggregateLoginResponse,
+  type TorusLoginResponse,
 } from "@toruslabs/customauth"
 
 import { getPrivateKeySession } from "./adapters/privatekey"
-import { ISignerSession } from "./types"
+import type { ISignerSession } from "./types"
 
 export type TorusNetwork = "mainnet" | "testnet"
 

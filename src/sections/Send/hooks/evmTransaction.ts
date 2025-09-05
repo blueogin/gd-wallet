@@ -1,32 +1,30 @@
 import { isAddress } from "ethers/address"
 import { formatUnits, parseUnits } from "ethers/utils"
-import { useCallback } from "react"
-import { SWRConfiguration, SWRResponse } from "swr"
-import { default as useSWRImmutable } from "swr/immutable"
-import { useSnapshot } from "valtio"
-
 import {
-  BroadcastOptions,
-  BroadcastRequest,
-  ZERO_ADDRESS,
+  type BroadcastOptions,
+  type BroadcastRequest,
   craftERC20TransferCalldata,
   estimateGasLimit,
   estimateTypeAndFees,
   isAmountSafe,
   parseAmount,
   sendTx,
+  ZERO_ADDRESS,
 } from "ethers-utils"
-
+import { useCallback } from "react"
+import type { SWRConfiguration, SWRResponse } from "swr"
+import { default as useSWRImmutable } from "swr/immutable"
+import { useSnapshot } from "valtio"
+import { TxDirection } from "@/hooks/useLedger/types"
+import { useSessionContext } from "@/login"
+import { activityHistoryStore } from "@/stores/transactionHistoryStore"
+import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 import { useFormSnapshot } from "./form"
 import {
   useAmountLimits,
   useAmountUnits,
   useSelectedTokens,
 } from "./transaction"
-import { TxDirection } from "@/hooks/useLedger/types"
-import { useSessionContext } from "@/login"
-import { activityHistoryStore } from "@/stores/transactionHistoryStore"
-import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 
 export const DEFAULT_ERC20_GAS_LIMIT = BigInt(400_000)
 export const DEFAULT_NATIVE_GAS_LIMIT = BigInt(21_000)

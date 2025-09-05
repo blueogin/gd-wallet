@@ -5,9 +5,6 @@ import { useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { BsHandIndex } from "react-icons/bs"
 import { useSnapshot } from "valtio"
-
-import { TokensDrawer } from "../TokensDrawer/TokensDrawer"
-import styles from "./AssetSelectBox.module.css"
 import { getChainName } from "@/chain/chains"
 import { Questionmark, Swap } from "@/components/Icons"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -18,6 +15,8 @@ import {
 } from "@/sections/Swap/swapStore"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
+import { TokensDrawer } from "../TokensDrawer/TokensDrawer"
+import styles from "./AssetSelectBox.module.css"
 
 export default function AssetSelectBox() {
   const { translations } = useTranslation()

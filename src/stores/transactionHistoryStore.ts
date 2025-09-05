@@ -3,8 +3,8 @@ import { proxyMap } from "valtio/utils"
 
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
-import { Tx } from "@/hooks/useLedger/types"
-import { Addresses } from "@/login"
+import type { Tx } from "@/hooks/useLedger/types"
+import type { Addresses } from "@/login"
 
 const REFRESH_INTERVAL_MS = 1000 * 60 * 10 // 10 minutes
 const internalTxs = new Map<number, Tx[]>()

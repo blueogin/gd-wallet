@@ -1,16 +1,15 @@
-import Image, { StaticImageData } from "next/image"
+import Image, { type StaticImageData } from "next/image"
 import { useRef, useState } from "react"
 import { BsChevronLeft, BsChevronRight, BsCircleFill } from "react-icons/bs"
-
+import { PrimaryButton } from "@/components/Form/Button/Button"
+import { Logo } from "@/components/Typo/Logo"
+import { useTranslation } from "@/translations"
+import Typography from "@/ui/typography/Typography"
 import slide1 from "../slider-icons/slide1.svg"
 import slide2 from "../slider-icons/slide2.svg"
 import slide3 from "../slider-icons/slide3.svg"
 import slide4 from "../slider-icons/slide4.svg"
 import styles from "./Onboarding.module.css"
-import { PrimaryButton } from "@/components/Form/Button/Button"
-import { Logo } from "@/components/Typo/Logo"
-import { useTranslation } from "@/translations"
-import Typography from "@/ui/typography/Typography"
 
 export const Onboarding = (props: { close: () => void }) => {
   const { translations } = useTranslation()

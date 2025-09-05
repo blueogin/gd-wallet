@@ -1,6 +1,6 @@
 import { transactionsSchema } from "@/app/api/schemas/schemas"
 import { getChainName } from "@/app/api/utils/tatumUtils"
-import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
+import type { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
 import { tatumConfig } from "@/configServerless"
 
 export const getUTXOHistory = async (

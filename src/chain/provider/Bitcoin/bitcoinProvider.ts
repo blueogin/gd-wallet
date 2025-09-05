@@ -1,12 +1,6 @@
-import { Psbt, address, networks } from "bitcoinjs-lib"
+import { address, networks, Psbt } from "bitcoinjs-lib"
 import { toOutputScript } from "bitcoinjs-lib/src/address"
-import { FixedNumber, formatUnits, parseUnits } from "ethers/utils"
-
-import {
-  BitcoinProvider,
-  ParsedBalanceSchema,
-  SUPPORTED_FAMILIES,
-} from "./types"
+import { type FixedNumber, formatUnits, parseUnits } from "ethers/utils"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
@@ -17,6 +11,11 @@ import { parseAmount } from "@/ethers-utils/utils"
 import { getAllBitcoinTransactions } from "@/hooks/useLedger/tatumBitcoinHandler"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 import { dogeNetwork, dogeTestNetwork } from "@/login/adapters/bitcoinNetworks"
+import type {
+  BitcoinProvider,
+  ParsedBalanceSchema,
+  SUPPORTED_FAMILIES,
+} from "./types"
 
 const getDustAmount = (family: SUPPORTED_FAMILIES) => {
   switch (family) {

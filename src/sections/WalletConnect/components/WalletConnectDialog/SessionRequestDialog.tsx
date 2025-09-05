@@ -1,4 +1,4 @@
-import { type SignClientTypes } from "@walletconnect/types"
+import type { SignClientTypes } from "@walletconnect/types"
 import { getBase58Encoder, getUtf8Decoder } from "gill"
 import { useMemo } from "react"
 import { useSnapshot } from "valtio"

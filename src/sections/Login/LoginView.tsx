@@ -6,7 +6,10 @@ import { useMemo, useState } from "react"
 import { BsXLg } from "react-icons/bs"
 
 import { useTranslation } from "translations"
-
+import { PrimaryButton } from "@/components/Form/Button/Button"
+import { config } from "@/config"
+import { isDeltaMobile } from "@/utils/getClientEnvironment"
+import { postMessageToReactNative } from "@/utils/messageReactNative"
 import {
   EtoroLogin,
   FacebookLoginButton,
@@ -16,10 +19,6 @@ import {
 } from "./components/LoginButton"
 import { Onboarding } from "./components/Onboarding"
 import { useDefaultLoginMethod } from "./useDefaultLoginMethod"
-import { PrimaryButton } from "@/components/Form/Button/Button"
-import { config } from "@/config"
-import { isDeltaMobile } from "@/utils/getClientEnvironment"
-import { postMessageToReactNative } from "@/utils/messageReactNative"
 
 export default function LoginView() {
   const { locale, translations } = useTranslation()

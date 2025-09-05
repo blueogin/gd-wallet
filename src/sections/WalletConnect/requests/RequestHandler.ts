@@ -1,13 +1,18 @@
-import { JsonRpcResponse, formatJsonRpcError } from "@json-rpc-tools/utils"
-import WalletKit from "@reown/walletkit"
-import { SignClientTypes } from "@walletconnect/types"
+import { formatJsonRpcError, type JsonRpcResponse } from "@json-rpc-tools/utils"
+import type WalletKit from "@reown/walletkit"
+import type { SignClientTypes } from "@walletconnect/types"
 import {
   buildApprovedNamespaces,
   buildAuthObject,
   getSdkError,
   populateAuthPayload,
 } from "@walletconnect/utils"
-
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { captureEvent } from "@/analytics/useAnalytics"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { getChainProvider } from "@/chain/provider/provider"
+import type { ISigner } from "@/login/types"
+import { getCloseAfterWCAction } from "@/utils/reownAppKitWrapper"
 import { EIP155_CHAINS, EIP155_SIGNING_METHODS } from "../data/EIP155Data"
 import { SOLANA_CHAINS, SOLANA_SIGNING_METHODS } from "../data/SolanaData"
 import { openWalletConnectDialog } from "../store/walletConnectDialogStore"
@@ -15,12 +20,6 @@ import { getInternalChainId } from "../utils/HelperUtils"
 import { WalletWrapper } from "../utils/WalletWrapper"
 import { approveEIP155Request } from "./EIP155RequestHandlerUtil"
 import { approveSolanaRequest } from "./SolanaRequestHandlerUtil"
-import { AnalyticsEventTypes } from "@/analytics/types"
-import { captureEvent } from "@/analytics/useAnalytics"
-import { AVAILABLE_CHAINS } from "@/chain/chains"
-import { getChainProvider } from "@/chain/provider/provider"
-import { ISigner } from "@/login/types"
-import { getCloseAfterWCAction } from "@/utils/reownAppKitWrapper"
 
 const getSupportedNamespaces = (signer: ISigner) => {
   const solanaChains: string[] = []

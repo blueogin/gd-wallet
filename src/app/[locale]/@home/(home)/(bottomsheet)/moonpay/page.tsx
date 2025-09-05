@@ -2,15 +2,14 @@
 
 import Image from "next/image"
 import { useMemo, useState } from "react"
-
-import MoonPayLogo from "./moon_pay_logo_background.svg"
-import MoonPayText from "./moon_pay_text.svg"
 import { SecondaryButton } from "@/components/Form/Button/Button"
 import MoonPayWidget from "@/components/MoonPay/MoonPayWidget"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { config } from "@/config"
 import { useSessionContext } from "@/login"
 import { useTranslation } from "@/translations"
+import MoonPayLogo from "./moon_pay_logo_background.svg"
+import MoonPayText from "./moon_pay_text.svg"
 
 export default function Page() {
   setBottomSheetProps({ title: "MoonPay" })

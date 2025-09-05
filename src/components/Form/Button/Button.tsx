@@ -1,14 +1,13 @@
 "use client"
 
 import Image from "next/image"
-import { ComponentPropsWithoutRef, FC } from "react"
+import type { ComponentPropsWithoutRef, FC } from "react"
 import { onlyText } from "react-children-utilities"
-
+import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import CheckIcon from "../../Icons/check.svg"
 import CopyIcon from "../../Icons/copy.svg"
 import CopyIconBW from "../../Icons/copybw.svg"
 import InfoIcon from "../../Icons/info.svg"
-import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 
 export type IconButtonProps = PrimaryButtonProps & {
   width?: number

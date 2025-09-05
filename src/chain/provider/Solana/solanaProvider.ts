@@ -1,9 +1,6 @@
 import { FixedNumber } from "ethers"
 import {
-  Address,
-  MicroLamports,
-  Transaction,
-  TransactionMessageBytesBase64,
+  type Address,
   compileTransaction,
   createNoopSigner,
   createSolanaClient,
@@ -12,23 +9,25 @@ import {
   getBase64EncodedWireTransaction,
   isAddress,
   lamports,
+  type MicroLamports,
+  type Transaction,
+  type TransactionMessageBytesBase64,
 } from "gill"
 import { getTransferSolInstruction } from "gill/programs"
 import {
-  TOKEN_2022_PROGRAM_ADDRESS,
-  TOKEN_PROGRAM_ADDRESS,
   getAssociatedTokenAccountAddress,
   getCreateAssociatedTokenIdempotentInstruction,
   getTransferInstruction,
+  TOKEN_2022_PROGRAM_ADDRESS,
+  TOKEN_PROGRAM_ADDRESS,
 } from "gill/programs/token"
-
-import { confirmTransaction } from "./solanaUtils"
-import { SUPPORTED_FAMILIES, SolanaProvider } from "./types"
 import { SOLANA_CHAIN_ID, SOLANA_DEVNET_CHAIN_ID } from "@/chain/chain-ids"
 import { SOLANA_DEVNET_FAMILY, SOLANA_FAMILY } from "@/chain/types"
 import { config } from "@/config"
 import { parseAmount } from "@/ethers-utils"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
+import { confirmTransaction } from "./solanaUtils"
+import type { SolanaProvider, SUPPORTED_FAMILIES } from "./types"
 
 const getUrlOrMoniker = (family: SUPPORTED_FAMILIES) => {
   switch (family) {

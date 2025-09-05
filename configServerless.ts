@@ -12,7 +12,7 @@ import {
   SEPOLIA_CHAIN_ID,
   XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
-import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
+import type { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
 
 type MoonPayConfig = {
   apiKey: string | undefined

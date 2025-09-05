@@ -1,13 +1,13 @@
 import {
   AbstractSigner,
-  Provider,
-  TransactionRequest,
-  TypedDataDomain,
-  TypedDataField,
   defineProperties,
+  type Provider,
+  type TransactionRequest,
+  type TypedDataDomain,
+  type TypedDataField,
 } from "ethers"
 
-import { EVMSigner } from "@/login"
+import type { EVMSigner } from "@/login"
 
 export class WalletWrapper extends AbstractSigner {
   readonly address!: string

@@ -1,17 +1,6 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-
-import { SendAmount } from "../components/SendAmount"
-import {
-  SendConfirmDialog,
-  openSendDialog,
-} from "../components/SendConfirmDialog/SendConfirmDialog"
-import { resetFormData, useFormSnapshot } from "../hooks/form"
-import { useSelectedTokens } from "../hooks/transaction"
-import { BTCDialogDetails } from "./SendConfirmDialog/BTCDialogDetails"
-import { EVMDialogDetails } from "./SendConfirmDialog/EVMDialogDetails"
-import { SVMDialogDetails } from "./SendConfirmDialog/SVMDialogDetails"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
 import { getChainProvider } from "@/chain/provider/provider"
@@ -33,6 +22,16 @@ import {
   createNotification,
   updateNotification,
 } from "@/ui/notifications/notificationStore"
+import { SendAmount } from "../components/SendAmount"
+import {
+  openSendDialog,
+  SendConfirmDialog,
+} from "../components/SendConfirmDialog/SendConfirmDialog"
+import { resetFormData, useFormSnapshot } from "../hooks/form"
+import { useSelectedTokens } from "../hooks/transaction"
+import { BTCDialogDetails } from "./SendConfirmDialog/BTCDialogDetails"
+import { EVMDialogDetails } from "./SendConfirmDialog/EVMDialogDetails"
+import { SVMDialogDetails } from "./SendConfirmDialog/SVMDialogDetails"
 
 export function SendReview() {
   const { translations, locale } = useTranslation()

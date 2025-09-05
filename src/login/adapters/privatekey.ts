@@ -1,15 +1,14 @@
 import * as ecc from "@bitcoinerlab/secp256k1"
-import { type Psbt, networks, payments } from "bitcoinjs-lib"
-import ECPairFactory, { ECPairInterface } from "ecpair"
+import { networks, type Psbt, payments } from "bitcoinjs-lib"
+import ECPairFactory, { type ECPairInterface } from "ecpair"
 import { derivePath, getPublicKey } from "ed25519-hd-key"
 import { Wallet } from "ethers/wallet"
 import { createKeyPairSignerFromBytes } from "gill"
 import HDKey from "hdkey"
-
-import type { ISigner, ISignerSession } from "../types"
-import { dogeNetwork, dogeTestNetwork } from "./bitcoinNetworks"
 import { config } from "@/config"
 import { DerivationPaths } from "@/utils/derivationPaths"
+import type { ISigner, ISignerSession } from "../types"
+import { dogeNetwork, dogeTestNetwork } from "./bitcoinNetworks"
 
 const ED25519_ALGORITHM_IDENTIFIER = Object.freeze({ name: "Ed25519" })
 

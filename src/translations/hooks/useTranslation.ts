@@ -2,10 +2,10 @@
 
 import { useParams } from "next/navigation"
 
-import { SupportedLocales, isSupportedLocale } from "../locale"
+import { isSupportedLocale, type SupportedLocales } from "../locale"
 import da from "../translations/da"
 import en from "../translations/en"
-import { TypedTranslations } from "../types"
+import type { TypedTranslations } from "../types"
 
 const translations: Record<SupportedLocales, TypedTranslations> = {
   en: en,

@@ -1,7 +1,7 @@
+import InstallApp from "@/components/InstallApp/InstallApp"
 import { WalletConnectDialog } from "../WalletConnect/components/WalletConnectDialog/WalletConnectDialog"
 import TabSection from "./components/TabSection"
 import WalletSection from "./components/WalletSection"
-import InstallApp from "@/components/InstallApp/InstallApp"
 
 export default function HomeView({ children }: { children: React.ReactNode }) {
   return (

@@ -2,18 +2,17 @@ import { formatUnits, parseUnits } from "ethers"
 import { address, assertTransactionIsFullySigned, lamports } from "gill"
 import { useEffect, useMemo, useState } from "react"
 import { useSnapshot } from "valtio"
-
-import style from "../../SendView.module.css"
-import { useFormSnapshot } from "../../hooks/form"
-import { useSolPrioritizationFeeMicroLamports } from "../../hooks/solTransaction"
-import { useSelectedTokens } from "../../hooks/transaction"
-import { DetailsProps } from "./types"
 import { getChainProvider } from "@/chain/provider/provider"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import { isNativeToken } from "@/ethers-utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
+import { useFormSnapshot } from "../../hooks/form"
+import { useSolPrioritizationFeeMicroLamports } from "../../hooks/solTransaction"
+import { useSelectedTokens } from "../../hooks/transaction"
+import style from "../../SendView.module.css"
+import type { DetailsProps } from "./types"
 
 export const SVMDialogDetails = ({
   setSubmitTransaction,

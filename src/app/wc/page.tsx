@@ -6,7 +6,7 @@ import { Suspense, useEffect } from "react"
 
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { INITIALIZE_WALLET_CONNECT_KEY } from "@/sections/WalletConnect/store/walletConnectStore"
-import { SupportedLocales } from "@/translations"
+import type { SupportedLocales } from "@/translations"
 import { setCloseAfterWCAction, setWCUri } from "@/utils/reownAppKitWrapper"
 
 const defaultLocale: SupportedLocales = "en"

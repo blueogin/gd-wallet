@@ -4,8 +4,8 @@ import { useEffect } from "react"
 import { useSnapshot } from "valtio"
 
 import {
-  WalletConnectDialog as WalletConnectDialogType,
   updateWalletConnectDialogStatus,
+  type WalletConnectDialog as WalletConnectDialogType,
   walletConnectDialogStore,
 } from "../../store/walletConnectDialogStore"
 import { ErrorDialog } from "./ErrorDialog"

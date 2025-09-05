@@ -10,22 +10,21 @@ import {
 } from "react-icons/bs"
 
 import { useTranslation } from "translations"
-
-import styles from "./OptionsView.module.css"
-import accountsIcon from "./accounts-icon.svg"
-import OptionsMenu from "./components/OptionsMenu"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { truncateString } from "@/components/Utils/format"
 import VersionTag from "@/components/VersionTag/VersionTag"
-import { ISigner, useSessionContext } from "@/login"
+import { type ISigner, useSessionContext } from "@/login"
 import { getPrivateKeyHex } from "@/login/adapters/privatekey"
 import { getSessionFromLocalStorage } from "@/login/context/SessionContext/storage"
 import { openDialog } from "@/ui/dialog/dialogStore"
 import { useNotifications } from "@/ui/notifications/useNotifications"
 import Typography from "@/ui/typography/Typography"
+import accountsIcon from "./accounts-icon.svg"
+import OptionsMenu from "./components/OptionsMenu"
+import styles from "./OptionsView.module.css"
 
 export default function OptionsView() {
   const { translations } = useTranslation()

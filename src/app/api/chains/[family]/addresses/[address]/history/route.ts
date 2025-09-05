@@ -1,18 +1,17 @@
 // /api/chains/{family}/addresses/{address}/history
-import { NextRequest, NextResponse } from "next/server"
-
-import { getEVMHistory } from "./evmHistory"
-import { getUTXOHistory } from "./utxoHistory"
+import { type NextRequest, NextResponse } from "next/server"
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
-  ChainFamily,
+  type ChainFamily,
   DOGE_FAMILY,
   DOGE_TESTNET_FAMILY,
   EVM_FAMILY,
   isSupportedFamily,
 } from "@/chain/types"
+import { getEVMHistory } from "./evmHistory"
+import { getUTXOHistory } from "./utxoHistory"
 
 export async function GET(
   request: NextRequest,

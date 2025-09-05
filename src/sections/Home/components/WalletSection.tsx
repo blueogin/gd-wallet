@@ -4,14 +4,9 @@ import { useDebouncedEffect } from "@react-hookz/web"
 import { setUser } from "@sentry/nextjs"
 import Link from "next/link"
 import { useSelectedLayoutSegment } from "next/navigation"
-import { RefObject, useEffect, useRef } from "react"
-import { useSnapshot } from "valtio"
-
+import { type RefObject, useEffect, useRef } from "react"
 import { useTranslation } from "translations"
-
-import { Menu } from "./Menu"
-import { ProfileCard } from "./ProfileCard"
-import styles from "./WalletSection.module.css"
+import { useSnapshot } from "valtio"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import {
@@ -34,6 +29,9 @@ import { pwaVersionStore } from "@/stores/versioningStore"
 import { isDeltaMobile, isPasskeyEnabled } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 import { isPwa } from "@/utils/pwa"
+import { Menu } from "./Menu"
+import { ProfileCard } from "./ProfileCard"
+import styles from "./WalletSection.module.css"
 
 export default function WalletSection({
   children,

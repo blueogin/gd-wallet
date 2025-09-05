@@ -1,6 +1,6 @@
-import { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
-import { TokenInfo } from "@/tokens/types"
+import type { TokenInfo } from "@/tokens/types"
+import { NormalizedAddressMap } from "../NormalizedAddressMap"
 
 type ChainId = number
 type Address = string

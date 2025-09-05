@@ -1,5 +1,5 @@
 // api/chains/[family]/transactions/broadcast
-import { NextRequest } from "next/server"
+import type { NextRequest } from "next/server"
 
 import { transactionResponseSchema } from "@/app/api/schemas/schemas"
 import { getChainName } from "@/app/api/utils/tatumUtils"

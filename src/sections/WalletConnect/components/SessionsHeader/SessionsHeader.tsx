@@ -1,11 +1,9 @@
-import Image, { StaticImageData } from "next/image"
-import { BsGlobe } from "react-icons/bs"
-import { BsCheckCircleFill } from "react-icons/bs"
+import Image, { type StaticImageData } from "next/image"
+import { BsCheckCircleFill, BsGlobe } from "react-icons/bs"
 
 import { useTranslation } from "translations"
-
-import style from "./SessionsHeader.module.css"
 import Typography from "@/ui/typography/Typography"
+import style from "./SessionsHeader.module.css"
 
 export const SessionsHeader = (props: {
   icon: string | StaticImageData

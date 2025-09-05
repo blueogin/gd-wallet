@@ -1,21 +1,20 @@
 import Faucet from "@gooddollar/goodprotocol/artifacts/abis/Faucet.min.json"
 import { Contract } from "ethers"
 import { MulticallWrapper } from "ethers-multicall-provider"
-
-import { configureContracts } from "../config"
-import { getG$ContractAddress } from "../contracts/pool"
-import { getTx } from "../stores/utils"
-import { ChainId } from "../types"
-import { g$Api, postJson } from "../utils"
 import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
-  BroadcastOptions,
+  type BroadcastOptions,
   encodeMethodCall,
   getProvider,
   sendTx,
 } from "@/ethers-utils"
-import { EVMSigner } from "@/login/types"
+import type { EVMSigner } from "@/login/types"
+import { configureContracts } from "../config"
+import { getG$ContractAddress } from "../contracts/pool"
+import { getTx } from "../stores/utils"
+import type { ChainId } from "../types"
+import { g$Api, postJson } from "../utils"
 
 const LAST_TOPPED_UTC_MS_KEY = (chainId: number) =>
   `goodDollarFaucetLastToppedUtcMs_${chainId}`

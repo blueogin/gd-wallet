@@ -2,16 +2,15 @@
 
 import Image from "next/image"
 import { useMemo } from "react"
-
-import { TokenItemView } from "./TokenItem"
-import { TokenItemViewAlt } from "./TokenItemAlt"
 import { getChainName } from "@/chain/chains"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import slide1 from "@/sections/Login/slider-icons/slide1.svg"
-import { TokenIdentifier } from "@/tokens/types"
+import type { TokenIdentifier } from "@/tokens/types"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
+import { TokenItemView } from "./TokenItem"
+import { TokenItemViewAlt } from "./TokenItemAlt"
 
 export type TokenListProps = {
   selectedChainId?: number

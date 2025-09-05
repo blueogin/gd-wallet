@@ -1,5 +1,5 @@
 // /api/chains/{family}/addresses/{address}/balance
-import { NextRequest } from "next/server"
+import type { NextRequest } from "next/server"
 import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"
 import { tatumConfig } from "@/configServerless"
 import { BalanceSchema } from "../../../../../schemas/schemas"

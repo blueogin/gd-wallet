@@ -1,4 +1,4 @@
-import { type SignClientTypes } from "@walletconnect/types"
+import type { SignClientTypes } from "@walletconnect/types"
 import { proxy, subscribe } from "valtio"
 
 type WalletConnectDialogStatus = "pending" | "accepted" | "rejected"

@@ -3,12 +3,11 @@ import { useCallback } from "react"
 import { BsGearFill, BsXLg } from "react-icons/bs"
 
 import { useTranslation } from "translations"
-
-import { postMessageToReactNative } from "../../../utils/messageReactNative"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { Logo } from "@/components/Typo/Logo"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
+import { postMessageToReactNative } from "../../../utils/messageReactNative"
 
 type Props = {
   returnToDelta: () => void

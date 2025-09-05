@@ -4,8 +4,6 @@ import { close } from "@sentry/nextjs"
 import { useCallback } from "react"
 
 import { useTranslation } from "translations"
-
-import styles from "../OptionsView.module.css"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ToolbarButton } from "@/components/Form/Button/Button"
@@ -22,6 +20,7 @@ import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+import styles from "../OptionsView.module.css"
 
 export default function OptionsMenu() {
   const { locale, translations } = useTranslation()

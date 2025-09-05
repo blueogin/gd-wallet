@@ -5,10 +5,10 @@ import {
   type WalletName,
   WalletReadyState,
 } from "@solana/wallet-adapter-base"
-import { PublicKey, TransactionVersion } from "@solana/web3.js"
-import { Address, getTransactionDecoder } from "gill"
+import { PublicKey, type TransactionVersion } from "@solana/web3.js"
+import { type Address, getTransactionDecoder } from "gill"
 
-import { SVMSigner } from "@/login"
+import type { SVMSigner } from "@/login"
 
 const walletName = "NewGoodWallet" as WalletName<"NewGoodWallet">
 export class SolanaWallet

@@ -1,4 +1,4 @@
-import { BigNumberish, FixedNumber } from "ethers/utils"
+import { type BigNumberish, FixedNumber } from "ethers/utils"
 
 import { parseAmount } from "ethers-utils"
 

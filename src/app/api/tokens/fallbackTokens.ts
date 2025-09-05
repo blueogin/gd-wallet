@@ -18,7 +18,7 @@ import {
   ZERO_ADDRESS,
 } from "@/ethers-utils"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
-import { TokenInfo } from "@/tokens/types"
+import type { TokenInfo } from "@/tokens/types"
 
 type ChainId = number
 type Address = string

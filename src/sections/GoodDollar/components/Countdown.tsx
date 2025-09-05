@@ -1,5 +1,6 @@
 import { useIntervalEffect } from "@react-hookz/web"
-import React, { useState } from "react"
+import type React from "react"
+import { useState } from "react"
 
 import { zeroPad } from "@/components/Utils/format"
 

@@ -4,11 +4,11 @@ import {
   bitcoin as bitcoinParams,
   testnet as testnetParams,
 } from "bitcoinjs-lib/src/networks"
-import { ValidateSigFunction } from "bitcoinjs-lib/src/psbt"
+import type { ValidateSigFunction } from "bitcoinjs-lib/src/psbt"
 import ECPairFactory from "ecpair"
-import { TransactionLike, ethers } from "ethers"
+import { ethers, type TransactionLike } from "ethers"
 
-import { ISignerSession } from "../types"
+import type { ISignerSession } from "../types"
 import { dogeNetwork, dogeTestNetwork } from "./bitcoinNetworks"
 
 const MPC_APP_DOMAIN = "https://mpc.gooddollar.xyz"

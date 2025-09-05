@@ -2,9 +2,8 @@
 
 import { useEffect } from "react"
 import { proxy, subscribe, useSnapshot } from "valtio"
-
-import styles from "./SendConfirmDialog.module.css"
 import { SecondaryButton } from "@/components/Form/Button/Button"
+import styles from "./SendConfirmDialog.module.css"
 
 export const sendDialogStore = proxy<{
   status: "pending" | "accepted" | "rejected"

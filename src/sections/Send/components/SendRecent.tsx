@@ -2,19 +2,18 @@ import { useEffect, useMemo } from "react"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
-
-import styles from "../SendView.module.css"
-import { useSelectedTokens } from "../hooks/transaction"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { truncateString } from "@/components/Utils/format"
-import { Tx } from "@/hooks/useLedger/types"
+import type { Tx } from "@/hooks/useLedger/types"
 import { useSessionContext } from "@/login"
 import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+import { useSelectedTokens } from "../hooks/transaction"
+import styles from "../SendView.module.css"
 
 export const SendRecent = (props: {
   onSelectAddress: (address: string) => void

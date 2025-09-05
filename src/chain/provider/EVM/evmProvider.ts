@@ -1,17 +1,16 @@
 import { isAddress } from "ethers/address"
 import type { FixedNumber } from "ethers/utils"
-
-import * as alchemy from "../EVM/alchemy"
-import * as multicall from "../EVM/multicall"
-import type { EVMProvider } from "./types"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
 import { ETHEREUM_CHAIN_ID } from "@/chain/chain-ids"
 import { EVM_FAMILY } from "@/chain/types"
 import { config } from "@/config"
 import { getProvider, parseAmount, parseAmountBytes } from "@/ethers-utils"
-import { Tx } from "@/hooks/useLedger/types"
+import type { Tx } from "@/hooks/useLedger/types"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
+import * as alchemy from "../EVM/alchemy"
+import * as multicall from "../EVM/multicall"
+import type { EVMProvider } from "./types"
 
 const alchemySupportedChainIds = config.alchemyConfig.chainIds as number[]
 

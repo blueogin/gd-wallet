@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react"
-import { ChangeEventHandler } from "react"
+import { type ChangeEventHandler, useEffect, useRef, useState } from "react"
 import { BsCheckCircleFill, BsXCircleFill } from "react-icons/bs"
 
 export type InputProps = {

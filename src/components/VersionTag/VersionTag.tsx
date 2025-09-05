@@ -1,6 +1,6 @@
+import Typography from "@/ui/typography/Typography"
 import packageJson from "../../../package.json"
 import styles from "./VersionTag.module.css"
-import Typography from "@/ui/typography/Typography"
 
 export default function VersionTag() {
   return (

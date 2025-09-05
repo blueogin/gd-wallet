@@ -1,4 +1,4 @@
-import { Commitment, Signature, SolanaClient } from "gill"
+import type { Commitment, Signature, SolanaClient } from "gill"
 
 export async function confirmTransaction(
   client: SolanaClient,

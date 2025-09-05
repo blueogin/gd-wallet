@@ -1,13 +1,12 @@
 import { isAddress } from "ethers/address"
 
 import { isNativeToken } from "ethers-utils/utils"
-
-import { NormalizedAddressMap } from "./NormalizedAddressMap"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
-import { ChainFamily } from "@/chain/types"
+import type { ChainFamily } from "@/chain/types"
 import { BITCOIN_NATIVE_ADDRESS, DOGE_NATIVE_ADDRESS } from "@/ethers-utils"
 import type { BaseTokenIdentifier, ByChain } from "@/tokens/types"
 import { isEqual as isEqualTokens } from "@/tokens/utils"
+import { NormalizedAddressMap } from "./NormalizedAddressMap"
 
 type ChainId = number
 type Address = string

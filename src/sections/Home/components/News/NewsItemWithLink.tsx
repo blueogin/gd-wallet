@@ -1,11 +1,10 @@
 "use client"
 
 import Link from "next/link"
-
-import { NewsItem } from "./NewsItem"
-import { NewsItemType } from "./readNewsListFetcher"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+import { NewsItem } from "./NewsItem"
+import type { NewsItemType } from "./readNewsListFetcher"
 
 export function NewsItemWithLink(props: { newsItem: NewsItemType }) {
   const { newsItem } = props

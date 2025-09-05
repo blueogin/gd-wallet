@@ -1,6 +1,10 @@
 import { useEffect, useMemo } from "react"
-
-import style from "../../SendView.module.css"
+import { formatTokenValue, truncateString } from "@/components/Utils/format"
+import { formatUnits, parseAmount } from "@/ethers-utils"
+import { useCurrency } from "@/stores/currencyStore"
+import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
+import { useTranslation } from "@/translations"
+import Typography from "@/ui/typography/Typography"
 import {
   useBroadcastOptions,
   useGasCosts,
@@ -10,13 +14,8 @@ import {
 } from "../../hooks/evmTransaction"
 import { useFormSnapshot } from "../../hooks/form"
 import { useSelectedTokens } from "../../hooks/transaction"
-import { DetailsProps } from "./types"
-import { formatTokenValue, truncateString } from "@/components/Utils/format"
-import { formatUnits, parseAmount } from "@/ethers-utils"
-import { useCurrency } from "@/stores/currencyStore"
-import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
-import { useTranslation } from "@/translations"
-import Typography from "@/ui/typography/Typography"
+import style from "../../SendView.module.css"
+import type { DetailsProps } from "./types"
 
 export const EVMDialogDetails = ({
   setSubmitTransaction,

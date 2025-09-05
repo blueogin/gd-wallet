@@ -3,7 +3,11 @@ import { subscribeKey } from "valtio/utils"
 
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
-import { BroadcastRequest, ZERO_ADDRESS, isSameAddress } from "@/ethers-utils"
+import {
+  type BroadcastRequest,
+  isSameAddress,
+  ZERO_ADDRESS,
+} from "@/ethers-utils"
 import { configureContracts, formatG$ } from "@/gooddollar"
 import { identityStore } from "@/gooddollar/stores/identityStore"
 import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"

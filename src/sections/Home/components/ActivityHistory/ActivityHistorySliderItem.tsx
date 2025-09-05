@@ -1,18 +1,16 @@
-import Image from "next/image"
-import React from "react"
-import useSWRImmutable from "swr/immutable"
-
 import { formatUnits } from "ethers-utils"
-
-import { ActivityHistoryItem } from "./ActivityHistoryItem"
+import Image from "next/image"
+import type React from "react"
+import useSWRImmutable from "swr/immutable"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { CopyButtonBW } from "@/components/Form/Button/Button"
 import { Questionmark } from "@/components/Icons"
-import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
+import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import { config } from "@/config"
 import { useCurrency } from "@/stores/currencyStore"
+import type { ActivityHistoryItem } from "./ActivityHistoryItem"
 
 export async function getTransactionGasPrice([txHash, chainId]: [
   string,

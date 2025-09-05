@@ -1,6 +1,6 @@
 "use client"
 
-import { ComponentProps, FC } from "react"
+import type { ComponentProps, FC } from "react"
 import { BsChatTextFill, BsFacebook, BsGoogle } from "react-icons/bs"
 
 import { localeKey, useTranslation } from "translations"

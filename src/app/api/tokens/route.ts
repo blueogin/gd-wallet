@@ -1,7 +1,7 @@
 // /api/tokens
 import type { TokensResponse } from "@lifi/sdk"
 import { NextResponse } from "next/server"
-
+import { AnalyticsEventTypes } from "@/analytics/types"
 import { capture } from "../tracking/amplitude"
 import { dbContext } from "./dbContext"
 import { getTokensFromLiFi } from "./lifiUtils"
@@ -11,7 +11,6 @@ import {
   mutateRemoveUnavailableChains,
 } from "./tokenUtils"
 import type { StorageContext, UpsertTokens } from "./types"
-import { AnalyticsEventTypes } from "@/analytics/types"
 
 export const dynamic = "force-static"
 export const revalidate = 3600 // 1 hour

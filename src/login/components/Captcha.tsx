@@ -1,5 +1,5 @@
 import HCaptcha from "@hcaptcha/react-hcaptcha"
-import { FC, Fragment, useCallback, useEffect, useRef } from "react"
+import { type FC, Fragment, useCallback, useEffect, useRef } from "react"
 
 import { usePromise } from "@/hooks/utils"
 

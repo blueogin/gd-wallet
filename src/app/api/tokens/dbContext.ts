@@ -1,9 +1,8 @@
 import { inArray, sql } from "drizzle-orm"
-
-import { tokensTable } from "../database/schema"
-import { SelectTokens, StorageContext, UpsertTokens } from "./types"
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { tokensDBConfig } from "@/configServerless"
+import { tokensTable } from "../database/schema"
+import type { SelectTokens, StorageContext, UpsertTokens } from "./types"
 
 let dbInstance:
   | ReturnType<typeof import("drizzle-orm/neon-http").drizzle>

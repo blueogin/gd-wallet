@@ -1,10 +1,8 @@
-import { FixedNumber } from "ethers"
-import { flatmap, sorted } from "itertools"
-
+import type { FixedNumber } from "ethers"
 import { parseAmount } from "ethers-utils/utils"
-
-import { isEqual, toByChain } from "../utils"
+import { flatmap, sorted } from "itertools"
 import type { BalancesByChain, Prices, TokenBalance } from "@/tokens/types"
+import { isEqual, toByChain } from "../utils"
 
 type ChainId = number
 type Address = string

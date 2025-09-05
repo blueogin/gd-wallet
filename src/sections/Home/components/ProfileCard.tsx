@@ -4,18 +4,17 @@ import Image from "next/image"
 import { useEffect, useState } from "react"
 import { BsCheckLg, BsCopy } from "react-icons/bs"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
-
-import { ChainSelectorSliderRow } from "./ActivityHistory/ChainSelectorSliderRow"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { AVAILABLE_CHAINS, AVAILABLE_CHAINS_IDS } from "@/chain/chains"
-import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import copyButtonStyle from "@/components/copy-button/CopyButton.module.css"
+import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { useSessionContext } from "@/login"
-import { CurrencyCode, useCurrency } from "@/stores/currencyStore"
+import { type CurrencyCode, useCurrency } from "@/stores/currencyStore"
 import { useTranslation } from "@/translations"
 import { createNotification } from "@/ui/notifications/notificationStore"
 import { getCachedProfileImage } from "@/utils/getCachedProfileImage"
+import { ChainSelectorSliderRow } from "./ActivityHistory/ChainSelectorSliderRow"
 
 type ProfileCardProps = {
   userName?: string

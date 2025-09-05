@@ -1,6 +1,6 @@
 import { Interface } from "ethers/abi"
 
-import { BroadcastRequest } from "./types"
+import type { BroadcastRequest } from "./types"
 
 const ERC20_ABI = [
   // Read-Only Functions

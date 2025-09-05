@@ -1,4 +1,4 @@
-import { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
+import type { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,

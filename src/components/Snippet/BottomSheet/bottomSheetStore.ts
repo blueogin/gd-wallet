@@ -1,6 +1,6 @@
 import { proxy, useSnapshot } from "valtio"
 
-import { BottomSheetProps } from "@/components/Snippet/BottomSheet/BottomSheet"
+import type { BottomSheetProps } from "@/components/Snippet/BottomSheet/BottomSheet"
 
 export type BottomSheetLayoutProps = Pick<
   BottomSheetProps,

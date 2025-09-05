@@ -2,14 +2,13 @@
 
 import { useCallback } from "react"
 import { useSnapshot } from "valtio"
-
-import { type Balances } from "./fetchers/balances"
+import { sessionState } from "@/login/context/SessionContext/storage"
+import type { Prices, Tokens } from "@/tokens/types"
+import type { Balances } from "./fetchers/balances"
 import { amountsStore, refreshAmounts } from "./stores/amountsStore"
 import { balancesStore } from "./stores/balancesStore"
 import { pricesStore } from "./stores/pricesStore"
 import { tokensStore } from "./stores/tokensStore"
-import { sessionState } from "@/login/context/SessionContext/storage"
-import type { Prices, Tokens } from "@/tokens/types"
 
 export function useTokenBalances(): {
   isLoading: boolean

@@ -5,12 +5,11 @@ import Link from "next/link"
 import { useEffect } from "react"
 
 import { useTranslation } from "translations"
-
+import { useSessionContext } from "@/login"
 import { formatValue } from "../Utils/format"
 import GoodDollarRain from "./GoodDollarRain.png"
 import GoodDollarStack from "./GoodDollarStack.png"
 import styles from "./styles.module.css"
-import { useSessionContext } from "@/login"
 
 type WelcomeRewardsProps = {
   rewardAmount: number

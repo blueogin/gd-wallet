@@ -1,15 +1,18 @@
-import { AggregateLoginParams, SingleLoginParams } from "@toruslabs/customauth"
+import type {
+  AggregateLoginParams,
+  SingleLoginParams,
+} from "@toruslabs/customauth"
 import { useCallback } from "react"
 
 import { getMPCSession } from "../adapters/mpc"
 import { getPrivateKeySession } from "../adapters/privatekey"
 import {
-  TorusNetwork,
   getTorusSession,
+  type TorusNetwork,
   torusAggregateLogin,
   torusLogin,
 } from "../torus"
-import { ISignerSession } from "../types"
+import type { ISignerSession } from "../types"
 import { useSessionContext } from "./context"
 
 export const usePKeyLogin = (

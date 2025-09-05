@@ -1,4 +1,4 @@
-import { tokensTable } from "../database/schema"
+import type { tokensTable } from "../database/schema"
 
 export type UpsertToken = typeof tokensTable.$inferInsert
 export type UpsertTokens = { [chainId: string]: Array<UpsertToken> }

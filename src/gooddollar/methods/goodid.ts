@@ -1,6 +1,6 @@
+import type { EVMSigner } from "@/login"
 import { getGoodIDUrl } from "../config"
 import { fetchJson, g$Api } from "../utils"
-import { type EVMSigner } from "@/login"
 
 const FV_IDENTIFIER_MSG2 = (address: string) => {
   return `Sign this message to request verifying your account ${address} and to create your own secret unique identifier for your anonymized record.

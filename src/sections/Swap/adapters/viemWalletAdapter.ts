@@ -1,12 +1,12 @@
-import {
-  type TransactionRequest,
-  type TypedDataDomain,
-  type TypedDataField,
+import type {
+  TransactionRequest,
+  TypedDataDomain,
+  TypedDataField,
 } from "ethers"
-import { type Hex, type TransactionSerializable } from "viem"
+import type { Hex, TransactionSerializable } from "viem"
 import { toAccount } from "viem/accounts"
 
-import { EVMSigner } from "@/login/types"
+import type { EVMSigner } from "@/login/types"
 
 /** Copied from ThirdWeb's sdk
  * https://github.com/thirdweb-dev/js/blob/main/packages/thirdweb/src/adapters/ethers6.ts#L496

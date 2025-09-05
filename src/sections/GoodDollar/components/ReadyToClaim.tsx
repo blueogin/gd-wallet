@@ -2,11 +2,10 @@ import { useState } from "react"
 import { BsExclamationTriangleFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"
-
-import { EligibleClaimWithGas, formatOptions } from "../GoodDollarView"
 import { getChainName } from "@/chain/chains"
 import { formatValue } from "@/components/Utils/format"
 import Drawer from "@/ui/drawer/Drawer"
+import { type EligibleClaimWithGas, formatOptions } from "../GoodDollarView"
 
 type ReadyToClaimProps = {
   claimableAmounts: EligibleClaimWithGas[]

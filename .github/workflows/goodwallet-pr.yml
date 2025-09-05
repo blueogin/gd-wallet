@@ -33,15 +33,10 @@ jobs:
         with:
           cmd: install
 
-      - name: Run Lint
+      - name: Run Biome Check
         uses: borales/actions-yarn@v5
         with:
-          cmd: lint:check
-
-      - name: Run formatting
-        uses: borales/actions-yarn@v5
-        with: 
-          cmd: format:check
+          cmd: biome:verify:all
 
       - name: Run Build
         id: build_step

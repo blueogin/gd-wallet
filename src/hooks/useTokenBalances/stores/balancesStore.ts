@@ -1,7 +1,7 @@
 import { proxy, subscribe } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
-import { Balances, getBalances } from "../fetchers/balances"
+import { type Balances, getBalances } from "../fetchers/balances"
 import { amountsStore } from "./amountsStore"
 import { pricesStore } from "./pricesStore"
 

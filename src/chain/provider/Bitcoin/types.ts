@@ -1,11 +1,11 @@
 import type * as bitcoin from "bitcoinjs-lib"
-import { z } from "zod"
+import type { z } from "zod"
 
-import { BalanceSchema } from "@/app/api/schemas/schemas"
+import type { BalanceSchema } from "@/app/api/schemas/schemas"
 import {
   BITCOIN_FAMILY,
   BITCOIN_TESTNET_FAMILY,
-  ChainProvider,
+  type ChainProvider,
   DOGE_FAMILY,
   DOGE_TESTNET_FAMILY,
 } from "@/chain/types"
