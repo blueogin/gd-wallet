@@ -1,11 +1,12 @@
 "use client"
 
-import { CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { useCallback, useEffect, useMemo, useState } from "react"
-import { useTranslation } from "translations"
 import { useSnapshot } from "valtio"
+
+import { CELO_ADDRESS, ZERO_ADDRESS } from "ethers-utils"
+import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import {
@@ -28,6 +29,7 @@ import { useSessionContext } from "@/login"
 import slide3 from "@/sections/Login/slider-icons/slide3.svg"
 import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import Typography from "@/ui/typography/Typography"
+
 import { ActivityHistoryItem } from "./ActivityHistoryItem"
 import { SliderItem } from "./ActivityHistorySliderItem"
 import { ChainSelectorSliderRow } from "./ChainSelectorSliderRow"

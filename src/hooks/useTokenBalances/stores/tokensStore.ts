@@ -1,5 +1,7 @@
 import { proxy } from "valtio"
+
 import type { Tokens } from "@/tokens/types"
+
 import { getTokens } from "../fetchers/tokens"
 
 const TOKENS_REFRESH_INTERVAL_MS = 1000 * 60 * 60

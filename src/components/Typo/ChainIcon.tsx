@@ -1,4 +1,5 @@
 import Image from "next/image"
+
 import {
   BASE_CHAIN_ID,
   BITCOIN_CHAIN_ID,
@@ -17,6 +18,7 @@ import {
   SOLANA_DEVNET_CHAIN_ID,
   XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
+
 import AllIcon from "../Icons/networks/all.svg"
 import BaseIcon from "../Icons/networks/base.svg"
 import Bitcoin from "../Icons/networks/bitcoin.svg"

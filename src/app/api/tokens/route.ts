@@ -1,7 +1,10 @@
 // /api/tokens
-import type { TokensResponse } from "@lifi/sdk"
+
 import { NextResponse } from "next/server"
+import type { TokensResponse } from "@lifi/sdk"
+
 import { AnalyticsEventTypes } from "@/analytics/types"
+
 import { capture } from "../tracking/amplitude"
 import { dbContext } from "./dbContext"
 import { getTokensFromLiFi } from "./lifiUtils"

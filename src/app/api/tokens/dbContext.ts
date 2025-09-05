@@ -1,6 +1,8 @@
 import { inArray, sql } from "drizzle-orm"
+
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { tokensDBConfig } from "@/configServerless"
+
 import { tokensTable } from "../database/schema"
 import type { SelectTokens, StorageContext, UpsertTokens } from "./types"
 

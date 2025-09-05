@@ -1,9 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import { useEffect, useState } from "react"
+import Image from "next/image"
 import { BsCheckLg, BsCopy } from "react-icons/bs"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
+
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { AVAILABLE_CHAINS, AVAILABLE_CHAINS_IDS } from "@/chain/chains"
@@ -14,6 +15,7 @@ import { type CurrencyCode, useCurrency } from "@/stores/currencyStore"
 import { useTranslation } from "@/translations"
 import { createNotification } from "@/ui/notifications/notificationStore"
 import { getCachedProfileImage } from "@/utils/getCachedProfileImage"
+
 import { ChainSelectorSliderRow } from "./ActivityHistory/ChainSelectorSliderRow"
 
 type ProfileCardProps = {

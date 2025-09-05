@@ -1,5 +1,5 @@
-import Image from "next/image"
 import type { JSX } from "react"
+import Image from "next/image"
 
 import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"

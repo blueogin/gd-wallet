@@ -1,12 +1,13 @@
 "use client"
 
-import { useMountEffect } from "@react-hookz/web"
-import { useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useEffect } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useMountEffect } from "@react-hookz/web"
 
 import type { SupportedLocales } from "translations"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
+
 import { useLocaleFromQueryParams } from "./useLocaleFromQueryParams"
 
 const defaultLocale: SupportedLocales = "en"

@@ -2,8 +2,10 @@
 
 import { useCallback } from "react"
 import { useSnapshot } from "valtio"
+
 import { sessionState } from "@/login/context/SessionContext/storage"
 import type { Prices, Tokens } from "@/tokens/types"
+
 import type { Balances } from "./fetchers/balances"
 import { amountsStore, refreshAmounts } from "./stores/amountsStore"
 import { balancesStore } from "./stores/balancesStore"

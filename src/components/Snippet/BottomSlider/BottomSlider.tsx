@@ -1,5 +1,5 @@
-import Image from "next/image"
 import { useEffect, useState } from "react"
+import Image from "next/image"
 
 import BarIcon from "../../Icons/bar.svg"
 import styles from "./BottomSlider.module.css"

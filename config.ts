@@ -1,7 +1,6 @@
 import type { GasFeeOverrides, RpcUrls } from "ethers-utils"
 import { setCustomRpcUrls, setGasFeeOverrides } from "ethers-utils/config"
 import type { ClaimConfig } from "gooddollar"
-
 import {
   BASE_CHAIN_ID,
   BITCOIN_CHAIN_ID,

@@ -5,8 +5,10 @@ import { derivePath, getPublicKey } from "ed25519-hd-key"
 import { Wallet } from "ethers/wallet"
 import { createKeyPairSignerFromBytes } from "gill"
 import HDKey from "hdkey"
+
 import { config } from "@/config"
 import { DerivationPaths } from "@/utils/derivationPaths"
+
 import type { ISigner, ISignerSession } from "../types"
 import { dogeNetwork, dogeTestNetwork } from "./bitcoinNetworks"
 

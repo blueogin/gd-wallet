@@ -13,9 +13,11 @@ import {
   polygon,
   xdc,
 } from "viem/chains"
+
 import { config } from "@/config"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import type { ISigner } from "@/login/types"
+
 import { SolanaWallet } from "./adapters/solanaWalletAdapter"
 import { getViemAccount } from "./adapters/viemWalletAdapter"
 

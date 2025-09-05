@@ -1,4 +1,5 @@
 import { config } from "@/config"
+
 import {
   BASE_CHAIN_ID,
   BITCOIN_CHAIN_ID,

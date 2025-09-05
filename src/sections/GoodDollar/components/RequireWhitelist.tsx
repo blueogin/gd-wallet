@@ -1,7 +1,6 @@
 import Link from "next/link"
 
 import { useTranslation } from "translations"
-
 import { PrimaryButton } from "@/components/Form/Button/Button"
 
 type RequireWhitelistProps = {

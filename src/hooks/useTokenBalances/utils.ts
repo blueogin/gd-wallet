@@ -6,6 +6,7 @@ import type { ChainFamily } from "@/chain/types"
 import { BITCOIN_NATIVE_ADDRESS, DOGE_NATIVE_ADDRESS } from "@/ethers-utils"
 import type { BaseTokenIdentifier, ByChain } from "@/tokens/types"
 import { isEqual as isEqualTokens } from "@/tokens/utils"
+
 import { NormalizedAddressMap } from "./NormalizedAddressMap"
 
 type ChainId = number

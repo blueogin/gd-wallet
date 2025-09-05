@@ -1,10 +1,9 @@
 "use client"
 
-import { useRouter } from "next/navigation"
 import { useEffect } from "react"
+import { useRouter } from "next/navigation"
 
 import { useTranslation } from "translations"
-
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 
 export default function Page() {

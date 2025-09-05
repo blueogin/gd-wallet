@@ -1,4 +1,5 @@
 import Typography from "@/ui/typography/Typography"
+
 import styles from "./WalletConnectDialog.module.css"
 
 export type Props = {

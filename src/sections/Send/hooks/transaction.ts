@@ -1,7 +1,8 @@
-import { parseUnits } from "ethers/utils"
 import { useEffect } from "react"
+import { parseUnits } from "ethers/utils"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
+
 import { getChainProvider } from "@/chain/provider/provider"
 import {
   BITCOIN_FAMILY,
@@ -21,6 +22,7 @@ import {
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import type { TokenIdentifier } from "@/tokens/types"
+
 import {
   DEFAULT_ERC20_GAS_LIMIT,
   DEFAULT_NATIVE_GAS_LIMIT,

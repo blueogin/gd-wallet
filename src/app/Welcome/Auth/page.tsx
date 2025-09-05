@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation"
 
 import { localeKey } from "translations"
-
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"

@@ -1,7 +1,9 @@
 "use client"
 
 import type React from "react"
+
 import Typography from "@/ui/typography/Typography"
+
 import styles from "./PillButton.module.css"
 
 export default function PillButton(props: {

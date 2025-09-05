@@ -8,10 +8,12 @@ import {
   setUserId,
   track,
 } from "@amplitude/analytics-browser"
+
 import { config } from "@/config"
 import type { Balances } from "@/hooks/useTokenBalances/fetchers/balances"
 import type { Addresses } from "@/login"
 import type { Tokens } from "@/tokens/types"
+
 import type { AnalyticsEvent } from "./types"
 
 const amplitudeApiKey = config.amplitudeConfig.apiKey

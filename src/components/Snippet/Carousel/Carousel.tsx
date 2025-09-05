@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import { type MouseEvent, useCallback } from "react"
+import Image from "next/image"
 
 export type CarouselItem<T = unknown> = {
   image: string

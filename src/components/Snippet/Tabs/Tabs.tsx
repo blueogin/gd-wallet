@@ -4,7 +4,6 @@ import type { PropsWithChildren, ReactElement } from "react"
 import { Children, useMemo, useState } from "react"
 
 import { useTranslation } from "translations"
-
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { contentSizes } from "@/ui/global-styles"

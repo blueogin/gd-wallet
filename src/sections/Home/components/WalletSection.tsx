@@ -1,12 +1,13 @@
 "use client"
 
-import { useDebouncedEffect } from "@react-hookz/web"
-import { setUser } from "@sentry/nextjs"
+import { type RefObject, useEffect, useRef } from "react"
 import Link from "next/link"
 import { useSelectedLayoutSegment } from "next/navigation"
-import { type RefObject, useEffect, useRef } from "react"
-import { useTranslation } from "translations"
+import { useDebouncedEffect } from "@react-hookz/web"
+import { setUser } from "@sentry/nextjs"
 import { useSnapshot } from "valtio"
+
+import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import {
@@ -29,6 +30,7 @@ import { pwaVersionStore } from "@/stores/versioningStore"
 import { isDeltaMobile, isPasskeyEnabled } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 import { isPwa } from "@/utils/pwa"
+
 import { Menu } from "./Menu"
 import { ProfileCard } from "./ProfileCard"
 import styles from "./WalletSection.module.css"

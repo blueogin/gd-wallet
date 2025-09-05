@@ -78,7 +78,38 @@
   "assist": {
     "actions": {
       "source": {
-        "organizeImports": "on"
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              ["react", "react/**"],
+              ["next", "next/**"],
+              [
+                ":PACKAGE:",
+                ":NODE:",
+                "!translations",
+                "!translations/**",
+                "!ethers-utils",
+                "!ethers-utils/**",
+                "!gooddollar",
+                "!gooddollar/**"
+              ],
+              ":BLANK_LINE:",
+              [
+                "translations",
+                "translations/**",
+                "ethers-utils",
+                "ethers-utils/**",
+                "gooddollar",
+                "gooddollar/**"
+              ],
+              [":ALIAS:"],
+              ":BLANK_LINE:",
+              ":PATH:",
+              ":BLANK_LINE:"
+            ]
+          }
+        }
       }
     }
   }

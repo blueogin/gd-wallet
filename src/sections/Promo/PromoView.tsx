@@ -1,11 +1,11 @@
 "use client"
 
-import { useWindowSize } from "@react-hookz/web"
 import { useEffect } from "react"
+import { useWindowSize } from "@react-hookz/web"
 import { BsXLg } from "react-icons/bs"
-import { useTranslation } from "translations"
 import { useSnapshot } from "valtio"
 
+import { useTranslation } from "translations"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import WelcomeRewards from "@/components/WelcomeRewards/WelcomeRewards"

@@ -1,9 +1,8 @@
 "use client"
 
-import type { Route } from "@lifi/sdk"
-import { formatUnits } from "ethers-utils"
-import Image from "next/image"
 import React, { useState } from "react"
+import Image from "next/image"
+import type { Route } from "@lifi/sdk"
 import {
   BsArrowDownCircle,
   BsArrowRight,
@@ -12,11 +11,14 @@ import {
   BsClock,
   BsFuelPump,
 } from "react-icons/bs"
+
+import { formatUnits } from "ethers-utils"
 import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
 import { formatValue } from "@/components/Utils/format"
 import { useCurrency } from "@/stores/currencyStore"
 import Typography from "@/ui/typography/Typography"
+
 import styles from "./RouteBox.module.css"
 
 export const RouteBox = (props: {

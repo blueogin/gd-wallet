@@ -1,17 +1,19 @@
 "use client"
 
+import { useEffect, useMemo, useState } from "react"
+import Image from "next/image"
 import { useDebouncedEffect } from "@react-hookz/web"
 import { formatUnits, parseUnits } from "ethers"
-import Image from "next/image"
-import { useEffect, useMemo, useState } from "react"
 import { BsXCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
+
 import { Questionmark } from "@/components/Icons"
 import { formatTokenValue } from "@/components/Utils/format"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useCurrency } from "@/stores/currencyStore"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
+
 import { swapState, updateSwapAmount } from "../../swapStore"
 import styles from "./AmountInputBox.module.css"
 

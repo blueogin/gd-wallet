@@ -2,9 +2,11 @@ import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 
 import "./global.css"
+
 import { Dialog } from "@/ui/dialog/Dialog.tsx"
 import { colors, contentSizes } from "@/ui/global-styles.ts"
 import { Notifications } from "@/ui/notifications/Notifications.tsx"
+
 import { PreloadResources } from "./preload-resources.tsx"
 
 const inter = Inter({

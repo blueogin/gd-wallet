@@ -6,6 +6,7 @@ import { useTranslation } from "translations"
 import { formatValue } from "@/components/Utils/format"
 import type { User } from "@/gooddollar/stores/inviteStore"
 import Typography from "@/ui/typography/Typography"
+
 import styles from "../InviteView.module.css"
 
 export default function TotalEarnedBox(props: { user: User }) {

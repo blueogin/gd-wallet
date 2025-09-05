@@ -9,6 +9,7 @@ import {
 import { useTranslation } from "translations"
 import { truncateString } from "@/components/Utils/format"
 import Typography from "@/ui/typography/Typography"
+
 import styles from "../InviteView.module.css"
 
 export default function InviteesListBox(props: {

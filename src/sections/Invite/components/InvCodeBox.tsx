@@ -1,15 +1,16 @@
 "use client"
 
-import { useDebouncedEffect } from "@react-hookz/web"
-import Link from "next/link"
 import { useEffect, useState } from "react"
+import Link from "next/link"
+import { useDebouncedEffect } from "@react-hookz/web"
 import {
   BsArrowRepeat,
   BsCheckCircleFill,
   BsExclamationCircleFill,
 } from "react-icons/bs"
-import { useTranslation } from "translations"
 import { useSnapshot } from "valtio"
+
+import { useTranslation } from "translations"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { isSameAddress, ZERO_ADDRESS } from "@/ethers-utils"
 import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
@@ -17,6 +18,7 @@ import type { User } from "@/gooddollar/stores/inviteStore"
 import { useSessionContext } from "@/login"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+
 import styles from "../InviteView.module.css"
 
 export default function InvCodeBox(props: {

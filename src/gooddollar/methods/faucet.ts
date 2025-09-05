@@ -1,6 +1,7 @@
 import Faucet from "@gooddollar/goodprotocol/artifacts/abis/Faucet.min.json"
 import { Contract } from "ethers"
 import { MulticallWrapper } from "ethers-multicall-provider"
+
 import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
@@ -10,6 +11,7 @@ import {
   sendTx,
 } from "@/ethers-utils"
 import type { EVMSigner } from "@/login/types"
+
 import { configureContracts } from "../config"
 import { getG$ContractAddress } from "../contracts/pool"
 import { getTx } from "../stores/utils"

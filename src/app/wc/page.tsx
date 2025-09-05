@@ -1,8 +1,8 @@
 "use client"
 
-import { useMountEffect } from "@react-hookz/web"
-import { useRouter, useSearchParams } from "next/navigation"
 import { Suspense, useEffect } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useMountEffect } from "@react-hookz/web"
 
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { INITIALIZE_WALLET_CONNECT_KEY } from "@/sections/WalletConnect/store/walletConnectStore"

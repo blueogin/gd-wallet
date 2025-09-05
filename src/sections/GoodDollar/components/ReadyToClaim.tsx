@@ -5,6 +5,7 @@ import { useTranslation } from "translations"
 import { getChainName } from "@/chain/chains"
 import { formatValue } from "@/components/Utils/format"
 import Drawer from "@/ui/drawer/Drawer"
+
 import { type EligibleClaimWithGas, formatOptions } from "../GoodDollarView"
 
 type ReadyToClaimProps = {

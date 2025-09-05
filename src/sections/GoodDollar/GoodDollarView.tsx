@@ -1,8 +1,12 @@
 "use client"
 
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { Player } from "@lottiefiles/react-lottie-player"
 import { useTimeoutEffect } from "@react-hookz/web"
 import { formatUnits, parseUnits } from "ethers"
+import useSWRImmutable from "swr/immutable"
+import { useSnapshot } from "valtio"
+
 import {
   type BroadcastOptions,
   type BroadcastRequest,
@@ -12,10 +16,7 @@ import {
 } from "ethers-utils"
 import { generateGoodIDLink, syncWhitelist } from "gooddollar"
 import { getG$ContractAddress } from "gooddollar/contracts/pool"
-import { useCallback, useEffect, useMemo, useState } from "react"
-import useSWRImmutable from "swr/immutable"
 import { useTranslation } from "translations"
-import { useSnapshot } from "valtio"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
@@ -48,6 +49,7 @@ import { openDialog } from "@/ui/dialog/dialogStore"
 import { useNotifications } from "@/ui/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 import { isEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
+
 import { ClaimButton } from "./components/ClaimButton"
 import { Claimed } from "./components/Claimed"
 import { ClaimFooter } from "./components/ClaimFooter"

@@ -1,10 +1,11 @@
 "use client"
 
-import { useDebouncedEffect } from "@react-hookz/web"
-import Image from "next/image"
 import type React from "react"
 import { useCallback, useMemo, useRef, useState } from "react"
+import Image from "next/image"
+import { useDebouncedEffect } from "@react-hookz/web"
 import { BsCheckLg, BsSearch, BsXCircleFill } from "react-icons/bs"
+
 import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
@@ -16,6 +17,7 @@ import type { TokenIdentifier, TokenInfo } from "@/tokens/types"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+
 import styles from "./TokensDrawer.module.css"
 
 export const TokensDrawer = (props: {

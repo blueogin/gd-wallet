@@ -1,8 +1,10 @@
-import { getSdkError } from "@walletconnect/utils"
 import { useCallback, useState } from "react"
-import { useTranslation } from "translations"
+import { getSdkError } from "@walletconnect/utils"
 import { useSnapshot } from "valtio"
+
+import { useTranslation } from "translations"
 import Typography from "@/ui/typography/Typography"
+
 import { walletConnectState } from "../../store/walletConnectStore"
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import { getIcon } from "../WalletConnectDialog/utils"

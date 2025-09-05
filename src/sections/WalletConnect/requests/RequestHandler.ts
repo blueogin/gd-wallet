@@ -7,12 +7,14 @@ import {
   getSdkError,
   populateAuthPayload,
 } from "@walletconnect/utils"
+
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import type { ISigner } from "@/login/types"
 import { getCloseAfterWCAction } from "@/utils/reownAppKitWrapper"
+
 import { EIP155_CHAINS, EIP155_SIGNING_METHODS } from "../data/EIP155Data"
 import { SOLANA_CHAINS, SOLANA_SIGNING_METHODS } from "../data/SolanaData"
 import { openWalletConnectDialog } from "../store/walletConnectDialogStore"

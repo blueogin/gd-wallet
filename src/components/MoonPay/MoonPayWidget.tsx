@@ -1,7 +1,7 @@
-import { MoonPayProvider } from "@moonpay/moonpay-react"
+import { useMemo } from "react"
 import dynamic from "next/dynamic"
 import { useRouter } from "next/navigation"
-import { useMemo } from "react"
+import { MoonPayProvider } from "@moonpay/moonpay-react"
 
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"

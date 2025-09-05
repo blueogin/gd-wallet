@@ -1,5 +1,6 @@
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import type { TokenInfo } from "@/tokens/types"
+
 import { NormalizedAddressMap } from "../NormalizedAddressMap"
 
 type ChainId = number

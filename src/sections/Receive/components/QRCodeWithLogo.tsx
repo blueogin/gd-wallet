@@ -1,8 +1,8 @@
 "use client"
 
-import { QRCodeSVG } from "qrcode.react"
 import type React from "react"
 import { useMemo } from "react"
+import { QRCodeSVG } from "qrcode.react"
 
 export type QRCodeWithLogoProps = {
   value: string

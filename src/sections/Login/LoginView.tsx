@@ -1,8 +1,8 @@
 "use client"
 
-import { useLocalStorageValue } from "@react-hookz/web"
-import Link from "next/link"
 import { useMemo, useState } from "react"
+import Link from "next/link"
+import { useLocalStorageValue } from "@react-hookz/web"
 import { BsXLg } from "react-icons/bs"
 
 import { useTranslation } from "translations"
@@ -10,6 +10,7 @@ import { PrimaryButton } from "@/components/Form/Button/Button"
 import { config } from "@/config"
 import { isDeltaMobile } from "@/utils/getClientEnvironment"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+
 import {
   EtoroLogin,
   FacebookLoginButton,

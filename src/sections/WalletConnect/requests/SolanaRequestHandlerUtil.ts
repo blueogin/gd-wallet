@@ -12,7 +12,9 @@ import {
   type SignaturesMap,
   transactionFromBase64,
 } from "gill"
+
 import type { SVMSigner } from "@/login"
+
 import { SOLANA_SIGNING_METHODS } from "../data/SolanaData"
 
 export async function approveSolanaRequest(

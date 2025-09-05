@@ -1,9 +1,11 @@
 "use client"
 
-import Image from "next/image"
 import type { ComponentPropsWithoutRef, FC } from "react"
+import Image from "next/image"
 import { onlyText } from "react-children-utilities"
+
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
+
 import CheckIcon from "../../Icons/check.svg"
 import CopyIcon from "../../Icons/copy.svg"
 import CopyIconBW from "../../Icons/copybw.svg"

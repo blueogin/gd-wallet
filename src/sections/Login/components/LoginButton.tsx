@@ -4,7 +4,6 @@ import type { ComponentProps, FC } from "react"
 import { BsChatTextFill, BsFacebook, BsGoogle } from "react-icons/bs"
 
 import { localeKey, useTranslation } from "translations"
-
 import { PrimaryButton } from "@/components/Form/Button/Button"
 import { config } from "@/config"
 import {

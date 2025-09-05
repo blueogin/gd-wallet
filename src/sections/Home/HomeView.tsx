@@ -1,4 +1,5 @@
 import InstallApp from "@/components/InstallApp/InstallApp"
+
 import { WalletConnectDialog } from "../WalletConnect/components/WalletConnectDialog/WalletConnectDialog"
 import TabSection from "./components/TabSection"
 import WalletSection from "./components/WalletSection"

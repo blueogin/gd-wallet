@@ -1,5 +1,6 @@
 import { useTranslation } from "translations"
 import { formatValue } from "@/components/Utils/format"
+
 import { formatOptions } from "../GoodDollarView"
 
 type DailyClaimStats = {

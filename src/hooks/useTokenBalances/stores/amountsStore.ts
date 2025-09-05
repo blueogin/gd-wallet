@@ -2,10 +2,12 @@ import type { FixedNumber } from "ethers"
 import { imap } from "itertools"
 import { proxy } from "valtio"
 import { proxyMap, subscribeKey } from "valtio/utils"
+
 import { getChainProvider } from "@/chain/provider/provider"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import type { Addresses } from "@/login/types"
 import type { Tokens } from "@/tokens/types"
+
 import type { NormalizedAddressMap } from "../NormalizedAddressMap"
 import { focusStore } from "./focusStore"
 import { tokensStore } from "./tokensStore"

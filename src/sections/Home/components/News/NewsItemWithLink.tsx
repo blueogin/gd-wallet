@@ -1,8 +1,10 @@
 "use client"
 
 import Link from "next/link"
+
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
+
 import { NewsItem } from "./NewsItem"
 import type { NewsItemType } from "./readNewsListFetcher"
 

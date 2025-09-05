@@ -1,17 +1,19 @@
-import { useDebouncedEffect } from "@react-hookz/web"
 import { useEffect, useState } from "react"
+import { useDebouncedEffect } from "@react-hookz/web"
 import {
   BsArrowRepeat,
   BsCheckCircleFill,
   BsExclamationCircleFill,
   BsQrCodeScan,
 } from "react-icons/bs"
+
 import { getChainProvider } from "@/chain/provider/provider"
 import PillButton from "@/components/pill-button/PillButton"
 import QrScanner from "@/components/QrScanner/QrScanner"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+
 import { setToAddress, setToEns, useFormSnapshot } from "../hooks/form"
 import { useSelectedTokens } from "../hooks/transaction"
 import styles from "../SendView.module.css"

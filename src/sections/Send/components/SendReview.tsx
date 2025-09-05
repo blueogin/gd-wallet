@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
 import { getChainProvider } from "@/chain/provider/provider"
@@ -22,6 +23,7 @@ import {
   createNotification,
   updateNotification,
 } from "@/ui/notifications/notificationStore"
+
 import { SendAmount } from "../components/SendAmount"
 import {
   openSendDialog,

@@ -8,6 +8,7 @@ import {
 import { MulticallWrapper } from "ethers-multicall-provider"
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
+
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
@@ -18,6 +19,7 @@ import {
   ZERO_ADDRESS,
 } from "@/ethers-utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
+
 import { configureContracts } from "../config"
 import { getG$ContractAddress } from "../contracts/pool"
 import { errorState, loadingState } from "./utils"

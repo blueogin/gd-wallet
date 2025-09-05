@@ -3,6 +3,7 @@ import { BsCheckCircleFill, BsGlobe } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 import Typography from "@/ui/typography/Typography"
+
 import style from "./SessionsHeader.module.css"
 
 export const SessionsHeader = (props: {

@@ -3,10 +3,12 @@ import { Contract } from "ethers"
 import { MulticallWrapper } from "ethers-multicall-provider"
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
+
 import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import { getProvider } from "@/ethers-utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
+
 import { configureContracts } from "../config"
 import { getG$ContractAddress } from "../contracts/pool"
 import { type ChainId, GOODDOLLAR_NETS } from "../types"

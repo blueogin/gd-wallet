@@ -17,6 +17,7 @@ import { truncateString } from "@/components/Utils/format"
 import { useSessionContext } from "@/login"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+
 import ShareButton from "../../components/share-button/ShareButton"
 import { ChainSelectorSliderRow } from "../Home/components/ActivityHistory/ChainSelectorSliderRow"
 import { QRCodeWithLogo } from "./components/QRCodeWithLogo"

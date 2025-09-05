@@ -1,4 +1,5 @@
 import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
+
 import type { Apps, ClaimConfig, G$Contracts } from "./types"
 
 const g$Config: Partial<ClaimConfig> = {}

@@ -4,6 +4,7 @@ import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomShee
 import { Fallback } from "@/components/Snippet/Fallback"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useTranslation } from "@/translations"
+
 import { SendAmount } from "./components/SendAmount"
 import { SendRecipient } from "./components/SendRecipient"
 import { SendReview } from "./components/SendReview"

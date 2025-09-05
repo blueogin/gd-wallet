@@ -1,5 +1,4 @@
 import { CELO_ADDRESS } from "ethers-utils"
-
 import { CELO_CHAIN_ID, POLYGON_CHAIN_ID } from "@/chain/chain-ids"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 

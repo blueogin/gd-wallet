@@ -1,4 +1,5 @@
 import { formatUnits } from "ethers"
+
 import {
   BITCOIN_CHAIN_ID,
   BITCOIN_TESTNET_CHAIN_ID,
@@ -16,6 +17,7 @@ import {
   DOGE_TESTNET_FAMILY,
 } from "@/chain/types"
 import { BITCOIN_NATIVE_ADDRESS } from "@/ethers-utils"
+
 import { type Tx, TxDirection } from "./types"
 
 const getChainId = (family: SUPPORTED_FAMILIES) => {

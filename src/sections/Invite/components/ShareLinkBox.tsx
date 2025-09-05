@@ -16,6 +16,7 @@ import { sessionState } from "@/login/context/SessionContext/storage"
 import GradBox from "@/ui/grad-box/GradBox"
 import { createNotification } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
+
 import styles from "../InviteView.module.css"
 
 export default function ShareLinkBox(props: {

@@ -1,5 +1,6 @@
 // /api/chains/{family}/addresses/{address}/history
 import { type NextRequest, NextResponse } from "next/server"
+
 import { throwIfQueryParamIsNull } from "@/app/api/utils/throwIfQueryParamIsNull"
 import {
   BITCOIN_FAMILY,
@@ -10,6 +11,7 @@ import {
   EVM_FAMILY,
   isSupportedFamily,
 } from "@/chain/types"
+
 import { getEVMHistory } from "./evmHistory"
 import { getUTXOHistory } from "./utxoHistory"
 

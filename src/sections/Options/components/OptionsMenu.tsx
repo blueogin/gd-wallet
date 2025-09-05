@@ -1,7 +1,7 @@
 "use client"
 
-import { close } from "@sentry/nextjs"
 import { useCallback } from "react"
+import { close } from "@sentry/nextjs"
 
 import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
@@ -20,6 +20,7 @@ import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
 import { useSessionContext } from "@/login"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
+
 import styles from "../OptionsView.module.css"
 
 export default function OptionsMenu() {

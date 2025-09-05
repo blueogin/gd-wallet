@@ -1,4 +1,5 @@
 import { Tab, Tabs } from "@/components/Snippet/Tabs/Tabs"
+
 import { ActivityHistory } from "./ActivityHistory/ActivityHistory"
 import { News } from "./News/News"
 import { TokenList } from "./TokenList/TokenList"

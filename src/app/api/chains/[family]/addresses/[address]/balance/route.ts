@@ -1,7 +1,9 @@
 // /api/chains/{family}/addresses/{address}/balance
 import type { NextRequest } from "next/server"
+
 import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"
 import { tatumConfig } from "@/configServerless"
+
 import { BalanceSchema } from "../../../../../schemas/schemas"
 import { getChainName } from "../../../../../utils/tatumUtils"
 import { throwIfQueryParamIsNull } from "../../../../../utils/throwIfQueryParamIsNull"

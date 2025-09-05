@@ -1,10 +1,11 @@
 "use client"
 
+import { useCallback, useEffect, useMemo, useState } from "react"
 import type { Route } from "@lifi/sdk"
 import { formatUnits, parseUnits } from "ethers"
-import { useCallback, useEffect, useMemo, useState } from "react"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
+
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
@@ -24,6 +25,7 @@ import {
   updateNotification,
 } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
+
 import { getPropagatingTxs } from "../../lifiUtils"
 import { clearStore, swapState } from "../../swapStore"
 import { OutOfGasWarn } from "../OutOfGasWarn/OutOfGasWarn"

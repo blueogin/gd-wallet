@@ -1,9 +1,11 @@
+import { useMemo } from "react"
 import type { SignClientTypes } from "@walletconnect/types"
 import { getBase58Encoder, getUtf8Decoder } from "gill"
-import { useMemo } from "react"
 import { useSnapshot } from "valtio"
+
 import { getChainName } from "@/chain/chains"
 import Typography from "@/ui/typography/Typography"
+
 import { EIP155_SIGNING_METHODS } from "../../data/EIP155Data"
 import { SOLANA_SIGNING_METHODS } from "../../data/SolanaData"
 import { walletConnectState } from "../../store/walletConnectStore"

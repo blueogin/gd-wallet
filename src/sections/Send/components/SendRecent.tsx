@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react"
 import Jazzicon, { jsNumberForAddress } from "react-jazzicon"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
+
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
@@ -12,6 +13,7 @@ import { activityHistoryStore } from "@/stores/transactionHistoryStore"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+
 import { useSelectedTokens } from "../hooks/transaction"
 import styles from "../SendView.module.css"
 

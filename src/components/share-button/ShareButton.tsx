@@ -1,6 +1,7 @@
 "use client"
 
 import Typography from "@/ui/typography/Typography"
+
 import styles from "./ShareButton.module.css"
 
 export default function ShareButton(props: { text?: string }) {

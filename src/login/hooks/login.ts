@@ -1,8 +1,8 @@
+import { useCallback } from "react"
 import type {
   AggregateLoginParams,
   SingleLoginParams,
 } from "@toruslabs/customauth"
-import { useCallback } from "react"
 
 import { getMPCSession } from "../adapters/mpc"
 import { getPrivateKeySession } from "../adapters/privatekey"

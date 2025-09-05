@@ -7,6 +7,7 @@ import { ChainIcon } from "@/components/Typo/ChainIcon"
 import { truncateString } from "@/components/Utils/format"
 import { type Addresses, useSessionContext } from "@/login"
 import Typography from "@/ui/typography/Typography"
+
 import { getInternalChainId } from "../../utils/HelperUtils"
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
 import { getIcon } from "./utils"

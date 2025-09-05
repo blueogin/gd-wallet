@@ -1,5 +1,5 @@
-import { useClickOutside } from "@react-hookz/web"
 import { useEffect, useRef, useState } from "react"
+import { useClickOutside } from "@react-hookz/web"
 
 import { borderRadii, colors, spacings } from "../global-styles"
 import styles from "./GradBox.module.css"

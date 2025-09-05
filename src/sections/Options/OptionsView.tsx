@@ -1,7 +1,7 @@
 "use client"
 
-import Image from "next/image"
 import { useCallback, useState } from "react"
+import Image from "next/image"
 import {
   BsCaretDownFill,
   BsCopy,
@@ -22,6 +22,7 @@ import { getSessionFromLocalStorage } from "@/login/context/SessionContext/stora
 import { openDialog } from "@/ui/dialog/dialogStore"
 import { useNotifications } from "@/ui/notifications/useNotifications"
 import Typography from "@/ui/typography/Typography"
+
 import accountsIcon from "./accounts-icon.svg"
 import OptionsMenu from "./components/OptionsMenu"
 import styles from "./OptionsView.module.css"

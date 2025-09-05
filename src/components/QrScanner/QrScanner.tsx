@@ -5,6 +5,7 @@ import { BsQrCodeScan } from "react-icons/bs"
 
 import { useTranslation } from "translations"
 import Typography from "@/ui/typography/Typography"
+
 import { LoadingSpinner } from "../Snippet/LoadingSpinner"
 import style from "./QrScanner.module.css"
 

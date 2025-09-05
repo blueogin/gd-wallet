@@ -1,6 +1,5 @@
 "use client"
 
-import { parseUri } from "@walletconnect/utils"
 import {
   type ChangeEvent,
   useCallback,
@@ -8,8 +7,10 @@ import {
   useMemo,
   useState,
 } from "react"
-import { useTranslation } from "translations"
+import { parseUri } from "@walletconnect/utils"
 import { useSnapshot } from "valtio"
+
+import { useTranslation } from "translations"
 import { PrimaryButton } from "@/components/Form/Button/Button"
 import { Input } from "@/components/Form/Input/Input"
 import QrScanner from "@/components/QrScanner/QrScanner"
@@ -17,6 +18,7 @@ import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomShee
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import { useNotifications } from "@/ui/notifications/useNotifications"
+
 import { SessionsStatus } from "./components/SessionsStatus/SessionsStatus"
 import { walletConnectState } from "./store/walletConnectStore"
 import style from "./WalletConnectView.module.css"

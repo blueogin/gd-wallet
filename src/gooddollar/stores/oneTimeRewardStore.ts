@@ -1,6 +1,7 @@
 import { Contract } from "ethers"
 import { MulticallWrapper } from "ethers-multicall-provider"
 import { proxy } from "valtio"
+
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
@@ -8,6 +9,7 @@ import {
   encodeMethodCall,
   getProvider,
 } from "@/ethers-utils"
+
 import OneTimeReward from "../abi/OneTimeReward.min.json"
 import { configureContracts } from "../config"
 import { getG$ContractAddress } from "../contracts/pool"
