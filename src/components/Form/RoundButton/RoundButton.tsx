@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import React, { ComponentProps } from "react"
+import { ComponentProps } from "react"
 import { BsLink45Deg, BsPlusCircle } from "react-icons/bs"
 
 import { Swap as SwapIcon } from "../../Icons"

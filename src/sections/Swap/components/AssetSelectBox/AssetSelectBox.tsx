@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import { useSearchParams } from "next/navigation"
-import React, { useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import { BsHandIndex } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 

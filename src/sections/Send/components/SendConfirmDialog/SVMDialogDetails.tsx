@@ -41,7 +41,7 @@ export const SVMDialogDetails = ({
 
       switch (chainProvider.family) {
         case "SOLANA":
-        case "SOLANA_DEVNET":
+        case "SOLANA_DEVNET": {
           const signers = sessionSnap.signer
           const signer = signers[chainProvider.family]
           if (!signer) {
@@ -112,6 +112,7 @@ export const SVMDialogDetails = ({
             setSubmitTransaction(signAndBroadcastTransaction)
           })
           return () => clearTimeout(timeout)
+        }
         default:
           console.error(
             "Fatal error: unsupported chain type",

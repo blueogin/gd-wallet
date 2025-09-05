@@ -154,7 +154,9 @@ const refresh = async (
       contract.users(address).then(mapToUser),
       contract.stats().then(mapToStats),
       //Prefetch the most common level, level 0 before knowing the actual user-level
-      contract.levels(0).then(mapToLevel),
+      contract
+        .levels(0)
+        .then(mapToLevel),
     ])
     const bountyLevel =
       user.level === BigInt(0)

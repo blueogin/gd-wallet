@@ -122,14 +122,15 @@ export const useAmountLimits = () => {
         case BITCOIN_FAMILY:
         case BITCOIN_TESTNET_FAMILY:
         case DOGE_FAMILY:
-        case DOGE_TESTNET_FAMILY:
+        case DOGE_TESTNET_FAMILY: {
           const feePerByteSats = await chainUtils.getNetworkFeeSatsPerByte()
           const bytesRequired = chainUtils.calculateNetworkFeeBytesRequired(
             2,
             2,
           )
           return BigInt(Math.ceil(feePerByteSats * bytesRequired))
-        case "EVM":
+        }
+        case "EVM": {
           const broadcastOptions = await estimateTypeAndFees(
             selectedToken.chainId,
           )
@@ -147,6 +148,7 @@ export const useAmountLimits = () => {
             isSelectedTokenERC20,
           )
           return gasPrice * gasLimit
+        }
         case "SOLANA":
         case "SOLANA_DEVNET":
           return isNativeToken(selectedToken.address)

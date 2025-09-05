@@ -1,14 +1,13 @@
 // /api/chains/{family}/addresses/{address}/balance
 import { NextRequest } from "next/server"
-
+import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"
+import { tatumConfig } from "@/configServerless"
 import { BalanceSchema } from "../../../../../schemas/schemas"
 import { getChainName } from "../../../../../utils/tatumUtils"
 import { throwIfQueryParamIsNull } from "../../../../../utils/throwIfQueryParamIsNull"
-import { isSupportedFamily } from "@/chain/provider/Bitcoin/types"
-import { tatumConfig } from "@/configServerless"
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   context: {
     params: Promise<{ family: string; address: string }>
   },

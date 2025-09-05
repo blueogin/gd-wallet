@@ -36,7 +36,7 @@ jobs:
       - name: Run Lint
         uses: borales/actions-yarn@v5
         with:
-          cmd: lint
+          cmd: lint:check
 
       - name: Run formatting
         uses: borales/actions-yarn@v5

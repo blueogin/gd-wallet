@@ -24,7 +24,7 @@ export async function approveSolanaRequest(
   const { request } = params
 
   switch (request.method) {
-    case SOLANA_SIGNING_METHODS.SOLANA_SIGN_MESSAGE:
+    case SOLANA_SIGNING_METHODS.SOLANA_SIGN_MESSAGE: {
       const base58EncodedMessage = getBase58Encoder().encode(
         request.params.message,
       )
@@ -37,8 +37,9 @@ export async function approveSolanaRequest(
         sig[0][signer.address],
       )
       return formatJsonRpcResult(id, { signature: base58EncodedSignature })
+    }
 
-    case SOLANA_SIGNING_METHODS.SOLANA_SIGN_TRANSACTION:
+    case SOLANA_SIGNING_METHODS.SOLANA_SIGN_TRANSACTION: {
       const transaction = transactionFromBase64(request.params.transaction) // This will throw an error if the transaction is invalid
       const signatures: SignaturesMap = {}
 
@@ -62,6 +63,7 @@ export async function approveSolanaRequest(
         transaction: serializedTx,
         signature: getSignatureFromTransaction(signedTransaction),
       })
+    }
     default:
       throw new Error(getSdkError("INVALID_METHOD").message)
   }

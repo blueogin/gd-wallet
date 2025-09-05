@@ -1,3 +1,4 @@
+// biome-ignore-all lint/suspicious/noExplicitAny: need to cast the window
 "use client"
 
 import type { ISigner } from "@/login"
@@ -34,6 +35,5 @@ type Message =
   | ExitGoodWalletAppMessage
   | GoodDollarClaimed
 
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export const postMessageToReactNative = (message: Message) =>
   (window as any).ReactNativeWebView?.postMessage(JSON.stringify(message))

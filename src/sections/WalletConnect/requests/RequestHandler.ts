@@ -141,7 +141,7 @@ export const setupListeners = (
     const { topic, params } = requestEvent
     const { request, chainId } = params
 
-    let response: JsonRpcResponse<unknown> | undefined = undefined
+    let response: JsonRpcResponse<unknown> | undefined
     let responseStatus: "accepted" | "rejected" | "error" = "accepted"
 
     try {
@@ -168,7 +168,7 @@ export const setupListeners = (
         case "eip155":
           response = await approveEIP155Request(evmWalletWrapper, requestEvent)
           break
-        case "solana":
+        case "solana": {
           const internalChainId = getInternalChainId(chainId)
           const chainProvider = getChainProvider(internalChainId)
           if (
@@ -182,6 +182,7 @@ export const setupListeners = (
             }
           }
           throw new Error(getSdkError("UNSUPPORTED_CHAINS").message)
+        }
       }
     } catch (error) {
       responseStatus = "error"
@@ -291,9 +292,6 @@ export const setupListeners = (
   const onPing = async () =>
     //requestEvent: SignClientTypes.EventArguments["session_ping"],
     {}
-  //requestEvent: SignClientTypes.EventArguments["session_ping"],
-  {
-  }
 
   const onDelete = async () =>
     //requestEvent: SignClientTypes.EventArguments["session_delete"],
@@ -303,13 +301,10 @@ export const setupListeners = (
         type: AnalyticsEventTypes.WalletConnectSessionDeleted,
       })
     }
-  //requestEvent: SignClientTypes.EventArguments["session_delete"],
-  {
-    refreshSessions()
-    captureEvent({
-      type: AnalyticsEventTypes.WalletConnectSessionDeleted,
-    })
-  }
+  refreshSessions()
+  captureEvent({
+    type: AnalyticsEventTypes.WalletConnectSessionDeleted,
+  })
 
   walletConnectInstance.on("session_proposal", onSessionProposal)
   walletConnectInstance.on("session_request", onSessionRequest)

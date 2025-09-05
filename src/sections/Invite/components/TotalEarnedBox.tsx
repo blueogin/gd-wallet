@@ -1,7 +1,6 @@
 "use client"
 
 import { formatUnits } from "ethers"
-import React from "react"
 
 import { useTranslation } from "translations"
 

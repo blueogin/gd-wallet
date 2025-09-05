@@ -1,5 +1,5 @@
 import Image, { StaticImageData } from "next/image"
-import React, { useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { BsChevronLeft, BsChevronRight, BsCircleFill } from "react-icons/bs"
 
 import slide1 from "../slider-icons/slide1.svg"

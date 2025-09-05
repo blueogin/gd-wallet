@@ -35,7 +35,7 @@ const getPrivateKey = (
     case "SOLANA":
     case "SOLANA_DEVNET":
       return derivePath(DerivationPaths[chainType], masterSeed).key
-    default:
+    default: {
       const root = HDKey.fromMasterSeed(Buffer.from(masterSeed))
       const childkey = root.derive(DerivationPaths[chainType])
       const { privateKey } = childkey
@@ -43,6 +43,7 @@ const getPrivateKey = (
         throw new Error(`Private key for ${chainType} could not be derived`)
       }
       return privateKey
+    }
   }
 }
 

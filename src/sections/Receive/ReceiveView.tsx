@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState } from "react"
+import { useState } from "react"
 import { BsCaretDownFill } from "react-icons/bs"
 
 import { useTranslation } from "translations"

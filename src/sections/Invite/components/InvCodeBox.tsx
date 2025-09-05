@@ -2,7 +2,7 @@
 
 import { useDebouncedEffect } from "@react-hookz/web"
 import Link from "next/link"
-import React, { useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import {
   BsArrowRepeat,
   BsCheckCircleFill,

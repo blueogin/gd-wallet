@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
+// biome-ignore-all lint/suspicious/noExplicitAny: need to cast the window
 "use client"
 
 export const isDeltaMobile = () => {

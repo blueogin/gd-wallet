@@ -185,7 +185,7 @@ export const getBitcoinProvider = (
         totalValueSats += utxoValueSats
 
         switch (txType) {
-          case "legacy":
+          case "legacy": {
             const res = await fetch(
               `/api/chains/${family}/transactions/${utxo.txHash}`,
               {
@@ -203,7 +203,8 @@ export const getBitcoinProvider = (
               nonWitnessUtxo: Buffer.from(rawTx, "hex"),
             })
             break
-          case "segwit":
+          }
+          case "segwit": {
             const witnessUtxoScript = address.toOutputScript(
               utxo.address,
               network,
@@ -217,6 +218,7 @@ export const getBitcoinProvider = (
               },
             })
             break
+          }
         }
       }
 

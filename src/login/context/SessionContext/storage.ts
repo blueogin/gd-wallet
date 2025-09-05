@@ -23,7 +23,7 @@ const fromJSON = async (
   sessionJSON: Partial<ISignerSession>,
 ): Promise<ISignerSession | null> => {
   switch (sessionJSON.type) {
-    case "PRIVATE_KEY":
+    case "PRIVATE_KEY": {
       const { userName, profileImage, authProvider, masterSeed } = sessionJSON
       if (masterSeed) {
         return await getPrivateKeySession(
@@ -34,6 +34,7 @@ const fromJSON = async (
           profileImage,
         )
       }
+    }
   }
   return null
 }

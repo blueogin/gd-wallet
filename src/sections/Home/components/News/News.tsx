@@ -1,5 +1,3 @@
-import React from "react"
-
 import { NewsItemWithLink } from "./NewsItemWithLink"
 import { readNewsListFetcher } from "./readNewsListFetcher"
 

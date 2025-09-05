@@ -53,7 +53,7 @@ export const BTCDialogDetails = ({
         case "BTC":
         case "BTC_TESTNET":
         case "DOGE":
-        case "DOGE_TESTNET":
+        case "DOGE_TESTNET": {
           const signers = sessionSnap.signer
           const signer = signers[chainProvider.family]
           if (!signer) {
@@ -107,6 +107,7 @@ export const BTCDialogDetails = ({
               console.error("Failed to create PSBT", error)
             })
           return
+        }
         default:
           console.error(
             "Fatal error: unsupported chain type",

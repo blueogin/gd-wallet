@@ -2,7 +2,8 @@ import { type SignClientTypes } from "@walletconnect/types"
 import { getBase58Encoder, getUtf8Decoder } from "gill"
 import { useMemo } from "react"
 import { useSnapshot } from "valtio"
-
+import { getChainName } from "@/chain/chains"
+import Typography from "@/ui/typography/Typography"
 import { EIP155_SIGNING_METHODS } from "../../data/EIP155Data"
 import { SOLANA_SIGNING_METHODS } from "../../data/SolanaData"
 import { walletConnectState } from "../../store/walletConnectStore"
@@ -12,10 +13,8 @@ import {
   getSignTypedDataParamsData,
 } from "../../utils/HelperUtils"
 import { SessionsHeader } from "../SessionsHeader/SessionsHeader"
-import styles from "./WalletConnectDialog.module.css"
 import { getIcon } from "./utils"
-import { getChainName } from "@/chain/chains"
-import Typography from "@/ui/typography/Typography"
+import styles from "./WalletConnectDialog.module.css"
 
 export type Props = {
   sessionRequest: SignClientTypes.EventArguments["session_request"]
@@ -52,16 +51,17 @@ export const SessionRequestDialog = ({ sessionRequest }: Props) => {
       return getUtf8Decoder().decode(base58EncodedMessage)
     }
 
-    if (data instanceof Array) {
+    if (Array.isArray(data)) {
       switch (method) {
         case EIP155_SIGNING_METHODS.PERSONAL_SIGN:
         case EIP155_SIGNING_METHODS.ETH_SIGN:
           return getSignParamsMessage(data)
         case EIP155_SIGNING_METHODS.ETH_SIGN_TYPED_DATA:
         case EIP155_SIGNING_METHODS.ETH_SIGN_TYPED_DATA_V3:
-        case EIP155_SIGNING_METHODS.ETH_SIGN_TYPED_DATA_V4:
+        case EIP155_SIGNING_METHODS.ETH_SIGN_TYPED_DATA_V4: {
           const { domain, message } = getSignTypedDataParamsData(data)
           return stringify({ domain, message })
+        }
         default:
           return stringify(
             data.map((item: unknown) => {

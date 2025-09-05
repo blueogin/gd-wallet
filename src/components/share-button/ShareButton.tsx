@@ -1,7 +1,5 @@
 "use client"
 
-import React from "react"
-
 import styles from "./ShareButton.module.css"
 import Typography from "@/ui/typography/Typography"
 

@@ -430,7 +430,7 @@ export default function GoodDollarView() {
                 })
                 break
               case "invite":
-              case "welcome":
+              case "welcome": {
                 const { title, bodyText, acceptBtnText } =
                   type === "welcome"
                     ? goodDollarTranslations.welcomeRewardDialog
@@ -441,6 +441,7 @@ export default function GoodDollarView() {
                   acceptBtnText,
                 })
                 break
+              }
             }
             mutateBalances(chainId)
           })

@@ -17,13 +17,14 @@ export function normalizedAddress<K extends string>(
   address: K,
 ): string {
   switch (family) {
-    case "EVM":
+    case "EVM": {
       const keyWith0x = address.startsWith("0x") ? address : "0x" + address
 
       if (process.env.NODE_ENV !== "production" && !isAddress(keyWith0x)) {
         throw new Error(`Invalid address: ${address}`)
       }
       return keyWith0x.toLowerCase()
+    }
     case "BTC":
     case "BTC_TESTNET":
       return BITCOIN_NATIVE_ADDRESS
@@ -68,7 +69,7 @@ export function toByChain<T, U>(
     if (!chain) {
       continue
     }
-    let native: U | undefined = undefined
+    let native: U | undefined
     const tokensOfChain = new NormalizedAddressMap<Address, U>(chain.family)
 
     for (const [address, t] of ts) {

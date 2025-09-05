@@ -2,7 +2,7 @@
 
 import { formatUnits } from "ethers"
 import Image from "next/image"
-import React, { useState } from "react"
+import { useState } from "react"
 import { BsInfoCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 

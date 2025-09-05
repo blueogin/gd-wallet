@@ -100,7 +100,7 @@ const getPriceUSDForFallbackToken = async (
 }
 
 const getDOGEPriceFromBNB = (tokensLifi: TokensResponse): string => {
-  let priceUSD: string | null | undefined = undefined
+  let priceUSD: string | null | undefined
   const binancePeggedDogeAddress = "0xbA2aE424d960c26247Dd6c32edC70B295c744C43"
   for (const token of tokensLifi.tokens[BNB_CHAIN_ID]) {
     if (
@@ -114,7 +114,7 @@ const getDOGEPriceFromBNB = (tokensLifi: TokensResponse): string => {
 }
 
 const getCeloPriceFromCELO = (tokensLifi: TokensResponse): string => {
-  let celoPrice: string | null | undefined = undefined
+  let celoPrice: string | null | undefined
   for (const token of tokensLifi.tokens[CELO_CHAIN_ID]) {
     if (token.address.toLowerCase() === CELO_ADDRESS) {
       celoPrice = token.priceUSD

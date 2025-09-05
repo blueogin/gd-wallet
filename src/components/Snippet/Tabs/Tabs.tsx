@@ -1,6 +1,6 @@
 "use client"
 
-import React, { Children, useMemo, useState } from "react"
+import { Children, useMemo, useState } from "react"
 import type { PropsWithChildren, ReactElement } from "react"
 
 import { useTranslation } from "translations"

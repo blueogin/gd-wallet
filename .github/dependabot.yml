@@ -17,22 +17,14 @@ updates:
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
-          - "eslint-plugin-react"
           - "next"
           - "@next/*"
-          - "eslint-config-next"
       typescript-deps:
         patterns:
           - "typescript"
-          - "@typescript-eslint/*"
-      prettier-deps:
-        patterns:
-          - "prettier"
-          - "eslint-config-prettier"
       valtio-deps:
         patterns:
           - "valtio"
-          - "eslint-plugin-valtio"
       walletconnect-deps:
         patterns:
           - "@walletconnect/*"

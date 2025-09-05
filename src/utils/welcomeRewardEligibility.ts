@@ -1,5 +1,5 @@
 const PROMO_WELCOME_REWARD_STORAGE_KEY = "PROMO_WELCOME_REWARD_ELIGIBILITY"
-let isEligible: boolean | undefined = undefined
+let isEligible: boolean | undefined
 
 export const setIsEligibleForWelcomeReward = (value: boolean) => {
   isEligible = value

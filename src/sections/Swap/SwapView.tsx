@@ -1,7 +1,6 @@
 "use client"
 
 import Image from "next/image"
-import React from "react"
 import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"

@@ -3,7 +3,7 @@
 import { useDebouncedEffect } from "@react-hookz/web"
 import { formatUnits, parseUnits } from "ethers"
 import Image from "next/image"
-import React, { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { BsXCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 

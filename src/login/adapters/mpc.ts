@@ -260,7 +260,7 @@ function openConfirmWindow(name: string, params: object): Window {
   form.setAttribute("target", winName)
 
   for (const i in params) {
-    if (Object.prototype.hasOwnProperty.call(params, i)) {
+    if (Object.hasOwn(params, i)) {
       const input = document.createElement("input")
       input.type = "hidden"
       input.name = i

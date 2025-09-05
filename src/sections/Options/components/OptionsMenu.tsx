@@ -1,7 +1,6 @@
 "use client"
 
 import { close } from "@sentry/nextjs"
-import React from "react"
 import { useCallback } from "react"
 
 import { useTranslation } from "translations"
