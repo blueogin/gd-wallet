@@ -11,7 +11,7 @@ import { ethers, type TransactionLike } from "ethers"
 import type { ISignerSession } from "../types"
 import { dogeNetwork, dogeTestNetwork } from "./bitcoinNetworks"
 
-const MPC_APP_DOMAIN = "https://mpc.gooddollar.xyz"
+const MPC_APP_DOMAIN = "https://sign.goodwallet.dev"
 
 type MpcWallet = {
   type: "MPC_WALLET"
