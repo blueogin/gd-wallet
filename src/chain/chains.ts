@@ -1,3 +1,17 @@
+import { defineChain } from "viem"
+import {
+  base,
+  celo,
+  fuse,
+  holesky,
+  mainnet,
+  opBNB,
+  optimism,
+  polygon,
+  sepolia,
+  xdc,
+} from "viem/chains"
+
 import { config } from "@/config"
 
 import {
@@ -18,141 +32,287 @@ import {
   SOLANA_DEVNET_CHAIN_ID,
   XDC_CHAIN_ID,
 } from "./chain-ids"
-import type { Chain } from "./types"
+import {
+  BITCOIN_FAMILY,
+  BITCOIN_TESTNET_FAMILY,
+  type Chain,
+  DOGE_FAMILY,
+  DOGE_TESTNET_FAMILY,
+  EVM_FAMILY,
+  SOLANA_DEVNET_FAMILY,
+  SOLANA_FAMILY,
+} from "./types"
 
 export const ETHEREUM: Chain = {
-  id: ETHEREUM_CHAIN_ID,
-  family: "EVM",
-  name: "Ethereum",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://etherscan.io/tx/${txHash}`,
+  ...mainnet,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://etherscan.io/tx/",
+    },
+  },
 }
 
-export const OPTIMISM: Chain = {
-  id: OPTIMISM_CHAIN_ID,
-  family: "EVM",
-  name: "Optimism",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) =>
-    `https://optimistic.etherscan.io/tx/${txHash}`,
+export const OPTIMISM = {
+  ...optimism,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://optimistic.etherscan.io/tx/",
+    },
+  },
 }
 
-export const XDC: Chain = {
-  id: XDC_CHAIN_ID,
-  family: "EVM",
-  name: "XDC",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://xdcscan.com/tx/${txHash}`,
+export const XDC = {
+  ...xdc,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://xdcscan.com/tx/",
+    },
+  },
 }
 
-export const BNB: Chain = {
-  id: BNB_CHAIN_ID,
-  family: "EVM",
-  name: "BNB",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://bscscan.com/tx/${txHash}`,
+export const BNB = {
+  ...opBNB,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://bscscan.com/tx/",
+    },
+  },
 }
 
-export const FUSE: Chain = {
-  id: FUSE_CHAIN_ID,
-  family: "EVM",
-  name: "Fuse",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://explorer.fuse.io/tx/${txHash}`,
+export const FUSE = {
+  ...fuse,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://explorer.fuse.io/tx/",
+    },
+  },
 }
 
-export const POLYGON: Chain = {
-  id: POLYGON_CHAIN_ID,
-  family: "EVM",
-  name: "Polygon",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://polygonscan.com/tx/${txHash}`,
+export const POLYGON = {
+  ...polygon,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://polygonscan.com/tx/",
+    },
+  },
 }
 
-export const BASE: Chain = {
-  id: BASE_CHAIN_ID,
-  family: "EVM",
-  name: "Base",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://basescan.org/tx/${txHash}`,
+export const BASE = {
+  ...base,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://basescan.org/tx/",
+    },
+  },
 }
 
-export const CELO: Chain = {
-  id: CELO_CHAIN_ID,
-  family: "EVM",
-  name: "Celo",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://celoscan.io/tx/${txHash}`,
+export const CELO = {
+  ...celo,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://celoscan.io/tx/",
+    },
+  },
 }
 
-export const HOLESKY: Chain = {
-  id: HOLESKY_CHAIN_ID,
-  family: "EVM",
-  name: "Holesky",
-  isTestnet: true,
-  toExplorerUrl: (txHash: string) =>
-    `https://holesky.etherscan.io/tx/${txHash}`,
+export const HOLESKY = {
+  ...holesky,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://holesky.etherscan.io/tx/",
+    },
+  },
 }
 
-export const SEPOLIA: Chain = {
-  id: SEPOLIA_CHAIN_ID,
-  family: "EVM",
-  name: "Sepolia",
-  isTestnet: true,
-  toExplorerUrl: (txHash: string) =>
-    `https://sepolia.etherscan.io/tx/${txHash}`,
+export const SEPOLIA = {
+  ...sepolia,
+  family: EVM_FAMILY,
+  blockExplorers: {
+    default: {
+      name: "explorer",
+      url: "https://sepolia.etherscan.io/tx/",
+    },
+  },
 }
 
-export const DOGE: Chain = {
-  id: DOGE_CHAIN_ID,
-  family: "DOGE",
-  name: "Doge",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) =>
-    `https://blockexplorer.one/dogecoin/mainnet/tx/${txHash}`,
+export const DOGE = {
+  ...defineChain({
+    id: DOGE_CHAIN_ID,
+    name: "Doge",
+    testnet: false,
+    nativeCurrency: {
+      name: "Doge",
+      symbol: "DOGE",
+      decimals: 8,
+    },
+    rpcUrls: {
+      default: {
+        http: [],
+      },
+    },
+    blockExplorers: {
+      default: {
+        name: "explorer",
+        url: "https://blockexplorer.one/dogecoin/mainnet/tx/",
+      },
+    },
+  }),
+  family: DOGE_FAMILY,
 }
 
-export const DOGE_TESTNET: Chain = {
-  id: DOGE_TESTNET_CHAIN_ID,
-  family: "DOGE_TESTNET",
-  name: "Doge Testnet",
-  isTestnet: true,
-  toExplorerUrl: (txHash: string) =>
-    `https://blockexplorer.one/dogecoin/testnet/tx/${txHash}`,
+export const DOGE_TESTNET = {
+  ...defineChain({
+    id: DOGE_TESTNET_CHAIN_ID,
+    name: "Doge Testnet",
+    testnet: true,
+    nativeCurrency: {
+      name: "Doge",
+      symbol: "DOGE",
+      decimals: 8,
+    },
+    rpcUrls: {
+      default: {
+        http: [],
+      },
+    },
+    blockExplorers: {
+      default: {
+        name: "explorer",
+        url: "https://blockexplorer.one/dogecoin/testnet/tx/",
+      },
+    },
+  }),
+  family: DOGE_TESTNET_FAMILY,
 }
 
-export const BITCOIN: Chain = {
-  id: BITCOIN_CHAIN_ID,
-  family: "BTC",
-  name: "Bitcoin",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://mempool.space/tx/${txHash}`,
+export const BITCOIN = {
+  ...defineChain({
+    id: BITCOIN_CHAIN_ID,
+    name: "Bitcoin",
+    testnet: false,
+    nativeCurrency: {
+      name: "Bitcoin",
+      symbol: "BTC",
+      decimals: 8,
+    },
+    rpcUrls: {
+      default: {
+        http: [],
+      },
+    },
+    blockExplorers: {
+      default: {
+        name: "explorer",
+        url: "https://mempool.space/tx/",
+      },
+    },
+  }),
+  family: BITCOIN_FAMILY,
 }
 
-export const BITCOIN_TESTNET: Chain = {
-  id: BITCOIN_TESTNET_CHAIN_ID,
-  family: "BTC_TESTNET",
-  name: "Bitcoin Testnet",
-  isTestnet: true,
-  toExplorerUrl: (txHash: string) =>
-    `https://mempool.space/testnet/tx/${txHash}`,
+export const BITCOIN_TESTNET = {
+  ...defineChain({
+    id: BITCOIN_TESTNET_CHAIN_ID,
+    name: "Bitcoin Testnet",
+    testnet: true,
+    nativeCurrency: {
+      name: "Bitcoin Testnet",
+      symbol: "BTC",
+      decimals: 8,
+    },
+    rpcUrls: {
+      default: {
+        http: [],
+      },
+    },
+    blockExplorers: {
+      default: {
+        name: "explorer",
+        url: "https://mempool.space/testnet/tx/",
+      },
+    },
+  }),
+  family: BITCOIN_TESTNET_FAMILY,
 }
 
-export const SOLANA: Chain = {
-  id: SOLANA_CHAIN_ID,
-  family: "SOLANA",
-  name: "Solana",
-  isTestnet: false,
-  toExplorerUrl: (txHash: string) => `https://explorer.solana.com/tx/${txHash}`,
+export const SOLANA = {
+  ...defineChain({
+    id: SOLANA_CHAIN_ID,
+    name: "Solana",
+    testnet: false,
+    nativeCurrency: {
+      name: "Solana",
+      symbol: "SOL",
+      decimals: 9,
+    },
+    rpcUrls: {
+      default: {
+        http: [],
+      },
+    },
+    blockExplorers: {
+      default: {
+        name: "explorer",
+        url: "https://explorer.solana.com/tx/",
+      },
+    },
+  }),
+  family: SOLANA_FAMILY,
 }
 
 export const SOLANA_DEVNET: Chain = {
-  id: SOLANA_DEVNET_CHAIN_ID,
-  family: "SOLANA_DEVNET",
-  name: "Solana Devnet",
-  isTestnet: true,
-  toExplorerUrl: (txHash: string) =>
-    `https://explorer.solana.com/tx/${txHash}?cluster=devnet`,
+  ...defineChain({
+    id: SOLANA_DEVNET_CHAIN_ID,
+    name: "Solana Devnet",
+    testnet: true,
+    nativeCurrency: {
+      name: "Solana",
+      symbol: "SOL",
+      decimals: 9,
+    },
+    rpcUrls: {
+      default: {
+        http: [],
+      },
+    },
+    blockExplorers: {
+      default: {
+        name: "explorer",
+        url: "https://explorer.solana.com/tx/",
+      },
+    },
+  }),
+  family: SOLANA_DEVNET_FAMILY,
+}
+
+export const toExplorerUrl = (txHash: string, chainId: number | undefined) => {
+  if (!chainId) {
+    throw new Error("ChainId cannot be null")
+  }
+  const url = `${ALL.get(chainId)?.blockExplorers?.default.url}${txHash}`
+  if (chainId === SOLANA_DEVNET_CHAIN_ID) {
+    return `${url}?cluster=devnet`
+  }
+
+  return url
 }
 
 export const ALL = Object.freeze(
@@ -177,12 +337,14 @@ export const ALL = Object.freeze(
 )
 
 const MAINNETS = new Map<number, Chain>(
-  Array.from(ALL).filter(([, chain]) => !chain.isTestnet),
+  Array.from(ALL).filter(([, chain]) => !chain.testnet),
 )
 
 export const AVAILABLE_CHAINS = config.includeTestnetTokens ? ALL : MAINNETS
 export const AVAILABLE_EVM_CHAINS = new Map<number, Chain>(
-  Array.from(AVAILABLE_CHAINS).filter(([, chain]) => chain.family === "EVM"),
+  Array.from(AVAILABLE_CHAINS).filter(
+    ([, chain]) => chain.custom?.family === EVM_FAMILY,
+  ),
 )
 export const AVAILABLE_CHAINS_IDS = Array.from(AVAILABLE_CHAINS.keys()).sort()
 

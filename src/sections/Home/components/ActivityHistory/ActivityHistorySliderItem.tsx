@@ -3,7 +3,7 @@ import Image from "next/image"
 import useSWRImmutable from "swr/immutable"
 
 import { formatUnits } from "ethers-utils"
-import { AVAILABLE_CHAINS } from "@/chain/chains"
+import { AVAILABLE_CHAINS, toExplorerUrl } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { CopyButtonBW } from "@/components/Form/Button/Button"
 import { Questionmark } from "@/components/Icons"
@@ -128,7 +128,7 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
       <SliderRow label="TxHash">
         <a
           className="break-all w-44 text-xs"
-          href={chain?.toExplorerUrl(sliderItem.txHash)}
+          href={toExplorerUrl(sliderItem.txHash, chain?.id)}
           target="_blank"
           rel="noopener noreferrer"
         >

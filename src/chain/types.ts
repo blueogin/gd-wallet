@@ -1,4 +1,5 @@
 import type { FixedNumber } from "ethers/utils"
+import type { Chain as ViemChain } from "viem/chains"
 
 import type { Tx } from "@/hooks/useLedger/types"
 import type { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
@@ -27,13 +28,8 @@ export function isSupportedFamily(family: string): family is ChainFamily {
   return ChainFamily.includes(family as ChainFamily)
 }
 
-export type Chain = {
-  id: number
+export type Chain = ViemChain & {
   family: ChainFamily
-  name: string
-  logoUrl?: string
-  isTestnet: boolean
-  toExplorerUrl: (txHash: string) => string
 }
 
 export type ChainProvider = {

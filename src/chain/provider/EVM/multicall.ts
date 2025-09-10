@@ -2,7 +2,7 @@ import { Contract, type FixedNumber, Interface } from "ethers"
 import { chunked, imap, izip } from "itertools"
 
 import { getProvider, isNativeToken, parseAmountBytes } from "ethers-utils"
-import { XDC_CHAIN_ID } from "@/chain/chain-ids"
+import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { EVM_FAMILY } from "@/chain/types"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 
@@ -17,13 +17,17 @@ export async function getAmounts(
   const provider = getProvider(chainId)
 
   const multicallAddress =
-    chainId === XDC_CHAIN_ID ? XDC_MULTICALL_ADDRESS : MULTICALL_ADDRESS
+    AVAILABLE_CHAINS.get(chainId)?.contracts?.multicall3?.address
+  if (!multicallAddress) {
+    throw new Error(`No multicall address found for chain id ${chainId}`)
+  }
   const contract = new Contract(multicallAddress, MULTICALL_ABI, provider)
 
   const callData = imap(tokens.keys(), (tokenAddress) =>
     getCallData(tokenAddress, walletAddress, multicallAddress),
   )
   const chunkedCallData = chunked(callData, MULTICALL_MAX_CALLS)
+
   const chunkedTokenAddresses = chunked(tokens.keys(), MULTICALL_MAX_CALLS)
 
   const balances = new NormalizedAddressMap<Address, FixedNumber>(EVM_FAMILY)
@@ -68,7 +72,7 @@ export async function getAmounts(
 function getCallData(
   tokenAddress: string,
   walletAddress: string,
-  multicallAddress: string = MULTICALL_ADDRESS,
+  multicallAddress: string,
 ): readonly [string, string] {
   if (isNativeToken(tokenAddress)) {
     return [
@@ -108,8 +112,6 @@ const BALANCE_INTERFACE = new Interface([
 
 const MULTICALL_MAX_CALLS = 100
 const MULTICALL_REQUIRE_SUCCESS = false
-const MULTICALL_ADDRESS = "0xcA11bde05977b3631167028862bE2a173976CA11"
-const XDC_MULTICALL_ADDRESS = "0x0B1795ccA8E4eC4df02346a082df54D437F8D9aF"
 const MULTICALL_ABI = [
   {
     inputs: [
