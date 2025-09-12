@@ -1290,29 +1290,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@moonpay/moonpay-js@npm:^0.7.5":
-  version: 0.7.5
-  resolution: "@moonpay/moonpay-js@npm:0.7.5"
-  checksum: 10c0/03ecbcafcbefaabcabe5e5fd741f3f4b217871f6ee813a7a7210986ab69e214d2d4d6b8d73925ce11360b1e25f407be4c880542ae249db8e05e943df4ff81554
-  languageName: node
-  linkType: hard
-
-"@moonpay/moonpay-node@npm:^0.2.12":
-  version: 0.2.12
-  resolution: "@moonpay/moonpay-node@npm:0.2.12"
-  checksum: 10c0/e399cd273761846f68918631178a67474864e01880e339fec51ae1360e48485419b7eecea355052c8a205ecddf97e4d1466529b24852cd97571af93956b60b5c
-  languageName: node
-  linkType: hard
-
-"@moonpay/moonpay-react@npm:^1.10.5":
-  version: 1.10.5
-  resolution: "@moonpay/moonpay-react@npm:1.10.5"
-  peerDependencies:
-    react: ">=16"
-  checksum: 10c0/513069d461ddd807e6e7b630be413917fec8ff5e0d5d3499bde82f9ec1a49d15f9e2aea3350343449d4b9f2a69c74c41c2e320e627b17bc993dae14535dea78c
-  languageName: node
-  linkType: hard
-
 "@msgpack/msgpack@npm:3.1.2":
   version: 3.1.2
   resolution: "@msgpack/msgpack@npm:3.1.2"
@@ -5724,9 +5701,6 @@ __metadata:
     "@json-rpc-tools/utils": "npm:^1.7.6"
     "@lifi/sdk": "npm:^3.9.0"
     "@lottiefiles/react-lottie-player": "npm:^3.6.0"
-    "@moonpay/moonpay-js": "npm:^0.7.5"
-    "@moonpay/moonpay-node": "npm:^0.2.12"
-    "@moonpay/moonpay-react": "npm:^1.10.5"
     "@neondatabase/serverless": "npm:^1.0.1"
     "@next/bundle-analyzer": "npm:^15.4.6"
     "@react-hookz/web": "npm:^25.1.1"

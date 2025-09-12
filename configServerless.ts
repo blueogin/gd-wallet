@@ -14,14 +14,6 @@ import {
 } from "@/chain/chain-ids"
 import type { SUPPORTED_FAMILIES } from "@/chain/provider/Bitcoin/types"
 
-type MoonPayConfig = {
-  apiKey: string | undefined
-}
-
-export const moonPayConfig: MoonPayConfig = {
-  apiKey: process.env.MOONPAY_SECRET_KEY,
-}
-
 type NewsStreamConfig = {
   apiKey: string
   origin: string

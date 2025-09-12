@@ -196,14 +196,6 @@ export default function WalletSection({
               />
             </Link>
 
-            {!config.moonPayConfig.hideMoonPayButton && (
-              <Link href={`/${locale}/moonpay`} scroll={false} prefetch={false}>
-                <RoundButton
-                  buttonType={RoundButtonType.Fund}
-                  text={homeTranslations.fund}
-                />
-              </Link>
-            )}
             <Link
               href={`/${locale}/walletconnect`}
               scroll={false}

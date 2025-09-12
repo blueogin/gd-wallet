@@ -43,12 +43,7 @@ updates:
       tracking-deps:
         patterns: 
           - "@amplitude/*"
-          - "@sentry/nextjs"
-      moonpay-deps:
-        patterns:
-          - "@moonpay/*"
-      
-      
+          - "@sentry/nextjs"      
 
     
 
