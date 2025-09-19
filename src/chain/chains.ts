@@ -343,7 +343,7 @@ const MAINNETS = new Map<number, Chain>(
 export const AVAILABLE_CHAINS = config.includeTestnetTokens ? ALL : MAINNETS
 export const AVAILABLE_EVM_CHAINS = new Map<number, Chain>(
   Array.from(AVAILABLE_CHAINS).filter(
-    ([, chain]) => chain.custom?.family === EVM_FAMILY,
+    ([, chain]) => chain.family === EVM_FAMILY,
   ),
 )
 export const AVAILABLE_CHAINS_IDS = Array.from(AVAILABLE_CHAINS.keys()).sort()
