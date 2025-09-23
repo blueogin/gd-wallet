@@ -14,6 +14,7 @@ export type EVMSigner = Pick<
 
 export type BTCSigner = {
   signPsbt: (psbt: bitcoin.Psbt) => Promise<string>
+  publicKey: string
 } & Address
 
 export type SVMSigner = Pick<

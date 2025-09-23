@@ -1,5 +1,12 @@
 // LiFi SDK will be dynamically imported to reduce initial bundle size
-import type { SDKProvider as LifiProvider } from "@lifi/sdk"
+
+import type { Config, CreateConnectorFn } from "@bigmi/client"
+import {
+  createConfig as createConfigBigmi,
+  getConnectorClient,
+} from "@bigmi/client"
+import { bitcoin, createClient, http as HttpBigmi } from "@bigmi/core"
+import { type SDKProvider as LifiProvider, UTXO } from "@lifi/sdk"
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 import { createWalletClient, http } from "viem"
@@ -18,6 +25,7 @@ import { config } from "@/config"
 import { sessionState } from "@/login/context/SessionContext/storage"
 import type { ISigner } from "@/login/types"
 
+import { bitcoinAdapter } from "./adapters/bitcoinWalletAdapter"
 import { SolanaWallet } from "./adapters/solanaWalletAdapter"
 import { getViemAccount } from "./adapters/viemWalletAdapter"
 
@@ -73,12 +81,44 @@ const initializeLifi = async (signer: ISigner | undefined) => {
         }),
       )
     }
+    if (signer.BTC) {
+      const connectors: CreateConnectorFn[] = [bitcoinAdapter(signer.BTC)]
+      const bigmiConfig = createConfigBigmi({
+        chains: [bitcoin],
+        connectors,
+        ssr: true,
+        client({ chain }) {
+          return createClient({
+            chain,
+            transport: HttpBigmi(),
+          })
+        },
+      }) as Config
+
+      const connector = bigmiConfig.connectors[0]
+      if (connector) {
+        try {
+          await connector.connect()
+        } catch (error) {
+          console.error("Failed to connect Bitcoin connector:", error)
+        }
+      }
+
+      providers.push(
+        UTXO({
+          async getWalletClient() {
+            return getConnectorClient(bigmiConfig)
+          },
+        }),
+      )
+    }
 
     createConfig({
       apiUrl: config.lifiConfig.apiUrl,
       integrator: "goodwallet",
       providers,
     })
+
     lifiState.isInitialized = true
     lifiState.error = null
   } catch (error) {

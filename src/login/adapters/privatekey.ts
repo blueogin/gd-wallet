@@ -137,10 +137,12 @@ export const getPrivateKeySession = async (
     BTC: {
       address: await getBitcoinAddress(btcKeyPair, networks.bitcoin, "p2wpkh"),
       signPsbt: async (psbt: Psbt) => bitcoinSigner(btcKeyPair, psbt),
+      publicKey: btcKeyPair.publicKey.toString("hex"),
     },
     DOGE: {
       address: await getBitcoinAddress(dogeKeyPair, dogeNetwork, "p2pkh"),
       signPsbt: async (psbt: Psbt) => bitcoinSigner(dogeKeyPair, psbt),
+      publicKey: dogeKeyPair.publicKey.toString("hex"),
     },
     SOLANA: solanaKeyPairSigner,
   }
@@ -158,6 +160,7 @@ export const getPrivateKeySession = async (
         "p2wpkh",
       ),
       signPsbt: async (psbt: Psbt) => bitcoinSigner(btcTestnetKeyPair, psbt),
+      publicKey: btcTestnetKeyPair.publicKey.toString("hex"),
     }
 
     const dogeTestPrivKey = getPrivateKey("DOGE_TESTNET", masterSeed)
@@ -166,6 +169,7 @@ export const getPrivateKeySession = async (
     })
 
     signer.DOGE_TESTNET = {
+      publicKey: dogeTestKeyPair.publicKey.toString("hex"),
       address: await getBitcoinAddress(
         dogeTestKeyPair,
         dogeTestNetwork,

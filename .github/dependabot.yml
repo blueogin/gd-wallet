@@ -11,6 +11,10 @@ updates:
       interval: "weekly"
     open-pull-requests-limit: 10
     groups: 
+      lifi-depts:
+        patterns:
+          - "@lifi/sdk"
+          - "@bigmi/client"
       react-next-deps:
         patterns:
           - "react"

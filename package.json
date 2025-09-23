@@ -14,6 +14,7 @@
   "dependencies": {
     "@amplitude/analytics-browser": "^2.24.1",
     "@amplitude/analytics-node": "^1.5.10",
+    "@bigmi/client": "^0.5.3",
     "@bitcoinerlab/secp256k1": "^1.2.0",
     "@electric-sql/pglite": "^0.3.8",
     "@gooddollar/goodprotocol": "^2.0.32",
