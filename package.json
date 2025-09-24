@@ -82,5 +82,8 @@
     "budgetPercentIncreaseRed": 20,
     "minimumChangeThreshold": 0,
     "showDetails": true
+  },
+  "resolutions": {
+    "esbuild": "0.25.10"
   }
 }
