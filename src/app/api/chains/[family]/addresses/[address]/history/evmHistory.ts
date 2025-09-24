@@ -2,6 +2,8 @@ import { isAddress } from "ethers"
 
 import {
   BASE_CHAIN_ID,
+  BNB_CHAIN_ID,
+  CELO_CHAIN_ID,
   ETHEREUM_CHAIN_ID,
   OPTIMISM_CHAIN_ID,
   POLYGON_CHAIN_ID,
@@ -32,7 +34,8 @@ const getTransactions = async (chainId: number, address: string) => {
     case POLYGON_CHAIN_ID:
     case BASE_CHAIN_ID:
     case OPTIMISM_CHAIN_ID:
-      // TODO: BNB is not working properly atm
+    case CELO_CHAIN_ID:
+    case BNB_CHAIN_ID:
       return await getAllAlchemyTransactions(chainId, address)
     default:
       return await getAllScanTransactions(chainId, address)

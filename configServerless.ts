@@ -115,17 +115,15 @@ export const ledgerConfig: {
     keys: {},
   },
   [BNB_CHAIN_ID]: {
-    url: "https://api.bscscan.com",
+    url:
+      "https://bnb-mainnet.g.alchemy.com/v2/" +
+      process.env.ALCHEMY_SERVER_API_KEY,
     nativeToken: {
       name: "Binance Coin",
       decimals: 18,
       symbol: "BNB",
     },
-    keys: {
-      tokentx: process.env.LEDGER_BNB_KEY1,
-      txlist: process.env.LEDGER_BNB_KEY2,
-      txlistinternal: process.env.LEDGER_BNB_KEY3,
-    },
+    keys: {},
   },
   [FUSE_CHAIN_ID]: {
     url: "https://explorer.fuse.io",
@@ -177,7 +175,9 @@ export const ledgerConfig: {
     },
   },
   [CELO_CHAIN_ID]: {
-    url: "https://api.celoscan.io",
+    url:
+      "https://celo-mainnet.g.alchemy.com/v2/" +
+      process.env.ALCHEMY_SERVER_API_KEY,
     nativeToken: {
       name: "Celo",
       decimals: 18,
@@ -185,11 +185,7 @@ export const ledgerConfig: {
     },
     ubiAddress: "0x43d72ff17701b2da814620735c39c620ce0ea4a1",
     topupAddress: "0x4f93fa058b03953c851efaa2e4fc5c34afdfab84",
-    keys: {
-      tokentx: process.env.LEDGER_CELO_KEY1,
-      txlist: process.env.LEDGER_CELO_KEY2,
-      txlistinternal: process.env.LEDGER_CELO_KEY3,
-    },
+    keys: {},
   },
   [SEPOLIA_CHAIN_ID]: {
     url: "https://api-sepolia.etherscan.io",

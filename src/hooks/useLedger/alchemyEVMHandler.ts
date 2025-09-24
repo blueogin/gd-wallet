@@ -53,10 +53,11 @@ const fetchScanAlchemyData = async (
             withMetadata: true,
             excludeZeroValue: true,
             maxCount: "0x32",
+            order: "desc",
             direction: direction,
             category: ["external", "erc20"].concat(
               // exclude internal transactions for chains that don't support them
-              [10, 56, 8453].includes(chainId) ? [] : ["internal"],
+              [10, 56, 8453, 42220].includes(chainId) ? [] : ["internal"],
             ),
           },
         ],
@@ -71,7 +72,10 @@ const fetchScanAlchemyData = async (
     const parsedResp = AlchemyResponse.safeParse(await resp.json())
 
     if (!parsedResp.success) {
-      console.error("Error parsing data from alchemy", parsedResp.error)
+      console.error(
+        `Error parsing data from alchemy for chain id: ${chainId}`,
+        parsedResp.error,
+      )
       return []
     }
 

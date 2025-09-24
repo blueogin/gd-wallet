@@ -1,11 +1,11 @@
 import { defineChain } from "viem"
 import {
   base,
+  bsc,
   celo,
   fuse,
   holesky,
   mainnet,
-  opBNB,
   optimism,
   polygon,
   sepolia,
@@ -77,7 +77,7 @@ export const XDC = {
 }
 
 export const BNB = {
-  ...opBNB,
+  ...bsc,
   family: EVM_FAMILY,
   blockExplorers: {
     default: {
