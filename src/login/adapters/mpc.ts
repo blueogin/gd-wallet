@@ -106,7 +106,7 @@ export const getMPCSession = async (): Promise<ISignerSession> => {
       },
       BTC_TESTNET: {
         address: btcTestnetAddress,
-        publicKey: btcPair.publicKey.toString("hex"),
+        publicKey: btcTestnetPair.publicKey.toString("hex"),
         signPsbt: async (psbt) => {
           return signPsbt(
             "bitcoin_testnet",
@@ -124,7 +124,7 @@ export const getMPCSession = async (): Promise<ISignerSession> => {
         },
       },
       DOGE_TESTNET: {
-        address: dogeAddress,
+        address: dogeTestnetAddress,
         publicKey: dogeTestnetPair.publicKey.toString("hex"),
         signPsbt: async (psbt) => {
           return signPsbt(
