@@ -3,7 +3,7 @@
 import { z } from "zod"
 
 import { ledgerConfig } from "@/configServerless"
-import { ZERO_ADDRESS } from "@/ethers-utils"
+import { getProvider, ZERO_ADDRESS } from "@/ethers-utils"
 
 import { type Tx, TxDirection } from "./types"
 
@@ -13,6 +13,7 @@ const AlchemyResponse = z.object({
   result: z.object({
     transfers: z.array(
       z.object({
+        blockNum: z.string().optional(),
         from: z.string(),
         to: z.string(),
         value: z.number().nullable(),
@@ -20,9 +21,11 @@ const AlchemyResponse = z.object({
         rawContract: z.object({
           address: z.string().nullable(),
         }),
-        metadata: z.object({
-          blockTimestamp: z.string(),
-        }),
+        metadata: z
+          .object({
+            blockTimestamp: z.string(),
+          })
+          .optional(),
       }),
     ),
   }),
@@ -79,19 +82,41 @@ const fetchScanAlchemyData = async (
       return []
     }
 
-    return parsedResp.data.result.transfers.map((transfer) => ({
-      chainId,
-      hash: transfer.hash,
-      from: transfer.from,
-      to: transfer.to,
-      timestamp: new Date(transfer.metadata.blockTimestamp).getTime() / 1000,
-      tokenAddress: transfer.rawContract.address ?? ZERO_ADDRESS,
-      rawAmount: transfer.value,
-      amount: transfer.value?.toString() ?? "",
-      method: direction === "incoming" ? "Received" : "Sent",
-      txDirection:
-        direction === "incoming" ? TxDirection.INCOMING : TxDirection.OUTGOING,
-    }))
+    const getTimestamp = async (
+      transfer: (typeof parsedResp.data.result.transfers)[number],
+    ) => {
+      const timestamp = transfer.metadata?.blockTimestamp
+      if (timestamp) {
+        return new Date(timestamp).getTime() / 1000
+      }
+      if (transfer.blockNum) {
+        const ethersProvider = getProvider(chainId)
+        const block = await ethersProvider.getBlock(
+          parseInt(transfer.blockNum, 16),
+        )
+        if (block) {
+          return block.timestamp
+        }
+      }
+      throw new Error("No timestamp or block number found")
+    }
+    return Promise.all(
+      parsedResp.data.result.transfers.map(async (transfer) => ({
+        chainId,
+        hash: transfer.hash,
+        from: transfer.from,
+        to: transfer.to,
+        timestamp: await getTimestamp(transfer),
+        tokenAddress: transfer.rawContract.address ?? ZERO_ADDRESS,
+        rawAmount: transfer.value,
+        amount: transfer.value?.toString() ?? "",
+        method: direction === "incoming" ? "Received" : "Sent",
+        txDirection:
+          direction === "incoming"
+            ? TxDirection.INCOMING
+            : TxDirection.OUTGOING,
+      })),
+    )
   } catch (error) {
     console.error(`Error fetching transactions for chainId ${chainId}`, error)
     return []
