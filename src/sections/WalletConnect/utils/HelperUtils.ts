@@ -1,7 +1,13 @@
 import { isAddress, isHexString, toUtf8String } from "ethers"
 
-import { SOLANA_CHAIN_ID, SOLANA_DEVNET_CHAIN_ID } from "@/chain/chain-ids"
+import {
+  BITCOIN_CHAIN_ID,
+  BITCOIN_TESTNET_CHAIN_ID,
+  SOLANA_CHAIN_ID,
+  SOLANA_DEVNET_CHAIN_ID,
+} from "@/chain/chain-ids"
 
+import { BIP122_MAINNET_CAIP2, BIP122_TESTNET_CAIP2 } from "../data/BIP122Data"
 import { SOLANA_DEVNET, SOLANA_MAINNET } from "../data/SolanaData"
 
 /**
@@ -53,6 +59,15 @@ export function getInternalChainId(chainId: string) {
         case SOLANA_DEVNET:
           return SOLANA_DEVNET_CHAIN_ID
       }
+      break
+    case "bip122":
+      switch (chainId) {
+        case BIP122_MAINNET_CAIP2:
+          return BITCOIN_CHAIN_ID
+        case BIP122_TESTNET_CAIP2:
+          return BITCOIN_TESTNET_CHAIN_ID
+      }
+      break
   }
   throw new Error(`Unsupported chainId: ${chainId}`)
 }

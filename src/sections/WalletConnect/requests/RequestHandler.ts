@@ -15,17 +15,25 @@ import { getChainProvider } from "@/chain/provider/provider"
 import type { ISigner } from "@/login/types"
 import { getCloseAfterWCAction } from "@/utils/reownAppKitWrapper"
 
+import {
+  BIP122_CHAINS,
+  BIP122_MAINNET_CAIP2,
+  BIP122_SIGNING_METHODS,
+  BIP122_TESTNET_CAIP2,
+} from "../data/BIP122Data"
 import { EIP155_CHAINS, EIP155_SIGNING_METHODS } from "../data/EIP155Data"
 import { SOLANA_CHAINS, SOLANA_SIGNING_METHODS } from "../data/SolanaData"
 import { openWalletConnectDialog } from "../store/walletConnectDialogStore"
 import { getInternalChainId } from "../utils/HelperUtils"
 import { WalletWrapper } from "../utils/WalletWrapper"
+import { approveBIP122Request } from "./BIP122RequestHandlerUtil"
 import { approveEIP155Request } from "./EIP155RequestHandlerUtil"
 import { approveSolanaRequest } from "./SolanaRequestHandlerUtil"
 
 const getSupportedNamespaces = (signer: ISigner) => {
   const solanaChains: string[] = []
   const solanaAccounts: string[] = []
+
   for (const [internalChainId, walletConnectChainId] of SOLANA_CHAINS) {
     solanaChains.push(walletConnectChainId)
     const chain = AVAILABLE_CHAINS.get(internalChainId)
@@ -41,6 +49,14 @@ const getSupportedNamespaces = (signer: ISigner) => {
     solanaAccounts.push(`${walletConnectChainId}:${address}`)
   }
 
+  const bitcoinAccounts: string[] = []
+  bitcoinAccounts.push(`${BIP122_MAINNET_CAIP2}:${signer.BTC.address}`)
+  if (signer.BTC_TESTNET) {
+    bitcoinAccounts.push(
+      `${BIP122_TESTNET_CAIP2}:${signer.BTC_TESTNET.address}`,
+    )
+  }
+
   return {
     eip155: {
       chains: EIP155_CHAINS,
@@ -53,6 +69,12 @@ const getSupportedNamespaces = (signer: ISigner) => {
       methods: Object.values(SOLANA_SIGNING_METHODS),
       events: [],
       accounts: solanaAccounts,
+    },
+    bip122: {
+      chains: Array.from(BIP122_CHAINS.values()),
+      methods: Object.values(BIP122_SIGNING_METHODS),
+      events: [],
+      accounts: bitcoinAccounts,
     },
   }
 }
@@ -128,12 +150,15 @@ export const setupListeners = (
     closeWindowAfterWCRequestFullfilled()
   }
 
-  const supportedMethods = new Map<string, "eip155" | "solana">()
+  const supportedMethods = new Map<string, "eip155" | "solana" | "bip122">()
   for (const method of Object.values(EIP155_SIGNING_METHODS)) {
     supportedMethods.set(method, "eip155")
   }
   for (const method of Object.values(SOLANA_SIGNING_METHODS)) {
     supportedMethods.set(method, "solana")
+  }
+  for (const method of Object.values(BIP122_SIGNING_METHODS)) {
+    supportedMethods.set(method, "bip122")
   }
 
   const onSessionRequest = async (
@@ -184,6 +209,13 @@ export const setupListeners = (
           }
           throw new Error(getSdkError("UNSUPPORTED_CHAINS").message)
         }
+        case "bip122": {
+          response = await approveBIP122Request(
+            getSignerForBip122ChainId(chainId),
+            requestEvent,
+          )
+          break
+        }
       }
     } catch (error) {
       responseStatus = "error"
@@ -210,6 +242,20 @@ export const setupListeners = (
         response: responseStatus,
       })
       closeWindowAfterWCRequestFullfilled()
+    }
+  }
+
+  const getSignerForBip122ChainId = (chainId: string) => {
+    switch (chainId) {
+      case BIP122_MAINNET_CAIP2:
+        return signer.BTC
+      case BIP122_TESTNET_CAIP2:
+        if (signer.BTC_TESTNET) {
+          return signer.BTC_TESTNET
+        }
+        throw new Error("Testnet BTC signer not available")
+      default:
+        throw new Error(getSdkError("UNSUPPORTED_CHAINS").message)
     }
   }
 
