@@ -211,7 +211,7 @@ async function signPsbt(
   }
   psbt.finalizeAllInputs()
 
-  return psbt.extractTransaction().toHex()
+  return psbt.extractTransaction(true).toHex()
 }
 
 type SignatureEcdsa = {
