@@ -31,6 +31,7 @@ const en: TypedTranslations = {
     receive: "Receive",
     swap: "Swap",
     claim: "Claim",
+    gooddollar: "GoodDollar",
     walletConnect: "WalletConnect",
     deposit: "Deposit",
     crypto: "Crypto",
@@ -87,6 +88,8 @@ const en: TypedTranslations = {
       bodyText:
         "You don't have enough gas to claim your GoodDollars. Please top up your wallet with gas and try again.",
     },
+    news: "News",
+    inviteRewards: "Invite Rewards",
   },
   options: {
     title: "Options",

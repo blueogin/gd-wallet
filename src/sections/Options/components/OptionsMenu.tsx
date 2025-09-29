@@ -7,14 +7,7 @@ import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
 import { ToolbarButton } from "@/components/Form/Button/Button"
-import {
-  Invite,
-  Legacy,
-  Legal,
-  Logout,
-  Privacy,
-  Support,
-} from "@/components/Icons"
+import { Legacy, Legal, Logout, Privacy, Support } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
 import { useRouteTransition } from "@/hooks/useRouteTransition"
@@ -35,7 +28,6 @@ export default function OptionsMenu() {
       window.open(url, target)
     }
   }
-  const gotoInvite = useRouteTransition(`/${locale}/invite`)
   const gotoRoot = useRouteTransition(`/${locale}`)
 
   const logout = useCallback(async () => {
@@ -53,10 +45,6 @@ export default function OptionsMenu() {
 
   return (
     <div className={styles.toolbarContainer}>
-      <ToolbarButton icon={Invite} onClick={gotoInvite}>
-        {optionsTranslations.inviteFriends}
-      </ToolbarButton>
-
       <ToolbarButton
         icon={Support}
         onClick={() => {

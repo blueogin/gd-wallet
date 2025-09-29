@@ -6,7 +6,6 @@ export enum AnalyticsEventTypes {
   ReturnToDelta = "Return_To_Delta",
   CryptoTabSelected = "Crypto_Tab_Selected",
   ActivityHistoryTabSelected = "ActivityHistory_Tab_Selected",
-  NewsTabSelected = "News_Tab_Selected",
   TermsOfUseTabSelected = "TermsOfUse_Tab_Selected",
   PrivacyPolicyTabSelected = "PrivacyPolicy_Tab_Selected",
   GoodDollarClaimSucceeded = "GoodDollar_Claim_Succeeded",
@@ -43,6 +42,9 @@ export enum AnalyticsEventTypes {
   CurrencySelected = "Currency_Selected",
   TokensCacheUpdated = "Tokens_Cache_Update",
   TokensSavedPerChain = "Tokens_Saved_Per_Chain_LiFi",
+  GoodDollarClaimTabSelected = "GoodDollar_Claim_Tab_Selected",
+  GoodDollarInviteRewardsTabSelected = "GoodDollar_Invite_Rewards_Tab_Selected",
+  GoodDollarNewsTabSelected = "GoodDollar_News_Tab_Selected",
 }
 
 export type ChainStats = {
@@ -73,7 +75,7 @@ export type AnalyticsEvent =
       type: AnalyticsEventTypes.ActivityHistoryTabSelected
     }
   | {
-      type: AnalyticsEventTypes.NewsTabSelected
+      type: AnalyticsEventTypes.GoodDollarNewsTabSelected
     }
   | {
       type: AnalyticsEventTypes.GoodDollarClaimSucceeded
@@ -220,4 +222,10 @@ export type AnalyticsEvent =
   | {
       type: AnalyticsEventTypes.TokensSavedPerChain
       amountOfTokens: number
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarClaimTabSelected
+    }
+  | {
+      type: AnalyticsEventTypes.GoodDollarInviteRewardsTabSelected
     }

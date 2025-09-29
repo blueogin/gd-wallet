@@ -35,7 +35,7 @@ export default function InviteView() {
   const [isInfoSliderOpen, setIsInfoSliderOpen] = useState(false)
   const inviteTranslations = translations.invite
 
-  setBottomSheetProps({ title: inviteTranslations.title })
+  setBottomSheetProps({ title: translations.gooddollar.title })
 
   if (invite.isLoading || identity.isLoading) return <LoadingSpinner />
   if (invite.isError || identity.isError) return <div>{"ERROR"}</div>

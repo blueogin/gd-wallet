@@ -36,6 +36,7 @@ const da: TypedTranslations = {
     news: "Nyheder",
     activity: "Aktivitet",
     allTokens: "Alle",
+    gooddollar: "GoodDollar",
     comingSoon: "Kommer snart...",
     noTokens: {
       title: "Ingen Tokens Endnu",
@@ -87,6 +88,8 @@ const da: TypedTranslations = {
       bodyText:
         "Du har ikke nok gas til at gøre krav på dine GoodDollars. Venligst fyld din wallet op med gas og prøv igen.",
     },
+    news: "Nyheder",
+    inviteRewards: "Invitationsbelønningers",
   },
   options: {
     title: "Indstillinger",

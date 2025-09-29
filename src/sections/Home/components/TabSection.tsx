@@ -1,7 +1,6 @@
 import { Tab, Tabs } from "@/components/Snippet/Tabs/Tabs"
 
 import { ActivityHistory } from "./ActivityHistory/ActivityHistory"
-import { News } from "./News/News"
 import { TokenList } from "./TokenList/TokenList"
 
 export default function TabSection() {
@@ -13,9 +12,6 @@ export default function TabSection() {
         </Tab>
         <Tab tabPage="home" tabId="activity">
           <ActivityHistory />
-        </Tab>
-        <Tab tabPage="home" tabId="news">
-          <News />
         </Tab>
       </Tabs>
     </div>

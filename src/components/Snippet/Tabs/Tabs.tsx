@@ -18,20 +18,26 @@ type TabProps = PropsWithChildren<{
   (
     | {
         tabPage: "home"
-        tabId: "crypto" | "activity" | "news"
+        tabId: "crypto" | "activity"
       }
     | {
         tabPage: "legal"
         tabId: "terms" | "privacy"
+      }
+    | {
+        tabPage: "gooddollar"
+        tabId: "claim" | "inviteRewards" | "news"
       }
   )
 
 const eventType = {
   crypto: AnalyticsEventTypes.CryptoTabSelected,
   activity: AnalyticsEventTypes.ActivityHistoryTabSelected,
-  news: AnalyticsEventTypes.NewsTabSelected,
+  news: AnalyticsEventTypes.GoodDollarNewsTabSelected,
   terms: AnalyticsEventTypes.TermsOfUseTabSelected,
   privacy: AnalyticsEventTypes.PrivacyPolicyTabSelected,
+  claim: AnalyticsEventTypes.GoodDollarClaimTabSelected,
+  inviteRewards: AnalyticsEventTypes.GoodDollarInviteRewardsTabSelected,
 } as const
 
 export const Tab = ({ children }: TabProps) => children
@@ -57,7 +63,25 @@ export const Tabs = ({ children, activeTab }: TabsProps) => {
   )
   const tabRatio = 100 / tabs.length
 
-  const { legal: legalTranslations, home: homeTranslations } = translations
+  const {
+    legal: legalTranslations,
+    home: homeTranslations,
+    gooddollar: goodDollarTransalations,
+  } = translations
+
+  const getLabelFromTabPage = (tab: ReactElement<TabProps>) => {
+    const { tabPage, tabId } = tab.props
+    switch (tabPage) {
+      case "home":
+        return homeTranslations[tabId]
+      case "legal":
+        return legalTranslations[tabId]
+      case "gooddollar":
+        return goodDollarTransalations[tabId]
+      default:
+        throw new Error("Unknown tab page")
+    }
+  }
 
   return (
     <div className="flex flex-col h-full">
@@ -72,11 +96,8 @@ export const Tabs = ({ children, activeTab }: TabsProps) => {
         }}
       >
         {tabs.map((tab: ReactElement<TabProps>) => {
-          const { disabled, tabPage, tabId } = tab.props
-          const label =
-            tabPage === "home"
-              ? homeTranslations[tabId]
-              : legalTranslations[tabId]
+          const { disabled, tabId } = tab.props
+          const label = getLabelFromTabPage(tab)
           // TODO: add pulsating CSS effect to this tab
           return (
             <button
@@ -113,7 +134,7 @@ export const Tabs = ({ children, activeTab }: TabsProps) => {
           }}
         />
       </div>
-      <div className="py-4">
+      <div className="flex-1 py-4">
         {tabs.find((tab) => tab.props.tabId === activeTabId)}
       </div>
     </div>

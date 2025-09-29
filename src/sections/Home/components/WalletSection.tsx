@@ -191,7 +191,7 @@ export default function WalletSection({
             <Link href={`/${locale}/gooddollar`} scroll={false}>
               <RoundButton
                 buttonType={RoundButtonType.GoodDollar}
-                text={homeTranslations.claim}
+                text={homeTranslations.gooddollar}
                 fill={canClaim}
               />
             </Link>
