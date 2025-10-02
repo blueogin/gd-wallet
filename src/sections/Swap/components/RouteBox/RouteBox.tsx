@@ -61,7 +61,7 @@ export const RouteBox = (props: {
       <div className={styles.boxHeader}>
         {route.tags?.includes("RECOMMENDED") ? (
           <Typography style="14-600" color="--color-blue">
-            Recommended <BsCheckCircleFill size="14" />
+            Recommended by LiFi <BsCheckCircleFill size="14" />
           </Typography>
         ) : (
           <Typography style="14-600">Alternative</Typography>
