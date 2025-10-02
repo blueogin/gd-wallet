@@ -88,6 +88,7 @@ export type AnalyticsEvent =
       type: AnalyticsEventTypes.GoodDollarClaimFailed
       subType: "ubi" | "invite" | "welcome"
       chainId: number
+      error: string
     }
   | {
       type: AnalyticsEventTypes.GoodDollarWhiteListTriggered

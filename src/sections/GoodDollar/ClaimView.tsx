@@ -452,6 +452,7 @@ export default function ClaimView() {
               type: AnalyticsEventTypes.GoodDollarClaimFailed,
               subType: type,
               chainId,
+              error: JSON.stringify(e),
             })
             updateNotification({
               id: notificationId,
