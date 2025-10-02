@@ -1,3 +1,7 @@
+import {
+  getPrimaryDomain,
+  resolveDomain,
+} from "@solana-name-service/sns-sdk-kit"
 import { FixedNumber } from "ethers"
 import {
   type Address,
@@ -52,8 +56,12 @@ export const getSolanaProvider = (
 
   return {
     family,
-    getAddressForName: async () => Promise.resolve(null),
-    getNameForAddress: async () => Promise.resolve(null),
+    getAddressForName: async (name: string) => {
+      return resolveDomain(rpc, name)
+    },
+    getNameForAddress: async (address: string) => {
+      return (await getPrimaryDomain(rpc, address as Address)).domainName
+    },
     isValidAddress: isAddress,
     getAmounts: async (_, tokensOfChain, address) => {
       const amountsForChain = new NormalizedAddressMap<string, FixedNumber>(

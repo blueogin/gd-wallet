@@ -44,6 +44,7 @@ updates:
           - "gill"
           - "ed25519-hd-key"
           - "@solana/*"
+          - "@solana-name-service/sns-sdk-kit"
       tracking-deps:
         patterns: 
           - "@amplitude/*"

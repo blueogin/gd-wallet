@@ -26,6 +26,7 @@
     "@react-hookz/web": "^25.1.1",
     "@reown/walletkit": "^1.2.10",
     "@sentry/nextjs": "^10.12.0",
+    "@solana-name-service/sns-sdk-kit": "^0.9.0-beta",
     "@solana/webcrypto-ed25519-polyfill": "^3.0.3",
     "@toruslabs/customauth": "^20.4.0",
     "@walletconnect/utils": "^2.21.9",
