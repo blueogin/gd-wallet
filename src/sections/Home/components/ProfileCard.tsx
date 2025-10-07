@@ -82,65 +82,68 @@ export const ProfileCard = ({
   }
 
   return (
-    <div
-      className={[
-        "bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px relative rounded-2xl",
-        isLoadingValue || isLoadingImage ? "animate-pulse" : "",
-      ].join(" ")}
-    >
-      <div className="flex bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to blur-xl absolute -z-10 stick-to-parent" />
-      <div className="flex flex-col p-5 rounded-2xl bg-black">
-        <div className="flex flex-col gap-8">
-          <div className="flex gap-3 justify-between">
-            <div className="flex items-center gap-3">
-              {cachedSrc ? (
-                <Image
-                  alt={userName ?? ""}
-                  src={cachedSrc}
-                  unoptimized
-                  placeholder="empty"
-                  height={34}
-                  width={34}
-                  style={{
-                    borderRadius: "50%",
-                    height: "34px",
-                    width: "34px",
-                    objectFit: "cover",
-                  }}
-                />
-              ) : (
-                <Jazzicon
-                  diameter={34}
-                  seed={jsNumberForAddress(signer?.EVM.address ?? "")}
-                />
-              )}
-              <div className="items-start sentry-mask">
-                <h5>{userName}</h5>
+    <>
+      <div
+        className={[
+          "bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to p-px relative rounded-2xl",
+          isLoadingValue || isLoadingImage ? "animate-pulse" : "",
+        ].join(" ")}
+      >
+        <div className="flex bg-gradient-to-b from-goodwallet-gradient-from to-goodwallet-gradient-to blur-xl absolute -z-10 stick-to-parent" />
+        <div className="flex flex-col p-5 rounded-2xl bg-black">
+          <div className="flex flex-col gap-8">
+            <div className="flex gap-3 justify-between">
+              <div className="flex items-center gap-3">
+                {cachedSrc ? (
+                  <Image
+                    alt={userName ?? ""}
+                    src={cachedSrc}
+                    unoptimized
+                    placeholder="empty"
+                    height={34}
+                    width={34}
+                    style={{
+                      borderRadius: "50%",
+                      height: "34px",
+                      width: "34px",
+                      objectFit: "cover",
+                    }}
+                  />
+                ) : (
+                  <Jazzicon
+                    diameter={34}
+                    seed={jsNumberForAddress(signer?.EVM.address ?? "")}
+                  />
+                )}
+                <div className="items-start sentry-mask">
+                  <h5>{userName}</h5>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div
-            className="flex gap-3 justify-between items-end cursor-pointer"
-            onClick={() => setIsCurrencySliderOpen(true)}
-          >
-            <div className="text-4xl text-gradient-color">
-              <span className="font-semibold">
-                {convertUsdValue(aggregatedUsdValue)}
-              </span>
+            <div
+              className="flex gap-3 justify-between items-end cursor-pointer"
+              onClick={() => setIsCurrencySliderOpen(true)}
+            >
+              <div className="text-4xl text-gradient-color">
+                <span className="font-semibold">
+                  {convertUsdValue(aggregatedUsdValue)}
+                </span>
+              </div>
             </div>
-          </div>
 
-          <div className="absolute top-5 right-5 justify-center">
-            <BsCopy
-              size={138}
-              color={"rgb(26, 133, 255)"}
-              className={copyButtonStyle.btn}
-              onClick={() => setIsBottomSliderOpen(true)}
-            />
+            <div className="absolute top-5 right-5 justify-center">
+              <BsCopy
+                size={138}
+                color={"rgb(26, 133, 255)"}
+                className={copyButtonStyle.btn}
+                onClick={() => setIsBottomSliderOpen(true)}
+              />
+            </div>
           </div>
         </div>
       </div>
+
       <BottomSlider
         isOpen={isBottomSliderOpen}
         setIsOpen={setIsBottomSliderOpen}
@@ -189,6 +192,6 @@ export const ProfileCard = ({
           ))}
         </div>
       </BottomSlider>
-    </div>
+    </>
   )
 }
