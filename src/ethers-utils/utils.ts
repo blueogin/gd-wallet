@@ -64,7 +64,7 @@ export const sendTx = async (
 ): Promise<BroadcastResult> => {
   const from = signer.address
   const provider = getProvider(broadcastRequest.chainId)
-  const nonce = await provider.getTransactionCount(from)
+  const nonce = await provider.getTransactionCount(from, "pending")
 
   const signedTx = await signTransaction(
     signer,
