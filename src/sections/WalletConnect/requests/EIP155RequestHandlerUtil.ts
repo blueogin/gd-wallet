@@ -77,6 +77,9 @@ export async function approveEIP155Request(
         //ChainId of format e.g. eip155:1 for Ethereum Mainnet
         const provider = getProvider(Number(chainId.split(":")[1]))
         const sendTransaction = request.params[0]
+        if (sendTransaction.gas && !sendTransaction.gasLimit) {
+          sendTransaction.gasLimit = sendTransaction.gas
+        }
         const connectedWallet = wallet.connect(provider)
         const hash = await connectedWallet.sendTransaction(sendTransaction)
         const receipt = typeof hash === "string" ? hash : hash?.hash // TODO improve interface
