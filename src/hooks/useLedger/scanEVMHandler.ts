@@ -2,7 +2,7 @@
 
 import { formatUnits, isSameAddress, ZERO_ADDRESS } from "ethers-utils"
 import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
-import { ledgerConfig } from "@/configServerless"
+import { rpcConfig } from "@/configServerless"
 import {
   type FuseInternalItem,
   type FuseInternalTxResponse,
@@ -36,11 +36,7 @@ const transformTxList = async (
     return Promise.reject("scanTxList is null")
   }
 
-  const {
-    ubiAddress = "",
-    topupAddress = "",
-    nativeToken,
-  } = ledgerConfig[chainId]
+  const { ubiAddress = "", topupAddress = "", nativeToken } = rpcConfig[chainId]
 
   const tx: Promise<Tx[]> = Promise.all(
     scanTxList.map(
@@ -100,7 +96,7 @@ const transformTxList = async (
 }
 
 const fetchScanData = async (address: string, chainId: number) => {
-  const { url, keys } = ledgerConfig[chainId]
+  const { url, keys } = rpcConfig[chainId]
   const erc20Url = `${url}/api?chainid=${chainId}&module=account&action=tokentx&address=${address}&sort=desc&apikey=${keys.tokentx}&page=1&offset=50`
   const nativeUrl = `${url}/api?chainid=${chainId}&module=account&action=txlist&address=${address}&sort=desc&apikey=${keys.txlist}&page=1&offset=50`
   const internalUrl = `${url}/api?chainid=${chainId}&module=account&action=txlistinternal&address=${address}&sort=desc&apikey=${keys.txlistinternal}&page=1&offset=50`

@@ -77,7 +77,7 @@ export const tatumConfig: Record<SUPPORTED_FAMILIES, TatumConfig> = {
   },
 }
 
-export const ledgerConfig: {
+export const rpcConfig: {
   [key: number]: {
     url: string
     nativeToken: {

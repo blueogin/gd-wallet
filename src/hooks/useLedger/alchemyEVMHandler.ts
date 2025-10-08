@@ -2,7 +2,7 @@
 
 import { z } from "zod"
 
-import { ledgerConfig } from "@/configServerless"
+import { rpcConfig } from "@/configServerless"
 import { getProvider, ZERO_ADDRESS } from "@/ethers-utils"
 
 import { type Tx, TxDirection } from "./types"
@@ -37,7 +37,7 @@ const fetchScanAlchemyData = async (
   chainId: number,
 ): Promise<Tx[]> => {
   try {
-    const resp = await fetch(ledgerConfig[chainId].url, {
+    const resp = await fetch(rpcConfig[chainId].url, {
       method: "POST",
       headers: {
         Accept: "application/json",
