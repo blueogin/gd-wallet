@@ -119,18 +119,19 @@ const gasFeeOverrides: GasFeeOverrides = {
   [FUSE_CHAIN_ID]: {
     type: 2,
     maxFeePerGas: BigInt(
-      //12 gwei
-      "12000000000",
+      //15 gwei
+      "15000000000",
     ),
     maxPriorityFeePerGas: BigInt(
-      //1 gwei
-      "1000000000",
+      //2.5 gwei
+      "2500000000",
     ),
   },
   [CELO_CHAIN_ID]: {
     type: 0,
     gasPrice: BigInt(
-      process.env.NEXT_PUBLIC_CELO_GAS_PRICE_WEI ?? "30000000000",
+      //40 gwei
+      "40000000000",
     ),
   },
 }
