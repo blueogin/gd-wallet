@@ -27,6 +27,10 @@ import type {
 
 export { formatUnits }
 
+import { Lock } from "async-await-mutex-lock"
+
+const lock = new Lock<number>()
+
 export const encodeMethodCall = async (
   contract: Contract,
   method: string,
@@ -64,37 +68,43 @@ export const sendTx = async (
 ): Promise<BroadcastResult> => {
   const from = signer.address
   const provider = getProvider(broadcastRequest.chainId)
-  const nonce = await provider.getTransactionCount(from, "pending")
+  await lock.acquire(broadcastRequest.chainId)
+  try {
+    const nonce = await provider.getTransactionCount(from, "pending")
 
-  const signedTx = await signTransaction(
-    signer,
-    nonce,
-    gasLimit,
-    broadcastRequest,
-    broadcastOptions,
-  )
+    const signedTx = await signTransaction(
+      signer,
+      nonce,
+      gasLimit,
+      broadcastRequest,
+      broadcastOptions,
+    )
 
-  const txResponse = await provider.broadcastTransaction(signedTx)
-  console.info("sendTx got response", { txResponse })
+    const txResponse = await provider.broadcastTransaction(signedTx)
+    console.info("sendTx got response", { txResponse })
 
-  const txReceipt = await txResponse.wait()
-  // send marker to divvi and mark as done
-  if (broadcastRequest.data?.includes(GD_DATASUFFIX) && txReceipt?.hash) {
-    submitReferral({
-      txHash: txReceipt.hash,
-      chainId: broadcastRequest.chainId,
-    })
-      .then(async (_) => {
-        console.info("divvi success", await _.json())
-        setDivviMarked(broadcastRequest.chainId, signer.address)
+    const txReceipt = await txResponse.wait()
+
+    // send marker to divvi and mark as done
+    if (broadcastRequest.data?.includes(GD_DATASUFFIX) && txReceipt?.hash) {
+      submitReferral({
+        txHash: txReceipt.hash,
+        chainId: broadcastRequest.chainId,
       })
-      .catch((error) => {
-        console.error("divvi failed", { error })
-      })
+        .then(async (_) => {
+          console.info("divvi success", await _.json())
+          setDivviMarked(broadcastRequest.chainId, signer.address)
+        })
+        .catch((error) => {
+          console.error("divvi failed", { error })
+        })
+    }
+
+    console.info("sendTx got receipt", { txReceipt })
+    return { txResponse, txReceipt }
+  } finally {
+    lock.release(broadcastRequest.chainId)
   }
-
-  console.info("sendTx got receipt", { txReceipt })
-  return { txResponse, txReceipt }
 }
 
 export const isNativeToken = (address?: string) =>
