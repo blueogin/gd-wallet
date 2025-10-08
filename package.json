@@ -1,6 +1,6 @@
 {
   "name": "goodwallet-v2",
-  "version": "1.12.5",
+  "version": "1.12.6",
   "private": true,
   "scripts": {
     "dev": " mkdir -p data && drizzle-kit push && next dev --turbo -p 3000",
