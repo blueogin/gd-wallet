@@ -61,16 +61,25 @@ export const dbContext: StorageContext = {
           return
         }
 
+        const excludedPrice = sql.raw(`excluded."${tokensTable.priceUSD.name}"`)
+        const excludedUpdatedAt = sql.raw(
+          `excluded."${tokensTable.updatedAt.name}"`,
+        )
+        const excludedLogoURI = sql.raw(
+          `excluded."${tokensTable.logoURI.name}"`,
+        )
+
         return db
           .insert(tokensTable)
           .values(tokens)
           .onConflictDoUpdate({
             target: [tokensTable.chainId, tokensTable.address],
             set: {
-              priceUSD: sql`excluded."priceUSD"`,
-              logoURI: sql`excluded."logoURI"`,
-              updatedAt: sql`excluded."updatedAt"`,
+              priceUSD: excludedPrice,
+              logoURI: excludedLogoURI,
+              updatedAt: excludedUpdatedAt,
             },
+            setWhere: sql`${excludedPrice} is not null`,
           })
       }),
     )

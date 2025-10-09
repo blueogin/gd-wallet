@@ -73,6 +73,7 @@ const convertFromLiFiToUpsert = (tokens: TokensResponse): UpsertTokens => {
       if (res[chainId]) {
         res[chainId].push({
           ...token,
+          priceUSD: token.priceUSD.trim().length === 0 ? null : token.priceUSD,
           updatedAt: now,
         })
       } else {
