@@ -1,8 +1,12 @@
 import type { AddressLike } from "ethers/address"
 
+import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
+
 import { gasOverrides } from "./config"
 import { getProvider } from "./providers"
 import type { BroadcastOptions, BroadcastRequest } from "./types"
+
+const NATIVE_TRANSFER_GAS_LIMIT = BigInt(21000)
 
 const getMin = (a: bigint | undefined | null, b: bigint | undefined | null) => {
   if (a && b) {
@@ -67,8 +71,18 @@ export const estimateGasLimit = async (
   request: BroadcastRequest,
 ): Promise<bigint | null> => {
   const provider = getProvider(request.chainId)
-  return provider.estimateGas({ from, ...request }).catch((e) => {
+  try {
+    const estimatedGas = await provider.estimateGas({ from, ...request })
+    //If Fuse and not a simple native transfer, add 10% buffer
+    if (
+      request.chainId === FUSE_CHAIN_ID &&
+      estimatedGas > NATIVE_TRANSFER_GAS_LIMIT
+    ) {
+      return (estimatedGas * BigInt(110)) / BigInt(100) //fuse sometimes underestimates gas, adding 10% buffer
+    }
+    return estimatedGas
+  } catch (e) {
     console.warn(`estimateGas failed on chain ${request.chainId}`, e)
     return null
-  })
+  }
 }
