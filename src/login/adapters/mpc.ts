@@ -27,15 +27,31 @@ type MpcWallet = {
 }
 
 export const getMPCSession = async (): Promise<ISignerSession> => {
-  const authResult = await new Promise<MpcWallet>((resolve) => {
+  const authResult = await new Promise<MpcWallet>((resolve, reject) => {
     const listenAuth = (e: MessageEvent) => {
       if (typeof e.data === "object" && e.data.type === "MPC_WALLET") {
         resolve(e.data)
+        window.removeEventListener("message", listenAuth)
       }
-      window.removeEventListener("message", listenAuth)
     }
     window.addEventListener("message", listenAuth)
-    window.open(MPC_APP_DOMAIN + "/auth", "mpc", "width=400,height=600")
+    const popup = window.open(
+      MPC_APP_DOMAIN + "/auth",
+      "mpc",
+      "width=400,height=600",
+    )
+    if (popup === null) {
+      reject("failed to open popup, might be blocked by browser")
+      window.removeEventListener("message", listenAuth)
+      return
+    }
+    const interval = setInterval(() => {
+      if (popup.closed) {
+        clearInterval(interval)
+        reject("popup closed without logging in")
+        window.removeEventListener("message", listenAuth)
+      }
+    }, 500)
   })
 
   const ECPair = ECPairFactory(ecc)
