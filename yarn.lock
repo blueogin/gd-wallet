@@ -5547,7 +5547,7 @@ __metadata:
     type-fest: "npm:^5.0.1"
     typescript: "npm:^5.9.3"
     valtio: "npm:^2.1.8"
-    viem: "npm:^2.38.0"
+    viem: "npm:^2.38.1"
     zod: "npm:^4.1.12"
   languageName: unknown
   linkType: soft
@@ -8513,7 +8513,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"viem@npm:^2.37.13, viem@npm:^2.38.0":
+"viem@npm:^2.37.13":
   version: 2.38.0
   resolution: "viem@npm:2.38.0"
   dependencies:
@@ -8531,6 +8531,27 @@ __metadata:
     typescript:
       optional: true
   checksum: 10c0/65d13718f6dd8f2de282c147c13700b7c057d855c02641ff1268a57f57963437df1f5bb71fb93e6df547d5e0a880990a9bea497ab2cbc26e89d0bf3e65976f6d
+  languageName: node
+  linkType: hard
+
+"viem@npm:^2.38.1":
+  version: 2.38.1
+  resolution: "viem@npm:2.38.1"
+  dependencies:
+    "@noble/curves": "npm:1.9.1"
+    "@noble/hashes": "npm:1.8.0"
+    "@scure/bip32": "npm:1.7.0"
+    "@scure/bip39": "npm:1.6.0"
+    abitype: "npm:1.1.0"
+    isows: "npm:1.0.7"
+    ox: "npm:0.9.6"
+    ws: "npm:8.18.3"
+  peerDependencies:
+    typescript: ">=5.0.4"
+  peerDependenciesMeta:
+    typescript:
+      optional: true
+  checksum: 10c0/16c063a2e7fc29d98be58bc2442b38094244feb996f41d679f2798cdad54ef703a554b18981e96b405f800e5807b6805d47c163fc816c3812bd3d5c5605a9b03
   languageName: node
   linkType: hard
 
