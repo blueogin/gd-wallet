@@ -12,7 +12,7 @@ type TokensResponse = {
 }
 
 export async function getTokens(): Promise<Map<ChainId, Map<Address, Token>>> {
-  const tokensResponse = await fetch("/api/tokens")
+  const tokensResponse = await fetch(`/api/tokens`)
   if (tokensResponse.status >= 400) {
     throw Error(
       `lifi getTokens request http error code: ${tokensResponse.status}`,

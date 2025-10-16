@@ -16,10 +16,10 @@ const safeParsePrice = (priceStr?: string) =>
 const calculateExchangeRate = (usdPrice: number | null) =>
   usdPrice && usdPrice > 0 ? 1 / usdPrice : null
 
-export const SUPPORTED_CURRENCIES = ["USD", "BTC", "ETH", "EUR"] as const
+const SUPPORTED_CURRENCIES = ["USD", "BTC", "ETH", "EUR"] as const
 export type CurrencyCode = (typeof SUPPORTED_CURRENCIES)[number]
 
-export const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
+const CURRENCY_SYMBOLS: Record<CurrencyCode, string> = {
   USD: "$",
   BTC: "₿",
   ETH: "Ξ",
@@ -52,7 +52,7 @@ const cryptoBaseConfig: CurrencyFormatConfig[] = [
   { threshold: 0.01, decimals: 6 },
 ]
 
-export const formatConfigs: Record<CurrencyCode, CurrencyFormatConfig[]> = {
+const formatConfigs: Record<CurrencyCode, CurrencyFormatConfig[]> = {
   USD: fiatConfig,
   EUR: fiatConfig,
   BTC: [
@@ -90,7 +90,7 @@ const getInitialCurrency = (): CurrencyCode => {
   }
 }
 
-export const currencyStore = proxy<CurrencyStore>({
+const currencyStore = proxy<CurrencyStore>({
   availableCurrencies: ["USD"],
   selectedCurrency: getInitialCurrency(),
   rates: {
@@ -216,7 +216,7 @@ const convertUsdToTarget = (
   return rate !== null ? numValue * rate : null
 }
 
-export const selectCurrency = (currency: CurrencyCode): void => {
+const selectCurrency = (currency: CurrencyCode): void => {
   if (currencyStore.availableCurrencies.includes(currency)) {
     const prev = currencyStore.selectedCurrency
     if (prev !== currency) {

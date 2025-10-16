@@ -13,14 +13,9 @@ type TokensStore = {
   error: unknown | undefined
 }
 
-export const tokensStore = proxy<TokensStore>({
-  tokens: undefined,
-  isLoading: true,
-  isValidating: false,
-  error: undefined,
-})
-
 const refreshTokens = async () => {
+  if (typeof window == "undefined") return
+
   tokensStore.isValidating = true
   try {
     tokensStore.tokens = await getTokens()
@@ -33,6 +28,13 @@ const refreshTokens = async () => {
     tokensStore.isValidating = false
   }
 }
+
+export const tokensStore = proxy<TokensStore>({
+  tokens: undefined,
+  isLoading: true,
+  isValidating: false,
+  error: undefined,
+})
 
 refreshTokens()
 setInterval(refreshTokens, TOKENS_REFRESH_INTERVAL_MS)
