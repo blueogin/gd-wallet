@@ -1,8 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useState } from "react"
-import { Player } from "@lottiefiles/react-lottie-player"
-import { useTimeoutEffect } from "@react-hookz/web"
+import { useCallback, useEffect, useMemo } from "react"
 import { formatUnits, parseUnits } from "ethers"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
@@ -25,6 +23,7 @@ import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomShee
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { topWallet } from "@/gooddollar/methods/faucet"
+import { collectBountyStore } from "@/gooddollar/stores/collectBountyStore"
 import {
   identityStore,
   refreshIdentityStore,
@@ -50,13 +49,11 @@ import { useNotifications } from "@/ui/notifications/useNotifications"
 import { postMessageToReactNative } from "@/utils/messageReactNative"
 import { isEligibleForWelcomeReward } from "@/utils/welcomeRewardEligibility"
 
-import { ClaimButton } from "./components/ClaimButton"
-import { Claimed } from "./components/Claimed"
-import { ClaimFooter } from "./components/ClaimFooter"
-import { ReadyToClaim } from "./components/ReadyToClaim"
-import { RequireWhitelist } from "./components/RequireWhitelist"
-import animationData from "./splash.json"
-import { collectBountyStore } from "./stores/collectBountyStore"
+import { ClaimButton } from "./ClaimButton"
+import { Claimed } from "./Claimed"
+import { ClaimFooter } from "./ClaimFooter"
+import { ReadyToClaim } from "./ReadyToClaim"
+import { RequireWhitelist } from "./RequireWhitelist"
 
 export const formatOptions = { precision: 2, useLargeNumberFormat: true }
 
@@ -116,9 +113,6 @@ export default function ClaimView() {
   const { signer, userName } = useSessionContext()
 
   const evmAddress = signer?.EVM.address
-  const [showComponent, setShowComponent] = useState(() => {
-    return sessionStorage.getItem("gd-claim-view-seen") === "true"
-  })
 
   const { createNotification, updateNotification } = useNotifications()
   const {
@@ -468,19 +462,6 @@ export default function ClaimView() {
         ongoingClaims.set(chainId, currentClaim)
       })
     goHome()
-  }
-
-  // Show animation for 5 seconds on page open
-  useTimeoutEffect(() => {
-    setShowComponent(true)
-    sessionStorage.setItem("gd-claim-view-seen", "true")
-  }, 5000)
-  if (!showComponent) {
-    return (
-      <div style={{ height: "100%", overflow: "hidden" }}>
-        <Player autoplay src={animationData} className="player " />
-      </div>
-    )
   }
 
   if (Object.values(identities).every((identity) => identity.isLoading)) {

@@ -6,7 +6,7 @@ import { getChainName } from "@/chain/chains"
 import { formatValue } from "@/components/Utils/format"
 import Drawer from "@/ui/drawer/Drawer"
 
-import { type EligibleClaimWithGas, formatOptions } from "../ClaimView"
+import { type EligibleClaimWithGas, formatOptions } from "./ClaimView"
 
 type ReadyToClaimProps = {
   claimableAmounts: EligibleClaimWithGas[]

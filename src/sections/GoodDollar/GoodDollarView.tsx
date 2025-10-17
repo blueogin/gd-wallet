@@ -1,18 +1,17 @@
 import { Tab, Tabs } from "@/components/Snippet/Tabs/Tabs"
-import { News } from "@/sections/GoodDollar/components/News/News"
 
-import ClaimView from "./ClaimView"
-import InviteView from "./components/Invite/InviteView"
+import { News } from "./components/News/News"
+import { ClaimViewWrapper, InviteViewWrapper } from "./components/wrappers"
 
 export default function GoodDollarView() {
   return (
     <div className="h-full px-6 mt-[12px]">
       <Tabs>
         <Tab tabPage="gooddollar" tabId="claim">
-          <ClaimView />
+          <ClaimViewWrapper />
         </Tab>
         <Tab tabPage="gooddollar" tabId="inviteRewards">
-          <InviteView />
+          <InviteViewWrapper />
         </Tab>
         <Tab tabPage="gooddollar" tabId="news">
           <News />
