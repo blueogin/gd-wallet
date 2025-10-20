@@ -1370,10 +1370,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noble/ed25519@npm:^2.3.0":
-  version: 2.3.0
-  resolution: "@noble/ed25519@npm:2.3.0"
-  checksum: 10c0/5ecbb66bdf4f1376002711e6ee4acb0db1d5dc62bd1543d45135b772e5296d72db0d03228d3b1da5c662240520369d5d8d4846e128a50bc789b316d0a228a6c1
+"@noble/ed25519@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "@noble/ed25519@npm:3.0.0"
+  checksum: 10c0/6355aed04523d063d3e9a9952926af4a0eaa722e08133f558d44963a3048bf6dae02cae9032d42238d1fcb2a93ef27658f2baf4cf07939457717a4337a89dc26
   languageName: node
   linkType: hard
 
@@ -3141,14 +3141,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@solana/webcrypto-ed25519-polyfill@npm:^3.0.3":
-  version: 3.0.3
-  resolution: "@solana/webcrypto-ed25519-polyfill@npm:3.0.3"
+"@solana/webcrypto-ed25519-polyfill@npm:^4.0.0":
+  version: 4.0.0
+  resolution: "@solana/webcrypto-ed25519-polyfill@npm:4.0.0"
   dependencies:
-    "@noble/ed25519": "npm:^2.3.0"
+    "@noble/ed25519": "npm:^3.0.0"
   peerDependencies:
     typescript: ">=5.3.3"
-  checksum: 10c0/d195bbd984f4d49e09c8f06e4e899245486daddd4816acb1a8dae5ca56bf8d90a3e15e67e5bee74362a48c121235fdc94032737fe9131143f31dca6bff25eea4
+  checksum: 10c0/b668c1f9004d3a8499db78ffb68f87e016c8b32a49975d307f5b76b582c84e3146ed73ed8cd44734cbc44296db3c32b18f95b33992a8a4cd91f162fea40382fb
   languageName: node
   linkType: hard
 
@@ -5572,7 +5572,7 @@ __metadata:
     "@reown/walletkit": "npm:^1.3.0"
     "@sentry/nextjs": "npm:^10.17.0"
     "@solana-name-service/sns-sdk-kit": "npm:^0.9.0-beta"
-    "@solana/webcrypto-ed25519-polyfill": "npm:^3.0.3"
+    "@solana/webcrypto-ed25519-polyfill": "npm:^4.0.0"
     "@toruslabs/customauth": "npm:^20.4.0"
     "@types/async-retry": "npm:^1.4.9"
     "@types/hdkey": "npm:^2.1.0"
