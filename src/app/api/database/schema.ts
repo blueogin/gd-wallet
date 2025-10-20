@@ -1,5 +1,6 @@
 import {
   bigint,
+  doublePrecision,
   index,
   integer,
   pgTable,
@@ -17,6 +18,8 @@ export const tokensTable = pgTable(
     symbol: varchar("symbol").notNull(),
     decimals: integer("decimals").notNull(),
     priceUSD: varchar("priceUSD"),
+    marketCapUSD: doublePrecision("marketCapUSD"),
+    volumeUSD24H: doublePrecision("volumeUSD24H"),
     updatedAt: bigint("updatedAt", { mode: "number" }).notNull(),
   },
   (table) => [

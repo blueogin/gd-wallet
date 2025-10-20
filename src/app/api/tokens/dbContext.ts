@@ -61,13 +61,18 @@ export const dbContext: StorageContext = {
           return
         }
 
+        //TODO Coalesce updates to prices and logoURI, to not overwrite with nulls
         const excludedPrice = sql.raw(`excluded."${tokensTable.priceUSD.name}"`)
-        const excludedUpdatedAt = sql.raw(
-          `excluded."${tokensTable.updatedAt.name}"`,
-        )
         const excludedLogoURI = sql.raw(
           `excluded."${tokensTable.logoURI.name}"`,
         )
+        const marketCapUSD = sql.raw(
+          `excluded."${tokensTable.marketCapUSD.name}"`,
+        )
+        const volumeUSD24H = sql.raw(
+          `excluded."${tokensTable.volumeUSD24H.name}"`,
+        )
+        const updatedAt = sql.raw(`excluded."${tokensTable.updatedAt.name}"`)
 
         return db
           .insert(tokensTable)
@@ -75,11 +80,12 @@ export const dbContext: StorageContext = {
           .onConflictDoUpdate({
             target: [tokensTable.chainId, tokensTable.address],
             set: {
-              priceUSD: excludedPrice,
-              logoURI: excludedLogoURI,
-              updatedAt: excludedUpdatedAt,
+              marketCapUSD,
+              volumeUSD24H,
+              updatedAt,
+              logoURI: sql`COALESCE(${excludedLogoURI}, ${tokensTable.logoURI})`,
+              priceUSD: sql`COALESCE(${excludedPrice}, ${tokensTable.priceUSD})`,
             },
-            setWhere: sql`${excludedPrice} is not null`,
           })
       }),
     )

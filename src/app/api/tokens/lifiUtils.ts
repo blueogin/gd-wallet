@@ -16,6 +16,7 @@ export const getTokensFromLiFi = async (): Promise<TokensResponse> => {
     const params = new URLSearchParams()
     params.set("chains", intersection.join(","))
     params.set("chainTypes", c.chainTypes.join(","))
+    params.set("extended", "true")
     const url = c.apiUrl + "/tokens?" + params.toString()
 
     const liFiAPIResponse = await fetchWithRetry(url, RETRY_DELAY_IN_MS)

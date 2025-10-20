@@ -9,7 +9,9 @@
     "lint": "next lint",
     "biome:verify:all": "biome check",
     "biome:fix:staged": "biome check --write --no-errors-on-unmatched --staged",
-    "postinstall": "husky"
+    "postinstall": "husky",
+    "drizzle:neon:pull": "yarn drizzle-kit pull --config ./drizzle.neon.config.ts",
+    "drizzle:neon:generate:migrations": "yarn drizzle-kit generate --config ./drizzle.neon.config.ts"
   },
   "dependencies": {
     "@amplitude/analytics-browser": "^2.25.4",

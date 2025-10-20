@@ -13,7 +13,11 @@ import {
   mutateApplyBlacklist,
   mutateRemoveUnavailableChains,
 } from "./tokenUtils"
-import type { StorageContext, UpsertTokens } from "./types"
+import type {
+  StorageContext,
+  TokensClientResponse,
+  UpsertTokens,
+} from "./types"
 
 export const dynamic = "force-static"
 export const revalidate = 3600 // 1 hour
@@ -33,7 +37,16 @@ export async function GET() {
       console.log("Could not update tokens", e)
     }
     const tokens = await getTokens(dbContext)
-    const amountOfTokens = Object.values(tokens).reduce(
+
+    //We remove as much as possible, to reduce payload size
+    const tokensResponse: TokensClientResponse = {}
+    for (const chainId in tokens) {
+      tokensResponse[chainId] = tokens[chainId].map(
+        ({ marketCapUSD, volumeUSD24H, chainId, updatedAt, ...rest }) => rest,
+      )
+    }
+
+    const amountOfTokens = Object.values(tokensResponse).reduce(
       (total, tokensPerChain) => (total += tokensPerChain.length),
       0,
     )
@@ -43,7 +56,7 @@ export async function GET() {
       amountOfTokens,
     })
 
-    return NextResponse.json({ tokens }, headers)
+    return NextResponse.json({ tokens: tokensResponse }, headers)
   } catch (e: unknown) {
     console.error(e)
     return Response.json({ message: "Failed to process request", error: e })
@@ -54,6 +67,13 @@ const getTokens = async (context: Pick<StorageContext, "getAll">) => {
   const tokens = await context.getAll()
   mutateApplyBlacklist(tokens)
   mutateRemoveUnavailableChains(tokens)
+
+  // Sort by market cap descendingly
+  for (const chainId in tokens) {
+    tokens[chainId].sort(
+      (a, b) => (b.marketCapUSD ?? 0) - (a.marketCapUSD ?? 0),
+    )
+  }
   return tokens
 }
 
@@ -70,14 +90,16 @@ const convertFromLiFiToUpsert = (tokens: TokensResponse): UpsertTokens => {
 
   for (const [chainId, tokensInChain] of Object.entries(tokens.tokens)) {
     for (const token of tokensInChain) {
+      const trimmedLogo = token.logoURI?.trim()
       if (res[chainId]) {
         res[chainId].push({
           ...token,
+          logoURI: trimmedLogo,
           priceUSD: token.priceUSD.trim().length === 0 ? null : token.priceUSD,
           updatedAt: now,
         })
       } else {
-        res[chainId] = [{ ...token, updatedAt: now }]
+        res[chainId] = [{ ...token, logoURI: trimmedLogo, updatedAt: now }]
       }
     }
   }

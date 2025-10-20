@@ -52,3 +52,4 @@ yarn-error.log*
 .env*.local
 src/app/api/storage/local_cache.json
 data
+drizzle-neon
