@@ -45,7 +45,7 @@
     "itertools": "^2.5.0",
     "jsqr": "^1.4.0",
     "next": "^15.5.6",
-    "pino-pretty": "^13.1.1",
+    "pino-pretty": "^13.1.2",
     "qrcode.react": "^4.2.0",
     "react": "^19.2.0",
     "react-children-utilities": "^2.10.0",
