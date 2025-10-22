@@ -16,6 +16,7 @@ import {
   SOLANA_DEVNET_CHAIN_ID,
   XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
+import type { ChainId } from "@/gooddollar/types"
 import type { TorusConfig } from "@/login/torus"
 
 const env = process.env.NODE_ENV
@@ -134,6 +135,12 @@ const gasFeeOverrides: GasFeeOverrides = {
       "40000000000",
     ),
   },
+  [XDC_CHAIN_ID]: {
+    type: 0,
+    gasPrice: BigInt(
+      process.env.NEXT_PUBLIC_CELO_GAS_PRICE_WEI ?? "12500000000",
+    ),
+  },
 }
 
 const torus: TorusConfig = {
@@ -195,6 +202,9 @@ const vercelConfig: VercelConfig = {
   commitSha: process.env.NEXT_PUBLIC_COMMIT_SHA,
 }
 
+const primaryChainId: ChainId =
+  (Number(process.env.PRIMARY_CHAIN) as ChainId) || XDC_CHAIN_ID
+
 export const config = Object.freeze({
   vercelConfig,
   env,
@@ -209,6 +219,7 @@ export const config = Object.freeze({
   sentryConfig,
   amplitudeConfig,
   solanaRpcsUrls,
+  primaryChainId,
 })
 
 setCustomRpcUrls(config.rpcUrls)

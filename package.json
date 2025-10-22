@@ -19,7 +19,7 @@
     "@bigmi/client": "^0.6.0",
     "@bitcoinerlab/secp256k1": "^1.2.0",
     "@electric-sql/pglite": "^0.3.11",
-    "@gooddollar/goodprotocol": "^2.0.32",
+    "@gooddollar/goodprotocol": "^2.0.34-beta.2",
     "@hcaptcha/react-hcaptcha": "^1.12.1",
     "@json-rpc-tools/utils": "^1.7.6",
     "@lifi/sdk": "^3.12.14",
