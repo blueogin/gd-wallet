@@ -29,9 +29,8 @@ export async function approveEIP155Request(
 
   switch (request.method) {
     case EIP155_SIGNING_METHODS.PERSONAL_SIGN:
-    case EIP155_SIGNING_METHODS.ETH_SIGN:
       try {
-        const message = getSignParamsMessage(request.params)
+        const message = getSignParamsMessage(request.params, "bytes")
         const signedMessage = await wallet.signMessage(message)
         return formatJsonRpcResult(id, signedMessage)
       } catch (error) {
