@@ -1,4 +1,3 @@
-
 import type { GasFeeOverrides, RpcUrls } from "ethers-utils"
 import { setCustomRpcUrls, setGasFeeOverrides } from "ethers-utils/config"
 import type { ClaimConfig } from "gooddollar"

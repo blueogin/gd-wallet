@@ -42,7 +42,7 @@ export default function InviteView() {
   const inviteCelo = useSnapshot(inviteStore)[CELO_CHAIN_ID]
   const inviteXdc = useSnapshot(inviteStore)[XDC_CHAIN_ID]
   const identity = useSnapshot(identityStore)[PRIMARY_CHAIN]
-  console.log("Mike identity: ", identityStore);
+  console.log("Mike identity: ", identityStore)
 
   const { translations } = useTranslation()
 
@@ -52,8 +52,20 @@ export default function InviteView() {
 
   setBottomSheetProps({ title: translations.gooddollar.title })
 
-  if (invite.isLoading || inviteXdc.isLoading || inviteCelo.isLoading || identity.isLoading) return <LoadingSpinner />
-  if (invite.isError || inviteXdc.isError || inviteCelo.isError || identity.isError) return <div>{"ERROR"}</div>
+  if (
+    invite.isLoading ||
+    inviteXdc.isLoading ||
+    inviteCelo.isLoading ||
+    identity.isLoading
+  )
+    return <LoadingSpinner />
+  if (
+    invite.isError ||
+    inviteXdc.isError ||
+    inviteCelo.isError ||
+    identity.isError
+  )
+    return <div>{"ERROR"}</div>
 
   const {
     bountyLevel,
