@@ -2,13 +2,14 @@ import { Contract } from "ethers"
 import { MulticallWrapper } from "ethers-multicall-provider"
 import { proxy } from "valtio"
 
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
   type BroadcastRequest,
   encodeMethodCall,
   getProvider,
 } from "@/ethers-utils"
+import type { INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
 
 import OneTimeReward from "../abi/OneTimeReward.min.json"
 import { configureContracts } from "../config"
@@ -41,31 +42,34 @@ type OneTimeReward =
 
 configureContracts(config.g$claim.contracts)
 export const oneTimeRewardStore = proxy<
-  Record<typeof CELO_CHAIN_ID, OneTimeReward>
+  Record<INVITEABLE_CHAIN_ID, OneTimeReward>
 >({
   [CELO_CHAIN_ID]: {
+    status: "idle",
+  },
+  [XDC_CHAIN_ID]: {
     status: "idle",
   },
 })
 
 const actions = {
-  setError: (chainId: typeof CELO_CHAIN_ID, error: string) => {
+  setError: (chainId: INVITEABLE_CHAIN_ID, error: string) => {
     oneTimeRewardStore[chainId].status = "error" as const
     if (oneTimeRewardStore[chainId].status === "error") {
       oneTimeRewardStore[chainId].error = error
     }
   },
-  setSkipped: (chainId: typeof CELO_CHAIN_ID) => {
+  setSkipped: (chainId: INVITEABLE_CHAIN_ID) => {
     oneTimeRewardStore[chainId].status = "idle"
   },
-  setIsActive: (chainId: typeof CELO_CHAIN_ID, rewardAmount: number) => {
+  setIsActive: (chainId: INVITEABLE_CHAIN_ID, rewardAmount: number) => {
     oneTimeRewardStore[chainId].status = "is_active"
     if (oneTimeRewardStore[chainId].status === "is_active") {
       oneTimeRewardStore[chainId].rewardAmount = rewardAmount
     }
   },
   setCanClaim: (
-    chainId: typeof CELO_CHAIN_ID,
+    chainId: INVITEABLE_CHAIN_ID,
     rewardAmount: number,
     gasLimit: bigint,
     broadCastRequest: BroadcastRequest,
@@ -77,7 +81,7 @@ const actions = {
       oneTimeRewardStore[chainId].claimRequest = broadCastRequest
     }
   },
-  setHasClaimed: (chainId: typeof CELO_CHAIN_ID, rewardAmount: number) => {
+  setHasClaimed: (chainId: INVITEABLE_CHAIN_ID, rewardAmount: number) => {
     oneTimeRewardStore[chainId].status = "has_claimed"
     if (oneTimeRewardStore[chainId].status === "has_claimed") {
       oneTimeRewardStore[chainId].rewardAmount = rewardAmount
@@ -86,7 +90,7 @@ const actions = {
 }
 
 export const refresh = async (
-  chainId: typeof CELO_CHAIN_ID,
+  chainId: INVITEABLE_CHAIN_ID,
   address: string | undefined,
 ) => {
   try {

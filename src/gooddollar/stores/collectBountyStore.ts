@@ -1,7 +1,7 @@
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
   type BroadcastRequest,
@@ -10,7 +10,10 @@ import {
 } from "@/ethers-utils"
 import { configureContracts, formatG$ } from "@/gooddollar"
 import { identityStore } from "@/gooddollar/stores/identityStore"
-import { inviteCodeStore } from "@/gooddollar/stores/inviteCodeStore"
+import {
+  type INVITEABLE_CHAIN_ID,
+  inviteCodeStore,
+} from "@/gooddollar/stores/inviteCodeStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
 import { getTx } from "@/gooddollar/stores/utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
@@ -38,46 +41,49 @@ type CollectBountyStore =
   | CollectBountyState
 
 configureContracts(config.g$claim.contracts)
-export const collectBountyStore = proxy<{ state: CollectBountyStore }>({
-  state: isLoadingState,
+export const collectBountyStore = proxy<
+  Record<INVITEABLE_CHAIN_ID, { state: CollectBountyStore }>
+>({
+  [CELO_CHAIN_ID]: { state: isLoadingState },
+  [XDC_CHAIN_ID]: { state: isLoadingState },
 })
 
-const refreshCollectStore = async () => {
-  collectBountyStore.state = isLoadingState
+const refreshCollectStore = async (chainId: INVITEABLE_CHAIN_ID) => {
+  collectBountyStore[chainId].state = isLoadingState
 
   try {
     const address = sessionState.addresses?.get("EVM")
-    const identityState = identityStore[CELO_CHAIN_ID]
-    const inviteState = inviteStore[CELO_CHAIN_ID]
+    const identityState = identityStore[chainId]
+    const inviteState = inviteStore[chainId]
 
     if (!address || identityState.isLoading || inviteState.isLoading) {
-      collectBountyStore.state = isLoadingState
+      collectBountyStore[chainId].state = isLoadingState
       return
     }
 
     if (identityState.isError || inviteState.isError) {
       console.warn("Error loading identity or invite state")
-      collectBountyStore.state = canNotCollectState
+      collectBountyStore[chainId].state = canNotCollectState
       return
     }
 
     if (!inviteState.active || inviteState.user.bountyPaid) {
-      collectBountyStore.state = canNotCollectState
+      collectBountyStore[chainId].state = canNotCollectState
       return
     }
 
     const amount = Number(
-      formatG$(inviteState.bountyLevel.bounty / BigInt(2), CELO_CHAIN_ID),
+      formatG$(inviteState.bountyLevel.bounty / BigInt(2), chainId),
     )
 
     if (inviteState.canCollectBounty) {
       const callData = await inviteState.getCollectCallData()
       const { gasLimit, ...broadCastRequest } = await getTx(
-        CELO_CHAIN_ID,
+        chainId,
         address,
         callData,
       )
-      collectBountyStore.state = {
+      collectBountyStore[chainId].state = {
         isLoading: false,
         canCollect: true,
         amount,
@@ -89,40 +95,40 @@ const refreshCollectStore = async () => {
 
     if (
       !identityState.isWhitelisted ||
-      identityState.whitelistedOnChainOrDefault !== CELO_CHAIN_ID
+      identityState.whitelistedOnChainOrDefault !== chainId
     ) {
       console.log("Wrong whitelist status", identityState)
-      collectBountyStore.state = canNotCollectState
+      collectBountyStore[chainId].state = canNotCollectState
       return
     }
 
     const inviteCode = inviteCodeStore.inviteCode
     if (!inviteCode) {
       console.log("No inviter code")
-      collectBountyStore.state = canNotCollectState
+      collectBountyStore[chainId].state = canNotCollectState
       return
     }
 
     const inviterAddress = await inviteState.getAddressForInviteCode(inviteCode)
     if (isSameAddress(inviterAddress, ZERO_ADDRESS)) {
       console.log("No need in joining Zero Address")
-      collectBountyStore.state = canNotCollectState
+      collectBountyStore[chainId].state = canNotCollectState
       return
     }
 
     if (isSameAddress(inviterAddress, address)) {
       console.log("Attempted self-invite")
-      collectBountyStore.state = canNotCollectState
+      collectBountyStore[chainId].state = canNotCollectState
       return
     }
 
     const callData = await inviteState.getJoinCallData(inviteCode)
     const { gasLimit, ...broadCastRequest } = await getTx(
-      CELO_CHAIN_ID,
+      chainId,
       address,
       callData,
     )
-    collectBountyStore.state = {
+    collectBountyStore[chainId].state = {
       isLoading: false,
       canCollect: true,
       amount,
@@ -132,17 +138,38 @@ const refreshCollectStore = async () => {
     return
   } catch (e) {
     console.error("Error in collect bounty store", e)
-    collectBountyStore.state = canNotCollectState
+    collectBountyStore[chainId].state = canNotCollectState
   }
 }
 
-subscribeKey(collectBountyStore, "state", () => {
-  console.log("collectBountyStore state changed", collectBountyStore.state)
+subscribeKey(collectBountyStore, CELO_CHAIN_ID, () => {
+  console.log(
+    "collectBountyStore state changed",
+    collectBountyStore[CELO_CHAIN_ID].state,
+  )
+})
+subscribeKey(collectBountyStore, XDC_CHAIN_ID, () => {
+  console.log(
+    "collectBountyStore state changed",
+    collectBountyStore[XDC_CHAIN_ID].state,
+  )
 })
 
-subscribeKey(sessionState, "addresses", () => refreshCollectStore())
-subscribeKey(identityStore, CELO_CHAIN_ID, () => refreshCollectStore())
-subscribeKey(inviteStore, CELO_CHAIN_ID, () => refreshCollectStore())
-subscribeKey(inviteCodeStore, "inviteCode", () => refreshCollectStore())
+const refreshCollectStores = () => {
+  refreshCollectStore(CELO_CHAIN_ID)
+  refreshCollectStore(XDC_CHAIN_ID)
+}
+subscribeKey(sessionState, "addresses", () => refreshCollectStores())
+subscribeKey(identityStore, CELO_CHAIN_ID, () =>
+  refreshCollectStore(CELO_CHAIN_ID),
+)
+subscribeKey(inviteStore, CELO_CHAIN_ID, () =>
+  refreshCollectStore(CELO_CHAIN_ID),
+)
+subscribeKey(identityStore, XDC_CHAIN_ID, () =>
+  refreshCollectStore(XDC_CHAIN_ID),
+)
+subscribeKey(inviteStore, XDC_CHAIN_ID, () => refreshCollectStore(XDC_CHAIN_ID))
+subscribeKey(inviteCodeStore, "inviteCode", () => refreshCollectStores())
 
-refreshCollectStore()
+refreshCollectStores()
