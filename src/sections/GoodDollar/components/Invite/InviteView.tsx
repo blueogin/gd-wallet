@@ -7,13 +7,18 @@ import { BsInfoCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { useTranslation } from "translations"
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { Celo, Gift } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
+import { config } from "@/config"
 import { identityStore } from "@/gooddollar/stores/identityStore"
+import {
+  type INVITEABLE_CHAIN_ID,
+  inviteCodeStore,
+} from "@/gooddollar/stores/inviteCodeStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
 import Typography from "@/ui/typography/Typography"
 
@@ -23,11 +28,21 @@ import ShareLinkBox from "./components/ShareLinkBox"
 import TotalEarnedBox from "./components/TotalEarnedBox"
 import styles from "./InviteView.module.css"
 
+const PRIMARY_CHAIN = config.primaryChainId
 // https://docs.gooddollar.org/about-the-protocol/protocol-v3-documentation/core-contracts-and-api/invites#inviteejoined
 
 export default function InviteView() {
-  const invite = useSnapshot(inviteStore)[CELO_CHAIN_ID]
-  const identity = useSnapshot(identityStore)[CELO_CHAIN_ID]
+  // TODO: currently the invite view will be fixed, requires thinking how to reflect multi chains invites
+  const { chainId } = useSnapshot(inviteCodeStore)
+  const [inviteChainId] = useState<INVITEABLE_CHAIN_ID>(
+    Number(chainId) as INVITEABLE_CHAIN_ID,
+  )
+
+  const invite = useSnapshot(inviteStore)[PRIMARY_CHAIN as INVITEABLE_CHAIN_ID]
+  const inviteCelo = useSnapshot(inviteStore)[CELO_CHAIN_ID]
+  const inviteXdc = useSnapshot(inviteStore)[XDC_CHAIN_ID]
+  const identity = useSnapshot(identityStore)[PRIMARY_CHAIN]
+  console.log("Mike identity: ", identityStore);
 
   const { translations } = useTranslation()
 
@@ -37,8 +52,8 @@ export default function InviteView() {
 
   setBottomSheetProps({ title: translations.gooddollar.title })
 
-  if (invite.isLoading || identity.isLoading) return <LoadingSpinner />
-  if (invite.isError || identity.isError) return <div>{"ERROR"}</div>
+  if (invite.isLoading || inviteXdc.isLoading || inviteCelo.isLoading || identity.isLoading) return <LoadingSpinner />
+  if (invite.isError || inviteXdc.isError || inviteCelo.isError || identity.isError) return <div>{"ERROR"}</div>
 
   const {
     bountyLevel,
@@ -48,6 +63,20 @@ export default function InviteView() {
     getAddressForInviteCode,
     getJoinCallData,
   } = invite
+  const inviteesCelo =
+    inviteCelo.isLoading || inviteCelo.isError ? [] : inviteCelo.invitees
+  const userCelo =
+    inviteCelo.isLoading || inviteCelo.isError ? null : inviteCelo.user
+  const inviteesXdc =
+    inviteXdc.isLoading || inviteXdc.isError ? [] : inviteXdc.invitees
+  const userXdc =
+    inviteXdc.isLoading || inviteXdc.isError ? null : inviteXdc.user
+  const userInfo = {
+    ...user,
+    totalEarned:
+      (userCelo?.totalEarned ?? BigInt(0)) +
+      (userXdc?.totalEarned ?? BigInt(0)),
+  }
 
   const inviterBounty = bountyLevel.bounty
   const inviteeBounty = inviterBounty / BigInt(2)
@@ -109,6 +138,7 @@ export default function InviteView() {
 
       <ShareLinkBox
         user={user}
+        chainId={inviteChainId}
         isWhitelisted={identity.isWhitelisted}
         getJoinCallData={getJoinCallData}
       />
@@ -117,8 +147,17 @@ export default function InviteView() {
         whitelistedOnChain={identity.whitelistedOnChainOrDefault}
         getAddressForInviteCode={getAddressForInviteCode}
       />
-      <TotalEarnedBox user={user} />
-      <InviteesListBox invitees={invitees} pendingInvitees={pendingInvitees} />
+      <TotalEarnedBox user={userInfo} />
+      <InviteesListBox
+        invitees={inviteesCelo}
+        pendingInvitees={pendingInvitees}
+        chainId={CELO_CHAIN_ID}
+      />
+      <InviteesListBox
+        invitees={inviteesXdc}
+        pendingInvitees={pendingInvitees}
+        chainId={XDC_CHAIN_ID}
+      />
 
       <BottomSlider isOpen={isInfoSliderOpen} setIsOpen={setIsInfoSliderOpen}>
         <div className={styles.sliderContent}>

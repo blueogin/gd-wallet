@@ -195,6 +195,7 @@ export type InviteTranslations = {
   totalRewards: string
   joinToGetInviteLink: string
   whoJoined: string
+  whoJoinedWithChainId: (chain: string) => string
   friendReminder: string
   shareLink: string
   ensureSignup: string

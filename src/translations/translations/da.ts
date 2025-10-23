@@ -167,6 +167,8 @@ const da: TypedTranslations = {
     getReward: "Modtag Belønning",
     totalRewards: "Samlet belønning optjent",
     whoJoined: "Venner der har tilmeldt sig",
+    whoJoinedWithChainId: (chain: string) =>
+      `Venner der har tilmeldt sig på ${chain}`,
     friendReminder:
       "Mind inviterede venner om, at de skal gøre krav på deres G$ mindst én gang, for at I begge kan tjene jeres belønninger",
     shareLink: "Del dit personlige invitationslink med dine venner",

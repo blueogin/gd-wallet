@@ -9,7 +9,7 @@ import { MulticallWrapper } from "ethers-multicall-provider"
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
   type EncodedMethod,
@@ -22,6 +22,7 @@ import { sessionState } from "@/login/context/SessionContext/storage"
 
 import { configureContracts } from "../config"
 import { getG$ContractAddress } from "../contracts/pool"
+import type { INVITEABLE_CHAIN_ID } from "./inviteCodeStore"
 import { errorState, loadingState } from "./utils"
 
 export type User = {
@@ -112,12 +113,13 @@ const calculateInviteCode = async (
 type InviteState = typeof loadingState | typeof errorState | ValidState
 
 configureContracts(config.g$claim.contracts)
-export const inviteStore = proxy<Record<typeof CELO_CHAIN_ID, InviteState>>({
+export const inviteStore = proxy<Record<INVITEABLE_CHAIN_ID, InviteState>>({
   [CELO_CHAIN_ID]: loadingState,
+  [XDC_CHAIN_ID]: loadingState,
 })
 
 const refresh = async (
-  chainId: typeof CELO_CHAIN_ID,
+  chainId: INVITEABLE_CHAIN_ID,
   address: string | undefined,
 ) => {
   if (!address) {
@@ -127,7 +129,10 @@ const refresh = async (
   inviteStore[chainId] = loadingState
 
   try {
-    const provider = MulticallWrapper.wrap(getProvider(chainId))
+    const provider =
+      chainId === 50
+        ? getProvider(chainId)
+        : MulticallWrapper.wrap(getProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "Invites")
     const contract = new Contract(contractAddress, Invites.abi, provider)
 
@@ -203,10 +208,10 @@ const refresh = async (
 }
 
 export const refreshInviteStore = () => {
-  refresh(CELO_CHAIN_ID, sessionState.addresses?.get("EVM"))
+  const address = sessionState.addresses?.get("EVM")
+  refresh(CELO_CHAIN_ID, address)
+  refresh(XDC_CHAIN_ID, address)
 }
-subscribeKey(sessionState, "addresses", (addresses) => {
-  refresh(CELO_CHAIN_ID, addresses?.get("EVM"))
-})
+subscribeKey(sessionState, "addresses", refreshInviteStore)
 
 refreshInviteStore()

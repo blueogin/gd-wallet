@@ -167,6 +167,7 @@ const en: TypedTranslations = {
     getReward: "Get Reward",
     totalRewards: "Total rewards earned",
     whoJoined: "Friends who joined",
+    whoJoinedWithChainId: (chain: string) => `Friends who joined on ${chain}`,
     friendReminder:
       "Remind invited friends that they need to make their first G$ claim in order for you both to earn rewards",
     shareLink: "Share your personal invite link with your friends",

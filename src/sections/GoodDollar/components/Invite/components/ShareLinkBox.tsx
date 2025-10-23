@@ -5,7 +5,6 @@ import React from "react"
 import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import CopyButton from "@/components/copy-button/CopyButton"
 import PillButton from "@/components/pill-button/PillButton"
 import ShareButton from "@/components/share-button/ShareButton"
@@ -22,9 +21,10 @@ import styles from "../InviteView.module.css"
 export default function ShareLinkBox(props: {
   user: User
   isWhitelisted: boolean
+  chainId: number
   getJoinCallData: (inviteCode: string | null) => Promise<EncodedMethod>
 }) {
-  const { user, isWhitelisted, getJoinCallData } = props
+  const { user, isWhitelisted, getJoinCallData, chainId } = props
   const hasInviteCode = user.inviteCode.length > 0
 
   const { translations } = useTranslation()
@@ -33,7 +33,7 @@ export default function ShareLinkBox(props: {
   const [isJoining, setIsJoining] = React.useState(false)
 
   const myInvLink = hasInviteCode
-    ? `http://${window.location.host}?inviteCode=${user.inviteCode}`
+    ? `https://${window.location.host}?inviteCode=${user.inviteCode}&chainId=${chainId}`
     : ""
 
   const handleJoin = async () => {
@@ -48,11 +48,11 @@ export default function ShareLinkBox(props: {
 
       const callData = await getJoinCallData(null)
       const { gasLimit, ...broadCastRequest } = await getTx(
-        CELO_CHAIN_ID,
+        chainId,
         signer.address,
         callData,
       )
-      const broadcastOptions = await estimateTypeAndFees(CELO_CHAIN_ID)
+      const broadcastOptions = await estimateTypeAndFees(chainId)
       await sendTx(signer, gasLimit, broadCastRequest, broadcastOptions)
 
       captureEvent({
