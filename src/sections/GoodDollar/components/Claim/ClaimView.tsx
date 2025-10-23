@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useMemo } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { formatUnits, parseUnits } from "ethers"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
@@ -17,17 +17,22 @@ import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { getChainName } from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
+import { config } from "@/config"
 import { topWallet } from "@/gooddollar/methods/faucet"
 import { collectBountyStore } from "@/gooddollar/stores/collectBountyStore"
 import {
   identityStore,
   refreshIdentityStore,
 } from "@/gooddollar/stores/identityStore"
+import {
+  type INVITEABLE_CHAIN_ID,
+  inviteCodeStore,
+} from "@/gooddollar/stores/inviteCodeStore"
 import { refreshInviteStore } from "@/gooddollar/stores/inviteStore"
 import {
   oneTimeRewardStore,
@@ -57,7 +62,7 @@ import { RequireWhitelist } from "./RequireWhitelist"
 
 export const formatOptions = { precision: 2, useLargeNumberFormat: true }
 
-const PRIMARY_CHAIN: ChainId = CELO_CHAIN_ID
+const PRIMARY_CHAIN = config.primaryChainId
 
 type EligibleClaim = {
   chainId: ChainId
@@ -105,6 +110,12 @@ const getDailyStats = (claims: Record<ChainId, UbiClaim>) => {
 }
 
 export default function ClaimView() {
+  // const { chainId } = useSnapshot(inviteCodeStore)
+  const [inviteChainId] = useState<INVITEABLE_CHAIN_ID>(
+    // Number(chainId) as INVITEABLE_CHAIN_ID,
+    CELO_CHAIN_ID as INVITEABLE_CHAIN_ID,
+  )
+
   const { locale, translations } = useTranslation()
   const goodDollarTranslations = translations.gooddollar
   const { captureEvent } = useAnalytics()
@@ -124,8 +135,9 @@ export default function ClaimView() {
 
   const claims = useSnapshot(claimUBIStore)
   const identities = useSnapshot(identityStore)
-  const collectInviteRewards = useSnapshot(collectBountyStore).state
-  const oneTimeReward = useSnapshot(oneTimeRewardStore)[CELO_CHAIN_ID]
+  const collectInviteRewards =
+    useSnapshot(collectBountyStore)[inviteChainId].state
+  const oneTimeReward = useSnapshot(oneTimeRewardStore)[inviteChainId]
 
   // Refresh stores on load, as to get latest claim stats and whitelist status (PWAs doesn't refresh stores on focus)
   useEffect(() => {
@@ -138,7 +150,7 @@ export default function ClaimView() {
       switch (oneTimeReward.status) {
         case "idle":
         case "is_active":
-          refreshOneTimeRewardStore(CELO_CHAIN_ID, evmAddress)
+          refreshOneTimeRewardStore(inviteChainId, evmAddress)
           break
       }
     }
@@ -211,12 +223,12 @@ export default function ClaimView() {
 
     if (oneTimeReward.status === "can_claim") {
       eligibleClaims.push({
-        chainId: CELO_CHAIN_ID,
+        chainId: inviteChainId,
         amount: oneTimeReward.rewardAmount,
         gasLimit: oneTimeReward.gasLimit,
         claim: async () => {
           const res = await submitRequest(
-            CELO_CHAIN_ID,
+            inviteChainId,
             oneTimeReward.gasLimit,
             oneTimeReward.claimRequest,
           )
@@ -229,16 +241,16 @@ export default function ClaimView() {
 
     if (!collectInviteRewards.isLoading && collectInviteRewards.canCollect) {
       eligibleClaims.push({
-        chainId: CELO_CHAIN_ID,
+        chainId: inviteChainId,
         amount: collectInviteRewards.amount,
         gasLimit: collectInviteRewards.gasLimit,
         claim: async () => {
           const res = await submitRequest(
-            CELO_CHAIN_ID,
+            inviteChainId,
             collectInviteRewards.gasLimit,
             collectInviteRewards.collectRequest,
           )
-          refreshOneTimeRewardStore(CELO_CHAIN_ID, evmAddress)
+          refreshOneTimeRewardStore(inviteChainId, evmAddress)
           return res
         },
         type: "invite",
@@ -492,7 +504,7 @@ export default function ClaimView() {
           const link = await generateGoodIDLink(
             signer.EVM,
             userName,
-            PRIMARY_CHAIN,
+            inviteChainId || PRIMARY_CHAIN,
           )
           window.open(link, "_self")
           captureEvent({

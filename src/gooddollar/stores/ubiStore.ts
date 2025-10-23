@@ -4,7 +4,7 @@ import { MulticallWrapper } from "ethers-multicall-provider"
 import { proxy, subscribe } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
-import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID, FUSE_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
   type BroadcastRequest,
@@ -55,6 +55,9 @@ export const claimUBIStore = proxy<Record<ChainId, UbiClaim>>({
     status: "idle",
   },
   [CELO_CHAIN_ID]: {
+    status: "idle",
+  },
+  [XDC_CHAIN_ID]: {
     status: "idle",
   },
 })
@@ -131,7 +134,10 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
       return
     }
 
-    const provider = MulticallWrapper.wrap(getProvider(chainId))
+    const provider =
+      chainId === 50
+        ? getProvider(chainId)
+        : MulticallWrapper.wrap(getProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "UBIScheme")
     const contract = new Contract(contractAddress, UBIScheme.abi, provider)
 

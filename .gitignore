@@ -53,3 +53,6 @@ yarn-error.log*
 src/app/api/storage/local_cache.json
 data
 drizzle-neon
+
+# vscode
+.vscode
