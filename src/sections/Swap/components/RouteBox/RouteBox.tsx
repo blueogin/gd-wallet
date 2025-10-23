@@ -18,6 +18,7 @@ import { Questionmark } from "@/components/Icons"
 import { formatValue } from "@/components/Utils/format"
 import { useCurrency } from "@/stores/currencyStore"
 import Typography from "@/ui/typography/Typography"
+import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import styles from "./RouteBox.module.css"
 
@@ -87,12 +88,15 @@ export const RouteBox = (props: {
         <Image
           className="rounded-full"
           alt={route.toToken.symbol}
-          src={route.toToken.logoURI ?? Questionmark}
+          src={`/api/tokens/${route.toToken.address}/${route.toToken.chainId}/logo`}
           loader={({ src }) => src}
           unoptimized
           width={32}
+          blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
+          placeholder="blur"
           height={32}
         />
+
         <div className={styles.symbolBox}>
           <Typography style="24-600">
             {formatValue(formatUnits(route.toAmount, route.toToken.decimals), {

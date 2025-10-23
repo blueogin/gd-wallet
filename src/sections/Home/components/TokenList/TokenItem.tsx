@@ -3,9 +3,9 @@
 import Image from "next/image"
 import { BsCheckLg } from "react-icons/bs"
 
-import { Questionmark } from "@/components/Icons"
 import { formatTokenValue } from "@/components/Utils/format"
 import { useCurrency } from "@/stores/currencyStore"
+import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import type { TokenItem } from "./types"
 
@@ -20,7 +20,7 @@ export const TokenItemView = ({
   isSelected,
   onClick,
 }: TokenItemViewProps) => {
-  const { chainName, symbol, name, usdValue, amount, logoURI } = token
+  const { chainName, symbol, name, usdValue, amount, chainId, address } = token
   const { convertUsdValue } = useCurrency()
 
   return (
@@ -30,11 +30,13 @@ export const TokenItemView = ({
         <div className="flex items-center gap-3">
           <Image
             className="rounded-full"
-            src={logoURI ?? Questionmark}
+            src={`/api/tokens/${address}/${chainId}/logo`}
             alt={name ?? ""}
             unoptimized
             width={32}
             height={32}
+            blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
+            placeholder="blur"
           />
 
           <div className="flex flex-col">

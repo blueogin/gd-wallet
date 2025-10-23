@@ -17,4 +17,5 @@ export type TokensClientResponse = {
 export type StorageContext = {
   upsert: (tokens: UpsertTokens) => Promise<unknown>
   getAll: () => Promise<SelectTokens>
+  getToken: (chainId: number, address: string) => Promise<SelectToken>
 }

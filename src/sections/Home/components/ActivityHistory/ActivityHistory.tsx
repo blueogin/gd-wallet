@@ -111,9 +111,9 @@ export const ActivityHistory = () => {
           })
           return {
             chainId: tx.chainId,
-            logoURI: token?.logoURI,
             symbol: token?.symbol ?? "",
             amount: tx.amount,
+            tokenAddress: tx.tokenAddress,
             direction: tx.txDirection,
             timeStamp: new Date(tx.timestamp * 1000),
             label:

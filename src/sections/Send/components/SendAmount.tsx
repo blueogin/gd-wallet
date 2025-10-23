@@ -15,6 +15,7 @@ import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import { setAmount, setTokenId, useFormSnapshot } from "../hooks/form"
 import { useAmountLimits, useSelectedTokens } from "../hooks/transaction"
@@ -60,7 +61,6 @@ export const SendAmount = (props: { inert?: boolean }) => {
       inputRef.current.style.width = `${spanRef.current.offsetWidth}px`
     }
   }, [amount])
-
   const amountInUsd = useMemo(
     () =>
       amount && selectedTokenBalance
@@ -81,11 +81,18 @@ export const SendAmount = (props: { inert?: boolean }) => {
     >
       <Image
         style={{ borderRadius: 50 }}
-        src={selectedToken?.logoURI || Questionmark}
+        src={
+          selectedToken
+            ? `/api/tokens/${selectedToken.address}/${selectedToken.chainId}/logo`
+            : Questionmark
+        }
         loader={({ src }) => src}
         alt={selectedToken?.symbol || sendTranslations.selectToken}
         width={32}
         height={32}
+        unoptimized
+        blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
+        placeholder="blur"
       />
 
       <div className={styles.sendAmountTokenInfo}>
