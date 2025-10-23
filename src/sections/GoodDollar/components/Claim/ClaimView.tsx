@@ -135,9 +135,8 @@ export default function ClaimView() {
 
   const claims = useSnapshot(claimUBIStore)
   const identities = useSnapshot(identityStore)
-  const collectInviteRewards =
-    useSnapshot(collectBountyStore)[inviteChainId].state
-  const oneTimeReward = useSnapshot(oneTimeRewardStore)[inviteChainId]
+  const collectInviteRewards = useSnapshot(collectBountyStore).state
+  const oneTimeReward = useSnapshot(oneTimeRewardStore)[CELO_CHAIN_ID]
 
   // Refresh stores on load, as to get latest claim stats and whitelist status (PWAs doesn't refresh stores on focus)
   useEffect(() => {
@@ -150,7 +149,7 @@ export default function ClaimView() {
       switch (oneTimeReward.status) {
         case "idle":
         case "is_active":
-          refreshOneTimeRewardStore(inviteChainId, evmAddress)
+          refreshOneTimeRewardStore(CELO_CHAIN_ID, evmAddress)
           break
       }
     }
@@ -250,7 +249,7 @@ export default function ClaimView() {
             collectInviteRewards.gasLimit,
             collectInviteRewards.collectRequest,
           )
-          refreshOneTimeRewardStore(inviteChainId, evmAddress)
+          refreshOneTimeRewardStore(CELO_CHAIN_ID, evmAddress)
           return res
         },
         type: "invite",
