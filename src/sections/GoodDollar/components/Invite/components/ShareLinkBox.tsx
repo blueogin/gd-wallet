@@ -5,6 +5,7 @@ import React from "react"
 import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { captureEvent } from "@/analytics/useAnalytics"
+import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import CopyButton from "@/components/copy-button/CopyButton"
 import PillButton from "@/components/pill-button/PillButton"
 import ShareButton from "@/components/share-button/ShareButton"
@@ -17,7 +18,6 @@ import { createNotification } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
 
 import styles from "../InviteView.module.css"
-import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 
 export default function ShareLinkBox(props: {
   user: User
@@ -32,8 +32,8 @@ export default function ShareLinkBox(props: {
   const inviteTranslations = translations.invite
 
   const [isJoining, setIsJoining] = React.useState(false)
-  
-  const otherChainId = chainId === XDC_CHAIN_ID ? CELO_CHAIN_ID : XDC_CHAIN_ID;
+
+  const otherChainId = chainId === XDC_CHAIN_ID ? CELO_CHAIN_ID : XDC_CHAIN_ID
 
   const myInvLink = hasInviteCode
     ? `https://${window.location.host}?inviteCode=${user.inviteCode}&chainId=${chainId}`
