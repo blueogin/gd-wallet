@@ -17,6 +17,7 @@ import { createNotification } from "@/ui/notifications/notificationStore"
 import Typography from "@/ui/typography/Typography"
 
 import styles from "../InviteView.module.css"
+import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 
 export default function ShareLinkBox(props: {
   user: User
@@ -31,9 +32,14 @@ export default function ShareLinkBox(props: {
   const inviteTranslations = translations.invite
 
   const [isJoining, setIsJoining] = React.useState(false)
+  
+  const otherChainId = chainId === XDC_CHAIN_ID ? CELO_CHAIN_ID : XDC_CHAIN_ID;
 
   const myInvLink = hasInviteCode
     ? `https://${window.location.host}?inviteCode=${user.inviteCode}&chainId=${chainId}`
+    : ""
+  const otherInvLink = hasInviteCode
+    ? `https://${window.location.host}?inviteCode=${user.inviteCode}&chainId=${otherChainId}`
     : ""
 
   const handleJoin = async () => {
@@ -100,6 +106,7 @@ export default function ShareLinkBox(props: {
           <div className={styles.buttonContainer}>
             <ShareButton text={myInvLink} />
             <CopyButton text={myInvLink} />
+            <CopyButton text={otherInvLink} />
           </div>
         </>
       ) : isWhitelisted ? (
