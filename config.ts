@@ -203,7 +203,7 @@ const vercelConfig: VercelConfig = {
 }
 
 const primaryChainId: ChainId =
-  (Number(process.env.PRIMARY_CHAIN) as ChainId) || XDC_CHAIN_ID
+  (Number(process.env.PRIMARY_CHAIN) as ChainId) || CELO_CHAIN_ID
 
 export const config = Object.freeze({
   vercelConfig,
