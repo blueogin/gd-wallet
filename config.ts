@@ -16,8 +16,8 @@ import {
   SOLANA_DEVNET_CHAIN_ID,
   XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
+import type { INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
 import type { ChainId } from "@/gooddollar/types"
-import {type INVITEABLE_CHAIN_ID} from "@/gooddollar/stores/inviteCodeStore"
 import type { TorusConfig } from "@/login/torus"
 
 const env = process.env.NODE_ENV

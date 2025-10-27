@@ -15,10 +15,9 @@ import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { config } from "@/config"
 import { identityStore } from "@/gooddollar/stores/identityStore"
-import {
-  type INVITEABLE_CHAIN_ID,
-} from "@/gooddollar/stores/inviteCodeStore"
+import type { INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
+import { GOODDOLLAR_NETS } from "@/gooddollar/types"
 import Typography from "@/ui/typography/Typography"
 
 import InvCodeBox from "./components/InvCodeBox"
@@ -26,7 +25,6 @@ import InviteesListBox from "./components/InviteesListBox"
 import ShareLinkBox from "./components/ShareLinkBox"
 import TotalEarnedBox from "./components/TotalEarnedBox"
 import styles from "./InviteView.module.css"
-import { GOODDOLLAR_NETS } from "@/gooddollar/types"
 
 // https://docs.gooddollar.org/about-the-protocol/protocol-v3-documentation/core-contracts-and-api/invites#inviteejoined
 
@@ -38,18 +36,18 @@ export default function InviteView() {
   const identities = useSnapshot(identityStore)
 
   useEffect(() => {
-    const chainId = GOODDOLLAR_NETS.find(c => {
-      const w = identities[c];
-      return !w.isLoading && !w.isError && w.isWhitelisted;
-    });
+    const chainId = GOODDOLLAR_NETS.find((c) => {
+      const w = identities[c]
+      return !w.isLoading && !w.isError && w.isWhitelisted
+    })
     setPrimaryChainId(
-      (chainId && 'whitelistedOnChainOrDefault' in identities[chainId]
+      (chainId && "whitelistedOnChainOrDefault" in identities[chainId]
         ? identities[chainId].whitelistedOnChainOrDefault
-        : config.primaryChainId) as INVITEABLE_CHAIN_ID
-    );
-  }, [identities]);
+        : config.primaryChainId) as INVITEABLE_CHAIN_ID,
+    )
+  }, [identities])
 
-  console.log("Mike PrimaryChain :", primaryChainId);
+  console.log("Mike PrimaryChain :", primaryChainId)
 
   const invites = useSnapshot(inviteStore)
   const invite = invites[primaryChainId]
@@ -60,18 +58,39 @@ export default function InviteView() {
 
   setBottomSheetProps({ title: translations.gooddollar.title })
 
-  if (invite.isLoading || invites[CELO_CHAIN_ID].isLoading || invites[XDC_CHAIN_ID].isLoading || identity.isLoading)
+  if (
+    invite.isLoading ||
+    invites[CELO_CHAIN_ID].isLoading ||
+    invites[XDC_CHAIN_ID].isLoading ||
+    identity.isLoading
+  )
     return <LoadingSpinner />
-  if (invite.isError || invites[CELO_CHAIN_ID].isError || invites[XDC_CHAIN_ID].isError || identity.isError)
+  if (
+    invite.isError ||
+    invites[CELO_CHAIN_ID].isError ||
+    invites[XDC_CHAIN_ID].isError ||
+    identity.isError
+  )
     return <div>{"ERROR"}</div>
 
-  const { bountyLevel, user, pendingInvitees, getAddressForInviteCode, getJoinCallData } = invite
+  const {
+    bountyLevel,
+    user,
+    pendingInvitees,
+    getAddressForInviteCode,
+    getJoinCallData,
+  } = invite
   const celoData = invites[CELO_CHAIN_ID]
   const xdcData = invites[XDC_CHAIN_ID]
   const userInfo = {
     ...user,
-    totalEarned: (celoData.isLoading || celoData.isError ? BigInt(0) : celoData.user.totalEarned) +
-                 (xdcData.isLoading || xdcData.isError ? BigInt(0) : xdcData.user.totalEarned),
+    totalEarned:
+      (celoData.isLoading || celoData.isError
+        ? BigInt(0)
+        : celoData.user.totalEarned) +
+      (xdcData.isLoading || xdcData.isError
+        ? BigInt(0)
+        : xdcData.user.totalEarned),
   }
 
   const inviterBounty = bountyLevel.bounty
@@ -144,22 +163,24 @@ export default function InviteView() {
         getAddressForInviteCode={getAddressForInviteCode}
       />
       <TotalEarnedBox user={userInfo} />
-      { 
-        celoData.user.totalEarned > 0 &&
+      {celoData.user.totalEarned > 0 && (
         <InviteesListBox
-          invitees={celoData.isLoading || celoData.isError ? [] : celoData.invitees}
+          invitees={
+            celoData.isLoading || celoData.isError ? [] : celoData.invitees
+          }
           pendingInvitees={pendingInvitees}
           chainId={CELO_CHAIN_ID}
         />
-      }
-      {
-        xdcData.user.totalEarned > 0 &&
+      )}
+      {xdcData.user.totalEarned > 0 && (
         <InviteesListBox
-          invitees={xdcData.isLoading || xdcData.isError ? [] : xdcData.invitees}
+          invitees={
+            xdcData.isLoading || xdcData.isError ? [] : xdcData.invitees
+          }
           pendingInvitees={pendingInvitees}
           chainId={XDC_CHAIN_ID}
         />
-      }
+      )}
 
       <BottomSlider isOpen={isInfoSliderOpen} setIsOpen={setIsInfoSliderOpen}>
         <div className={styles.sliderContent}>

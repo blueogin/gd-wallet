@@ -29,7 +29,10 @@ import {
   identityStore,
   refreshIdentityStore,
 } from "@/gooddollar/stores/identityStore"
-import { inviteCodeStore, type INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
+import {
+  type INVITEABLE_CHAIN_ID,
+  inviteCodeStore,
+} from "@/gooddollar/stores/inviteCodeStore"
 import { refreshInviteStore } from "@/gooddollar/stores/inviteStore"
 import {
   oneTimeRewardStore,
@@ -288,7 +291,7 @@ export default function ClaimView() {
       return
     }
 
-    let whitelistedOnChain: INVITEABLE_CHAIN_ID = config.primaryChainId;
+    let whitelistedOnChain: INVITEABLE_CHAIN_ID = config.primaryChainId
     for (const chainId of GOODDOLLAR_NETS) {
       const broadcastOption = broadcastOptions.get(chainId)
       const whitelist = identities[chainId]
@@ -299,7 +302,8 @@ export default function ClaimView() {
       ) {
         continue
       }
-      whitelistedOnChain = whitelist.whitelistedOnChainOrDefault as INVITEABLE_CHAIN_ID
+      whitelistedOnChain =
+        whitelist.whitelistedOnChainOrDefault as INVITEABLE_CHAIN_ID
 
       if (broadcastOption) {
         topWallet(signer.EVM, chainId, broadcastOption).then((result) => {
@@ -323,7 +327,7 @@ export default function ClaimView() {
         })
       }
     }
-    setPrimaryChainId(whitelistedOnChain);
+    setPrimaryChainId(whitelistedOnChain)
   }, [signer, identities, broadcastOptions, captureEvent, mutateBalances])
 
   // Check and call whitelist sync on page load

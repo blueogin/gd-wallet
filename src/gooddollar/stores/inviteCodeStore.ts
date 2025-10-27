@@ -3,7 +3,6 @@ import { proxy, subscribe } from "valtio"
 import type { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 
-
 const INVITE_CODE_STORAGE_KEY = "inviteCode"
 const INVITE_CHAINID_STORAGE_KEY = "inviteChainId"
 
