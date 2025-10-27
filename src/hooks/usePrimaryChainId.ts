@@ -28,4 +28,3 @@ export function usePrimaryChainId(): INVITEABLE_CHAIN_ID {
 
   return primaryChainId
 }
-

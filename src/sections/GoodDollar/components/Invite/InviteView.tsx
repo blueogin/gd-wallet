@@ -1,13 +1,12 @@
 "use client"
 
+import { useState } from "react"
 import Image from "next/image"
 import { formatUnits } from "ethers"
 import { BsInfoCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
-import { useState } from "react"
 
 import { useTranslation } from "translations"
-import { usePrimaryChainId } from "@/hooks/usePrimaryChainId"
 import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { Celo, Gift } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
@@ -16,6 +15,7 @@ import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
 import { identityStore } from "@/gooddollar/stores/identityStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
+import { usePrimaryChainId } from "@/hooks/usePrimaryChainId"
 import Typography from "@/ui/typography/Typography"
 
 import InvCodeBox from "./components/InvCodeBox"
