@@ -1,7 +1,7 @@
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
-import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID, FUSE_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
   type BroadcastRequest,

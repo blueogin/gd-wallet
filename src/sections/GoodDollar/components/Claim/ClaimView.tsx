@@ -29,7 +29,7 @@ import {
   identityStore,
   refreshIdentityStore,
 } from "@/gooddollar/stores/identityStore"
-import type { INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
+import { inviteCodeStore, type INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
 import { refreshInviteStore } from "@/gooddollar/stores/inviteStore"
 import {
   oneTimeRewardStore,
@@ -58,8 +58,6 @@ import { ReadyToClaim } from "./ReadyToClaim"
 import { RequireWhitelist } from "./RequireWhitelist"
 
 export const formatOptions = { precision: 2, useLargeNumberFormat: true }
-
-const PRIMARY_CHAIN = config.primaryChainId
 
 type EligibleClaim = {
   chainId: ChainId
@@ -107,10 +105,8 @@ const getDailyStats = (claims: Record<ChainId, UbiClaim>) => {
 }
 
 export default function ClaimView() {
-  // const { chainId } = useSnapshot(inviteCodeStore)
-  const [inviteChainId] = useState<INVITEABLE_CHAIN_ID>(
-    // Number(chainId) as INVITEABLE_CHAIN_ID,
-    CELO_CHAIN_ID as INVITEABLE_CHAIN_ID,
+  const [primaryChainId, setPrimaryChainId] = useState<INVITEABLE_CHAIN_ID>(
+    config.primaryChainId as INVITEABLE_CHAIN_ID,
   )
 
   const { locale, translations } = useTranslation()
@@ -133,8 +129,8 @@ export default function ClaimView() {
   const claims = useSnapshot(claimUBIStore)
   const identities = useSnapshot(identityStore)
   const collectInviteRewards =
-    useSnapshot(collectBountyStore)[inviteChainId].state
-  const oneTimeReward = useSnapshot(oneTimeRewardStore)[inviteChainId]
+    useSnapshot(collectBountyStore)[primaryChainId].state
+  const oneTimeReward = useSnapshot(oneTimeRewardStore)[primaryChainId]
 
   // Refresh stores on load, as to get latest claim stats and whitelist status (PWAs doesn't refresh stores on focus)
   useEffect(() => {
@@ -147,7 +143,7 @@ export default function ClaimView() {
       switch (oneTimeReward.status) {
         case "idle":
         case "is_active":
-          refreshOneTimeRewardStore(inviteChainId, evmAddress)
+          refreshOneTimeRewardStore(primaryChainId, evmAddress)
           break
       }
     }
@@ -220,12 +216,12 @@ export default function ClaimView() {
 
     if (oneTimeReward.status === "can_claim") {
       eligibleClaims.push({
-        chainId: inviteChainId,
+        chainId: primaryChainId,
         amount: oneTimeReward.rewardAmount,
         gasLimit: oneTimeReward.gasLimit,
         claim: async () => {
           const res = await submitRequest(
-            inviteChainId,
+            primaryChainId,
             oneTimeReward.gasLimit,
             oneTimeReward.claimRequest,
           )
@@ -238,16 +234,16 @@ export default function ClaimView() {
 
     if (!collectInviteRewards.isLoading && collectInviteRewards.canCollect) {
       eligibleClaims.push({
-        chainId: inviteChainId,
+        chainId: primaryChainId,
         amount: collectInviteRewards.amount,
         gasLimit: collectInviteRewards.gasLimit,
         claim: async () => {
           const res = await submitRequest(
-            inviteChainId,
+            primaryChainId,
             collectInviteRewards.gasLimit,
             collectInviteRewards.collectRequest,
           )
-          refreshOneTimeRewardStore(inviteChainId, evmAddress)
+          refreshOneTimeRewardStore(primaryChainId, evmAddress)
           return res
         },
         type: "invite",
@@ -292,6 +288,7 @@ export default function ClaimView() {
       return
     }
 
+    let whitelistedOnChain: INVITEABLE_CHAIN_ID = config.primaryChainId;
     for (const chainId of GOODDOLLAR_NETS) {
       const broadcastOption = broadcastOptions.get(chainId)
       const whitelist = identities[chainId]
@@ -302,6 +299,7 @@ export default function ClaimView() {
       ) {
         continue
       }
+      whitelistedOnChain = whitelist.whitelistedOnChainOrDefault as INVITEABLE_CHAIN_ID
 
       if (broadcastOption) {
         topWallet(signer.EVM, chainId, broadcastOption).then((result) => {
@@ -325,6 +323,7 @@ export default function ClaimView() {
         })
       }
     }
+    setPrimaryChainId(whitelistedOnChain);
   }, [signer, identities, broadcastOptions, captureEvent, mutateBalances])
 
   // Check and call whitelist sync on page load
@@ -337,7 +336,7 @@ export default function ClaimView() {
       .filter((wl) => !wl.isLoading && !wl.isError)
       .find((wl) => !wl.isWhitelisted)
 
-    const primaryWl = identities[PRIMARY_CHAIN]
+    const primaryWl = identities[primaryChainId]
 
     if (
       !primaryWl.isLoading &&
@@ -355,7 +354,7 @@ export default function ClaimView() {
         }
       })
     }
-  }, [evmAddress, identities, captureEvent])
+  }, [evmAddress, primaryChainId, identities, captureEvent])
 
   const goHome = useRouteTransition(`/${locale}`)
   const addPropagatingTx = useSnapshot(activityHistoryStore).addPropagatingTx
@@ -487,7 +486,7 @@ export default function ClaimView() {
   }
 
   // If not whitelisted on Fuse, then trigger whitelist flow
-  const primaryWl = identities[PRIMARY_CHAIN]
+  const primaryWl = identities[primaryChainId]
   if (!primaryWl.isLoading && !primaryWl.isError && !primaryWl.isWhitelisted) {
     return (
       <RequireWhitelist
@@ -501,7 +500,7 @@ export default function ClaimView() {
           const link = await generateGoodIDLink(
             signer.EVM,
             userName,
-            inviteChainId || PRIMARY_CHAIN,
+            primaryChainId,
           )
           window.open(link, "_self")
           captureEvent({

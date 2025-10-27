@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { formatUnits } from "ethers"
 import { BsInfoCircleFill } from "react-icons/bs"
@@ -17,7 +17,6 @@ import { config } from "@/config"
 import { identityStore } from "@/gooddollar/stores/identityStore"
 import {
   type INVITEABLE_CHAIN_ID,
-  inviteCodeStore,
 } from "@/gooddollar/stores/inviteCodeStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
 import Typography from "@/ui/typography/Typography"
@@ -27,67 +26,52 @@ import InviteesListBox from "./components/InviteesListBox"
 import ShareLinkBox from "./components/ShareLinkBox"
 import TotalEarnedBox from "./components/TotalEarnedBox"
 import styles from "./InviteView.module.css"
+import { GOODDOLLAR_NETS } from "@/gooddollar/types"
 
-const PRIMARY_CHAIN = config.primaryChainId
 // https://docs.gooddollar.org/about-the-protocol/protocol-v3-documentation/core-contracts-and-api/invites#inviteejoined
 
 export default function InviteView() {
   // TODO: currently the invite view will be fixed, requires thinking how to reflect multi chains invites
-  const { chainId } = useSnapshot(inviteCodeStore)
-  const [inviteChainId] = useState<INVITEABLE_CHAIN_ID>(
-    Number(chainId) as INVITEABLE_CHAIN_ID,
+  const [primaryChainId, setPrimaryChainId] = useState<INVITEABLE_CHAIN_ID>(
+    config.primaryChainId as INVITEABLE_CHAIN_ID,
   )
+  const identities = useSnapshot(identityStore)
 
-  const invite = useSnapshot(inviteStore)[PRIMARY_CHAIN as INVITEABLE_CHAIN_ID]
-  const inviteCelo = useSnapshot(inviteStore)[CELO_CHAIN_ID]
-  const inviteXdc = useSnapshot(inviteStore)[XDC_CHAIN_ID]
-  const identity = useSnapshot(identityStore)[PRIMARY_CHAIN]
-  console.log("Mike identity: ", identityStore)
+  useEffect(() => {
+    const chainId = GOODDOLLAR_NETS.find(c => {
+      const w = identities[c];
+      return !w.isLoading && !w.isError && w.isWhitelisted;
+    });
+    setPrimaryChainId(
+      (chainId && 'whitelistedOnChainOrDefault' in identities[chainId]
+        ? identities[chainId].whitelistedOnChainOrDefault
+        : config.primaryChainId) as INVITEABLE_CHAIN_ID
+    );
+  }, [identities]);
 
+  console.log("Mike PrimaryChain :", primaryChainId);
+
+  const invites = useSnapshot(inviteStore)
+  const invite = invites[primaryChainId]
+  const identity = useSnapshot(identityStore)[primaryChainId]
   const { translations } = useTranslation()
-
-  // if not auth redirect to login page
   const [isInfoSliderOpen, setIsInfoSliderOpen] = useState(false)
   const inviteTranslations = translations.invite
 
   setBottomSheetProps({ title: translations.gooddollar.title })
 
-  if (
-    invite.isLoading ||
-    inviteXdc.isLoading ||
-    inviteCelo.isLoading ||
-    identity.isLoading
-  )
+  if (invite.isLoading || invites[CELO_CHAIN_ID].isLoading || invites[XDC_CHAIN_ID].isLoading || identity.isLoading)
     return <LoadingSpinner />
-  if (
-    invite.isError ||
-    inviteXdc.isError ||
-    inviteCelo.isError ||
-    identity.isError
-  )
+  if (invite.isError || invites[CELO_CHAIN_ID].isError || invites[XDC_CHAIN_ID].isError || identity.isError)
     return <div>{"ERROR"}</div>
 
-  const {
-    bountyLevel,
-    user,
-    pendingInvitees,
-    invitees,
-    getAddressForInviteCode,
-    getJoinCallData,
-  } = invite
-  const inviteesCelo =
-    inviteCelo.isLoading || inviteCelo.isError ? [] : inviteCelo.invitees
-  const userCelo =
-    inviteCelo.isLoading || inviteCelo.isError ? null : inviteCelo.user
-  const inviteesXdc =
-    inviteXdc.isLoading || inviteXdc.isError ? [] : inviteXdc.invitees
-  const userXdc =
-    inviteXdc.isLoading || inviteXdc.isError ? null : inviteXdc.user
+  const { bountyLevel, user, pendingInvitees, getAddressForInviteCode, getJoinCallData } = invite
+  const celoData = invites[CELO_CHAIN_ID]
+  const xdcData = invites[XDC_CHAIN_ID]
   const userInfo = {
     ...user,
-    totalEarned:
-      (userCelo?.totalEarned ?? BigInt(0)) +
-      (userXdc?.totalEarned ?? BigInt(0)),
+    totalEarned: (celoData.isLoading || celoData.isError ? BigInt(0) : celoData.user.totalEarned) +
+                 (xdcData.isLoading || xdcData.isError ? BigInt(0) : xdcData.user.totalEarned),
   }
 
   const inviterBounty = bountyLevel.bounty
@@ -150,7 +134,7 @@ export default function InviteView() {
 
       <ShareLinkBox
         user={user}
-        chainId={inviteChainId}
+        chainId={primaryChainId}
         isWhitelisted={identity.isWhitelisted}
         getJoinCallData={getJoinCallData}
       />
@@ -160,16 +144,22 @@ export default function InviteView() {
         getAddressForInviteCode={getAddressForInviteCode}
       />
       <TotalEarnedBox user={userInfo} />
-      <InviteesListBox
-        invitees={inviteesCelo}
-        pendingInvitees={pendingInvitees}
-        chainId={CELO_CHAIN_ID}
-      />
-      <InviteesListBox
-        invitees={inviteesXdc}
-        pendingInvitees={pendingInvitees}
-        chainId={XDC_CHAIN_ID}
-      />
+      { 
+        celoData.user.totalEarned > 0 &&
+        <InviteesListBox
+          invitees={celoData.isLoading || celoData.isError ? [] : celoData.invitees}
+          pendingInvitees={pendingInvitees}
+          chainId={CELO_CHAIN_ID}
+        />
+      }
+      {
+        xdcData.user.totalEarned > 0 &&
+        <InviteesListBox
+          invitees={xdcData.isLoading || xdcData.isError ? [] : xdcData.invitees}
+          pendingInvitees={pendingInvitees}
+          chainId={XDC_CHAIN_ID}
+        />
+      }
 
       <BottomSlider isOpen={isInfoSliderOpen} setIsOpen={setIsInfoSliderOpen}>
         <div className={styles.sliderContent}>

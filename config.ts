@@ -17,6 +17,7 @@ import {
   XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
 import type { ChainId } from "@/gooddollar/types"
+import {type INVITEABLE_CHAIN_ID} from "@/gooddollar/stores/inviteCodeStore"
 import type { TorusConfig } from "@/login/torus"
 
 const env = process.env.NODE_ENV
@@ -202,7 +203,7 @@ const vercelConfig: VercelConfig = {
   commitSha: process.env.NEXT_PUBLIC_COMMIT_SHA,
 }
 
-const primaryChainId: ChainId =
+const primaryChainId: INVITEABLE_CHAIN_ID =
   (Number(process.env.PRIMARY_CHAIN) as ChainId) || CELO_CHAIN_ID
 
 export const config = Object.freeze({
