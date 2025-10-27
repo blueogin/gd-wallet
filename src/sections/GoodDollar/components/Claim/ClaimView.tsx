@@ -29,10 +29,6 @@ import {
   identityStore,
   refreshIdentityStore,
 } from "@/gooddollar/stores/identityStore"
-import {
-  type INVITEABLE_CHAIN_ID,
-  inviteCodeStore,
-} from "@/gooddollar/stores/inviteCodeStore"
 import { refreshInviteStore } from "@/gooddollar/stores/inviteStore"
 import {
   oneTimeRewardStore,

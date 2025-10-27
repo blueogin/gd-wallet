@@ -1,9 +1,6 @@
 import { proxy } from "valtio"
 import { subscribeKey } from "valtio/utils"
 
-import type { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
-
-export type INVITEABLE_CHAIN_ID = typeof CELO_CHAIN_ID | typeof XDC_CHAIN_ID
 const INVITE_CODE_STORAGE_KEY = "inviteCode"
 const persistInviteCode = (inviteCode: string | null) => {
   if (typeof localStorage === "undefined") {
