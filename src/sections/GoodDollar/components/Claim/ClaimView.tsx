@@ -110,12 +110,6 @@ const getDailyStats = (claims: Record<ChainId, UbiClaim>) => {
 }
 
 export default function ClaimView() {
-  // const { chainId } = useSnapshot(inviteCodeStore)
-  const [inviteChainId] = useState<INVITEABLE_CHAIN_ID>(
-    // Number(chainId) as INVITEABLE_CHAIN_ID,
-    CELO_CHAIN_ID as INVITEABLE_CHAIN_ID,
-  )
-
   const { locale, translations } = useTranslation()
   const goodDollarTranslations = translations.gooddollar
   const { captureEvent } = useAnalytics()
@@ -222,12 +216,12 @@ export default function ClaimView() {
 
     if (oneTimeReward.status === "can_claim") {
       eligibleClaims.push({
-        chainId: inviteChainId,
+        chainId: CELO_CHAIN_ID,
         amount: oneTimeReward.rewardAmount,
         gasLimit: oneTimeReward.gasLimit,
         claim: async () => {
           const res = await submitRequest(
-            inviteChainId,
+            CELO_CHAIN_ID,
             oneTimeReward.gasLimit,
             oneTimeReward.claimRequest,
           )
@@ -240,12 +234,12 @@ export default function ClaimView() {
 
     if (!collectInviteRewards.isLoading && collectInviteRewards.canCollect) {
       eligibleClaims.push({
-        chainId: inviteChainId,
+        chainId: CELO_CHAIN_ID,
         amount: collectInviteRewards.amount,
         gasLimit: collectInviteRewards.gasLimit,
         claim: async () => {
           const res = await submitRequest(
-            inviteChainId,
+            CELO_CHAIN_ID,
             collectInviteRewards.gasLimit,
             collectInviteRewards.collectRequest,
           )
@@ -339,7 +333,7 @@ export default function ClaimView() {
       .filter((wl) => !wl.isLoading && !wl.isError)
       .find((wl) => !wl.isWhitelisted)
 
-    const primaryWl = identities[PRIMARY_CHAIN]
+    const primaryWl = identities[CELO_CHAIN_ID]
 
     if (
       !primaryWl.isLoading &&
@@ -489,7 +483,7 @@ export default function ClaimView() {
   }
 
   // If not whitelisted on Fuse, then trigger whitelist flow
-  const primaryWl = identities[PRIMARY_CHAIN]
+  const primaryWl = identities[CELO_CHAIN_ID]
   if (!primaryWl.isLoading && !primaryWl.isError && !primaryWl.isWhitelisted) {
     return (
       <RequireWhitelist
@@ -503,7 +497,7 @@ export default function ClaimView() {
           const link = await generateGoodIDLink(
             signer.EVM,
             userName,
-            inviteChainId || PRIMARY_CHAIN,
+            PRIMARY_CHAIN,
           )
           window.open(link, "_self")
           captureEvent({

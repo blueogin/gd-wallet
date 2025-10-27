@@ -138,7 +138,7 @@ const gasFeeOverrides: GasFeeOverrides = {
   [XDC_CHAIN_ID]: {
     type: 0,
     gasPrice: BigInt(
-      process.env.NEXT_PUBLIC_CELO_GAS_PRICE_WEI ?? "12500000000",
+      process.env.NEXT_PUBLIC_XDC_GAS_PRICE_WEI ?? "12500000000",
     ),
   },
 }
@@ -202,9 +202,6 @@ const vercelConfig: VercelConfig = {
   commitSha: process.env.NEXT_PUBLIC_COMMIT_SHA,
 }
 
-const primaryChainId: ChainId =
-  (Number(process.env.PRIMARY_CHAIN) as ChainId) || XDC_CHAIN_ID
-
 export const config = Object.freeze({
   vercelConfig,
   env,
@@ -218,8 +215,7 @@ export const config = Object.freeze({
   g$claim,
   sentryConfig,
   amplitudeConfig,
-  solanaRpcsUrls,
-  primaryChainId,
+  solanaRpcsUrls
 })
 
 setCustomRpcUrls(config.rpcUrls)
