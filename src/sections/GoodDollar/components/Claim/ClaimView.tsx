@@ -58,7 +58,7 @@ import { RequireWhitelist } from "./RequireWhitelist"
 
 export const formatOptions = { precision: 2, useLargeNumberFormat: true }
 
-const PRIMARY_CHAIN = config.primaryChainId
+const PRIMARY_CHAIN: ChainId = CELO_CHAIN_ID
 
 type EligibleClaim = {
   chainId: ChainId
@@ -329,7 +329,7 @@ export default function ClaimView() {
       .filter((wl) => !wl.isLoading && !wl.isError)
       .find((wl) => !wl.isWhitelisted)
 
-    const primaryWl = identities[CELO_CHAIN_ID]
+    const primaryWl = identities[PRIMARY_CHAIN]
 
     if (
       !primaryWl.isLoading &&
@@ -479,7 +479,7 @@ export default function ClaimView() {
   }
 
   // If not whitelisted on Fuse, then trigger whitelist flow
-  const primaryWl = identities[CELO_CHAIN_ID]
+  const primaryWl = identities[PRIMARY_CHAIN]
   if (!primaryWl.isLoading && !primaryWl.isError && !primaryWl.isWhitelisted) {
     return (
       <RequireWhitelist
