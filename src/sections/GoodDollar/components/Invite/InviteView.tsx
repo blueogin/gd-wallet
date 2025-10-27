@@ -1,23 +1,21 @@
 "use client"
 
-import { useEffect, useState } from "react"
 import Image from "next/image"
 import { formatUnits } from "ethers"
 import { BsInfoCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
+import { useState } from "react"
 
 import { useTranslation } from "translations"
+import { usePrimaryChainId } from "@/hooks/usePrimaryChainId"
 import { CELO_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { Celo, Gift } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
-import { config } from "@/config"
 import { identityStore } from "@/gooddollar/stores/identityStore"
-import type { INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
-import { GOODDOLLAR_NETS } from "@/gooddollar/types"
 import Typography from "@/ui/typography/Typography"
 
 import InvCodeBox from "./components/InvCodeBox"
@@ -30,25 +28,7 @@ import styles from "./InviteView.module.css"
 
 export default function InviteView() {
   // TODO: currently the invite view will be fixed, requires thinking how to reflect multi chains invites
-  const [primaryChainId, setPrimaryChainId] = useState<INVITEABLE_CHAIN_ID>(
-    config.primaryChainId as INVITEABLE_CHAIN_ID,
-  )
-  const identities = useSnapshot(identityStore)
-
-  useEffect(() => {
-    const chainId = GOODDOLLAR_NETS.find((c) => {
-      const w = identities[c]
-      return !w.isLoading && !w.isError && w.isWhitelisted
-    })
-    setPrimaryChainId(
-      (chainId && "whitelistedOnChainOrDefault" in identities[chainId]
-        ? identities[chainId].whitelistedOnChainOrDefault
-        : config.primaryChainId) as INVITEABLE_CHAIN_ID,
-    )
-  }, [identities])
-
-  console.log("Mike PrimaryChain :", primaryChainId)
-
+  const primaryChainId = usePrimaryChainId()
   const invites = useSnapshot(inviteStore)
   const invite = invites[primaryChainId]
   const identity = useSnapshot(identityStore)[primaryChainId]

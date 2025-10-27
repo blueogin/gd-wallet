@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo } from "react"
 import { formatUnits, parseUnits } from "ethers"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
@@ -21,14 +21,13 @@ import { getChainName } from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { formatValue } from "@/components/Utils/format"
-import { config } from "@/config"
+import { usePrimaryChainId } from "@/hooks/usePrimaryChainId"
 import { topWallet } from "@/gooddollar/methods/faucet"
 import { collectBountyStore } from "@/gooddollar/stores/collectBountyStore"
 import {
   identityStore,
   refreshIdentityStore,
 } from "@/gooddollar/stores/identityStore"
-import type { INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
 import { refreshInviteStore } from "@/gooddollar/stores/inviteStore"
 import {
   oneTimeRewardStore,
@@ -104,9 +103,7 @@ const getDailyStats = (claims: Record<ChainId, UbiClaim>) => {
 }
 
 export default function ClaimView() {
-  const [primaryChainId, setPrimaryChainId] = useState<INVITEABLE_CHAIN_ID>(
-    config.primaryChainId as INVITEABLE_CHAIN_ID,
-  )
+  const primaryChainId = usePrimaryChainId()
 
   const { locale, translations } = useTranslation()
   const goodDollarTranslations = translations.gooddollar
@@ -287,7 +284,6 @@ export default function ClaimView() {
       return
     }
 
-    let whitelistedOnChain: INVITEABLE_CHAIN_ID = config.primaryChainId
     for (const chainId of GOODDOLLAR_NETS) {
       const broadcastOption = broadcastOptions.get(chainId)
       const whitelist = identities[chainId]
@@ -298,8 +294,6 @@ export default function ClaimView() {
       ) {
         continue
       }
-      whitelistedOnChain =
-        whitelist.whitelistedOnChainOrDefault as INVITEABLE_CHAIN_ID
 
       if (broadcastOption) {
         topWallet(signer.EVM, chainId, broadcastOption).then((result) => {
@@ -323,7 +317,6 @@ export default function ClaimView() {
         })
       }
     }
-    setPrimaryChainId(whitelistedOnChain)
   }, [signer, identities, broadcastOptions, captureEvent, mutateBalances])
 
   // Check and call whitelist sync on page load
