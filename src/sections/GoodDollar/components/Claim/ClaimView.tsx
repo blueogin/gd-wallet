@@ -17,7 +17,6 @@ import { getG$ContractAddress } from "gooddollar/contracts/pool"
 import { useTranslation } from "translations"
 import { AnalyticsEventTypes } from "@/analytics/types"
 import { useAnalytics } from "@/analytics/useAnalytics"
-import { CELO_CHAIN_ID } from "@/chain/chain-ids"
 import { getChainName } from "@/chain/chains"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
@@ -31,7 +30,6 @@ import {
 } from "@/gooddollar/stores/identityStore"
 import {
   type INVITEABLE_CHAIN_ID,
-  inviteCodeStore,
 } from "@/gooddollar/stores/inviteCodeStore"
 import { refreshInviteStore } from "@/gooddollar/stores/inviteStore"
 import {
