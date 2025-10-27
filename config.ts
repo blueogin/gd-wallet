@@ -204,7 +204,7 @@ const vercelConfig: VercelConfig = {
 }
 
 const primaryChainId: INVITEABLE_CHAIN_ID =
-  (Number(process.env.PRIMARY_CHAIN) as ChainId) || CELO_CHAIN_ID
+  (Number(process.env.PRIMARY_CHAIN) as INVITEABLE_CHAIN_ID) || CELO_CHAIN_ID
 
 export const config = Object.freeze({
   vercelConfig,
