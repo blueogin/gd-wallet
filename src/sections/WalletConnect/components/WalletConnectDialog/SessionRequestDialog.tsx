@@ -56,7 +56,6 @@ export const SessionRequestDialog = ({ sessionRequest }: Props) => {
     if (Array.isArray(data)) {
       switch (method) {
         case EIP155_SIGNING_METHODS.PERSONAL_SIGN:
-        case EIP155_SIGNING_METHODS.ETH_SIGN:
           return getSignParamsMessage(data)
         case EIP155_SIGNING_METHODS.ETH_SIGN_TYPED_DATA:
         case EIP155_SIGNING_METHODS.ETH_SIGN_TYPED_DATA_V3:

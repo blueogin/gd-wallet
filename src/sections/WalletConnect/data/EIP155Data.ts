@@ -11,7 +11,6 @@ export const EIP155_CHAINS = Array.from(AVAILABLE_EVM_CHAINS.keys()).map(
  */
 export const EIP155_SIGNING_METHODS = {
   PERSONAL_SIGN: "personal_sign",
-  ETH_SIGN: "eth_sign",
   ETH_SIGN_TRANSACTION: "eth_signTransaction",
   ETH_SIGN_TYPED_DATA: "eth_signTypedData",
   ETH_SIGN_TYPED_DATA_V3: "eth_signTypedData_v3",

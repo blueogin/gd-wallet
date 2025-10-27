@@ -120,8 +120,8 @@ const gasFeeOverrides: GasFeeOverrides = {
   [FUSE_CHAIN_ID]: {
     type: 2,
     maxFeePerGas: BigInt(
-      //14 gwei
-      "14000000000",
+      //12 gwei
+      "12000000000",
     ),
     maxPriorityFeePerGas: BigInt(
       //1.0 gwei

@@ -78,7 +78,7 @@ export const estimateGasLimit = async (
       request.chainId === FUSE_CHAIN_ID &&
       estimatedGas > NATIVE_TRANSFER_GAS_LIMIT
     ) {
-      return (estimatedGas * BigInt(110)) / BigInt(100) //fuse sometimes underestimates gas, adding 10% buffer
+      return (estimatedGas * BigInt(105)) / BigInt(100) //fuse sometimes underestimates gas, adding 5% buffer
     }
     return estimatedGas
   } catch (e) {

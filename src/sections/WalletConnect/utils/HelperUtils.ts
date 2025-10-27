@@ -1,4 +1,4 @@
-import { isAddress, isHexString, toUtf8String } from "ethers"
+import { fromHex, isAddress, isHex, toBytes } from "viem"
 
 import {
   BITCOIN_CHAIN_ID,
@@ -11,25 +11,22 @@ import { BIP122_MAINNET_CAIP2, BIP122_TESTNET_CAIP2 } from "../data/BIP122Data"
 import { SOLANA_DEVNET, SOLANA_MAINNET } from "../data/SolanaData"
 
 /**
- * Converts hex to utf8 string if it is valid bytes
- */
-export function convertHexToUtf8(value: string) {
-  if (isHexString(value)) {
-    return toUtf8String(value)
-  }
-
-  return value
-}
-
-/**
  * Gets message from various signing request methods by filtering out
  * a value that is not an address (thus is a message).
  * If it is a hex string, it gets converted to utf8 string
  */
-export function getSignParamsMessage(params: string[]) {
+export function getSignParamsMessage(
+  params: string[],
+  output: "string" | "bytes" = "string",
+) {
   const message = params.filter((p) => !isAddress(p))[0]
-
-  return convertHexToUtf8(message)
+  if (isHex(message)) {
+    return fromHex(message, output)
+  }
+  if (output === "bytes") {
+    return toBytes(message)
+  }
+  return message
 }
 
 /**

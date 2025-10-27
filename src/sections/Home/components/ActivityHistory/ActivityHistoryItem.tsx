@@ -2,15 +2,15 @@ import type { JSX } from "react"
 import Image from "next/image"
 
 import { getChainName } from "@/chain/chains"
-import { Questionmark } from "@/components/Icons"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import type { TokenInfo } from "@/tokens/types"
+import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 export type ActivityHistoryItem = {
   chainId: number
-  logoURI?: string
   symbol: string
   name: string
+  tokenAddress: string
   amount: string
   direction: "incoming" | "outgoing"
   label: string
@@ -58,7 +58,6 @@ export const ActivityHistoryItem = ({
 }: ActivityHistoryItemProps) => {
   const {
     chainId,
-    logoURI,
     symbol,
     name,
     label,
@@ -66,6 +65,7 @@ export const ActivityHistoryItem = ({
     amount,
     incoming,
     showChainName,
+    tokenAddress,
   } = historyItem
 
   return (
@@ -74,11 +74,13 @@ export const ActivityHistoryItem = ({
       <div className="flex items-center gap-3">
         <Image
           className="rounded-full"
-          src={logoURI ?? Questionmark}
+          src={`/api/tokens/${tokenAddress}/${chainId}/logo`}
           alt={name ?? ""}
           unoptimized
           width={32}
           height={32}
+          blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
+          placeholder="blur"
         />
 
         <div className="flex flex-col">
