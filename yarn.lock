@@ -724,10 +724,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gooddollar/goodprotocol@npm:^2.0.32":
-  version: 2.0.32
-  resolution: "@gooddollar/goodprotocol@npm:2.0.32"
-  checksum: 10c0/c7560e11de7480d07f11408da770bc455c63cc7b178d902a4566093dcadf2dbaa590bfa69415388c3e2a940b22d5306d0642d701ed944728577ea4e9bdf90a80
+"@gooddollar/goodprotocol@npm:^2.0.34-beta.2":
+  version: 2.0.34-beta.4
+  resolution: "@gooddollar/goodprotocol@npm:2.0.34-beta.4"
+  checksum: 10c0/e39766dc22e8bfe3e606ff78c8b3486ba9e54311aa60b5bd6dfe92ff4a244fdebc14e0752a1846a025c316b47144ac38ccd231bfcca29ed1fd492fe8ab05e728
   languageName: node
   linkType: hard
 
@@ -5547,7 +5547,7 @@ __metadata:
     "@biomejs/biome": "npm:^2.2.6"
     "@bitcoinerlab/secp256k1": "npm:^1.2.0"
     "@electric-sql/pglite": "npm:^0.3.11"
-    "@gooddollar/goodprotocol": "npm:^2.0.32"
+    "@gooddollar/goodprotocol": "npm:^2.0.34-beta.2"
     "@hcaptcha/react-hcaptcha": "npm:^1.12.1"
     "@json-rpc-tools/utils": "npm:^1.7.6"
     "@lifi/sdk": "npm:^3.12.14"
