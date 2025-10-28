@@ -219,7 +219,7 @@ export const config = Object.freeze({
   sentryConfig,
   amplitudeConfig,
   solanaRpcsUrls,
-  primaryChainId
+  primaryChainId,
 })
 
 setCustomRpcUrls(config.rpcUrls)
