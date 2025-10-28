@@ -37,7 +37,7 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
   }
   try {
     const provider =
-      chainId === 50
+      chainId === XDC_CHAIN_ID
         ? getProvider(chainId)
         : MulticallWrapper.wrap(getProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "Identity")

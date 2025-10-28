@@ -17,7 +17,6 @@ import {
   XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
 import type { INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
-import type { ChainId } from "@/gooddollar/types"
 import type { TorusConfig } from "@/login/torus"
 
 const env = process.env.NODE_ENV
@@ -139,7 +138,7 @@ const gasFeeOverrides: GasFeeOverrides = {
   [XDC_CHAIN_ID]: {
     type: 0,
     gasPrice: BigInt(
-      process.env.NEXT_PUBLIC_CELO_GAS_PRICE_WEI ?? "12500000000",
+      process.env.NEXT_PUBLIC_XDC_GAS_PRICE_WEI ?? "12500000000",
     ),
   },
 }
@@ -220,7 +219,7 @@ export const config = Object.freeze({
   sentryConfig,
   amplitudeConfig,
   solanaRpcsUrls,
-  primaryChainId,
+  primaryChainId
 })
 
 setCustomRpcUrls(config.rpcUrls)

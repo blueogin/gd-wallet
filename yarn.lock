@@ -725,9 +725,9 @@ __metadata:
   linkType: hard
 
 "@gooddollar/goodprotocol@npm:^2.0.34-beta.2":
-  version: 2.0.34-beta.2
-  resolution: "@gooddollar/goodprotocol@npm:2.0.34-beta.2"
-  checksum: 10c0/5df8f3192b8173902e829fb95acbc4f35a338074b44b8f7db501052abd4d7866ef09778e0d8bc7994c50efc877f4dc555ab61196804624794a388d7363109289
+  version: 2.0.34-beta.4
+  resolution: "@gooddollar/goodprotocol@npm:2.0.34-beta.4"
+  checksum: 10c0/e39766dc22e8bfe3e606ff78c8b3486ba9e54311aa60b5bd6dfe92ff4a244fdebc14e0752a1846a025c316b47144ac38ccd231bfcca29ed1fd492fe8ab05e728
   languageName: node
   linkType: hard
 
