@@ -134,10 +134,10 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
       return
     }
 
-    const provider = 
+    const provider =
       chainId === XDC_CHAIN_ID
-          ? getEthersProvider(chainId)
-          : MulticallWrapper.wrap(getEthersProvider(chainId))
+        ? getEthersProvider(chainId)
+        : MulticallWrapper.wrap(getEthersProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "UBIScheme")
     const contract = new Contract(contractAddress, UBIScheme.abi, provider)
 

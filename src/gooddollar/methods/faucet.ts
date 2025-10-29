@@ -41,10 +41,10 @@ export const topWallet = async (
     }
   }
 
-  const provider = 
+  const provider =
     chainId === XDC_CHAIN_ID
-        ? getEthersProvider(chainId)
-        : MulticallWrapper.wrap(getEthersProvider(chainId))
+      ? getEthersProvider(chainId)
+      : MulticallWrapper.wrap(getEthersProvider(chainId))
   const contractAddress = getG$ContractAddress(
     chainId,
     chainId === FUSE_CHAIN_ID ? "FuseFaucet" : "Faucet",
