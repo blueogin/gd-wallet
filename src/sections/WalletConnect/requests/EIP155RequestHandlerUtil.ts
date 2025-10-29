@@ -6,7 +6,7 @@ import type { SignClientTypes } from "@walletconnect/types"
 import { getSdkError } from "@walletconnect/utils"
 import type { AbstractSigner } from "ethers"
 
-import { getProvider } from "ethers-utils"
+import { getEthersProvider } from "ethers-utils"
 
 import { EIP155_SIGNING_METHODS } from "../data/EIP155Data"
 import { openWalletConnectDialog } from "../store/walletConnectDialogStore"
@@ -74,7 +74,7 @@ export async function approveEIP155Request(
     case EIP155_SIGNING_METHODS.ETH_SEND_TRANSACTION:
       try {
         //ChainId of format e.g. eip155:1 for Ethereum Mainnet
-        const provider = getProvider(Number(chainId.split(":")[1]))
+        const provider = getEthersProvider(Number(chainId.split(":")[1]))
         const sendTransaction = request.params[0]
         if (sendTransaction.gas && !sendTransaction.gasLimit) {
           sendTransaction.gasLimit = sendTransaction.gas

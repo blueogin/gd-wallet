@@ -6,7 +6,11 @@ import { captureEvent } from "@/analytics/useAnalytics"
 import { ETHEREUM_CHAIN_ID } from "@/chain/chain-ids"
 import { EVM_FAMILY } from "@/chain/types"
 import { config } from "@/config"
-import { getProvider, parseAmount, parseAmountBytes } from "@/ethers-utils"
+import {
+  getEthersProvider,
+  parseAmount,
+  parseAmountBytes,
+} from "@/ethers-utils"
 import type { Tx } from "@/hooks/useLedger/types"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
 
@@ -21,7 +25,7 @@ export const getEVMProvider = (): EVMProvider => {
     family: EVM_FAMILY,
     getAddressForName: async (name) => {
       try {
-        const ethersProvider = getProvider(ETHEREUM_CHAIN_ID)
+        const ethersProvider = getEthersProvider(ETHEREUM_CHAIN_ID)
         return await ethersProvider.resolveName(name)
       } catch (e) {
         console.warn(`Failed to get address for ENS ${name}`, e)
@@ -30,7 +34,7 @@ export const getEVMProvider = (): EVMProvider => {
     },
     getNameForAddress: async (address) => {
       try {
-        const ethersProvider = getProvider(ETHEREUM_CHAIN_ID)
+        const ethersProvider = getEthersProvider(ETHEREUM_CHAIN_ID)
         return await ethersProvider.resolveName(address)
       } catch (e) {
         console.warn(`Failed to get Name for Address ${address}`, e)
@@ -53,7 +57,7 @@ export const getEVMProvider = (): EVMProvider => {
       const alchemyTokenBalancesPromise = alchemy.getTokenBalances(rpc, address)
       const nativeToken = tokensOfChain.native
       if (nativeToken) {
-        const ethersProvider = getProvider(chainId)
+        const ethersProvider = getEthersProvider(chainId)
         const nativeBalanceWei = await ethersProvider.getBalance(address)
         if (nativeBalanceWei > 0) {
           const nativeBalance = parseAmount(

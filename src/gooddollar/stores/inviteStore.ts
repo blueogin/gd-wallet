@@ -14,7 +14,7 @@ import { config } from "@/config"
 import {
   type EncodedMethod,
   encodeMethodCall,
-  getProvider,
+  getEthersProvider,
   isSameAddress,
   ZERO_ADDRESS,
 } from "@/ethers-utils"
@@ -127,7 +127,7 @@ const refresh = async (
   inviteStore[chainId] = loadingState
 
   try {
-    const provider = MulticallWrapper.wrap(getProvider(chainId))
+    const provider = MulticallWrapper.wrap(getEthersProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "Invites")
     const contract = new Contract(contractAddress, Invites.abi, provider)
 

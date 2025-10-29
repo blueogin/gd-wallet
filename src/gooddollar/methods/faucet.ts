@@ -7,7 +7,7 @@ import { config } from "@/config"
 import {
   type BroadcastOptions,
   encodeMethodCall,
-  getProvider,
+  getEthersProvider,
   sendTx,
 } from "@/ethers-utils"
 import type { EVMSigner } from "@/login/types"
@@ -41,7 +41,7 @@ export const topWallet = async (
     }
   }
 
-  const provider = MulticallWrapper.wrap(getProvider(chainId))
+  const provider = MulticallWrapper.wrap(getEthersProvider(chainId))
   const contractAddress = getG$ContractAddress(
     chainId,
     chainId === FUSE_CHAIN_ID ? "FuseFaucet" : "Faucet",

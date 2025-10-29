@@ -9,7 +9,7 @@ import { config } from "@/config"
 import {
   type BroadcastRequest,
   encodeMethodCall,
-  getProvider,
+  getEthersProvider,
 } from "@/ethers-utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
 
@@ -131,7 +131,7 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
       return
     }
 
-    const provider = MulticallWrapper.wrap(getProvider(chainId))
+    const provider = MulticallWrapper.wrap(getEthersProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "UBIScheme")
     const contract = new Contract(contractAddress, UBIScheme.abi, provider)
 

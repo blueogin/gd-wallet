@@ -7,7 +7,7 @@ import { config } from "@/config"
 import {
   type BroadcastRequest,
   encodeMethodCall,
-  getProvider,
+  getEthersProvider,
 } from "@/ethers-utils"
 
 import OneTimeReward from "../abi/OneTimeReward.min.json"
@@ -90,7 +90,7 @@ export const refresh = async (
   address: string | undefined,
 ) => {
   try {
-    const provider = MulticallWrapper.wrap(getProvider(chainId))
+    const provider = MulticallWrapper.wrap(getEthersProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "OneTimeReward")
     const contract = new Contract(contractAddress, OneTimeReward.abi, provider)
 
