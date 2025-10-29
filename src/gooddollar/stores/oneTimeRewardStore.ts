@@ -7,7 +7,7 @@ import { config } from "@/config"
 import {
   type BroadcastRequest,
   encodeMethodCall,
-  getProvider,
+  getEthersProvider,
 } from "@/ethers-utils"
 import type { INVITEABLE_CHAIN_ID } from "@/gooddollar/stores/inviteCodeStore"
 
@@ -94,7 +94,7 @@ export const refresh = async (
   address: string | undefined,
 ) => {
   try {
-    const provider = MulticallWrapper.wrap(getProvider(chainId))
+    const provider = MulticallWrapper.wrap(getEthersProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "OneTimeReward")
     const contract = new Contract(contractAddress, OneTimeReward.abi, provider)
 

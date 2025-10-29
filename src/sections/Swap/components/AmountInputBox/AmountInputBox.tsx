@@ -1,18 +1,17 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import Image from "next/image"
 import { useDebouncedEffect } from "@react-hookz/web"
 import { formatUnits, parseUnits } from "ethers"
 import { BsXCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue } from "@/components/Utils/format"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useCurrency } from "@/stores/currencyStore"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
-import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import { swapState, updateSwapAmount } from "../../swapStore"
 import styles from "./AmountInputBox.module.css"
@@ -76,16 +75,12 @@ export default function AmountInputBox() {
 
       {origin?.symbol ? (
         <div className={styles.symbolContainer}>
-          <Image
-            className="rounded-full"
-            src={`/api/tokens/${origin.address}/${origin.chainId}/logo`}
+          <TokenLogo
+            address={origin.address}
+            chainId={origin.chainId}
             loader={({ src }) => src}
-            unoptimized
             alt={origin.symbol}
-            width={32}
             height={0}
-            blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
-            placeholder="blur"
           />
 
           <div className={styles.symbolBox}>

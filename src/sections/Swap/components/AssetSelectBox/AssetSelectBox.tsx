@@ -8,6 +8,7 @@ import { useSnapshot } from "valtio"
 
 import { getChainName } from "@/chain/chains"
 import { Swap } from "@/components/Icons"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import {
   swapState,
@@ -16,7 +17,6 @@ import {
 } from "@/sections/Swap/swapStore"
 import { useTranslation } from "@/translations"
 import Typography from "@/ui/typography/Typography"
-import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import { TokensDrawer } from "../TokensDrawer/TokensDrawer"
 import styles from "./AssetSelectBox.module.css"
@@ -66,18 +66,14 @@ export default function AssetSelectBox() {
 
         <div className={styles.symbolContainer}>
           {swapSnap.origin?.symbol ? (
-            <Image
+            <TokenLogo
               style={{
                 borderRadius: 50,
               }}
-              src={`/api/tokens/${swapSnap.origin.address}/${swapSnap.origin.chainId}/logo`}
+              address={swapSnap.origin.address}
+              chainId={swapSnap.origin.chainId}
               loader={({ src }) => src}
-              unoptimized
               alt={swapSnap.origin.symbol}
-              width={32}
-              height={32}
-              blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
-              placeholder="blur"
             />
           ) : (
             <BsHandIndex size={32} />
@@ -123,18 +119,14 @@ export default function AssetSelectBox() {
 
         <div className={styles.symbolContainer}>
           {swapSnap.target?.symbol ? (
-            <Image
-              src={`/api/tokens/${swapSnap.target.address}/${swapSnap.target.chainId}/logo`}
+            <TokenLogo
+              address={swapSnap.target.address}
+              chainId={swapSnap.target.chainId}
               loader={({ src }) => src}
-              unoptimized
               alt={swapSnap.target.symbol}
               style={{
                 borderRadius: 50,
               }}
-              width={32}
-              height={32}
-              blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
-              placeholder="blur"
             />
           ) : (
             <BsHandIndex size={32} />

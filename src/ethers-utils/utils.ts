@@ -17,7 +17,7 @@ import {
   SOLANA_NATIVE_ADDRESS,
   ZERO_ADDRESS,
 } from "./constants"
-import { getProvider } from "./providers"
+import { getEthersProvider } from "./ethersProviders"
 import type {
   BroadcastOptions,
   BroadcastRequest,
@@ -67,7 +67,7 @@ export const sendTx = async (
   broadcastOptions: BroadcastOptions,
 ): Promise<BroadcastResult> => {
   const from = signer.address
-  const provider = getProvider(broadcastRequest.chainId)
+  const provider = getEthersProvider(broadcastRequest.chainId)
   await lock.acquire(broadcastRequest.chainId)
   try {
     const nonce = await provider.getTransactionCount(from, "pending")

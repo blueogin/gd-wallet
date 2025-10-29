@@ -1,16 +1,15 @@
 import type React from "react"
-import Image from "next/image"
 import useSWRImmutable from "swr/immutable"
 
 import { formatUnits } from "ethers-utils"
 import { AVAILABLE_CHAINS, toExplorerUrl } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { CopyButtonBW } from "@/components/Form/Button/Button"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import { useClipboardCopy } from "@/components/Utils/Hooks/useClipboardCopy"
 import { config } from "@/config"
 import { useCurrency } from "@/stores/currencyStore"
-import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import type { ActivityHistoryItem } from "./ActivityHistoryItem"
 
@@ -87,15 +86,10 @@ export const SliderItem: React.FC<ActivityHistoryItem> = (sliderItem) => {
             )}
           />
           <div>
-            <Image
-              className="rounded-full"
-              src={`/api/tokens/${sliderItem.tokenAddress}/${sliderItem.chainId}/logo`}
-              alt={sliderItem.name ?? ""}
-              unoptimized
-              blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
-              placeholder="blur"
-              width={32}
-              height={32}
+            <TokenLogo
+              address={sliderItem.tokenAddress}
+              chainId={sliderItem.chainId}
+              alt={sliderItem.name}
             />
           </div>
         </div>

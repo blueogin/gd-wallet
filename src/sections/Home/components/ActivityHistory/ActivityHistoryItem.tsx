@@ -1,10 +1,9 @@
 import type { JSX } from "react"
-import Image from "next/image"
 
 import { getChainName } from "@/chain/chains"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import type { TokenInfo } from "@/tokens/types"
-import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 export type ActivityHistoryItem = {
   chainId: number
@@ -72,17 +71,7 @@ export const ActivityHistoryItem = ({
     <div className="flex justify-between py-2 cursor-pointer" onClick={onClick}>
       {/* left side */}
       <div className="flex items-center gap-3">
-        <Image
-          className="rounded-full"
-          src={`/api/tokens/${tokenAddress}/${chainId}/logo`}
-          alt={name ?? ""}
-          unoptimized
-          width={32}
-          height={32}
-          blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
-          placeholder="blur"
-        />
-
+        <TokenLogo address={tokenAddress} chainId={chainId} alt={name} />
         <div className="flex flex-col">
           <span className="text-base font-semibold">{name}</span>
           <h6 className="text-[#999]">

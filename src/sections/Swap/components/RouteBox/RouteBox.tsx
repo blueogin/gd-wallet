@@ -15,10 +15,10 @@ import {
 import { formatUnits } from "ethers-utils"
 import { getChainName } from "@/chain/chains"
 import { Questionmark } from "@/components/Icons"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatValue } from "@/components/Utils/format"
 import { useCurrency } from "@/stores/currencyStore"
 import Typography from "@/ui/typography/Typography"
-import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import styles from "./RouteBox.module.css"
 
@@ -85,16 +85,11 @@ export const RouteBox = (props: {
       </div>
 
       <div className={styles.symbolContainer}>
-        <Image
-          className="rounded-full"
+        <TokenLogo
           alt={route.toToken.symbol}
-          src={`/api/tokens/${route.toToken.address}/${route.toToken.chainId}/logo`}
+          address={route.toToken.address}
+          chainId={route.toToken.chainId}
           loader={({ src }) => src}
-          unoptimized
-          width={32}
-          blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
-          placeholder="blur"
-          height={32}
         />
 
         <div className={styles.symbolBox}>

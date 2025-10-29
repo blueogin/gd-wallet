@@ -1,7 +1,11 @@
 import { Contract, type FixedNumber, Interface } from "ethers"
 import { chunked, imap, izip } from "itertools"
 
-import { getProvider, isNativeToken, parseAmountBytes } from "ethers-utils"
+import {
+  getEthersProvider,
+  isNativeToken,
+  parseAmountBytes,
+} from "ethers-utils"
 import { AVAILABLE_CHAINS } from "@/chain/chains"
 import { EVM_FAMILY } from "@/chain/types"
 import { NormalizedAddressMap } from "@/hooks/useTokenBalances/NormalizedAddressMap"
@@ -14,7 +18,7 @@ export async function getAmounts(
   tokens: ReadonlyMap<string, { readonly decimals: number }>,
   walletAddress: string,
 ): Promise<NormalizedAddressMap<Address, FixedNumber>> {
-  const provider = getProvider(chainId)
+  const provider = getEthersProvider(chainId)
 
   const multicallAddress =
     AVAILABLE_CHAINS.get(chainId)?.contracts?.multicall3?.address

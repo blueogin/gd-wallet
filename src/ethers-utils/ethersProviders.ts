@@ -3,7 +3,11 @@ import { type AbstractProvider, JsonRpcProvider } from "ethers/providers"
 import { rpcUrls } from "./config"
 
 const cache: Map<number, AbstractProvider> = new Map()
-export const getProvider = (chainId: number): AbstractProvider => {
+
+/**
+ * @deprecated Use getViemClient instead
+ */
+export const getEthersProvider = (chainId: number): AbstractProvider => {
   if (Object.entries(rpcUrls).length === 0) {
     throw new Error(`No RPC-URLs configured`)
   }
