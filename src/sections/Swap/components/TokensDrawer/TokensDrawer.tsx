@@ -7,8 +7,8 @@ import { useDebouncedEffect } from "@react-hookz/web"
 import { BsCheckLg, BsSearch, BsXCircleFill } from "react-icons/bs"
 
 import { getChainName } from "@/chain/chains"
-import { Questionmark } from "@/components/Icons"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { getChainIcon } from "@/components/Typo/ChainIcon"
 import { formatTokenValue } from "@/components/Utils/format"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -17,6 +17,7 @@ import type { TokenIdentifier, TokenInfo } from "@/tokens/types"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
+import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import styles from "./TokensDrawer.module.css"
 
@@ -31,7 +32,6 @@ export const TokensDrawer = (props: {
   const { translations } = useTranslation()
   const { tokens, prices, balances, isLoading } = useTokenBalances()
   const { convertUsdValue } = useCurrency()
-
   const [search, setSearch] = useState<string>("")
 
   const availableChains = useMemo(() => {
@@ -135,13 +135,15 @@ export const TokensDrawer = (props: {
           >
             <div className={styles.chainBox}>
               <Image
-                src={getChainIcon(chainId)}
-                loader={({ src }) => src}
                 unoptimized
-                style={{ borderRadius: 50 }}
-                alt={getChainName(chainId)}
                 width={32}
+                blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
+                placeholder="blur"
                 height={32}
+                loader={({ src }) => src}
+                style={{ borderRadius: 50 }}
+                src={getChainIcon(chainId)}
+                alt={getChainName(chainId)}
               />
               <Typography style="12-400" color="--color-grey" align="center">
                 {getChainName(chainId)}
@@ -177,14 +179,11 @@ export const TokensDrawer = (props: {
             key={token.address}
             className={styles.tokenBox}
           >
-            <Image
-              src={token.logoURI || Questionmark}
-              loader={({ src }) => src}
+            <TokenLogo
+              address={token.address}
+              chainId={token.chainId}
               alt={token.name}
               style={{ borderRadius: 50 }}
-              width={32}
-              height={32}
-              unoptimized
             />
             <div className={styles.tokenSymbolContainer}>
               <Typography style="16-600" truncate={true}>

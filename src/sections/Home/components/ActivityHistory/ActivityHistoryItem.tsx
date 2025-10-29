@@ -1,16 +1,15 @@
 import type { JSX } from "react"
-import Image from "next/image"
 
 import { getChainName } from "@/chain/chains"
-import { Questionmark } from "@/components/Icons"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import type { TokenInfo } from "@/tokens/types"
 
 export type ActivityHistoryItem = {
   chainId: number
-  logoURI?: string
   symbol: string
   name: string
+  tokenAddress: string
   amount: string
   direction: "incoming" | "outgoing"
   label: string
@@ -58,7 +57,6 @@ export const ActivityHistoryItem = ({
 }: ActivityHistoryItemProps) => {
   const {
     chainId,
-    logoURI,
     symbol,
     name,
     label,
@@ -66,21 +64,14 @@ export const ActivityHistoryItem = ({
     amount,
     incoming,
     showChainName,
+    tokenAddress,
   } = historyItem
 
   return (
     <div className="flex justify-between py-2 cursor-pointer" onClick={onClick}>
       {/* left side */}
       <div className="flex items-center gap-3">
-        <Image
-          className="rounded-full"
-          src={logoURI ?? Questionmark}
-          alt={name ?? ""}
-          unoptimized
-          width={32}
-          height={32}
-        />
-
+        <TokenLogo address={tokenAddress} chainId={chainId} alt={name} />
         <div className="flex flex-col">
           <span className="text-base font-semibold">{name}</span>
           <h6 className="text-[#999]">

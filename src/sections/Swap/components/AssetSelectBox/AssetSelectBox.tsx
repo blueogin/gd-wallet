@@ -7,7 +7,8 @@ import { BsHandIndex } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
 import { getChainName } from "@/chain/chains"
-import { Questionmark, Swap } from "@/components/Icons"
+import { Swap } from "@/components/Icons"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import {
   swapState,
@@ -65,13 +66,14 @@ export default function AssetSelectBox() {
 
         <div className={styles.symbolContainer}>
           {swapSnap.origin?.symbol ? (
-            <Image
-              style={{ borderRadius: 50 }}
-              src={swapSnap.origin.logoURI || Questionmark}
+            <TokenLogo
+              style={{
+                borderRadius: 50,
+              }}
+              address={swapSnap.origin.address}
+              chainId={swapSnap.origin.chainId}
               loader={({ src }) => src}
               alt={swapSnap.origin.symbol}
-              width={32}
-              height={32}
             />
           ) : (
             <BsHandIndex size={32} />
@@ -117,14 +119,14 @@ export default function AssetSelectBox() {
 
         <div className={styles.symbolContainer}>
           {swapSnap.target?.symbol ? (
-            <Image
-              src={swapSnap.target.logoURI || Questionmark}
+            <TokenLogo
+              address={swapSnap.target.address}
+              chainId={swapSnap.target.chainId}
               loader={({ src }) => src}
-              unoptimized
               alt={swapSnap.target.symbol}
-              style={{ borderRadius: 50 }}
-              width={32}
-              height={32}
+              style={{
+                borderRadius: 50,
+              }}
             />
           ) : (
             <BsHandIndex size={32} />

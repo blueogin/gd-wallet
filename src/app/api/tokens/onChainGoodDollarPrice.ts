@@ -1,10 +1,9 @@
 import "server-only"
 
-import { createPublicClient, formatUnits, http, parseAbi } from "viem"
-import { celo } from "viem/chains"
+import { formatUnits, parseAbi } from "viem"
 
 import { CELO_CHAIN_ID } from "@/chain/chain-ids"
-import { rpcConfig } from "@/configServerless"
+import { getViemClient } from "@/chain/provider/EVM/viemClients"
 import { getG$Decimals } from "@/gooddollar/config"
 
 // G$/cUSD Uniswap V3 pool (Celo)
@@ -13,19 +12,16 @@ const POOL_ABI = parseAbi([
   "function slot0() view returns (uint160 sqrtPriceX96, int24 tick, uint16 observationIndex, uint16 observationCardinality, uint16 observationCardinalityNext, uint8 feeProtocol, bool unlocked)",
 ])
 
+// Create a Viem public client for Celo
+const celoClient = getViemClient(CELO_CHAIN_ID)
+
 /**
  * Fetches G$ price from Uniswap V3 pool on Celo
  * @returns Formatted price or undefined if fetch fails
  */
 export const getGoodDollarPrice = async (): Promise<string | undefined> => {
-  // Create a Viem public client for Celo
-  const client = createPublicClient({
-    chain: celo,
-    transport: http(rpcConfig[CELO_CHAIN_ID].url),
-  })
-
   // Read pool data
-  const slot0 = await client.readContract({
+  const slot0 = await celoClient.readContract({
     address: POOL_ADDRESS,
     abi: POOL_ABI,
     functionName: "slot0",

@@ -2,7 +2,7 @@ import type { InterfaceAbi } from "ethers/abi"
 import type { Contract } from "ethers/contract"
 import type { Provider } from "ethers/providers"
 
-import { getProvider } from "./providers"
+import { getEthersProvider } from "./ethersProviders"
 
 const contractsCache = new WeakMap<Provider, WeakMap<Contract, Contract>>()
 
@@ -20,7 +20,7 @@ export const getConnectedContract = async (
   address: string,
   abi: InterfaceAbi,
 ): Promise<Contract> => {
-  const runner = getProvider(chainId)
+  const runner = getEthersProvider(chainId)
   const contract = await getContract(address, abi)
 
   if (!contractsCache.has(runner)) {

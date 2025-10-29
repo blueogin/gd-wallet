@@ -3,7 +3,7 @@
 import { z } from "zod"
 
 import { rpcConfig } from "@/configServerless"
-import { getProvider, ZERO_ADDRESS } from "@/ethers-utils"
+import { getEthersProvider, ZERO_ADDRESS } from "@/ethers-utils"
 
 import { type Tx, TxDirection } from "./types"
 
@@ -90,7 +90,7 @@ const fetchScanAlchemyData = async (
         return new Date(timestamp).getTime() / 1000
       }
       if (transfer.blockNum) {
-        const ethersProvider = getProvider(chainId)
+        const ethersProvider = getEthersProvider(chainId)
         const block = await ethersProvider.getBlock(
           parseInt(transfer.blockNum, 16),
         )

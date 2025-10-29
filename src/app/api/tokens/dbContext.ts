@@ -1,10 +1,16 @@
-import { inArray, sql } from "drizzle-orm"
+import type { ChainId } from "@lifi/sdk"
+import { and, eq, inArray, sql } from "drizzle-orm"
 
 import { AVAILABLE_CHAINS_IDS } from "@/chain/chains"
 import { tokensDBConfig } from "@/configServerless"
 
 import { tokensTable } from "../database/schema"
-import type { SelectTokens, StorageContext, UpsertTokens } from "./types"
+import type {
+  SelectToken,
+  SelectTokens,
+  StorageContext,
+  UpsertTokens,
+} from "./types"
 
 let dbInstance:
   | ReturnType<typeof import("drizzle-orm/neon-http").drizzle>
@@ -48,6 +54,23 @@ export const dbContext: StorageContext = {
       }
     })
     return selectedTokens
+  },
+  async getToken(chainId: ChainId, address: string): Promise<SelectToken> {
+    const db = await getDB()
+    const r = await db
+      .select()
+      .from(tokensTable)
+      .where(
+        and(
+          eq(tokensTable.chainId, chainId),
+          eq(sql`lower(${tokensTable.address})`, address),
+        ),
+      )
+    if (r.length === 0) {
+      throw new Error(`No token found in ${chainId} with address ${address}`)
+    }
+
+    return r[0]
   },
   async upsert(newTokens: UpsertTokens) {
     /**

@@ -1,13 +1,12 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import Image from "next/image"
 import { useDebouncedEffect } from "@react-hookz/web"
 import { formatUnits, parseUnits } from "ethers"
 import { BsXCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
-import { Questionmark } from "@/components/Icons"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue } from "@/components/Utils/format"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
 import { useCurrency } from "@/stores/currencyStore"
@@ -76,15 +75,14 @@ export default function AmountInputBox() {
 
       {origin?.symbol ? (
         <div className={styles.symbolContainer}>
-          <Image
-            className="rounded-full"
-            src={origin.logoURI ?? Questionmark}
+          <TokenLogo
+            address={origin.address}
+            chainId={origin.chainId}
             loader={({ src }) => src}
-            unoptimized
             alt={origin.symbol}
-            width={32}
             height={0}
           />
+
           <div className={styles.symbolBox}>
             <input
               title="Input field"

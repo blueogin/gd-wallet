@@ -3,7 +3,7 @@ import type { AddressLike } from "ethers/address"
 import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 
 import { gasOverrides } from "./config"
-import { getProvider } from "./providers"
+import { getEthersProvider } from "./ethersProviders"
 import type { BroadcastOptions, BroadcastRequest } from "./types"
 
 const NATIVE_TRANSFER_GAS_LIMIT = BigInt(21000)
@@ -23,7 +23,7 @@ const getMin = (a: bigint | undefined | null, b: bigint | undefined | null) => {
 export const estimateTypeAndFees = async (
   chainId: number,
 ): Promise<BroadcastOptions> => {
-  const provider = getProvider(chainId)
+  const provider = getEthersProvider(chainId)
   const gasOverride = gasOverrides[chainId]
   const { gasPrice, maxFeePerGas, maxPriorityFeePerGas } = await provider
     .getFeeData()
@@ -70,7 +70,7 @@ export const estimateGasLimit = async (
   from: AddressLike,
   request: BroadcastRequest,
 ): Promise<bigint | null> => {
-  const provider = getProvider(request.chainId)
+  const provider = getEthersProvider(request.chainId)
   try {
     const estimatedGas = await provider.estimateGas({ from, ...request })
     //If Fuse and not a simple native transfer, add 10% buffer
@@ -78,7 +78,7 @@ export const estimateGasLimit = async (
       request.chainId === FUSE_CHAIN_ID &&
       estimatedGas > NATIVE_TRANSFER_GAS_LIMIT
     ) {
-      return (estimatedGas * BigInt(110)) / BigInt(100) //fuse sometimes underestimates gas, adding 10% buffer
+      return (estimatedGas * BigInt(105)) / BigInt(100) //fuse sometimes underestimates gas, adding 5% buffer
     }
     return estimatedGas
   } catch (e) {

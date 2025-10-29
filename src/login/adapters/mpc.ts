@@ -7,6 +7,19 @@ import {
 import type { ValidateSigFunction } from "bitcoinjs-lib/src/psbt"
 import ECPairFactory from "ecpair"
 import { ethers, type TransactionLike } from "ethers"
+import {
+  assertIsSignature,
+  address as createAddress,
+  getBase16Decoder,
+  getBase16Encoder,
+  getBase58Decoder,
+  getBase64EncodedWireTransaction,
+  getBase64Encoder,
+  getUtf8Decoder,
+  type SignableMessage,
+  type SignatureDictionary,
+  type Transaction,
+} from "gill"
 
 import type { ISignerSession } from "../types"
 import { dogeNetwork, dogeTestNetwork } from "./bitcoinNetworks"
@@ -20,9 +33,11 @@ type MpcWallet = {
   addresses: {
     EVM: string
     BTC: string
-    BTC_TESTNET: string
     DOGE: string
-    DOGE_TESTNET: string
+    BTC_TESTNET?: string
+    DOGE_TESTNET?: string
+    SOLANA?: string
+    SOLANA_DEVNET?: string
   }
 }
 
@@ -63,19 +78,13 @@ export const getMPCSession = async (): Promise<ISignerSession> => {
     return ECPair.fromPublicKey(pubkey).verify(msghash, signature)
   }
 
+  // Required chains
   const btcPair = ECPair.fromPublicKey(
     Buffer.from(authResult.addresses.BTC, "hex"),
-  )
-  const btcTestnetPair = ECPair.fromPublicKey(
-    Buffer.from(authResult.addresses.BTC_TESTNET, "hex"),
   )
   const dogePair = ECPair.fromPublicKey(
     Buffer.from(authResult.addresses.DOGE, "hex"),
   )
-  const dogeTestnetPair = ECPair.fromPublicKey(
-    Buffer.from(authResult.addresses.DOGE_TESTNET, "hex"),
-  )
-
   const evmAddress = ethers.computeAddress("0x" + authResult.addresses.EVM)
 
   const btcAddress = bitcoin.payments.p2wpkh({
@@ -85,13 +94,6 @@ export const getMPCSession = async (): Promise<ISignerSession> => {
   if (!btcAddress) {
     throw new Error("Bitcoin address not found")
   }
-  const btcTestnetAddress = bitcoin.payments.p2wpkh({
-    pubkey: btcTestnetPair.publicKey,
-    network: testnetParams,
-  }).address
-  if (!btcTestnetAddress) {
-    throw new Error("Bitcoin testnet address not found")
-  }
 
   const dogeAddress = bitcoin.payments.p2pkh({
     pubkey: dogePair.publicKey,
@@ -100,57 +102,13 @@ export const getMPCSession = async (): Promise<ISignerSession> => {
   if (!dogeAddress) {
     throw new Error("DOGE address not found")
   }
-  const dogeTestnetAddress = bitcoin.payments.p2pkh({
-    pubkey: dogeTestnetPair.publicKey,
-    network: dogeTestNetwork,
-  }).address
-  if (!dogeTestnetAddress) {
-    throw new Error("DOGE testnet address not found")
-  }
 
+  // Build base ret object with required chains only (EVM, BTC, DOGE)
   const ret: ISignerSession = {
     type: "MPC",
     userName: authResult.name,
     profileImage: authResult.picture,
     signer: {
-      BTC: {
-        address: btcAddress,
-        signPsbt: (psbt) => {
-          return signPsbt("bitcoin", validator, btcPair.publicKey, psbt)
-        },
-        publicKey: btcPair.publicKey.toString("hex"),
-      },
-      BTC_TESTNET: {
-        address: btcTestnetAddress,
-        publicKey: btcTestnetPair.publicKey.toString("hex"),
-        signPsbt: async (psbt) => {
-          return signPsbt(
-            "bitcoin_testnet",
-            validator,
-            btcTestnetPair.publicKey,
-            psbt,
-          )
-        },
-      },
-      DOGE: {
-        address: dogeAddress,
-        publicKey: dogePair.publicKey.toString("hex"),
-        signPsbt: async (psbt) => {
-          return signPsbt("doge", validator, dogePair.publicKey, psbt)
-        },
-      },
-      DOGE_TESTNET: {
-        address: dogeTestnetAddress,
-        publicKey: dogeTestnetPair.publicKey.toString("hex"),
-        signPsbt: async (psbt) => {
-          return signPsbt(
-            "doge_testnet",
-            validator,
-            dogeTestnetPair.publicKey,
-            psbt,
-          )
-        },
-      },
       EVM: {
         address: evmAddress,
         signTransaction: async (tx) => {
@@ -184,11 +142,137 @@ export const getMPCSession = async (): Promise<ISignerSession> => {
           throw new Error("TODO")
         },
       },
+      BTC: {
+        address: btcAddress,
+        signPsbt: (psbt) => {
+          return signPsbt("bitcoin", validator, btcPair.publicKey, psbt)
+        },
+        publicKey: btcPair.publicKey.toString("hex"),
+      },
+      DOGE: {
+        address: dogeAddress,
+        publicKey: dogePair.publicKey.toString("hex"),
+        signPsbt: async (psbt) => {
+          return signPsbt("doge", validator, dogePair.publicKey, psbt)
+        },
+      },
     },
     sessionOrigin: "google",
   }
 
+  // Conditionally add optional chains
+  if (authResult.addresses.BTC_TESTNET) {
+    const btcTestnetPair = ECPair.fromPublicKey(
+      Buffer.from(authResult.addresses.BTC_TESTNET, "hex"),
+    )
+    const btcTestnetAddress = bitcoin.payments.p2wpkh({
+      pubkey: btcTestnetPair.publicKey,
+      network: testnetParams,
+    }).address
+    if (!btcTestnetAddress) {
+      throw new Error("Bitcoin testnet address not found")
+    }
+    ret.signer.BTC_TESTNET = {
+      address: btcTestnetAddress,
+      publicKey: btcTestnetPair.publicKey.toString("hex"),
+      signPsbt: async (psbt) => {
+        return signPsbt(
+          "bitcoin_testnet",
+          validator,
+          btcTestnetPair.publicKey,
+          psbt,
+        )
+      },
+    }
+  }
+
+  if (authResult.addresses.DOGE_TESTNET) {
+    const dogeTestnetPair = ECPair.fromPublicKey(
+      Buffer.from(authResult.addresses.DOGE_TESTNET, "hex"),
+    )
+    const dogeTestnetAddress = bitcoin.payments.p2pkh({
+      pubkey: dogeTestnetPair.publicKey,
+      network: dogeTestNetwork,
+    }).address
+    if (!dogeTestnetAddress) {
+      throw new Error("DOGE testnet address not found")
+    }
+    ret.signer.DOGE_TESTNET = {
+      address: dogeTestnetAddress,
+      publicKey: dogeTestnetPair.publicKey.toString("hex"),
+      signPsbt: async (psbt) => {
+        return signPsbt(
+          "doge_testnet",
+          validator,
+          dogeTestnetPair.publicKey,
+          psbt,
+        )
+      },
+    }
+  }
+
+  if (authResult.addresses.SOLANA) {
+    ret.signer.SOLANA = createSolanaSigner(
+      "solana",
+      authResult.addresses.SOLANA,
+    )
+  }
+
+  if (authResult.addresses.SOLANA_DEVNET) {
+    ret.signer.SOLANA_DEVNET = createSolanaSigner(
+      "solana_devnet",
+      authResult.addresses.SOLANA_DEVNET,
+    )
+  }
+
   return ret
+}
+
+function createSolanaSigner(chainName: string, hexPubkey: string) {
+  // Cache encoder/decoder instances (they're not cached by Gill)
+  const base16Encoder = getBase16Encoder()
+  const base16Decoder = getBase16Decoder()
+  const base58Decoder = getBase58Decoder()
+  const base64Encoder = getBase64Encoder()
+  const utf8Decoder = getUtf8Decoder()
+
+  const address = createAddress(
+    base58Decoder.decode(base16Encoder.encode(hexPubkey)),
+  )
+
+  const sign = async (
+    params: { message: string } | { transaction: string },
+  ): Promise<SignatureDictionary> => {
+    const [signature] = await submitTransaction(chainName, params)
+    if (signature?.type !== "ed25519")
+      throw new Error("Faulty Ed25519 signature received from MPC service")
+
+    const signatureBytes = base16Encoder.encode(signature.sig)
+    const base58Sig = base58Decoder.decode(signatureBytes)
+    assertIsSignature(base58Sig)
+
+    return {
+      [address]: signatureBytes,
+    } as SignatureDictionary
+  }
+
+  const signMessages = (messages: readonly SignableMessage[]) =>
+    Promise.all(
+      messages.map((msg) => sign({ message: utf8Decoder.decode(msg.content) })),
+    )
+
+  const signTransactions = (transactions: readonly Transaction[]) =>
+    Promise.all(
+      transactions.map((tx) =>
+        sign({
+          transaction: base16Decoder.decode(
+            base64Encoder.encode(getBase64EncodedWireTransaction(tx)),
+          ),
+        }),
+      ),
+    )
+
+  return { address, signMessages, signTransactions }
 }
 
 async function signPsbt(

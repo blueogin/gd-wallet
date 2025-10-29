@@ -1,5 +1,4 @@
 "use client"
-
 import { useEffect, useState } from "react"
 
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
@@ -27,9 +26,9 @@ export default function Layout({
           <LoadingSpinner />
         </div>
       ) : signer ? (
-        home
+        <div key="home">{home}</div>
       ) : (
-        login
+        <div key="login">{login}</div>
       )}
     </>
   )

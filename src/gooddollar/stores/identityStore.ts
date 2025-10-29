@@ -6,7 +6,7 @@ import { subscribeKey } from "valtio/utils"
 
 import { CELO_CHAIN_ID, FUSE_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
-import { getProvider } from "@/ethers-utils"
+import { getEthersProvider } from "@/ethers-utils"
 import { sessionState } from "@/login/context/SessionContext/storage"
 
 import { configureContracts } from "../config"
@@ -36,10 +36,10 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
     return
   }
   try {
-    const provider =
+    const provider = 
       chainId === XDC_CHAIN_ID
-        ? getProvider(chainId)
-        : MulticallWrapper.wrap(getProvider(chainId))
+          ? getEthersProvider(chainId)
+          : MulticallWrapper.wrap(getEthersProvider(chainId))
     const contractAddress = getG$ContractAddress(chainId, "Identity")
     const contract = new Contract(contractAddress, Identity.abi, provider)
 

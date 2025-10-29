@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import Image from "next/image"
 import { useMountEffect } from "@react-hookz/web"
 import { BsCaretDownFill, BsWallet2 } from "react-icons/bs"
 
 import { getChainName } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
-import { Questionmark } from "@/components/Icons"
 import PillButton from "@/components/pill-button/PillButton"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue } from "@/components/Utils/format"
 import { isAmountSafe, parseAmount } from "@/ethers-utils"
 import { TokensDrawer } from "@/sections/Swap/components/TokensDrawer/TokensDrawer"
@@ -60,7 +59,6 @@ export const SendAmount = (props: { inert?: boolean }) => {
       inputRef.current.style.width = `${spanRef.current.offsetWidth}px`
     }
   }, [amount])
-
   const amountInUsd = useMemo(
     () =>
       amount && selectedTokenBalance
@@ -79,13 +77,12 @@ export const SendAmount = (props: { inert?: boolean }) => {
       className={styles.sendAmountTokenSelector}
       onClick={() => setOpenDrawer(true)}
     >
-      <Image
+      <TokenLogo
         style={{ borderRadius: 50 }}
-        src={selectedToken?.logoURI || Questionmark}
+        address={selectedToken?.address ?? ""}
+        chainId={selectedToken?.chainId ?? 0}
         loader={({ src }) => src}
         alt={selectedToken?.symbol || sendTranslations.selectToken}
-        width={32}
-        height={32}
       />
 
       <div className={styles.sendAmountTokenInfo}>

@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useMemo, useState } from "react"
-import type { Route } from "@lifi/sdk"
+import type { LiFiStep, Route } from "@lifi/sdk"
 import { formatUnits, parseUnits } from "ethers"
 import useSWRImmutable from "swr/immutable"
 import { useSnapshot } from "valtio"
@@ -54,8 +54,11 @@ const calculateRequiredGasPerChain = (route: Route) => {
       requiredGasPerChainId.set(chainId, newGasForChain)
     })
     step.estimate.feeCosts?.forEach((feeCost) => {
-      const chainId = feeCost.token.chainId
+      if (feeCost.included) {
+        return
+      }
 
+      const chainId = feeCost.token.chainId
       const gasForChain = requiredGasPerChainId.get(chainId) || BigInt(0)
       const newGasForChain = gasForChain + BigInt(feeCost.amount)
       requiredGasPerChainId.set(chainId, newGasForChain)
@@ -71,6 +74,20 @@ const convertAddress = (chainId: number, tokenAddress: string) => {
   }
   return tokenAddress
 }
+
+//LiFi sometimes returns routes with 0 gasCost (represented by the GasCostUSD field) - causing the user to believe it's possible to swap
+const gasPredicate = (route: Route) =>
+  route.gasCostUSD ? parseFloat(route.gasCostUSD) > 0 : false
+//Also we don't support paying gas non-native tokens
+const gasTokenPredicate = (step: LiFiStep) =>
+  step.estimate.gasCosts?.every((gasCost) =>
+    isNativeToken(gasCost.token.address),
+  ) ?? false
+//As well as paying fees (if not) with non-native tokens
+const feeTokenPredicate = (step: LiFiStep) =>
+  step.estimate.feeCosts?.every(
+    (feeCost) => feeCost.included || isNativeToken(feeCost.token.address),
+  ) ?? true
 
 export default function RouteSlider() {
   const { captureEvent } = useAnalytics()
@@ -145,9 +162,13 @@ export default function RouteSlider() {
             allowSwitchChain: false,
           },
         })
-        //LiFi sometimes returns routes with 0 gasCost (represented by the GasCostUSD field) - causing the user to believe it's possible to swap
+
         return routes.filter(
-          (route) => route.gasCostUSD && parseFloat(route.gasCostUSD) > 0,
+          (route) =>
+            gasPredicate(route) &&
+            route.steps.every(
+              (step) => gasTokenPredicate(step) && feeTokenPredicate(step),
+            ),
         )
       } catch {
         // If there is an error, return an empty array to fallow the UI to show the error message

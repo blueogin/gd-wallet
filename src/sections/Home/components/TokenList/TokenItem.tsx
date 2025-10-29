@@ -1,9 +1,8 @@
 "use client"
 
-import Image from "next/image"
 import { BsCheckLg } from "react-icons/bs"
 
-import { Questionmark } from "@/components/Icons"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue } from "@/components/Utils/format"
 import { useCurrency } from "@/stores/currencyStore"
 
@@ -20,7 +19,7 @@ export const TokenItemView = ({
   isSelected,
   onClick,
 }: TokenItemViewProps) => {
-  const { chainName, symbol, name, usdValue, amount, logoURI } = token
+  const { chainName, symbol, name, usdValue, amount, chainId, address } = token
   const { convertUsdValue } = useCurrency()
 
   return (
@@ -28,14 +27,7 @@ export const TokenItemView = ({
       <div className="flex justify-between py-2">
         {/* left side */}
         <div className="flex items-center gap-3">
-          <Image
-            className="rounded-full"
-            src={logoURI ?? Questionmark}
-            alt={name ?? ""}
-            unoptimized
-            width={32}
-            height={32}
-          />
+          <TokenLogo address={address} chainId={chainId} alt={name} />
 
           <div className="flex flex-col">
             <h4>{symbol}</h4>

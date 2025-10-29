@@ -104,7 +104,7 @@ export const getSolanaProvider = (
         ...tokenAccounts22Response.value,
       ]
       for (const tokenAccount of combined) {
-        if (tokenAccount.account.data.program === "spl-token") {
+        if (tokenAccount.account.data.program.startsWith("spl-token")) {
           const { mint, tokenAmount } = tokenAccount.account.data.parsed.info
 
           if (tokensOfChain.get(mint) === undefined) {
