@@ -178,8 +178,7 @@ const en: TypedTranslations = {
       "You need to be whitelisted and claim to get an invite link.",
     joinToGetInviteLink:
       "Please join the GoodDollar community to get your invite link",
-    oneChainOnly:
-      "You can get a reward only on one chain.",
+    oneChainOnly: "You can get a reward only on one chain.",
     personalInviteLink: "Your personal invite link",
   },
   legal: {

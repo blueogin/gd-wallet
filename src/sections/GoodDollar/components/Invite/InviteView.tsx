@@ -14,9 +14,8 @@ import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
 import { identityStore } from "@/gooddollar/stores/identityStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
 import { usePrimaryChainId } from "@/hooks/usePrimaryChainId"
-import Typography from "@/ui/typography/Typography"
-
 import GradBox from "@/ui/grad-box/GradBox"
+import Typography from "@/ui/typography/Typography"
 
 import ChainInviteBox from "./components/ChainInviteBox"
 import InvCodeBox from "./components/InvCodeBox"
@@ -53,11 +52,7 @@ export default function InviteView() {
   )
     return <div>{"ERROR"}</div>
 
-  const {
-    user,
-    pendingInvitees,
-    getAddressForInviteCode,
-  } = invite
+  const { user, pendingInvitees, getAddressForInviteCode } = invite
   const celoData = invites[CELO_CHAIN_ID]
   const xdcData = invites[XDC_CHAIN_ID]
   const userInfo = {
@@ -120,7 +115,9 @@ export default function InviteView() {
         borderColor="--color-dark-grey"
       >
         <div className={styles.chainInviteBoxesContainer}>
-          <Typography style="16-400">{inviteTranslations.personalInviteLink}</Typography>
+          <Typography style="16-400">
+            {inviteTranslations.personalInviteLink}
+          </Typography>
           <div className={styles.chainInviteBoxesRow}>
             <div className={styles.chainInviteBoxWrapper}>
               <ChainInviteBox
