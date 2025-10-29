@@ -156,10 +156,8 @@ const en: TypedTranslations = {
   },
   invite: {
     title: "Invite Friends",
-    reward: (amount: string) =>
-      `Get a ${amount} reward every time a friend joins!`,
-    inviteeReward: (amount: string) =>
-      `(Your invitee will also receive ${amount} reward)`,
+    reward: "Earn rewards when friends join!",
+    inviteeReward: "(Your invitee will also earn G$ reward)",
     how: "How it works",
     invite: "Your personal invite link",
     inviteCode: "Use invite code",
@@ -180,6 +178,9 @@ const en: TypedTranslations = {
       "You need to be whitelisted and claim to get an invite link.",
     joinToGetInviteLink:
       "Please join the GoodDollar community to get your invite link",
+    oneChainOnly:
+      "You can get a reward only on one chain.",
+    personalInviteLink: "Your personal invite link",
   },
   legal: {
     title: "Legal",

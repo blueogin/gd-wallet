@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { formatUnits } from "ethers"
 import { BsInfoCircleFill } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
@@ -12,15 +11,16 @@ import { Celo, Gift } from "@/components/Icons"
 import { setBottomSheetProps } from "@/components/Snippet/BottomSheet/bottomSheetStore"
 import { BottomSlider } from "@/components/Snippet/BottomSlider/BottomSlider"
 import { LoadingSpinner } from "@/components/Snippet/LoadingSpinner"
-import { formatValue } from "@/components/Utils/format"
 import { identityStore } from "@/gooddollar/stores/identityStore"
 import { inviteStore } from "@/gooddollar/stores/inviteStore"
 import { usePrimaryChainId } from "@/hooks/usePrimaryChainId"
 import Typography from "@/ui/typography/Typography"
 
+import GradBox from "@/ui/grad-box/GradBox"
+
+import ChainInviteBox from "./components/ChainInviteBox"
 import InvCodeBox from "./components/InvCodeBox"
 import InviteesListBox from "./components/InviteesListBox"
-import ShareLinkBox from "./components/ShareLinkBox"
 import TotalEarnedBox from "./components/TotalEarnedBox"
 import styles from "./InviteView.module.css"
 
@@ -54,11 +54,9 @@ export default function InviteView() {
     return <div>{"ERROR"}</div>
 
   const {
-    bountyLevel,
     user,
     pendingInvitees,
     getAddressForInviteCode,
-    getJoinCallData,
   } = invite
   const celoData = invites[CELO_CHAIN_ID]
   const xdcData = invites[XDC_CHAIN_ID]
@@ -73,8 +71,14 @@ export default function InviteView() {
         : xdcData.user.totalEarned),
   }
 
-  const inviterBounty = bountyLevel.bounty
-  const inviteeBounty = inviterBounty / BigInt(2)
+  const celoBounty =
+    celoData.isLoading || celoData.isError
+      ? BigInt(0)
+      : celoData.bountyLevel.bounty
+  const xdcBounty =
+    xdcData.isLoading || xdcData.isError
+      ? BigInt(0)
+      : xdcData.bountyLevel.bounty
 
   const { shareLink, ensureSignup, rewardReceival } = inviteTranslations
   const inviteStepsTranslations = [shareLink, ensureSignup, rewardReceival]
@@ -91,34 +95,12 @@ export default function InviteView() {
         />
 
         <Typography style="24-600" align="center">
-          {bountyLevel
-            ? inviteTranslations.reward(
-                formatValue(formatUnits(inviterBounty, 18), {
-                  symbol: "G$",
-                  precision: 6,
-                  useLargeNumberFormat: true,
-                  minimumFraction: 2,
-                  stripIfInteger: true,
-                }),
-              )
-            : null}
+          {inviteTranslations.reward}
         </Typography>
 
-        {bountyLevel ? (
-          <Typography style="16-400" align="center">
-            {bountyLevel
-              ? inviteTranslations.inviteeReward(
-                  formatValue(formatUnits(inviteeBounty, 18), {
-                    symbol: "G$",
-                    precision: 6,
-                    useLargeNumberFormat: true,
-                    minimumFraction: 2,
-                    stripIfInteger: true,
-                  }),
-                )
-              : null}
-          </Typography>
-        ) : null}
+        <Typography style="16-400" align="center">
+          {inviteTranslations.inviteeReward}
+        </Typography>
 
         <div
           onClick={() => setIsInfoSliderOpen(true)}
@@ -131,12 +113,35 @@ export default function InviteView() {
         </div>
       </div>
 
-      <ShareLinkBox
-        user={user}
-        chainId={primaryChainId}
-        isWhitelisted={identity.isWhitelisted}
-        getJoinCallData={getJoinCallData}
-      />
+      <GradBox
+        padding="--spacing-16"
+        fullWidth
+        align="start"
+        borderColor="--color-dark-grey"
+      >
+        <div className={styles.chainInviteBoxesContainer}>
+          <Typography style="16-400">{inviteTranslations.personalInviteLink}</Typography>
+          <div className={styles.chainInviteBoxesRow}>
+            <div className={styles.chainInviteBoxWrapper}>
+              <ChainInviteBox
+                user={user}
+                chainId={CELO_CHAIN_ID}
+                bountyAmount={celoBounty}
+              />
+            </div>
+            <div className={styles.chainInviteBoxWrapper}>
+              <ChainInviteBox
+                user={user}
+                chainId={XDC_CHAIN_ID}
+                bountyAmount={xdcBounty}
+              />
+            </div>
+          </div>
+          <Typography style="14-400" color="--color-dark-grey" align="center">
+            {inviteTranslations.oneChainOnly}
+          </Typography>
+        </div>
+      </GradBox>
       <InvCodeBox
         user={user}
         whitelistedOnChain={identity.whitelistedOnChainOrDefault}

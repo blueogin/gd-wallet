@@ -185,8 +185,8 @@ export type SendTranslations = {
 
 export type InviteTranslations = {
   title: string
-  reward: (amount: string) => string
-  inviteeReward: (amount: string) => string
+  reward: string
+  inviteeReward: string
   how: string
   invite: string
   inviteCode: string
@@ -204,6 +204,8 @@ export type InviteTranslations = {
   joined: string
   pending: string
   whitelistRequired: string
+  oneChainOnly: string
+  personalInviteLink: string
 }
 
 export type LegalTranslations = {

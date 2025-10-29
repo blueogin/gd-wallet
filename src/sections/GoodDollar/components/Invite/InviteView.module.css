@@ -136,3 +136,50 @@
   gap: 8px;
   height: 35px;
 }
+
+/* ChainInviteBox component styles */
+.chainInviteBox {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  gap: 16px;
+}
+
+.chainInviteBoxHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.chainInviteBoxActions {
+  display: flex;
+  gap: 8px;
+  height: 35px;
+}
+
+.chainInviteBoxesContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.chainInviteBoxesRow {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .chainInviteBoxesRow {
+    flex-direction: column;
+  }
+}
+
+.chainInviteBoxWrapper {
+  flex: 1;
+  min-width: 0;
+}
