@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import Image from "next/image"
 import { useMountEffect } from "@react-hookz/web"
 import { BsCaretDownFill, BsWallet2 } from "react-icons/bs"
 
 import { getChainName } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
-import { Questionmark } from "@/components/Icons"
 import PillButton from "@/components/pill-button/PillButton"
+import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue } from "@/components/Utils/format"
 import { isAmountSafe, parseAmount } from "@/ethers-utils"
 import { TokensDrawer } from "@/sections/Swap/components/TokensDrawer/TokensDrawer"
@@ -15,7 +14,6 @@ import { mulWithTokenBalanceUsdPrice } from "@/tokens/utils"
 import { useTranslation } from "@/translations"
 import GradBox from "@/ui/grad-box/GradBox"
 import Typography from "@/ui/typography/Typography"
-import { BASE64_TOKEN_LOADING_LOGO_ENCODED } from "@/utils/loadingLogoEncoded"
 
 import { setAmount, setTokenId, useFormSnapshot } from "../hooks/form"
 import { useAmountLimits, useSelectedTokens } from "../hooks/transaction"
@@ -79,20 +77,12 @@ export const SendAmount = (props: { inert?: boolean }) => {
       className={styles.sendAmountTokenSelector}
       onClick={() => setOpenDrawer(true)}
     >
-      <Image
+      <TokenLogo
         style={{ borderRadius: 50 }}
-        src={
-          selectedToken
-            ? `/api/tokens/${selectedToken.address}/${selectedToken.chainId}/logo`
-            : Questionmark
-        }
+        address={selectedToken?.address ?? ""}
+        chainId={selectedToken?.chainId ?? 0}
         loader={({ src }) => src}
         alt={selectedToken?.symbol || sendTranslations.selectToken}
-        width={32}
-        height={32}
-        unoptimized
-        blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
-        placeholder="blur"
       />
 
       <div className={styles.sendAmountTokenInfo}>
