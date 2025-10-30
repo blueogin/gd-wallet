@@ -43,7 +43,7 @@ export default function ChainInviteBox(props: {
 
   return (
     <GradBox
-      padding="--spacing-8"
+      padding="--spacing-16"
       fullWidth
       align="start"
       borderColor="--color-dark-grey"
@@ -58,7 +58,7 @@ export default function ChainInviteBox(props: {
             style={{ borderRadius: "50%" }}
           />
           <Typography style="14-400">
-            {chainName} {formattedReward}
+            {formattedReward}
           </Typography>
         </div>
         <div className={styles.chainInviteBoxActions}>
