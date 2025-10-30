@@ -49,7 +49,7 @@ export const TokensDrawer = (props: {
 
   useDebouncedEffect(
     () => {
-      if (!selectedChainId && !isLoading) {
+      if (selectedChainId == undefined && !isLoading) {
         setSelectedChainId(availableChains[0])
       }
     },
@@ -58,15 +58,19 @@ export const TokensDrawer = (props: {
   )
 
   const consideredTokens = useMemo(() => {
-    const tokensForChain = Array.from(
-      tokens?.get(selectedChainId)?.values() ?? [],
-    )
+    const tokensToFilter =
+      selectedChainId === 0
+        ? Array.from(tokens?.values() ?? [])
+            .flatMap((map) => Array.from(map.values()))
+            .sort((a, b) => (b.marketCapUSD ?? -1) - (a.marketCapUSD ?? -1))
+        : Array.from(tokens?.get(selectedChainId)?.values() ?? [])
+
     if (props.filter === "onlyTokensWithBalance") {
-      return tokensForChain.filter(
+      return tokensToFilter.filter(
         (token) => balances?.byChain.getBy(token) !== undefined,
       )
     }
-    return tokensForChain
+    return tokensToFilter
   }, [tokens, balances, selectedChainId, props.filter])
 
   const trimmedSearch = useMemo(() => search.trim(), [search])
@@ -125,6 +129,30 @@ export const TokensDrawer = (props: {
         onMouseUp={handleMouseUp}
         onMouseMove={handleMouseMove}
       >
+        <GradBox
+          key={0}
+          borderColor="--color-dark-grey"
+          padding="--spacing-4"
+          isSelected={selectedChainId === 0}
+          onClick={() => setSelectedChainId(0)}
+        >
+          <div className={styles.chainBox}>
+            <Image
+              alt=""
+              unoptimized
+              width={32}
+              blurDataURL={BASE64_TOKEN_LOADING_LOGO_ENCODED}
+              placeholder="blur"
+              height={32}
+              loader={({ src }) => src}
+              style={{ borderRadius: 50 }}
+              src={getChainIcon(null)}
+            />
+            <Typography style="12-400" color="--color-grey" align="center">
+              All
+            </Typography>
+          </div>
+        </GradBox>
         {availableChains.map((chainId) => (
           <GradBox
             key={chainId}
@@ -176,7 +204,7 @@ export const TokensDrawer = (props: {
         {searchTokens.map((token) => (
           <div
             onClick={() => props.onSelect(token)}
-            key={token.address}
+            key={`${token.address}-${token.chainId}`}
             className={styles.tokenBox}
           >
             <TokenLogo
@@ -184,6 +212,7 @@ export const TokensDrawer = (props: {
               chainId={token.chainId}
               alt={token.name}
               style={{ borderRadius: 50 }}
+              showChainBadge={selectedChainId === 0}
             />
             <div className={styles.tokenSymbolContainer}>
               <Typography style="16-600" truncate={true}>

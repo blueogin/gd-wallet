@@ -1,6 +1,5 @@
 import type { JSX } from "react"
 
-import { getChainName } from "@/chain/chains"
 import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { formatTokenValue, truncateString } from "@/components/Utils/format"
 import type { TokenInfo } from "@/tokens/types"
@@ -27,6 +26,7 @@ export type ActivityHistoryItem = {
 
 type ActivityHistoryItemProps = {
   historyItem: ActivityHistoryItem
+  renderingAllTokens?: boolean
   onClick: () => void
 }
 
@@ -54,6 +54,7 @@ function formatTokenValueStr(
 export const ActivityHistoryItem = ({
   historyItem,
   onClick,
+  renderingAllTokens = false,
 }: ActivityHistoryItemProps) => {
   const {
     chainId,
@@ -63,7 +64,6 @@ export const ActivityHistoryItem = ({
     timeStamp,
     amount,
     incoming,
-    showChainName,
     tokenAddress,
   } = historyItem
 
@@ -71,13 +71,15 @@ export const ActivityHistoryItem = ({
     <div className="flex justify-between py-2 cursor-pointer" onClick={onClick}>
       {/* left side */}
       <div className="flex items-center gap-3">
-        <TokenLogo address={tokenAddress} chainId={chainId} alt={name} />
+        <TokenLogo
+          address={tokenAddress}
+          chainId={chainId}
+          alt={name}
+          showChainBadge={renderingAllTokens}
+        />
         <div className="flex flex-col">
           <span className="text-base font-semibold">{name}</span>
-          <h6 className="text-[#999]">
-            {truncateString(label, 10)}
-            {showChainName && ` (${getChainName(chainId)})`}
-          </h6>
+          <h6 className="text-[#999]">{truncateString(label, 10)}</h6>
         </div>
       </div>
       {/* right side */}
