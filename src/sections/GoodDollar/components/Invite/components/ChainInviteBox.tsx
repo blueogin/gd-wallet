@@ -57,9 +57,7 @@ export default function ChainInviteBox(props: {
             height={24}
             style={{ borderRadius: "50%" }}
           />
-          <Typography style="14-400">
-            {formattedReward}
-          </Typography>
+          <Typography style="14-400">{formattedReward}</Typography>
         </div>
         <div className={styles.chainInviteBoxActions}>
           {hasInviteCode && (
