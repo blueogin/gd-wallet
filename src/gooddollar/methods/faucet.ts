@@ -2,7 +2,7 @@ import Faucet from "@gooddollar/goodprotocol/artifacts/abis/Faucet.min.json"
 import { Contract } from "ethers"
 import { MulticallWrapper } from "ethers-multicall-provider"
 
-import { FUSE_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
+import { FUSE_CHAIN_ID } from "@/chain/chain-ids"
 import { config } from "@/config"
 import {
   type BroadcastOptions,
@@ -41,10 +41,7 @@ export const topWallet = async (
     }
   }
 
-  const provider =
-    chainId === XDC_CHAIN_ID
-      ? getEthersProvider(chainId)
-      : MulticallWrapper.wrap(getEthersProvider(chainId))
+  const provider = MulticallWrapper.wrap(getEthersProvider(chainId))
   const contractAddress = getG$ContractAddress(
     chainId,
     chainId === FUSE_CHAIN_ID ? "FuseFaucet" : "Faucet",
