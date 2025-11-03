@@ -106,16 +106,16 @@ export default function ChainInviteBox(props: {
       borderColor="--color-dark-grey"
     >
       <div className={styles.chainInviteBox}>
+        <Image
+          src={chainIcon}
+          alt={chainName}
+          width={24}
+          height={24}
+          style={{ borderRadius: "50%" }}
+        />
         {hasInviteCode ? (
           <>
             <div className={styles.chainInviteBoxHeader}>
-              <Image
-                src={chainIcon}
-                alt={chainName}
-                width={24}
-                height={24}
-                style={{ borderRadius: "50%" }}
-              />
               <Typography style="14-400">{formattedReward}</Typography>
             </div>
             <div className={styles.chainInviteBoxActions}>
