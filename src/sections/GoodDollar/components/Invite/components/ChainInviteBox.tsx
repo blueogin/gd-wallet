@@ -90,7 +90,7 @@ export default function ChainInviteBox(props: {
         message: `Failed to join on ${chainName}`,
       })
       captureEvent({
-        type: AnalyticsEventTypes.GoodDollarInviteJoinFailed, 
+        type: AnalyticsEventTypes.GoodDollarInviteJoinFailed,
         chainId: chainId,
         reason: error instanceof Error ? error.message : "Unknown error",
       })
