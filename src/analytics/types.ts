@@ -99,6 +99,8 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.GoodDollarInviteJoinSucceeded
+      chainId: number
+      rewardAmount: number
     }
   | {
       type: AnalyticsEventTypes.GoodDollarInviteJoinFailed
