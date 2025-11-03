@@ -78,7 +78,10 @@ export default function InviteView() {
   const { shareLink, ensureSignup, rewardReceival } = inviteTranslations
   const inviteStepsTranslations = [shareLink, ensureSignup, rewardReceival]
 
-  console.log("Mike identity.whitelistedOnChainOrDefault", identity.whitelistedOnChainOrDefault);
+  console.log(
+    "Mike identity.whitelistedOnChainOrDefault",
+    identity.whitelistedOnChainOrDefault,
+  )
   return (
     <div className={styles.pageContainer}>
       <div className={styles.headerContainer}>

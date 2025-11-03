@@ -1,34 +1,33 @@
 "use client"
 
 import React from "react"
-
 import Image from "next/image"
 import { formatUnits } from "ethers"
 
 import { useTranslation } from "translations"
+import { AnalyticsEventTypes } from "@/analytics/types"
+import { captureEvent } from "@/analytics/useAnalytics"
 import { getChainName } from "@/chain/chains"
 import CopyButton from "@/components/copy-button/CopyButton"
-import ShareButton from "@/components/share-button/ShareButton"
 import PillButton from "@/components/pill-button/PillButton"
+import ShareButton from "@/components/share-button/ShareButton"
 import { getChainIcon } from "@/components/Typo/ChainIcon"
 import { formatValue } from "@/components/Utils/format"
-import GradBox from "@/ui/grad-box/GradBox"
-import Typography from "@/ui/typography/Typography"
-import { sessionState } from "@/login/context/SessionContext/storage"
-import { getTx } from "@/gooddollar/stores/utils"
 import { type EncodedMethod, estimateTypeAndFees, sendTx } from "@/ethers-utils"
-import { captureEvent } from "@/analytics/useAnalytics"
-import { AnalyticsEventTypes } from "@/analytics/types"
 import { refreshInviteStore, type User } from "@/gooddollar/stores/inviteStore"
+import { getTx } from "@/gooddollar/stores/utils"
+import { sessionState } from "@/login/context/SessionContext/storage"
+import GradBox from "@/ui/grad-box/GradBox"
 import { createNotification } from "@/ui/notifications/notificationStore"
+import Typography from "@/ui/typography/Typography"
 
 import styles from "../InviteView.module.css"
 
 export default function ChainInviteBox(props: {
-  user: User,
+  user: User
   isWhitelisted: boolean
   chainId: number
-  bountyAmount: bigint,
+  bountyAmount: bigint
   getJoinCallData: (inviteCode: string | null) => Promise<EncodedMethod>
 }) {
   const { user, chainId, bountyAmount, isWhitelisted, getJoinCallData } = props
@@ -98,7 +97,7 @@ export default function ChainInviteBox(props: {
       setIsJoining(false)
     }
   }
-  console.log("Mike isWhitelisted hasInviteCode", isWhitelisted, hasInviteCode);
+  console.log("Mike isWhitelisted hasInviteCode", isWhitelisted, hasInviteCode)
   return (
     <GradBox
       padding="--spacing-16"
@@ -107,51 +106,49 @@ export default function ChainInviteBox(props: {
       borderColor="--color-dark-grey"
     >
       <div className={styles.chainInviteBox}>
-        {
-          hasInviteCode ? (
-            <>
-              <div className={styles.chainInviteBoxHeader}>
-                <Image
-                  src={chainIcon}
-                  alt={chainName}
-                  width={24}
-                  height={24}
-                  style={{ borderRadius: "50%" }}
-                />
-                <Typography style="14-400">{formattedReward}</Typography>
-              </div>
-              <div className={styles.chainInviteBoxActions}>
-                {hasInviteCode && (
-                  <>
-                    <ShareButton text={inviteLink} />
-                    <CopyButton text={inviteLink} />
-                  </>
-                )}
-              </div> 
-            </>
-            ) : isWhitelisted ? (
-              <>
-                <div className={styles.linkContainer}>
-                  <Typography style="14-400" color="--color-dark-grey">
-                    {inviteTranslations.joinToGetInviteLink}
-                  </Typography>
-                </div>
-                <div className={styles.buttonContainer}>
-                  <PillButton
-                    label={isJoining ? "Joining..." : "Join"}
-                    disabled={isJoining}
-                    onClick={handleJoin}
-                  />
-                </div>
-              </>
-            ) : (
-              <div className={styles.linkContainer}>
-                <Typography style="14-400" color="--color-red">
-                  {inviteTranslations.whitelistRequired}
-                </Typography>
-              </div>
-            )
-        }
+        {hasInviteCode ? (
+          <>
+            <div className={styles.chainInviteBoxHeader}>
+              <Image
+                src={chainIcon}
+                alt={chainName}
+                width={24}
+                height={24}
+                style={{ borderRadius: "50%" }}
+              />
+              <Typography style="14-400">{formattedReward}</Typography>
+            </div>
+            <div className={styles.chainInviteBoxActions}>
+              {hasInviteCode && (
+                <>
+                  <ShareButton text={inviteLink} />
+                  <CopyButton text={inviteLink} />
+                </>
+              )}
+            </div>
+          </>
+        ) : isWhitelisted ? (
+          <>
+            <div className={styles.linkContainer}>
+              <Typography style="14-400" color="--color-dark-grey">
+                {inviteTranslations.joinToGetInviteLink}
+              </Typography>
+            </div>
+            <div className={styles.buttonContainer}>
+              <PillButton
+                label={isJoining ? "Joining..." : "Join"}
+                disabled={isJoining}
+                onClick={handleJoin}
+              />
+            </div>
+          </>
+        ) : (
+          <div className={styles.linkContainer}>
+            <Typography style="14-400" color="--color-red">
+              {inviteTranslations.whitelistRequired}
+            </Typography>
+          </div>
+        )}
       </div>
     </GradBox>
   )
