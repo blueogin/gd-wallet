@@ -78,10 +78,6 @@ export default function InviteView() {
   const { shareLink, ensureSignup, rewardReceival } = inviteTranslations
   const inviteStepsTranslations = [shareLink, ensureSignup, rewardReceival]
 
-  console.log(
-    "Mike identity.whitelistedOnChainOrDefault",
-    identity.whitelistedOnChainOrDefault,
-  )
   return (
     <div className={styles.pageContainer}>
       <div className={styles.headerContainer}>
@@ -126,7 +122,7 @@ export default function InviteView() {
             <div className={styles.chainInviteBoxWrapper}>
               <ChainInviteBox
                 user={celoData.user}
-                isWhitelisted={identity.whitelistedOnChainOrDefault > 0}
+                isWhitelisted={identity.isWhitelisted}
                 getJoinCallData={invite.getJoinCallData}
                 chainId={CELO_CHAIN_ID}
                 bountyAmount={celoBounty}
@@ -135,7 +131,7 @@ export default function InviteView() {
             <div className={styles.chainInviteBoxWrapper}>
               <ChainInviteBox
                 user={xdcData.user}
-                isWhitelisted={identity.whitelistedOnChainOrDefault > 0}
+                isWhitelisted={identity.isWhitelisted}
                 getJoinCallData={invite.getJoinCallData}
                 chainId={XDC_CHAIN_ID}
                 bountyAmount={xdcBounty}

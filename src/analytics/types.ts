@@ -104,6 +104,7 @@ export type AnalyticsEvent =
     }
   | {
       type: AnalyticsEventTypes.GoodDollarInviteJoinFailed
+      chainId: number
       reason: string
     }
   | {

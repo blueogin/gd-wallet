@@ -80,24 +80,24 @@ export default function ChainInviteBox(props: {
       createNotification({
         status: "success",
         autoClose: true,
-        message: "Joined Successfully",
+        message: `Joined Successfully on ${chainName}`,
       })
     } catch (error) {
       console.error(error)
       createNotification({
         status: "error",
         autoClose: true,
-        message: "Failed to join",
+        message: `Failed to join on ${chainName}`,
       })
       captureEvent({
-        type: AnalyticsEventTypes.GoodDollarInviteJoinFailed,
+        type: AnalyticsEventTypes.GoodDollarInviteJoinFailed, 
+        chainId: chainId,
         reason: error instanceof Error ? error.message : "Unknown error",
       })
     } finally {
       setIsJoining(false)
     }
   }
-  console.log("Mike isWhitelisted hasInviteCode", isWhitelisted, hasInviteCode)
   return (
     <GradBox
       padding="--spacing-16"
