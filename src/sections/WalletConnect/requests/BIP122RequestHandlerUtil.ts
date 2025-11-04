@@ -4,10 +4,12 @@ import { getSdkError } from "@walletconnect/utils"
 import * as bitcoin from "bitcoinjs-lib"
 import { parseUnits } from "ethers"
 
+import { BITCOIN_CHAIN_ID } from "@/chain/chain-ids"
 import { BITCOIN, BITCOIN_TESTNET } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import { BITCOIN_FAMILY, BITCOIN_TESTNET_FAMILY } from "@/chain/types"
 import type { BTCSigner } from "@/login"
+import { DerivationPaths } from "@/utils/derivationPaths"
 
 import {
   BIP122_MAINNET_CAIP2,
@@ -22,6 +24,10 @@ export const approveBIP122Request = async (
   const { params, id } = requestEvent
   const { request } = params
   const chainId = params.chainId
+  const path =
+    Number(chainId) === BITCOIN_CHAIN_ID
+      ? DerivationPaths.BTC
+      : DerivationPaths.BTC_TESTNET
 
   switch (request.method) {
     case BIP122_SIGNING_METHODS.BIP122_SIGN_PSBT: {
@@ -37,8 +43,16 @@ export const approveBIP122Request = async (
       return formatJsonRpcResult(id, { psbt: result })
     }
     case BIP122_SIGNING_METHODS.BIP122_GET_ACCOUNT_ADDRESSES: {
-      const addresses = signer.address
-      return formatJsonRpcResult(id, { addresses })
+      return formatJsonRpcResult(
+        id,
+        Array.from([
+          {
+            address: signer.address,
+            publicKey: signer.publicKey,
+            path,
+          },
+        ]),
+      )
     }
     case BIP122_SIGNING_METHODS.BIP122_SEND_TRANSACTION: {
       const { recipientAddress, amount } = request.params
