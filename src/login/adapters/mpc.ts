@@ -6,7 +6,13 @@ import {
 } from "bitcoinjs-lib/src/networks"
 import type { ValidateSigFunction } from "bitcoinjs-lib/src/psbt"
 import ECPairFactory from "ecpair"
-import { ethers, type TransactionLike } from "ethers"
+import {
+  type BytesLike,
+  ethers,
+  type TransactionLike,
+  type TypedDataDomain,
+  type TypedDataField,
+} from "ethers"
 import {
   assertIsSignature,
   address as createAddress,
@@ -109,39 +115,7 @@ export const getMPCSession = async (): Promise<ISignerSession> => {
     userName: authResult.name,
     profileImage: authResult.picture,
     signer: {
-      EVM: {
-        address: evmAddress,
-        signTransaction: async (tx) => {
-          const ethersTx = ethers.Transaction.from(
-            tx as TransactionLike<string>,
-          )
-          const rlp = ethersTx.unsignedSerialized
-          const params = { rlp: rlp.substring(2) }
-          const signatures = await submitTransaction("evm", params)
-
-          const signature = signatures[0]
-          if (signature === undefined) {
-            throw Error("missing signature")
-          }
-          if (signature.type !== "ecdsa") {
-            throw Error("unexpected signature curve")
-          }
-
-          ethersTx.signature = {
-            r: "0x" + signature.r,
-            s: "0x" + signature.s,
-            v: signature.v,
-          }
-
-          return ethersTx.serialized
-        },
-        signMessage: () => {
-          throw new Error("TODO")
-        },
-        signTypedData: () => {
-          throw new Error("TODO")
-        },
-      },
+      EVM: createEVMSigner(evmAddress),
       BTC: {
         address: btcAddress,
         signPsbt: (psbt) => {
@@ -226,6 +200,50 @@ export const getMPCSession = async (): Promise<ISignerSession> => {
   }
 
   return ret
+}
+
+function createEVMSigner(evmAddress: string) {
+  const sign = async (
+    params: { rlp: string } | { message: string } | { data: string },
+  ): Promise<string> => {
+    const [signature] = await submitTransaction("evm", params)
+    if (!signature || signature.type !== "ecdsa")
+      throw new Error("Invalid signature")
+
+    // Backend returns r, s without "0x" prefix - add it for ethers
+    return ethers.Signature.from({
+      r: "0x" + signature.r,
+      s: "0x" + signature.s,
+      v: signature.v,
+    }).serialized
+  }
+
+  const signTransaction = async (tx: TransactionLike<string>) => {
+    const ethersTx = ethers.Transaction.from(tx)
+    // Backend expects RLP hex without "0x" prefix
+    ethersTx.signature = await sign({
+      rlp: ethersTx.unsignedSerialized.slice(2),
+    })
+    return ethersTx.serialized
+  }
+
+  const signMessage = async (message: BytesLike) =>
+    // Backend expects message bytes as hex without "0x" prefix
+    sign({ message: ethers.hexlify(ethers.getBytes(message)).slice(2) })
+
+  const signTypedData = async (
+    domain: TypedDataDomain,
+    types: Record<string, TypedDataField[]>,
+    value: Record<string, unknown>,
+  ) =>
+    // Backend expects JSON with EIP712Domain and primaryType (getPayload adds them)
+    sign({
+      data: JSON.stringify(
+        ethers.TypedDataEncoder.getPayload(domain, types, value),
+      ),
+    })
+
+  return { address: evmAddress, signTransaction, signMessage, signTypedData }
 }
 
 function createSolanaSigner(chainName: string, hexPubkey: string) {

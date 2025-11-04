@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation"
 import { BsHandIndex } from "react-icons/bs"
 import { useSnapshot } from "valtio"
 
-import { getChainName } from "@/chain/chains"
 import { Swap } from "@/components/Icons"
 import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
 import { useTokenBalances } from "@/hooks/useTokenBalances"
@@ -65,7 +64,7 @@ export default function AssetSelectBox() {
         </Typography>
 
         <div className={styles.symbolContainer}>
-          {swapSnap.origin?.symbol ? (
+          {swapSnap.origin ? (
             <TokenLogo
               style={{
                 borderRadius: 50,
@@ -84,8 +83,8 @@ export default function AssetSelectBox() {
               <Typography style="16-600" truncate={true}>
                 {swapSnap.origin?.symbol}
               </Typography>
-              <Typography style="12-400" color="--color-grey" truncate={true}>
-                on {getChainName(swapSnap.origin.chainId)}
+              <Typography style="14-400" color="--color-grey">
+                {swapSnap.origin.name}
               </Typography>
             </div>
           ) : (
@@ -122,11 +121,7 @@ export default function AssetSelectBox() {
             <TokenLogo
               address={swapSnap.target.address}
               chainId={swapSnap.target.chainId}
-              loader={({ src }) => src}
-              alt={swapSnap.target.symbol}
-              style={{
-                borderRadius: 50,
-              }}
+              alt={swapSnap.target.name}
             />
           ) : (
             <BsHandIndex size={32} />
@@ -137,8 +132,8 @@ export default function AssetSelectBox() {
               <Typography style="16-600" truncate={true}>
                 {swapSnap.target.symbol}
               </Typography>
-              <Typography style="12-400" color="--color-grey" truncate={true}>
-                on {getChainName(swapSnap.target.chainId)}
+              <Typography style="14-400" color="--color-grey">
+                {swapSnap.target.name}
               </Typography>
             </div>
           ) : (

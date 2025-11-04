@@ -6,7 +6,10 @@ import WalletSection from "./components/WalletSection"
 
 export default function HomeView({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex-1 overflow-y-scroll h-full no-scrollbar">
+    <div
+      className="h-dvh overflow-y-auto no-scrollbar"
+      style={{ WebkitOverflowScrolling: "touch" }}
+    >
       <WalletSection>{children}</WalletSection>
       <TabSection />
       <InstallApp />

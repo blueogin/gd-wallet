@@ -15,6 +15,8 @@ export type TokenInfo = {
   readonly symbol: string
   readonly decimals: number
   readonly name: string
+  readonly marketCapUSD?: number
+  readonly volumeUSD24H?: number
   readonly logoURI?: string
 }
 

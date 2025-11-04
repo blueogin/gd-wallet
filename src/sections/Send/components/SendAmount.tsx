@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useMountEffect } from "@react-hookz/web"
 import { BsCaretDownFill, BsWallet2 } from "react-icons/bs"
 
-import { getChainName } from "@/chain/chains"
 import { getChainProvider } from "@/chain/provider/provider"
 import PillButton from "@/components/pill-button/PillButton"
 import { TokenLogo } from "@/components/TokenLogo/TokenLogo"
@@ -92,7 +91,7 @@ export const SendAmount = (props: { inert?: boolean }) => {
         </Typography>
         {selectedToken?.chainId ? (
           <Typography style="14-400" color="--color-grey">
-            on {getChainName(selectedToken.chainId)}
+            {selectedToken.name}
           </Typography>
         ) : null}
       </div>

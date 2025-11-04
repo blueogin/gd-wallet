@@ -90,6 +90,7 @@ export const RouteBox = (props: {
           address={route.toToken.address}
           chainId={route.toToken.chainId}
           loader={({ src }) => src}
+          showChainBadge={false}
         />
 
         <div className={styles.symbolBox}>

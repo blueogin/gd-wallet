@@ -19,7 +19,7 @@ export const TokenItemView = ({
   isSelected,
   onClick,
 }: TokenItemViewProps) => {
-  const { chainName, symbol, name, usdValue, amount, chainId, address } = token
+  const { symbol, name, usdValue, amount, chainId, address } = token
   const { convertUsdValue } = useCurrency()
 
   return (
@@ -31,9 +31,7 @@ export const TokenItemView = ({
 
           <div className="flex flex-col">
             <h4>{symbol}</h4>
-            <h6>
-              {name} ({chainName})
-            </h6>
+            <h6>{name}</h6>
           </div>
         </div>
         {/* right side */}

@@ -42,14 +42,7 @@ export async function GET() {
     const tokensResponse: TokensClientResponse = {}
     for (const chainId in tokens) {
       tokensResponse[chainId] = tokens[chainId].map(
-        ({
-          marketCapUSD,
-          volumeUSD24H,
-          chainId,
-          updatedAt,
-          logoURI,
-          ...rest
-        }) => rest,
+        ({ chainId, updatedAt, logoURI, ...rest }) => rest,
       )
     }
 

@@ -172,6 +172,7 @@ export const ActivityHistory = () => {
             key={index}
             historyItem={item}
             onClick={onExpandItem(item)}
+            renderingAllTokens={selectedChainId == null}
           />
         ))}
       </div>

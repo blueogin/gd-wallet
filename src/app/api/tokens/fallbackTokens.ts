@@ -285,7 +285,7 @@ const dogeTestnetFallbackTokens = new NormalizedAddressMap("DOGE_TESTNET", [
     {
       symbol: "DOGE",
       decimals: 8,
-      name: "Doge",
+      name: "Doge Testnet",
       logoURI:
         "https://banner2.cleanpng.com/20180904/fpf/kisspng-dogecoin-portable-network-graphics-cryptocurrency-1713944262820.webp",
     },
@@ -309,7 +309,7 @@ const solDevnetFallbackTokens = new NormalizedAddressMap("SOLANA_DEVNET", [
     {
       symbol: "SOL",
       decimals: 9,
-      name: "Solana",
+      name: "Solana Devnet",
       logoURI: "https://s2.coinmarketcap.com/static/img/coins/64x64/5426.png",
     },
   ],
