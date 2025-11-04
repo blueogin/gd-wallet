@@ -25,7 +25,7 @@ const AlchemyResponse = z.object({
           .object({
             blockTimestamp: z.string(),
           })
-          .optional(),
+          .nullable(),
       }),
     ),
   }),
