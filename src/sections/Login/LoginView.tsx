@@ -91,7 +91,10 @@ export default function LoginView() {
     )
 
   return (
-    <div className="h-dvh overflow-y-hidden">
+    <div
+      className="h-dvh overflow-y-auto"
+      style={{ WebkitOverflowScrolling: "touch" }}
+    >
       {isDeltaMobile() && (
         <div className="cursor-pointer rounded-full fixed right-4 top-4">
           <BsXLg

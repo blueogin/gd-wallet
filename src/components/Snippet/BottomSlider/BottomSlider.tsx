@@ -39,30 +39,34 @@ export const BottomSlider = ({
 
   if (!isMounted) return null
 
-  const handleOverlayClick = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    setIsOpen(false)
-  }
-  const handleContainerClick = (e: React.MouseEvent) => e.stopPropagation()
-  const handleTouchStart = (e: React.TouchEvent) =>
-    setStartY(e.touches[0].clientY)
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (e.changedTouches[0].clientY - startY > 100) setIsOpen(false)
-  }
-
   return (
     <div
       className={`${styles.overlay} ${isMounted ? styles.overlayVisible : ""}`}
-      onClick={handleOverlayClick}
+      onClick={(e) => {
+        setIsOpen(false)
+        e.stopPropagation()
+      }}
     >
       <div
-        onTouchStart={handleTouchStart}
-        onTouchEnd={handleTouchEnd}
         className={`${styles.container} ${isVisible ? styles.containerVisible : ""}`}
-        onClick={handleContainerClick}
-        autoFocus
+        onClick={(e) => e.stopPropagation()}
       >
-        <div className={styles.iconContainer}>
+        <div
+          className={styles.iconContainer}
+          onClick={(e) => {
+            e.stopPropagation()
+            e.preventDefault()
+          }}
+          onTouchStart={(e) => {
+            e.stopPropagation()
+            setStartY(e.touches[0].clientY)
+          }}
+          onTouchEnd={(e) => {
+            e.stopPropagation()
+            const deltaY = e.changedTouches[0].clientY - startY
+            if (deltaY > 100) setIsOpen(false)
+          }}
+        >
           <Image src={BarIcon} width={40} alt="close" />
         </div>
         {children}

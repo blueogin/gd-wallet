@@ -35,6 +35,9 @@
   right: 0;
   margin: auto;
   text-align: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
 }
 
 .containerVisible {
