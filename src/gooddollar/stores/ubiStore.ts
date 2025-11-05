@@ -157,7 +157,7 @@ const refresh = async (chainId: ChainId, address: string | undefined) => {
       contract.dailyCyclePool() as Promise<bigint>,
     ])
 
-    if (paused) {
+    if (paused || dailyUbi <= BigInt(0)) {
       actions.setError(chainId, "Contract paused")
       return
     }
