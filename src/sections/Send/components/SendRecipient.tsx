@@ -56,6 +56,9 @@ export const SendRecipient = (props: { inert?: boolean }) => {
         }
         setToAddress(undefined)
         setToEns(undefined)
+      } catch {
+        setToAddress(undefined)
+        setToEns(undefined)
       } finally {
         setIsValidatingAddress(false)
       }
