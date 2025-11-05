@@ -134,6 +134,12 @@ const gasFeeOverrides: GasFeeOverrides = {
       "40000000000",
     ),
   },
+  [XDC_CHAIN_ID]: {
+    type: 0,
+    gasPrice: BigInt(
+      process.env.NEXT_PUBLIC_XDC_GAS_PRICE_WEI ?? "12500000000",
+    ),
+  },
 }
 
 const torus: TorusConfig = {

@@ -10,6 +10,7 @@ import {
   SEPOLIA_CHAIN_ID,
   SOLANA_CHAIN_ID,
   SOLANA_DEVNET_CHAIN_ID,
+  XDC_CHAIN_ID,
 } from "@/chain/chain-ids"
 import {
   BITCOIN_NATIVE_ADDRESS,
@@ -190,6 +191,20 @@ const celoFallbackTokens = new NormalizedAddressMap("EVM", [
   ],
 ])
 
+const xdcFallbackTokens = new NormalizedAddressMap("EVM", [
+  [
+    "0xA13625A72Aef90645CfCe34e25c114629d7855e7",
+    {
+      symbol: "G$",
+      decimals: 18,
+      name: "GoodDollar Dev",
+      priceUSD: "0.000085",
+      logoURI:
+        "https://static.debank.com/image/fuse_token/logo_url/0x495d133b938596c9984d462f007b676bdc57ecec/9c4d096f43ca141571deb30794e69b77.png",
+    },
+  ],
+])
+
 const holeskyFallbackTokens = new NormalizedAddressMap("EVM", [
   [
     ZERO_ADDRESS,
@@ -326,6 +341,7 @@ export const FALLBACK_TOKENS = new Map<
   [ETHEREUM_CHAIN_ID, ethFallbackTokens],
   [FUSE_CHAIN_ID, fuseFallbackTokens],
   [CELO_CHAIN_ID, celoFallbackTokens],
+  [XDC_CHAIN_ID, xdcFallbackTokens],
   [HOLESKY_CHAIN_ID, holeskyFallbackTokens],
   [SEPOLIA_CHAIN_ID, sepoliaFallbackTokens],
   [BITCOIN_CHAIN_ID, bitcoinFallbackTokens],

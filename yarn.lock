@@ -724,10 +724,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gooddollar/goodprotocol@npm:^2.0.32":
-  version: 2.0.32
-  resolution: "@gooddollar/goodprotocol@npm:2.0.32"
-  checksum: 10c0/c7560e11de7480d07f11408da770bc455c63cc7b178d902a4566093dcadf2dbaa590bfa69415388c3e2a940b22d5306d0642d701ed944728577ea4e9bdf90a80
+"@gooddollar/goodprotocol@npm:^2.1.0":
+  version: 2.1.0
+  resolution: "@gooddollar/goodprotocol@npm:2.1.0"
+  checksum: 10c0/91dfa3448aac43c15bc2dfcda20e1ca952e5ba071327800776ceed12f62a1e1f31384e471ac535c02727bf4a5ba6787112c90bd2c91f84edded90b9b4d7f7ff8
   languageName: node
   linkType: hard
 
@@ -5212,7 +5212,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ethers-multicall-provider@npm:^6.5.0":
+"ethers-multicall-provider@npm:6.5.0":
   version: 6.5.0
   resolution: "ethers-multicall-provider@npm:6.5.0"
   dependencies:
@@ -5220,6 +5220,17 @@ __metadata:
   peerDependencies:
     ethers: ^6.0.0
   checksum: 10c0/9586adfeaa954f73dab98369c830b99bf6f0a88e46a99b37c6c66e34bd3ee1e7917fd045150ace4dcae9a956a9aa12785e473b8ebba79615f4f417d11dab6cf8
+  languageName: node
+  linkType: hard
+
+"ethers-multicall-provider@patch:ethers-multicall-provider@npm%3A6.5.0#~/.yarn/patches/ethers-multicall-provider-npm-6.5.0-6b7fbf3b70.patch":
+  version: 6.5.0
+  resolution: "ethers-multicall-provider@patch:ethers-multicall-provider@npm%3A6.5.0#~/.yarn/patches/ethers-multicall-provider-npm-6.5.0-6b7fbf3b70.patch::version=6.5.0&hash=f650c2"
+  dependencies:
+    dataloader: "npm:^2.2.2"
+  peerDependencies:
+    ethers: ^6.0.0
+  checksum: 10c0/32e058affd73dc8ae7c490ecd93da0ac1641aa360b7df883e20c88ebff70c027282b80864fee27e4bbee4f1c9a3c4c23bcbf1e01bcedbafdce414d956dab3931
   languageName: node
   linkType: hard
 
@@ -5547,7 +5558,7 @@ __metadata:
     "@biomejs/biome": "npm:^2.2.6"
     "@bitcoinerlab/secp256k1": "npm:^1.2.0"
     "@electric-sql/pglite": "npm:^0.3.11"
-    "@gooddollar/goodprotocol": "npm:^2.0.32"
+    "@gooddollar/goodprotocol": "npm:^2.1.0"
     "@hcaptcha/react-hcaptcha": "npm:^1.12.1"
     "@json-rpc-tools/utils": "npm:^1.7.6"
     "@lifi/sdk": "npm:^3.12.14"
@@ -5575,7 +5586,7 @@ __metadata:
     ecpair: "npm:^v2.1.0"
     ed25519-hd-key: "npm:^1.3.0"
     ethers: "npm:^6.15.0"
-    ethers-multicall-provider: "npm:^6.5.0"
+    ethers-multicall-provider: "patch:ethers-multicall-provider@npm%3A6.5.0#~/.yarn/patches/ethers-multicall-provider-npm-6.5.0-6b7fbf3b70.patch"
     gill: "npm:^0.12.0"
     hdkey: "npm:^2.1.0"
     husky: "npm:^9.1.7"

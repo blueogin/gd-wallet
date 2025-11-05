@@ -1,4 +1,4 @@
-import { CELO_CHAIN_ID, FUSE_CHAIN_ID } from "@/chain/chain-ids"
+import { CELO_CHAIN_ID, FUSE_CHAIN_ID, XDC_CHAIN_ID } from "@/chain/chain-ids"
 
 import type { Apps, ClaimConfig, G$Contracts } from "./types"
 
@@ -46,6 +46,8 @@ export const getContractsNetwork = (chainId: number): string => {
 
   if (chain === CELO_CHAIN_ID) {
     network += "-celo" // for celo it's suffixed with '-celo'
+  } else if (chain === XDC_CHAIN_ID) {
+    network += "-xdc" // for xdc it's suffixed with '-xdc'
   } else if (chain === FUSE_CHAIN_ID) {
     // but for fuse on dev it's 'fuse'
     if (contracts === "development") {
