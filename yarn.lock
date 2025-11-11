@@ -1879,9 +1879,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@react-hookz/web@npm:^25.1.1":
-  version: 25.1.1
-  resolution: "@react-hookz/web@npm:25.1.1"
+"@react-hookz/web@npm:^25.2.0":
+  version: 25.2.0
+  resolution: "@react-hookz/web@npm:25.2.0"
   dependencies:
     "@ver0/deep-equal": "npm:^1.0.0"
   peerDependencies:
@@ -1891,7 +1891,7 @@ __metadata:
   peerDependenciesMeta:
     js-cookie:
       optional: true
-  checksum: 10c0/1c4524d789abdf5a36ccf7b115a97be501d15da56e55e0e7b12619e39131a2c52b8232d73d30533d51c841d5d262dee140f656b93f34ef1be0056acc27d0ec82
+  checksum: 10c0/8e42ae38a3f8662ca07c5ee10b2f4489969ff716159191726d0e43ff702d0a487f007e3e61856584ccb929e13508c9a62b88d09d1f9c84d06abab914555deec1
   languageName: node
   linkType: hard
 
@@ -5565,7 +5565,7 @@ __metadata:
     "@lottiefiles/react-lottie-player": "npm:^3.6.0"
     "@neondatabase/serverless": "npm:^1.0.2"
     "@next/bundle-analyzer": "npm:^15.5.6"
-    "@react-hookz/web": "npm:^25.1.1"
+    "@react-hookz/web": "npm:^25.2.0"
     "@reown/walletkit": "npm:^1.3.0"
     "@sentry/nextjs": "npm:^10.20.0"
     "@solana-name-service/sns-sdk-kit": "npm:^0.9.0-beta"
