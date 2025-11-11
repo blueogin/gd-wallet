@@ -313,10 +313,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.17.9, @babel/runtime@npm:^7.24.7, @babel/runtime@npm:^7.25.0":
+"@babel/runtime@npm:^7.17.9, @babel/runtime@npm:^7.25.0":
   version: 7.28.3
   resolution: "@babel/runtime@npm:7.28.3"
   checksum: 10c0/b360f82c2c5114f2a062d4d143d7b4ec690094764853937110585a9497977aed66c102166d0e404766c274e02a50ffb8f6d77fef7251ecf3f607f0e03e6397bc
+  languageName: node
+  linkType: hard
+
+"@babel/runtime@npm:^7.26.9":
+  version: 7.28.4
+  resolution: "@babel/runtime@npm:7.28.4"
+  checksum: 10c0/792ce7af9750fb9b93879cc9d1db175701c4689da890e6ced242ea0207c9da411ccf16dc04e689cc01158b28d7898c40d75598f4559109f761c12ce01e959bf7
   languageName: node
   linkType: hard
 
@@ -1289,21 +1296,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noble/curves@npm:1.4.2, @noble/curves@npm:~1.4.0":
-  version: 1.4.2
-  resolution: "@noble/curves@npm:1.4.2"
-  dependencies:
-    "@noble/hashes": "npm:1.4.0"
-  checksum: 10c0/65620c895b15d46e8087939db6657b46a1a15cd4e0e4de5cd84b97a0dfe0af85f33a431bb21ac88267e3dc508618245d4cb564213959d66a84d690fe18a63419
-  languageName: node
-  linkType: hard
-
 "@noble/curves@npm:1.8.0":
   version: 1.8.0
   resolution: "@noble/curves@npm:1.8.0"
   dependencies:
     "@noble/hashes": "npm:1.7.0"
   checksum: 10c0/3ebb1795f3f7d74c879bc6262a3444061585a2cab90b7b637dc57d931063dd0c95be858a4c2389e932651825dbc461c215dbcf43984a232de3bd6b2d326ba555
+  languageName: node
+  linkType: hard
+
+"@noble/curves@npm:1.9.0":
+  version: 1.9.0
+  resolution: "@noble/curves@npm:1.9.0"
+  dependencies:
+    "@noble/hashes": "npm:1.8.0"
+  checksum: 10c0/a76d57444b4d136f43363eb19229d990df15a00fb0e2efbf08a7a4cbaee655f73e46eb29b6ad07b8749be5f7b890c0a7a06a19f4324a4b149b06b3da1def8593
   languageName: node
   linkType: hard
 
@@ -1354,13 +1361,6 @@ __metadata:
   version: 1.3.2
   resolution: "@noble/hashes@npm:1.3.2"
   checksum: 10c0/2482cce3bce6a596626f94ca296e21378e7a5d4c09597cbc46e65ffacc3d64c8df73111f2265444e36a3168208628258bbbaccba2ef24f65f58b2417638a20e7
-  languageName: node
-  linkType: hard
-
-"@noble/hashes@npm:1.4.0, @noble/hashes@npm:~1.4.0":
-  version: 1.4.0
-  resolution: "@noble/hashes@npm:1.4.0"
-  checksum: 10c0/8c3f005ee72e7b8f9cff756dfae1241485187254e3f743873e22073d63906863df5d4f13d441b7530ea614b7a093f0d889309f28b59850f33b66cb26a779a4a5
   languageName: node
   linkType: hard
 
@@ -2051,9 +2051,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rollup/rollup-linux-x64-gnu@npm:4.48.1, @rollup/rollup-linux-x64-gnu@npm:^4.24.4":
+"@rollup/rollup-linux-x64-gnu@npm:4.48.1":
   version: 4.48.1
   resolution: "@rollup/rollup-linux-x64-gnu@npm:4.48.1"
+  conditions: os=linux & cpu=x64 & libc=glibc
+  languageName: node
+  linkType: hard
+
+"@rollup/rollup-linux-x64-gnu@npm:^4.35.0":
+  version: 4.53.2
+  resolution: "@rollup/rollup-linux-x64-gnu@npm:4.53.2"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
@@ -2093,24 +2100,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@scure/base@npm:~1.1.6":
-  version: 1.1.9
-  resolution: "@scure/base@npm:1.1.9"
-  checksum: 10c0/77a06b9a2db8144d22d9bf198338893d77367c51b58c72b99df990c0a11f7cadd066d4102abb15e3ca6798d1529e3765f55c4355742465e49aed7a0c01fe76e8
-  languageName: node
-  linkType: hard
-
-"@scure/bip32@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@scure/bip32@npm:1.4.0"
-  dependencies:
-    "@noble/curves": "npm:~1.4.0"
-    "@noble/hashes": "npm:~1.4.0"
-    "@scure/base": "npm:~1.1.6"
-  checksum: 10c0/6849690d49a3bf1d0ffde9452eb16ab83478c1bc0da7b914f873e2930cd5acf972ee81320e3df1963eb247cf57e76d2d975b5f97093d37c0e3f7326581bf41bd
-  languageName: node
-  linkType: hard
-
 "@scure/bip32@npm:1.7.0, @scure/bip32@npm:^1.7.0":
   version: 1.7.0
   resolution: "@scure/bip32@npm:1.7.0"
@@ -2119,16 +2108,6 @@ __metadata:
     "@noble/hashes": "npm:~1.8.0"
     "@scure/base": "npm:~1.2.5"
   checksum: 10c0/e3d4c1f207df16abcd79babcdb74d36f89bdafc90bf02218a5140cc5cba25821d80d42957c6705f35210cc5769714ea9501d4ae34732cdd1c26c9ff182a219f7
-  languageName: node
-  linkType: hard
-
-"@scure/bip39@npm:1.3.0":
-  version: 1.3.0
-  resolution: "@scure/bip39@npm:1.3.0"
-  dependencies:
-    "@noble/hashes": "npm:~1.4.0"
-    "@scure/base": "npm:~1.1.6"
-  checksum: 10c0/1ae1545a7384a4d9e33e12d9e9f8824f29b0279eb175b0f0657c0a782c217920054f9a1d28eb316a417dfc6c4e0b700d6fbdc6da160670107426d52fcbe017a8
   languageName: node
   linkType: hard
 
@@ -3144,18 +3123,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/broadcast-channel@npm:^11.0.0":
-  version: 11.0.0
-  resolution: "@toruslabs/broadcast-channel@npm:11.0.0"
+"@toruslabs/broadcast-channel@npm:^12.0.0":
+  version: 12.0.0
+  resolution: "@toruslabs/broadcast-channel@npm:12.0.0"
   dependencies:
-    "@babel/runtime": "npm:^7.24.7"
-    "@toruslabs/eccrypto": "npm:^5.0.0"
-    "@toruslabs/metadata-helpers": "npm:^6.0.0"
-    loglevel: "npm:^1.9.1"
+    "@babel/runtime": "npm:^7.26.9"
+    "@toruslabs/constants": "npm:^14.2.0"
+    "@toruslabs/eccrypto": "npm:^6.0.2"
+    "@toruslabs/metadata-helpers": "npm:^7.0.1"
+    base64url: "npm:^3.0.1"
+    loglevel: "npm:^1.9.2"
     oblivious-set: "npm:1.4.0"
-    socket.io-client: "npm:^4.7.5"
+    socket.io-client: "npm:^4.8.1"
     unload: "npm:^2.4.1"
-  checksum: 10c0/2f88e4ee6d1b615373e5630f0b5a9bcd7cf056d2602f32b1888e733a6b3334eea31acff4170bb52fe2e9e74e6a648164b2a70b393e3b57bab32a44f8163c1e85
+  checksum: 10c0/11dd0cfb19cee0ce15a58132e9e7aa616bc267068f552ec5ce086c7da3ef10fdc57657107cb69f1d04c58e9a3ea2b740d799b41546bf98822954eb9b03e03f41
   languageName: node
   linkType: hard
 
@@ -3168,7 +3149,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/constants@npm:^14.0.0, @toruslabs/constants@npm:^14.1.1, @toruslabs/constants@npm:^14.2.0":
+"@toruslabs/constants@npm:^14.2.0":
   version: 14.2.0
   resolution: "@toruslabs/constants@npm:14.2.0"
   peerDependencies:
@@ -3177,131 +3158,140 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@toruslabs/customauth@npm:^20.4.0":
-  version: 20.4.0
-  resolution: "@toruslabs/customauth@npm:20.4.0"
+"@toruslabs/constants@npm:^15.0.0":
+  version: 15.0.0
+  resolution: "@toruslabs/constants@npm:15.0.0"
+  peerDependencies:
+    "@babel/runtime": 7.x
+  checksum: 10c0/c2f52050aaa9bff966dd7c046045b08ec2ca555471be0abe3cdce7cf833217a849996d0f48b0fbe4566fbfc08fe3c049c8fbcdf7e089057c60bc5722cdb2c865
+  languageName: node
+  linkType: hard
+
+"@toruslabs/customauth@npm:^21.3.2":
+  version: 21.3.2
+  resolution: "@toruslabs/customauth@npm:21.3.2"
   dependencies:
     "@chaitanyapotti/register-service-worker": "npm:^1.7.4"
-    "@toruslabs/broadcast-channel": "npm:^11.0.0"
-    "@toruslabs/constants": "npm:^14.0.0"
-    "@toruslabs/eccrypto": "npm:^5.0.4"
-    "@toruslabs/fetch-node-details": "npm:^14.0.1"
-    "@toruslabs/http-helpers": "npm:^7.0.0"
-    "@toruslabs/metadata-helpers": "npm:^6.0.0"
-    "@toruslabs/session-manager": "npm:^3.1.0"
-    "@toruslabs/torus.js": "npm:^15.1.1"
+    "@toruslabs/broadcast-channel": "npm:^12.0.0"
+    "@toruslabs/constants": "npm:^15.0.0"
+    "@toruslabs/eccrypto": "npm:^6.2.0"
+    "@toruslabs/fetch-node-details": "npm:^15.0.0"
+    "@toruslabs/http-helpers": "npm:^8.1.1"
+    "@toruslabs/metadata-helpers": "npm:^7.0.2"
+    "@toruslabs/session-manager": "npm:^4.0.2"
+    "@toruslabs/torus.js": "npm:^16.0.0"
     base64url: "npm:^3.0.1"
-    bowser: "npm:^2.11.0"
+    bowser: "npm:^2.12.1"
     deepmerge: "npm:^4.3.1"
     events: "npm:^3.3.0"
     loglevel: "npm:^1.9.2"
   peerDependencies:
     "@babel/runtime": ^7.x
-    "@sentry/types": ^8.x
+    "@sentry/core": ^9.x
   peerDependenciesMeta:
-    "@sentry/types":
+    "@sentry/core":
       optional: true
-  checksum: 10c0/4e2dbbcc3152787659d2e75a8d1a71d9bc1e11734b440551a6a345e6e5ca9a2c0a7702be3bee93d57685aaaf71676a9bce43de26a01b55e96f636b64a6ef0a08
+  checksum: 10c0/1a4e201e6d16d27d22526b9c937c661e61a018a80a6c9bbae0a1f833f145e2170afe1ad63a14addd7d78e38a28ca1a81da0ca9c2b1fced7d5c50259940233f24
   languageName: node
   linkType: hard
 
-"@toruslabs/eccrypto@npm:^5.0.0, @toruslabs/eccrypto@npm:^5.0.4":
-  version: 5.0.4
-  resolution: "@toruslabs/eccrypto@npm:5.0.4"
+"@toruslabs/eccrypto@npm:^6.0.2, @toruslabs/eccrypto@npm:^6.2.0":
+  version: 6.2.0
+  resolution: "@toruslabs/eccrypto@npm:6.2.0"
   dependencies:
-    elliptic: "npm:^6.5.5"
-  checksum: 10c0/2e18c58cf858c9ec900622a30d47d94ee1fac278af74398dd000aba6cd75d18134a515612ab1209e9dbd7bf291c868f3f2a01618146568371ae221a192ae7fc0
+    elliptic: "npm:^6.6.1"
+  checksum: 10c0/3587b9431a4c264a555b9345e30450259f52cee1ede5cc27e8a350f67940d22ede9edbc4eb528c027c43183bd1dc1f777c7c86fe13b68c9109f7a704306add3c
   languageName: node
   linkType: hard
 
-"@toruslabs/fetch-node-details@npm:^14.0.1":
-  version: 14.2.0
-  resolution: "@toruslabs/fetch-node-details@npm:14.2.0"
+"@toruslabs/fetch-node-details@npm:^15.0.0":
+  version: 15.0.0
+  resolution: "@toruslabs/fetch-node-details@npm:15.0.0"
   dependencies:
-    "@toruslabs/constants": "npm:^14.2.0"
-    "@toruslabs/fnd-base": "npm:^14.2.0"
-    "@toruslabs/http-helpers": "npm:^7.0.0"
+    "@toruslabs/constants": "npm:^15.0.0"
+    "@toruslabs/fnd-base": "npm:^15.0.0"
+    "@toruslabs/http-helpers": "npm:^8.1.1"
     loglevel: "npm:^1.9.2"
   peerDependencies:
     "@babel/runtime": 7.x
-  checksum: 10c0/29a3ffc9f078ea299d8287d4678259e0d2ea842e59cc99883b632eedcf76c3079ecfc6058c25608fe5e5f2493a7e6721816c5a7422363b9f74adf26e1b93033b
+  checksum: 10c0/6bfebbfb1c0756c226b1f24279994bd3427b9293a2402534e3d8d64f0a4dd56ae5eddfd02fa6827d9ca6edec32266ada0c1cfb2bb13a785d969a5d4b780888b2
   languageName: node
   linkType: hard
 
-"@toruslabs/fnd-base@npm:^14.2.0":
-  version: 14.2.0
-  resolution: "@toruslabs/fnd-base@npm:14.2.0"
+"@toruslabs/fnd-base@npm:^15.0.0":
+  version: 15.0.0
+  resolution: "@toruslabs/fnd-base@npm:15.0.0"
   dependencies:
-    "@toruslabs/constants": "npm:^14.2.0"
+    "@toruslabs/constants": "npm:^15.0.0"
   peerDependencies:
     "@babel/runtime": 7.x
-  checksum: 10c0/263fd346d05796655275b11bc7538dc1ec2a14262ecac80d5a4028bcc6cacfa42656c509a88633f5ae8a3b1b6f7617838ae6e1e44700ef44233715eef18ac5ab
+  checksum: 10c0/fa7881ba4eb27b94bebc9adc3fee98947d0c06e28a801682946444d1f9fdf45a27e64d61e1d8e47091a0e5ee4cebff34db742058b993f2f5e39c510bc67b5860
   languageName: node
   linkType: hard
 
-"@toruslabs/http-helpers@npm:^7.0.0":
-  version: 7.0.1
-  resolution: "@toruslabs/http-helpers@npm:7.0.1"
+"@toruslabs/http-helpers@npm:^8.1.0, @toruslabs/http-helpers@npm:^8.1.1":
+  version: 8.1.1
+  resolution: "@toruslabs/http-helpers@npm:8.1.1"
   dependencies:
     deepmerge: "npm:^4.3.1"
     loglevel: "npm:^1.9.2"
   peerDependencies:
     "@babel/runtime": ^7.x
-    "@sentry/types": ^8.x
+    "@sentry/core": ^9.x
   peerDependenciesMeta:
-    "@sentry/types":
+    "@sentry/core":
       optional: true
-  checksum: 10c0/2981ce4138e8cea5b545f89b60e3f7478321607c213d8f286b50ebea592d5778b8399343d4444417e44caa6387ba9f3c08106398d50268347efbb0b82473d0ea
+  checksum: 10c0/f1e32efebd47ef2fd1de7637e242fd7053cac2849e347364ab25ca0039cac888f79dbf4cee4085ec54f1cec39045f603c2056c8ac6ffdde185b0199eb3d3ac02
   languageName: node
   linkType: hard
 
-"@toruslabs/metadata-helpers@npm:^6.0.0":
-  version: 6.0.0
-  resolution: "@toruslabs/metadata-helpers@npm:6.0.0"
+"@toruslabs/metadata-helpers@npm:^7.0.1, @toruslabs/metadata-helpers@npm:^7.0.2":
+  version: 7.0.2
+  resolution: "@toruslabs/metadata-helpers@npm:7.0.2"
   dependencies:
-    "@toruslabs/eccrypto": "npm:^5.0.0"
-    "@toruslabs/http-helpers": "npm:^7.0.0"
-    elliptic: "npm:^6.5.5"
-    ethereum-cryptography: "npm:^2.2.0"
-    json-stable-stringify: "npm:^1.1.1"
+    "@toruslabs/eccrypto": "npm:^6.0.2"
+    "@toruslabs/http-helpers": "npm:^8.1.0"
+    elliptic: "npm:^6.6.1"
+    ethereum-cryptography: "npm:^3.1.0"
+    json-stable-stringify: "npm:^1.2.1"
   peerDependencies:
     "@babel/runtime": 7.x
-  checksum: 10c0/41588e4db7303448ca032cc4bba448dbba3926a233e348a39fc6f5dd5031099153a7c57d8a3cc9ec173a5883f73678da47f80df92bc51671ecbf0ceebcb5c68c
+  checksum: 10c0/5623f9acd5ea9b0834f9f6089007fd0f011c5cd1510d7aad074e2c7f4aa0615a4b119c8878f62916add13989d461348cc2cdddd5a0d659441cd33f768291d6a2
   languageName: node
   linkType: hard
 
-"@toruslabs/session-manager@npm:^3.1.0":
-  version: 3.2.0
-  resolution: "@toruslabs/session-manager@npm:3.2.0"
+"@toruslabs/session-manager@npm:^4.0.2":
+  version: 4.0.2
+  resolution: "@toruslabs/session-manager@npm:4.0.2"
   dependencies:
-    "@rollup/rollup-linux-x64-gnu": "npm:^4.24.4"
-    "@toruslabs/constants": "npm:^14.1.1"
-    "@toruslabs/eccrypto": "npm:^5.0.4"
-    "@toruslabs/http-helpers": "npm:^7.0.0"
-    "@toruslabs/metadata-helpers": "npm:^6.0.0"
+    "@rollup/rollup-linux-x64-gnu": "npm:^4.35.0"
+    "@toruslabs/constants": "npm:^14.2.0"
+    "@toruslabs/eccrypto": "npm:^6.0.2"
+    "@toruslabs/http-helpers": "npm:^8.1.0"
+    "@toruslabs/metadata-helpers": "npm:^7.0.2"
   dependenciesMeta:
     "@rollup/rollup-linux-x64-gnu":
       optional: true
-  checksum: 10c0/297869de308f4498657b0157b7249c50f743f925ee1faf8938932b491648e7dc7b0d6e9719184e07e77fe0ef3089a2f541e10c20555d856e7df5549e203b230b
+  checksum: 10c0/22bf2ddd177f200f9d48e4f15b9f77f596e7da9b69cdfd1f1b2151880d3f870610e63fe26dd1f51dd8f7d41543620547b2cc4a0fcb173d75e117e23edb4ed701
   languageName: node
   linkType: hard
 
-"@toruslabs/torus.js@npm:^15.1.1":
-  version: 15.1.1
-  resolution: "@toruslabs/torus.js@npm:15.1.1"
+"@toruslabs/torus.js@npm:^16.0.0":
+  version: 16.0.0
+  resolution: "@toruslabs/torus.js@npm:16.0.0"
   dependencies:
     "@toruslabs/bs58": "npm:^1.0.0"
-    "@toruslabs/constants": "npm:^14.0.0"
-    "@toruslabs/eccrypto": "npm:^5.0.4"
-    "@toruslabs/http-helpers": "npm:^7.0.0"
+    "@toruslabs/constants": "npm:^15.0.0"
+    "@toruslabs/eccrypto": "npm:^6.0.2"
+    "@toruslabs/http-helpers": "npm:^8.1.1"
     bn.js: "npm:^5.2.1"
-    elliptic: "npm:^6.5.7"
-    ethereum-cryptography: "npm:^2.2.1"
-    json-stable-stringify: "npm:^1.1.1"
+    elliptic: "npm:^6.6.1"
+    ethereum-cryptography: "npm:^3.1.0"
+    json-stable-stringify: "npm:^1.2.1"
     loglevel: "npm:^1.9.2"
   peerDependencies:
     "@babel/runtime": 7.x
-  checksum: 10c0/e12d3d9bfa7b37a17c6333bf8f43f47dcbeecc04edb33d7adb936908024b5a0ed32cf565382cc5356c166da746c0b70c8682ac3d2d9fa692dfcc2e9df5879dbd
+  checksum: 10c0/afb7b61a6c37cf277062aaf9e48156534fc39cfd7d13ef0e2b9c03d1716dfa92d37de5bb41466e97541d89d944ba123ddbd361df08c3a5b948c1e1b2c74c3f90
   languageName: node
   linkType: hard
 
@@ -4197,7 +4187,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bowser@npm:^2.11.0":
+"bowser@npm:^2.12.1":
   version: 2.12.1
   resolution: "bowser@npm:2.12.1"
   checksum: 10c0/017e8cc63ce2dec75037340626e1408f68334dac95f953ba7db33a266c019f1d262346d2be3994f9a12b7e9c02f57c562078719b8c5e8e8febe01053c613ffbc
@@ -4947,7 +4937,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"elliptic@npm:^6.5.5, elliptic@npm:^6.5.7":
+"elliptic@npm:^6.5.7, elliptic@npm:^6.6.1":
   version: 6.6.1
   resolution: "elliptic@npm:6.6.1"
   dependencies:
@@ -5200,15 +5190,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ethereum-cryptography@npm:^2.2.0, ethereum-cryptography@npm:^2.2.1":
-  version: 2.2.1
-  resolution: "ethereum-cryptography@npm:2.2.1"
+"ethereum-cryptography@npm:^3.1.0":
+  version: 3.2.0
+  resolution: "ethereum-cryptography@npm:3.2.0"
   dependencies:
-    "@noble/curves": "npm:1.4.2"
-    "@noble/hashes": "npm:1.4.0"
-    "@scure/bip32": "npm:1.4.0"
-    "@scure/bip39": "npm:1.3.0"
-  checksum: 10c0/c6c7626d393980577b57f709878b2eb91f270fe56116044b1d7afb70d5c519cddc0c072e8c05e4a335e05342eb64d9c3ab39d52f78bb75f76ad70817da9645ef
+    "@noble/ciphers": "npm:1.3.0"
+    "@noble/curves": "npm:1.9.0"
+    "@noble/hashes": "npm:1.8.0"
+    "@scure/bip32": "npm:1.7.0"
+    "@scure/bip39": "npm:1.6.0"
+  checksum: 10c0/55e9d7378f6660045a5f0f659eab2d92b232f4288b8415ed243f23c5b65ee1ad868124b20bb4a7c45d99b212316f746423b0cf4cac946590e5ae91a4ac45d7b0
   languageName: node
   linkType: hard
 
@@ -5570,7 +5561,7 @@ __metadata:
     "@sentry/nextjs": "npm:^10.20.0"
     "@solana-name-service/sns-sdk-kit": "npm:^0.9.0-beta"
     "@solana/webcrypto-ed25519-polyfill": "npm:^4.0.0"
-    "@toruslabs/customauth": "npm:^20.4.0"
+    "@toruslabs/customauth": "npm:^21.3.2"
     "@types/async-retry": "npm:^1.4.9"
     "@types/hdkey": "npm:^2.1.0"
     "@types/node": "npm:^24.8.1"
@@ -6129,7 +6120,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"json-stable-stringify@npm:^1.1.1":
+"json-stable-stringify@npm:^1.2.1":
   version: 1.3.0
   resolution: "json-stable-stringify@npm:1.3.0"
   dependencies:
@@ -6202,7 +6193,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"loglevel@npm:^1.9.1, loglevel@npm:^1.9.2":
+"loglevel@npm:^1.9.2":
   version: 1.9.2
   resolution: "loglevel@npm:1.9.2"
   checksum: 10c0/1e317fa4648fe0b4a4cffef6de037340592cee8547b07d4ce97a487abe9153e704b98451100c799b032c72bb89c9366d71c9fb8192ada8703269263ae77acdc7
@@ -7785,7 +7776,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"socket.io-client@npm:^4.7.5":
+"socket.io-client@npm:^4.8.1":
   version: 4.8.1
   resolution: "socket.io-client@npm:4.8.1"
   dependencies:
